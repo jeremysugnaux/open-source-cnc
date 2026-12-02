@@ -17,14 +17,13 @@ The mechanical design package includes:
 
 ## Technical specifications
 
-| Specification | Value |
-| Working area | 700 × 520 × 100 mm |
-| External dimensions (excluding motors) | 940 × 920 mm |
-| Architecture | Moving gantry |
-| Frame | Aluminium extrusions |
-| Linear motion | Linear guide rails |
-| Transmission | Ballscrews |
-| Spindle power | 2.2 kW |
+- Working area: 700 × 520 × 100 mm
+- External dimensions (excluding motors): 940 × 920 mm
+- Architecture: Moving gantry
+- Frame: Aluminium extrusions
+- Linear motion: Linear guide rails
+- Transmission: Ballscrews
+- Spindle power: 2.2 kW
 
 ## Project scope
 
