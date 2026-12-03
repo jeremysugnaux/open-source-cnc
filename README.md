@@ -13,7 +13,6 @@ The mechanical design package includes:
 - Illustrated 76-page mechanical assembly manual
 - Mechanical bill of materials (BOM)
 - 3D STEP files
-- Complete mechanical design package
 
 ## Technical specifications
 
