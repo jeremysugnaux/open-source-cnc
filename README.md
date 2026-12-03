@@ -2,7 +2,7 @@
 
 **Designed for builders. Built to be shared.**
 
-A DIY CNC machine designed by Teys Cocset, founder of Taybrik Works, with the ambition of making precision engineering and CNC manufacturing more accessible.
+A DIY CNC machine designed by Teys Cocset, with the ambition of making precision engineering and CNC manufacturing more accessible.
 
 Developed in collaboration with manufacturing partners in Shenzhen, China.
 
