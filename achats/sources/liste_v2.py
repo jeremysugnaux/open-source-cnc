@@ -65,16 +65,15 @@ DATA = [
  ("Interrupteur principal TRU COMPONENTS TC-LW26-20 (Q0), rouge/jaune, 20 A", CONRAD,
   "https://www.conrad.ch/de/p/tru-components-tc-lw26-20-20gs-04-2-nockenschalter-20-a-690-v-1-x-90-gelb-rot-1-st-3758672.html",
   "1", 9.05, "CHF", "Sur le flanc de l'armoire : on allume et coupe tout sans ouvrir la porte. On utilise 2 pôles (L et N). Conrad n° 3758672."),
- ("Embase secteur C14 encastrable, 10 A, avec porte-fusible et interrupteur 2 pôles (type Schurter DD11)", CONRAD,
-  "https://www.conrad.ch/de/search.html?search=Schurter%20DD11", "1", None, "",
-  "Remplace le câble secteur fixe et son presse-étoupe : on branche la machine avec un cordon amovible. Prendre une version à visser (pas « snap-in ») "
-  "pour la tôle du coffret, avec cosses Faston 6,3 mm ou bornes à vis. 10 A suffisent : le C10 limite déjà à 10 A. "
-  "Fusible temporisé T 10 A 5 × 20 (le VFD tire un pic à l'allumage, un fusible rapide sauterait). Découpe rectangulaire dans la tôle : percer aux coins puis scier et limer. "
-  "Référence de qualité : Schurter DD11.0114.1111 (voir aussi chez RS). Prix et lien Conrad exact à vérifier : la page Conrad n'a pas pu être lue d'ici."),
- ("Fusibles temporisés T 10 A 5 × 20 mm", CONRAD, "https://www.conrad.ch/de/search.html?search=Feinsicherung%20T%2010%20A%205x20", "1 lot", None, "",
-  "Pour l'embase C14, + rechanges."),
+ ("Embase secteur C14 TRU COMPONENTS TC-10088384, mâle, 10 A, à visser", CONRAD,
+  "https://www.conrad.ch/fr/p/tru-components-tc-10088384-connectique-pour-appareils-refrigerants-c14-embase-male-verticale-nombre-total-de-poles-3-10-2522096.html",
+  "1", 1.75, "CHF",
+  "Choisie par jéjé. Remplace le câble secteur fixe et son presse-étoupe : on branche la machine avec un cordon amovible. "
+  "Sans fusible ni interrupteur : pas besoin, l'interrupteur Q0 coupe et le disjoncteur C10 protège. 10 A, comme le C10. "
+  "Sur la fiche Conrad, vérifier la découpe (rectangle ≈ 27 × 20 mm + 2 trous de vis M3 à ≈ 40 mm) et la taille des cosses (4,8 ou 6,3 mm). "
+  "Découpe dans la tôle : percer aux coins, scier, limer. Conrad n° 2522096."),
  ("Cordon d'alimentation T12 → C13, 10 A, 1 mm² min., 2–3 m", CONRAD, "https://www.conrad.ch/de/search.html?search=Netzkabel%20T12%20C13", "1", None, "",
-  "Le cordon amovible entre la prise murale suisse (fiche T12) et l'embase C14. Vérifier 10 A et 1 mm² minimum (pas un cordon fin d'ordinateur en 0,75 mm²)."),
+  "À garder. Le cordon amovible entre la prise murale suisse (fiche T12) et l'embase C14. Vérifier 10 A et 1 mm² minimum (pas un cordon fin d'ordinateur en 0,75 mm²)."),
  ("Ventilateur à filtre Elmeko LV 80, 24 V DC, 80 × 80 mm", CONRAD,
   "https://www.conrad.ch/de/p/elmeko-lv-80-24v-dc-filterluefter-24-v-dc-2-6-w-b-x-h-x-t-80-x-80-x-44-5-mm-piece-1-st-2267197.html",
   "1", 41.95, "CHF", "Le VFD chauffe : le ventilateur souffle de l'air frais filtré, en bas d'un flanc. Découpe 68 × 68 mm. Conrad n° 2267197."),
@@ -106,8 +105,11 @@ DATA = [
   "Prix donné par jéjé, lien à compléter. Attention : l'article Galaxus à 6.60 CHF déjà repéré est le rail DIN Delock ; vérifier que c'est bien une goulotte (la Delock 30 × 30 × 1 m à fentes est à 12.30 CHF sur Galaxus). Avec la plaque 400 × 400, il faut ≈ 2 m."),
 ]),
 ("Petit matériel d'armoire", "Les petits oublis. Prix estimés, liens = recherches AliExpress / magasin.", [
- ("Cosses à œillet M4 / M5 isolées (assortiment) + cosses Faston 6,3 mm", ALI, "https://www.aliexpress.com/w/wholesale-insulated-ring-terminal-kit.html", "1 lot", 5.00, "CHF",
-  "Œillets : raccordement des fils de terre (PE) sur la plaque de montage, le coffret et la porte, sous une vis avec rondelle éventail. Faston : raccordement de l'embase C14."),
+ ("Cosses à œillet M4 / M5 isolées (assortiment)", ALI, "https://www.aliexpress.com/w/wholesale-insulated-ring-terminal-kit.html", "1 lot", 5.00, "CHF",
+  "Raccordement des fils de terre (PE) sur la plaque de montage, le coffret et la porte, sous une vis avec rondelle éventail."),
+ ("Cosses plates femelles isolées 4,8 mm pour fil 1,5 mm² (rouges)", CONRAD, "https://www.conrad.ch/fr/search.html?search=Flachsteckh%C3%BClse%204.8%20isoliert%20rot", "3 (+ réserve)", None, "",
+  "Pour brancher L, N et PE sur les languettes de l'embase C14, avec du fil 1,5 mm² (cosse rouge = 0,5–1,5 mm²). "
+  "Vérifier sur la fiche de l'embase : la languette de terre est parfois plus large (6,3 mm), il faut alors 1 cosse 6,3 mm. Se sertissent avec une pince pour cosses isolées (pas la pince à embouts)."),
  ("Tresse de masse pour la porte (≈ 30 cm, 6–10 mm²) avec œillets", ALI, "https://www.aliexpress.com/w/wholesale-earth-ground-braided-strap.html", "1", 3.00, "CHF",
   "Relie la porte métallique au coffret : la porte porte des boutons 230 V/24 V, elle doit être à la terre même quand elle est ouverte."),
  ("Visserie de fixation : vis M4 × 10 + écrous freinés + rondelles (ou vis autoforeuses 4,2 × 13)", "Bauhaus", "-", "1 lot", 5.00, "CHF",
@@ -127,11 +129,12 @@ DATA = [
  ("Câble alim moteurs 2 × 1 mm², spécial chaîne", "", "", "≈ 15 m", None, "",
   "À quoi il sert : amène le 36 V de l'alim XDR-240E-36 à chacun des 4 moteurs iCL57 (le driver est intégré au moteur, donc il faut seulement + et −). "
   "1 mm² car un moteur tire quelques ampères. Doit être prévu pour la chaîne porte-câbles (« TRVV », « FD », « chain »). Tronçons : Y1, Y2, X, Z."),
- ("Fil souple H07V-K 1,5 mm² brun", "", "", "5 m", None, "",
-  "À quoi il sert : câblage 230 V à l'intérieur de l'armoire, la phase (L) : Q0 → F1 → K1 → VFD et alims. 1,5 mm² car c'est le circuit de puissance protégé par le C10."),
- ("Fil souple H07V-K 1,5 mm² bleu", "", "", "5 m", None, "", "À quoi il sert : comme le brun, mais pour le neutre (N). Bleu = neutre par convention."),
- ("Fil souple H07V-K 1,5 mm² vert/jaune", "", "", "5 m", None, "",
-  "À quoi il sert : la terre (PE). Relie le bornier PE à la plaque de montage, à la porte, au coffret, au VFD et aux alims. Obligatoire pour la sécurité."),
+ ("Fil souple HELU H07V-K 1,5 mm² brun, au mètre", CONRAD, "https://www.conrad.ch/de/p/helu-29132-einzelader-h07v-k-1-x-1-50-mm-braun-meterware-1524999.html", "10 m", 9.00, "CHF",
+  "Choisi par jéjé : HELU 29132 (Conrad n° 1524999, 0.90 CHF/m). À quoi il sert : câblage 230 V à l'intérieur de l'armoire, la phase (L) : Q0 → F1 → K1 → VFD et alims. 1,5 mm² car c'est le circuit de puissance protégé par le C10."),
+ ("Fil souple HELU H07V-K 1,5 mm² bleu, au mètre", CONRAD, "https://www.conrad.ch/de/p/1524998.html", "10 m", 8.50, "CHF",
+  "Choisi par jéjé : HELU 29131 (Conrad n° 1524998, 0.85 CHF/m). À quoi il sert : comme le brun, mais pour le neutre (N). Bleu = neutre par convention."),
+ ("Fil souple HELU H07V-K 1,5 mm² vert/jaune, au mètre", CONRAD, "https://www.conrad.ch/de/p/1524575.html", "10 m", 8.50, "CHF",
+  "Choisi par jéjé : HELU 29130 (Conrad n° 1524575, 0.85 CHF/m). À quoi il sert : la terre (PE). Relie le bornier PE à la plaque de montage, à la porte, au coffret, au VFD et aux alims. Obligatoire pour la sécurité."),
  ("Fil de câblage BKL Electronic H05V-K 1 × 0,75 mm² rouge, 10 m (1502010)", CONRAD,
   "https://www.conrad.ch/fr/p/bkl-electronic-1502010-10-fil-de-cablage-h05v-k-1-x-0-75-mm-rouge-10-m-1548742.html", "10 m", None, "",
   "Choisi par jéjé. À quoi il sert : le +24 V du circuit de commande (alim HDR-60-24 → PiBot, boutons, bobine K1, relais, ventilateur). Petit courant : 0,75 mm² est largement suffisant. Conrad n° 1548742, prix à relever."),
