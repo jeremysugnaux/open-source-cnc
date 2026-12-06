@@ -60,9 +60,7 @@ Les petits oublis. Prix estimés, liens = recherches AliExpress / magasin.
 
 | Article | Fournisseur | Lien | Qté | Prix | Notes |
 |---|---|---|---|---|---|
-| Cosses à œillet M4 / M5 isolées (assortiment) | AliExpress | [lien](https://www.aliexpress.com/w/wholesale-insulated-ring-terminal-kit.html) | 1 lot | 5.00 CHF | Raccordement des fils de terre (PE) sur la plaque de montage, le coffret et la porte, sous une vis avec rondelle éventail. |
-| Cosses plates femelles 4,8 mm entièrement isolées, rouges 0,5–1,5 mm², sachet de 25 (TRU T1904C115) | Conrad.ch | [lien](https://www.conrad.ch/fr/p/2109156.html) | 1 | 4.40 CHF | Pour brancher L, N et PE sur les languettes de l'embase C14, avec du fil 1,5 mm². Conrad n° 2109156 (12 sachets en stock le 6 déc). Se sertissent avec une pince pour cosses isolées (pas la pince à embouts). Pour du fil 2,5 mm² : version bleue 1,5–2,5 mm², T1904C116, n° 2109205, 4.40 CHF. |
-| Cosses plates femelles 6,3 mm entièrement isolées, rouges 0,5–1,5 mm², sachet de 25 (TRU T1904C117) | Conrad.ch | [lien](https://www.conrad.ch/fr/p/2109203.html) | 1 | 4.70 CHF | Si la languette de terre de l'embase fait 6,3 mm (à vérifier sur l'embase reçue). Conrad n° 2109203. Version bleue 1,5–2,5 mm² : T1904C118, n° 2109206, 4.85 CHF. |
+| Assortiment de cosses à sertir TRU COMPONENTS TC-12888380, 500 pièces, 0,5–2,5 mm² (choix par défaut) | Conrad.ch | [lien](https://www.conrad.ch/fr/p/3222095.html) | 1 | 22.95 CHF | Tout en un, remplace les sachets de cosses 4,8 / 6,3 et l'assortiment d'œillets AliExpress. Contenu (fiche Conrad) : œillets Ø 3,1 / 4,1 / 5,2 mm (M3, M4, M5 ; 50+50+40), fourches mêmes tailles (50+50+40), cosses femelles 2,8 / 4,8 / 6,3 mm (25+25+20), mâles 2,8 / 4,8 / 6,3 (25+25+20), fiches et douilles rondes (40+40). 4,8 mm pour 0,5–1,5 mm², 6,3 mm pour 1,5–2,5 mm² : OK pour le fil 1,5 mm². Pas d'œillet M6 ni de prolongateur bout à bout. Attention : isolation partielle (fût seulement) et 1 seul coffret en stock le 6 déc. Sur l'embase C14 en 230 V, couvrir les cosses (gaine thermo ou capot). Conrad n° 3222095. |
 | Tresse de masse pour la porte (≈ 30 cm, 6–10 mm²) avec œillets | AliExpress | [lien](https://www.aliexpress.com/w/wholesale-earth-ground-braided-strap.html) | 1 | 3.00 CHF | Relie la porte métallique au coffret : la porte porte des boutons 230 V/24 V, elle doit être à la terre même quand elle est ouverte. |
 | Visserie de fixation : vis M4 × 10 + écrous freinés + rondelles (ou vis autoforeuses 4,2 × 13) | Bauhaus |  | 1 lot | 5.00 CHF | Fixe les rails DIN et les goulottes sur la plaque de montage (perçage Ø 4,2 puis vis + écrou, ou autoforeuses). |
 | Colliers de serrage nylon (100–200 mm) + embases à visser | AliExpress | [lien](https://www.aliexpress.com/w/wholesale-cable-tie-mount-base.html) | 1 lot | 5.00 CHF | Tiennent les câbles le long des profilés et dans la chaîne porte-câbles, et les faisceaux hors goulotte. |
@@ -93,7 +91,7 @@ Tous chez Conrad (vérifié le 6 déc 2026 : prix TTC, stock et caractéristique
 ## Total (lignes chiffrées)
 
 - **102.25 USD**
-- **720.22 CHF**
+- **729.07 CHF**
 - À décider, hors total : 60.95 CHF (coffret Tibox + plaque)
 - À mesurer, hors total (estimation) : 110.50 CHF (câbles de chaîne, à mesurer sur la machine montée)
 
