@@ -79,7 +79,7 @@ Prix et liens vides : jéjé compare sur AliExpress. Les notes expliquent le rô
 
 - **102.25 USD**
 - **633.29 CHF**
-- À décider’ hors total : 60.95 CHF (coffret Tibox + plaque)
+- À décider, hors total : 60.95 CHF (coffret Tibox + plaque)
 
 Sans les câbles ni la chaîne porte-câbles (à chiffrer), ni les ports Galaxus et AliExpress.
 

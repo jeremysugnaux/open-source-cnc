@@ -181,7 +181,7 @@ def md():
     for c, v in t.items():
         o.append(f"- **{v:,.2f} {c}**".replace(",", "’"))
     for c, v in totals(True).items():
-        o.append(f"- À décider, hors total : {v:,.2f} {c} (coffret Tibox + plaque)".replace(",", "’"))
+        o.append(f"- À décider, hors total : {money(v, c)} (coffret Tibox + plaque)")
     o += ["", "Sans les câbles ni la chaîne porte-câbles (à chiffrer), ni les ports Galaxus et AliExpress.", "",
           "## Retiré pour l'instant", ""] + [f"- {x}" for x in RETIRE]
     o += ["", "## Déjà commandé (pour mémoire, hors total)", ""] + [f"- {a} : {p}" for a, p in DEJA]
