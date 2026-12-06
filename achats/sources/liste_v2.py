@@ -35,7 +35,7 @@ DATA = [
   "À quoi il sert : relie le VFD (dans l'armoire) au moteur de la broche, en passant dans la chaîne porte-câbles. "
   "4G1 = 4 fils de 1 mm² : 3 phases (U, V, W) + la terre vert/jaune. « CY » = blindé (tresse de cuivre autour des fils) : "
   "le VFD hache le courant à haute fréquence, et sans blindage ce câble rayonne des parasites qui perturbent les capteurs et la PiBot. "
-  "« CHAIN » = prévu pour plier des millions de fois dans une chaîne. 4 m × 4.60 CHF, Conrad n° 609489."),
+  "« CHAIN » = prévu pour plier des millions de fois dans une chaîne. 4 m × 4.60 CHF, Conrad n° 609489 (revérifié 6 déc : 110 m en stock, rayon de courbure en mouvement 10 × Ø). Connecteur GX16 pour débrancher la broche : déconseillé, les GX16-5 Conrad (TRU TC-13895608, n° 3473902, 3.35 CHF) sont donnés pour 5 A / 125 V et fils de 0,82 mm² max, trop peu pour une broche 2,2 kW en 230 V."),
 ]),
 ("Armoire électrique", "", [
  ("Coffret Tibox Metal Shield 500 × 400 × 250 mm, acier, IP66, serrure", GALAXUS,
@@ -46,11 +46,12 @@ DATA = [
   "1", 22.45, "CHF", "Plaque sur laquelle on visse les rails DIN et les goulottes, puis qu'on fixe au fond du coffret. Vérifie qu'elle entre dans la Tibox (cotes intérieures et goujons de fixation)."),
  ("Arrêt d'urgence en boîtier Pizzato ES AC31003 (1 NF, déverrouillage par rotation, IP67)", CONRAD,
   "https://www.conrad.ch/fr/p/pizzato-elettrica-es-ac31003-arret-d-urgence-en-boitier-250-v-ac-6-a-1-nf-r-ip67-1-set-701404.html",
-  "1", 25.00, "CHF",
-  "≈ 25 CHF (prix donné par jéjé, la page Conrad n'a pas pu être relue). Conrad n° 701404. Livré avec 1 seul contact NF : il coupe la bobine de K1. "
+  "1", 26.95, "CHF",
+  "Choisi par jéjé (avec le 2e contact NF ci-dessous). 26.95 CHF, 209 en stock (vérifié 6 déc). Conrad n° 701404. Livré avec 1 seul contact NF : il coupe la bobine de K1. "
   "Le schéma en prévoit un 2e pour prévenir la PiBot : ajouter le bloc ci-dessous (le boîtier accepte jusqu'à 3 blocs)."),
- ("Bloc de contact Pizzato E2 CF01G2V1 (1 NF, montage sur le fond du boîtier ES)", CONRAD, "", "1", None, "",
-  "2e contact NF de l'arrêt d'urgence, pour que la PiBot sache que l'AU est enfoncé (arrêt du programme, alarme). C'est le même bloc que celui livré dans l'ES AC31003. Lien et prix à trouver."),
+ ("Bloc de contact Pizzato E2 CF01G2V1 (1 NF, montage sur le fond du boîtier ES)", CONRAD, "https://www.conrad.ch/fr/p/708606.html", "1", 4.85, "CHF",
+  "2e contact NF de l'arrêt d'urgence, pour que la PiBot sache que l'AU est enfoncé (arrêt du programme, alarme). C'est le même bloc que celui livré dans l'ES AC31003. Conrad n° 708606, 4.85 CHF, 33 en stock (vérifié 6 déc). "
+  "Alternative tout montée : Schneider XALK178F, boîtier avec 2 NF d'origine, n° 1668056, 41.95 CHF."),
  ("Bouton Marche Schneider XB5AA31, vert, 1 NO, Ø 22 mm", CONRAD, "https://www.conrad.ch/de/p/449790.html",
   "1", 11.95, "CHF", "Enclenche K1. Conrad n° 449790."),
  ("Bouton Arrêt Schneider XB5AA42, rouge, 1 NF, Ø 22 mm", CONRAD,
@@ -72,8 +73,9 @@ DATA = [
   "Sans fusible ni interrupteur : pas besoin, l'interrupteur Q0 coupe et le disjoncteur C10 protège. 10 A, comme le C10. "
   "Sur la fiche Conrad, vérifier la découpe (rectangle ≈ 27 × 20 mm + 2 trous de vis M3 à ≈ 40 mm) et la taille des cosses (4,8 ou 6,3 mm). "
   "Découpe dans la tôle : percer aux coins, scier, limer. Conrad n° 2522096."),
- ("Cordon d'alimentation T12 → C13, 10 A, 1 mm² min., 2–3 m", CONRAD, "https://www.conrad.ch/de/search.html?search=Netzkabel%20T12%20C13", "1", None, "",
-  "À garder. Le cordon amovible entre la prise murale suisse (fiche T12) et l'embase C14. Vérifier 10 A et 1 mm² minimum (pas un cordon fin d'ordinateur en 0,75 mm²)."),
+ ("Cordon d'alimentation Value 19.99.1220, fiche T12 → C13, 10 A, 1,8 m", CONRAD, "https://www.conrad.ch/fr/p/2341708.html", "1", 4.25, "CHF",
+  "Le cordon amovible entre la prise murale suisse (fiche T12) et l'embase C14. 10 A indiqué sur la fiche Conrad (vérifié 6 déc, 91 en stock). Conrad n° 2341708. "
+  "Section des fils non indiquée sur la fiche. Plus long : Value T12 → C13 3 m, Conrad n° 2887681, 8.40 CHF (10 A non écrit sur sa fiche, mais sur la version 0,8 m de la même série)."),
  ("Ventilateur à filtre Elmeko LV 80, 24 V DC, 80 × 80 mm", CONRAD,
   "https://www.conrad.ch/de/p/elmeko-lv-80-24v-dc-filterluefter-24-v-dc-2-6-w-b-x-h-x-t-80-x-80-x-44-5-mm-piece-1-st-2267197.html",
   "1", 41.95, "CHF", "Le VFD chauffe : le ventilateur souffle de l'air frais filtré, en bas d'un flanc. Découpe 68 × 68 mm. Conrad n° 2267197."),
@@ -83,7 +85,7 @@ DATA = [
  ("Rail DIN Delock 35 × 7,5 mm acier, 1 m", GALAXUS,
   "https://www.galaxus.ch/fr/s1/product/delock-profile-chapeau-35-x-75-mm-100cm-en-acier-avec-trous-pour-fentes-armoire-serveur-accessoires-12720155",
   "1", 6.60, "CHF", "Pour 2 rails sur la plaque de montage (≈ 2 × 380 mm avec la plaque 400 × 400). Dans la même commande Galaxus que le coffret."),
- ("Port Conrad", CONRAD, "-", "1", 9.95, "CHF", "Une seule commande Conrad pour tout (alims, câble broche, embase C14, cordon, fils 24 V rouge et noir, boutons, K1, relais, Q0, ventilateur, grille, AU)."),
+ ("Port Conrad", CONRAD, "-", "1", 9.95, "CHF", "Une seule commande Conrad pour tout (alims, câble broche, câbles signaux et moteurs, cosses, embase C14, cordon, fils 24 V rouge et noir, boutons, K1, relais, Q0, ventilateur, grille, AU)."),
 ]),
 ("Borniers, presse-étoupes, goulotte, sertissage", "", [
  ("Borniers PT2.5 gris, sachet de 10", ALI, BORN, "2", 7.04, "CHF", "Même annonce pour tous les borniers (même pas, mêmes ponts). Variante « PT2.5-gray »."),
@@ -105,11 +107,11 @@ DATA = [
   "Prix donné par jéjé, lien à compléter. Attention : l'article Galaxus à 6.60 CHF déjà repéré est le rail DIN Delock ; vérifier que c'est bien une goulotte (la Delock 30 × 30 × 1 m à fentes est à 12.30 CHF sur Galaxus). Avec la plaque 400 × 400, il faut ≈ 2 m."),
 ]),
 ("Petit matériel d'armoire", "Les petits oublis. Prix estimés, liens = recherches AliExpress / magasin.", [
- ("Cosses à œillet M4 / M5 isolées (assortiment)", ALI, "https://www.aliexpress.com/w/wholesale-insulated-ring-terminal-kit.html", "1 lot", 5.00, "CHF",
-  "Raccordement des fils de terre (PE) sur la plaque de montage, le coffret et la porte, sous une vis avec rondelle éventail."),
- ("Cosses plates femelles isolées 4,8 mm pour fil 1,5 mm² (rouges)", CONRAD, "https://www.conrad.ch/fr/search.html?search=Flachsteckh%C3%BClse%204.8%20isoliert%20rot", "3 (+ réserve)", None, "",
-  "Pour brancher L, N et PE sur les languettes de l'embase C14, avec du fil 1,5 mm² (cosse rouge = 0,5–1,5 mm²). "
-  "Vérifier sur la fiche de l'embase : la languette de terre est parfois plus large (6,3 mm), il faut alors 1 cosse 6,3 mm. Se sertissent avec une pince pour cosses isolées (pas la pince à embouts)."),
+ ("Assortiment de cosses à sertir TRU COMPONENTS TC-12888380, 500 pièces, 0,5–2,5 mm² (choisi par jéjé)", CONRAD, "https://www.conrad.ch/fr/p/3222095.html", "1", 22.95, "CHF",
+  "Choisi par jéjé le 6 déc. Tout en un, remplace les sachets de cosses 4,8 / 6,3 et l'assortiment d'œillets AliExpress. Contenu (fiche Conrad) : œillets Ø 3,1 / 4,1 / 5,2 mm (M3, M4, M5 ; 50+50+40), "
+  "fourches mêmes tailles (50+50+40), cosses femelles 2,8 / 4,8 / 6,3 mm (25+25+20), mâles 2,8 / 4,8 / 6,3 (25+25+20), fiches et douilles rondes (40+40). "
+  "4,8 mm pour 0,5–1,5 mm², 6,3 mm pour 1,5–2,5 mm² : OK pour le fil 1,5 mm². Pas d'œillet M6 ni de prolongateur bout à bout. "
+  "Attention : isolation partielle (fût seulement) et 1 seul coffret en stock le 6 déc. Sur l'embase C14 en 230 V, couvrir les cosses (gaine thermo ou capot). Conrad n° 3222095."),
  ("Tresse de masse pour la porte (≈ 30 cm, 6–10 mm²) avec œillets", ALI, "https://www.aliexpress.com/w/wholesale-earth-ground-braided-strap.html", "1", 3.00, "CHF",
   "Relie la porte métallique au coffret : la porte porte des boutons 230 V/24 V, elle doit être à la terre même quand elle est ouverte."),
  ("Visserie de fixation : vis M4 × 10 + écrous freinés + rondelles (ou vis autoforeuses 4,2 × 13)", "Bauhaus", "-", "1 lot", 5.00, "CHF",
@@ -121,14 +123,18 @@ DATA = [
  ("Repères de fils (manchons numérotés) + étiquettes de borniers", ALI, "https://www.aliexpress.com/w/wholesale-wire-marker-number.html", "1 lot", 5.00, "CHF",
   "Numéroter chaque fil aux deux bouts selon le schéma : indispensable pour le dépannage et pour le contrôle par l'électricien. Une étiqueteuse fait aussi l'affaire."),
 ]),
-("Câbles", "Fils d'armoire choisis chez Conrad. Câbles machine (signaux, moteurs) : prix et liens vides, jéjé compare sur AliExpress. Les notes expliquent le rôle de chaque câble.", [
- ("Câble signaux blindé LiYCY 4 × 0,25 mm²", "", "", "≈ 35 m", None, "",
+("Câbles", "Tous chez Conrad (vérifié le 6 déc 2026 : prix TTC, stock et caractéristiques lus sur les fiches conrad.ch). Les notes expliquent le rôle de chaque câble.", [
+ ("Câble signaux Lapp UNITRONIC FD CY 4 × 0,25 mm², blindé, spécial chaîne, au mètre (27427/1)", CONRAD, "https://www.conrad.ch/fr/p/609214.html", "≈ 25 m (à mesurer)", 88.75, "CHF",
+  "Mis de côté par jéjé : longueur à mesurer une fois la machine montée, estimation 25 m × 3.55 CHF. Conrad n° 609214 (61 m en stock). Ø 5,8 mm, tresse de cuivre, âme à brins superfins, rayon de courbure en mouvement 7,5 × Ø ≈ 44 mm : OK pour les chaînes R75. "
+  "Passe dans les presse-étoupes M16 (4–8 mm). Couleurs DIN 47100 (blanc, brun, vert, jaune). "
   "À quoi il sert : les ordres de la PiBot vers chaque moteur (pas, direction, activation) et le retour des 6 capteurs de fin de course. "
   "Ce sont de petits signaux, d'où 0,25 mm², mais blindés car ils passent à côté des câbles moteurs et du câble broche qui créent des parasites. "
-  "≈ 33 m : 4 moteurs + 6 capteurs. Idéalement une version souple pour chaîne porte-câbles (« TRVVP », « chain », « drag chain »)."),
- ("Câble alim moteurs 2 × 1 mm², spécial chaîne", "", "", "≈ 15 m", None, "",
+  "4 moteurs + 6 capteurs."),
+ ("Câble alim moteurs Lapp ÖLFLEX FD CLASSIC 810 2 × 1 mm², spécial chaîne, au mètre (26130/1)", CONRAD, "https://www.conrad.ch/fr/p/600775.html", "≈ 15 m (à mesurer)", 21.75, "CHF",
   "À quoi il sert : amène le 36 V de l'alim XDR-240E-36 à chacun des 4 moteurs iCL57 (le driver est intégré au moteur, donc il faut seulement + et −). "
-  "1 mm² car un moteur tire quelques ampères. Doit être prévu pour la chaîne porte-câbles (« TRVV », « FD », « chain »). Tronçons : Y1, Y2, X, Z."),
+  "1 mm² car un moteur tire quelques ampères. Mis de côté par jéjé : à mesurer sur la machine montée, estimation 15 m × 1.45 CHF, Conrad n° 600775 (420 m en stock). Non blindé (inutile en 36 V continu), Ø 6,6 mm, "
+  "rayon de courbure en mouvement 7,5 × Ø ≈ 50 mm : OK pour R75. Fils noirs numérotés 1 et 2 (repérer + et −). Tronçons : Y gauche ≈ 1,5 m, Y droite ≈ 2,5 m, X ≈ 3 m, Z ≈ 3,5 m, + marge. "
+  "Attention : l'ÖLFLEX CLASSIC 110 (sans « FD ») n'est pas fait pour une chaîne ; ici c'est bien la gamme FD."),
  ("Fil souple HELU H07V-K 1,5 mm² brun, au mètre", CONRAD, "https://www.conrad.ch/de/p/helu-29132-einzelader-h07v-k-1-x-1-50-mm-braun-meterware-1524999.html", "10 m", 9.00, "CHF",
   "Choisi par jéjé : HELU 29132 (Conrad n° 1524999, 0.90 CHF/m). À quoi il sert : câblage 230 V à l'intérieur de l'armoire, la phase (L) : Q0 → F1 → K1 → VFD et alims. 1,5 mm² car c'est le circuit de puissance protégé par le C10."),
  ("Fil souple HELU H07V-K 1,5 mm² bleu, au mètre", CONRAD, "https://www.conrad.ch/de/p/1524998.html", "10 m", 8.50, "CHF",
@@ -136,15 +142,16 @@ DATA = [
  ("Fil souple HELU H07V-K 1,5 mm² vert/jaune, au mètre", CONRAD, "https://www.conrad.ch/de/p/1524575.html", "10 m", 8.50, "CHF",
   "Choisi par jéjé : HELU 29130 (Conrad n° 1524575, 0.85 CHF/m). À quoi il sert : la terre (PE). Relie le bornier PE à la plaque de montage, à la porte, au coffret, au VFD et aux alims. Obligatoire pour la sécurité."),
  ("Fil de câblage BKL Electronic H05V-K 1 × 0,75 mm² rouge, 10 m (1502010)", CONRAD,
-  "https://www.conrad.ch/fr/p/bkl-electronic-1502010-10-fil-de-cablage-h05v-k-1-x-0-75-mm-rouge-10-m-1548742.html", "10 m", None, "",
-  "Choisi par jéjé. À quoi il sert : le +24 V du circuit de commande (alim HDR-60-24 → PiBot, boutons, bobine K1, relais, ventilateur). Petit courant : 0,75 mm² est largement suffisant. Conrad n° 1548742, prix à relever."),
- ("Fil de câblage BKL Electronic H05V-K 1 × 0,75 mm² noir, 10 m", CONRAD,
-  "https://www.conrad.ch/fr/search.html?search=BKL%20H05V-K%200%2C75%20schwarz%2010%20m", "10 m", None, "",
-  "Choisi par jéjé, même série que le rouge. À quoi il sert : le 0 V du circuit de commande 24 V, le retour du rouge. Lien exact et prix à relever."),
+  "https://www.conrad.ch/fr/p/bkl-electronic-1502010-10-fil-de-cablage-h05v-k-1-x-0-75-mm-rouge-10-m-1548742.html", "10 m", 9.70, "CHF",
+  "Choisi par jéjé. À quoi il sert : le +24 V du circuit de commande (alim HDR-60-24 → PiBot, boutons, bobine K1, relais, ventilateur). Petit courant : 0,75 mm² est largement suffisant. Conrad n° 1548742, 9.70 CHF (vérifié 6 déc)."),
+ ("Fil de câblage BKL Electronic H05V-K 1 × 0,75 mm² noir, 10 m (1502012/10)", CONRAD,
+  "https://www.conrad.ch/fr/p/1548822.html", "10 m", 8.40, "CHF",
+  "Choisi par jéjé, même série que le rouge. À quoi il sert : le 0 V du circuit de commande 24 V, le retour du rouge. Conrad n° 1548822, 8.40 CHF (25 en stock le 6 déc)."),
 ]),
 ("Mécanique (hors JLC)", "", [
- ("Vis fraisées Torx M5 × 12 (DIN 7991 / ISO 10642 équivalente)", "Bauhaus", "-", "16", 5.00, "CHF",
-  "14 fixent les 2 profilés 20 × 40 sur la plaque arrière du chariot X (MP-018), + 2 de réserve. Prix estimé."),
+ ("Vis fraisées Torx M5 × 12 inox A2, DIN 965, TOOLCRAFT", CONRAD, "https://www.conrad.ch/fr/p/889799.html", "16", 1.60, "CHF",
+  "14 fixent les 2 profilés 20 × 40 sur la plaque arrière du chariot X (MP-018), + 2 de réserve. 0.10 CHF pièce, 1242 en stock (vérifié 6 déc), Conrad n° 889799. "
+  "DIN 965 : tête fraisée 90° comme la DIN 7991, un peu plus petite (≈ 9,3 au lieu de 10 mm) : elle se loge dans le fraisage."),
  ("Chaîne porte-câbles du portique (axe X), 18 × 37 mm, R75, pont non ouvrable, 1 m", ALI,
   "https://de.aliexpress.com/item/32852122851.html", "1 × 1 m", 8.63, "CHF",
   "Remplace la BKLL-F37-R75-N28 de JLCMC (non commandée, sur devis). Cloudray, options « 18x37mm » + « 75 mm ». "
@@ -163,8 +170,35 @@ DATA = [
 A_DECIDER = ("Coffret Tibox", "Plaque de montage Rittal KX")
 
 
+A_MESURER = ("Câble signaux Lapp", "Câble alim moteurs Lapp")
+
+
+def mesurer(a):
+    return a.startswith(A_MESURER)
+
+
 def decide(a):
-    return a.startswith(A_DECIDER)
+    """Vrai pour toute ligne hors total ferme (à décider ou à mesurer)."""
+    return a.startswith(A_DECIDER) or mesurer(a)
+
+
+def tagtxt(a):
+    return "à mesurer" if mesurer(a) else "à décider"
+
+
+def hors_total():
+    """[(libellé, {devise: somme})] des lignes hors total ferme."""
+    out = []
+    for lab, f in (("À décider, hors total", lambda a: a.startswith(A_DECIDER)),
+                   ("À mesurer, hors total (estimation)", mesurer)):
+        t = {}
+        for _, _, rows in DATA:
+            for r in rows:
+                if r[4] is not None and f(r[0]):
+                    t[r[5]] = t.get(r[5], 0) + r[4]
+        if t:
+            out.append((lab, t))
+    return out
 
 
 RETIRE = [
@@ -204,16 +238,16 @@ def md():
         o += ["| Article | Fournisseur | Lien | Qté | Prix | Notes |", "|---|---|---|---|---|---|"]
         for a, f, u, q, p, c, n in rows:
             link = f"[lien]({u})" if u and u != "-" else ""
-            tag = " **(à décider)**" if decide(a) else ""
+            tag = f" **({tagtxt(a)})**" if decide(a) else ""
             o.append(f"| {a}{tag} | {f} | {link} | {q} | {money(p, c)} | {n} |")
         o.append("")
     t = totals()
     o += ["## Total (lignes chiffrées)", ""]
     for c, v in t.items():
         o.append(f"- **{v:,.2f} {c}**".replace(",", "’"))
-    for c, v in totals(True).items():
-        o.append(f"- À décider, hors total : {money(v, c)} (coffret Tibox + plaque)")
-    o += ["", "Sans les câbles (à chiffrer), ni les ports Galaxus et AliExpress.", "",
+    for lab, d in hors_total():
+        o.append(f"- {lab} : " + " + ".join(money(v, c) for c, v in d.items()) + (" (coffret Tibox + plaque)" if lab.startswith("À décider") else " (câbles de chaîne, à mesurer sur la machine montée)"))
+    o += ["", "Sans les ports Galaxus et AliExpress.", "",
           "## Retiré pour l'instant", ""] + [f"- {x}" for x in RETIRE]
     o += ["", "## Déjà commandé (pour mémoire, hors total)", ""] + [f"- {a} : {p}" for a, p in DEJA]
     return "\n".join(o) + "\n"
@@ -233,7 +267,7 @@ def htm():
         for a, f, u, q, p, c, n in rows:
             link = ('—' if u == "-" else f'<a href="{e(u)}" target="_blank" rel="noopener">ouvrir</a>') if u else ('<span class="todo">à compléter</span>' if f else '—')
             price = e(money(p, c)) if p is not None else '<span class="todo">—</span>'
-            tag = ' <span class="dec">à décider</span>' if decide(a) else ""
+            tag = f' <span class="dec">{tagtxt(a)}</span>' if decide(a) else ""
             tr.append(f"<tr><td><input type=checkbox></td><td class=art>{e(a)}{tag}</td><td>{e(f) or '—'}</td><td>{link}</td>"
                       f"<td class=q>{e(q)}</td><td class=p>{price}</td><td class=n>{e(n)}</td></tr>")
         sub = f'<span class="sub">{s}</span>' if s else ""
@@ -241,8 +275,9 @@ def htm():
                      "<table><colgroup><col style=width:32px><col style=width:26%><col style=width:11%><col style=width:7%><col style=width:6%><col style=width:9%><col></colgroup><thead><tr><th></th><th>Article</th><th>Fournisseur</th><th>Lien</th><th>Qté</th><th>Prix</th><th>Notes</th></tr></thead><tbody>"
                      + "".join(tr) + "</tbody></table>")
     tot = " + ".join(f"{v:,.2f} {c}".replace(",", "’") for c, v in t.items())
-    dt = totals(True)
-    dec = ("À décider, hors total : " + " + ".join(f"{v:.2f} {c}" for c, v in dt.items()) + " (coffret Tibox + plaque)<br>") if dt else ""
+    dec = "".join(f"{lab} : " + " + ".join(f"{v:.2f} {c}" for c, v in d.items())
+                  + (" (coffret Tibox + plaque)" if lab.startswith("À décider") else " (câbles de chaîne, à mesurer sur la machine montée)") + "<br>"
+                  for lab, d in hors_total())
     return f"""<!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Liste d'achat CNC v2</title>
@@ -262,7 +297,7 @@ ul{{color:#444}}
 </style></head><body>
 <h1>Liste d'achat CNC v2</h1>
 <p class=lead>6 déc. 2026. Liste propre sans variantes. Coche une ligne quand elle est commandée (non enregistré). Généré par <code>achats/sources/liste_v2.py</code>.</p>
-<div class=total>Total des lignes chiffrées : <b>{tot}</b><br>{dec}<small>Sans les câbles (à chiffrer), ni les ports Galaxus et AliExpress.</small></div>
+<div class=total>Total des lignes chiffrées : <b>{tot}</b><br>{dec}<small>Sans les ports Galaxus et AliExpress.</small></div>
 {''.join(parts)}
 <h2>Retiré pour l'instant</h2><ul>{''.join(f'<li>{e(x)}</li>' for x in RETIRE)}</ul>
 <h2>Déjà commandé (pour mémoire, hors total)</h2><ul>{''.join(f'<li>{e(a)} : {e(p)}</li>' for a, p in DEJA)}</ul>
