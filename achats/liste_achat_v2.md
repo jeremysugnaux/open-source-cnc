@@ -32,11 +32,12 @@ Nouvelle liste propre, sans variantes. Généré par `achats/sources/liste_v2.py
 | Relais d'auto-maintien Finder 38.51.0.024.0060 (24 V) | Conrad.ch | [lien](https://www.conrad.ch/de/p/503116.html) | 1 | 17.95 CHF | En parallèle de la bobine K1, son contact NO shunte le bouton Marche : K1 reste enclenché quand on lâche le bouton. Conrad n° 503116. |
 | Disjoncteur C10 1P+N (F1) | Jumbo (ou Galaxus, à comparer) |  | 1 | 15.00 CHF | Protège toute l'armoire contre les surintensités et les courts-circuits. Prix estimé chez Jumbo ; comparer avec Galaxus. |
 | Interrupteur principal TRU COMPONENTS TC-LW26-20 (Q0), rouge/jaune, 20 A | Conrad.ch | [lien](https://www.conrad.ch/de/p/tru-components-tc-lw26-20-20gs-04-2-nockenschalter-20-a-690-v-1-x-90-gelb-rot-1-st-3758672.html) | 1 | 9.05 CHF | Sur le flanc de l'armoire : on allume et coupe tout sans ouvrir la porte. On utilise 2 pôles (L et N). Conrad n° 3758672. |
-| Câble secteur Lapp ÖLFLEX CLASSIC 110 BLACK 3G1,5, au mètre | Conrad.ch | [lien](https://www.conrad.ch/de/p/lapp-oelflex-classic-black-110-steuerleitung-3-g-1-5-mm-schwarz-1120307-1-meterware-602525.html) | 3 m | 7.20 CHF | À quoi il sert : c'est le cordon d'alimentation de la machine, de la prise murale 230 V jusqu'à l'interrupteur Q0 de l'armoire. 3G1,5 = 3 fils de 1,5 mm² : phase (brun), neutre (bleu), terre (vert/jaune). Gaine noire résistante aux UV et aux huiles, assez souple pour traîner au sol. Fiche T12 à acheter en quincaillerie. 2.40 CHF/m, Conrad n° 602525. |
+| Embase secteur C14 TRU COMPONENTS TC-10088384, mâle, 10 A, à visser | Conrad.ch | [lien](https://www.conrad.ch/fr/p/tru-components-tc-10088384-connectique-pour-appareils-refrigerants-c14-embase-male-verticale-nombre-total-de-poles-3-10-2522096.html) | 1 | 1.75 CHF | Choisie par jéjé. Remplace le câble secteur fixe et son presse-étoupe : on branche la machine avec un cordon amovible. Sans fusible ni interrupteur : pas besoin, l'interrupteur Q0 coupe et le disjoncteur C10 protège. 10 A, comme le C10. Sur la fiche Conrad, vérifier la découpe (rectangle ≈ 27 × 20 mm + 2 trous de vis M3 à ≈ 40 mm) et la taille des cosses (4,8 ou 6,3 mm). Découpe dans la tôle : percer aux coins, scier, limer. Conrad n° 2522096. |
+| Cordon d'alimentation T12 → C13, 10 A, 1 mm² min., 2–3 m | Conrad.ch | [lien](https://www.conrad.ch/de/search.html?search=Netzkabel%20T12%20C13) | 1 |  | À garder. Le cordon amovible entre la prise murale suisse (fiche T12) et l'embase C14. Vérifier 10 A et 1 mm² minimum (pas un cordon fin d'ordinateur en 0,75 mm²). |
 | Ventilateur à filtre Elmeko LV 80, 24 V DC, 80 × 80 mm | Conrad.ch | [lien](https://www.conrad.ch/de/p/elmeko-lv-80-24v-dc-filterluefter-24-v-dc-2-6-w-b-x-h-x-t-80-x-80-x-44-5-mm-piece-1-st-2267197.html) | 1 | 41.95 CHF | Le VFD chauffe : le ventilateur souffle de l'air frais filtré, en bas d'un flanc. Découpe 68 × 68 mm. Conrad n° 2267197. |
 | Grille de sortie avec filtre Elmeko GV 80, 80 × 80 mm | Conrad.ch | [lien](https://www.conrad.ch/de/p/elmeko-gv-80-austrittsfilter-b-x-h-x-t-80-x-80-x-16-mm-piece-1-st-2267215.html) | 1 | 16.95 CHF | La sortie d'air assortie au ventilateur, en haut du flanc opposé. Sans sortie, pas de débit. Conrad n° 2267215. |
 | Rail DIN Delock 35 × 7,5 mm acier, 1 m | Galaxus | [lien](https://www.galaxus.ch/fr/s1/product/delock-profile-chapeau-35-x-75-mm-100cm-en-acier-avec-trous-pour-fentes-armoire-serveur-accessoires-12720155) | 1 | 6.60 CHF | Pour 2 rails sur la plaque de montage (≈ 2 × 380 mm avec la plaque 400 × 400). Dans la même commande Galaxus que le coffret. |
-| Port Conrad | Conrad.ch |  | 1 | 9.95 CHF | Une seule commande Conrad pour tout (alims, câble broche, câble secteur, boutons, K1, relais, Q0, ventilateur, grille, AU). |
+| Port Conrad | Conrad.ch |  | 1 | 9.95 CHF | Une seule commande Conrad pour tout (alims, câble broche, embase C14, cordon, fils 24 V rouge et noir, boutons, K1, relais, Q0, ventilateur, grille, AU). |
 
 ## Borniers, presse-étoupes, goulotte, sertissage
 
@@ -49,39 +50,52 @@ Nouvelle liste propre, sans variantes. Généré par `achats/sources/liste_v2.py
 | Ponts FBS10-5 (à couper), sachet de 10 | AliExpress | [lien](https://de.aliexpress.com/item/1005009111968715.html) | 1 | 6.39 CHF | Variante « FBS10-5 ». |
 | Butées d'arrêt E/UK, sachet de 10 | AliExpress | [lien](https://de.aliexpress.com/item/1005007374030805.html) | 1 | 3.30 CHF | Bloquent les rangées de borniers sur le rail DIN pour qu'elles ne glissent pas. |
 | Presse-étoupes nylon IP68 M16 × 1,5 (câbles Ø 4–8 mm), sachet de 10 | AliExpress | [lien](https://de.aliexpress.com/item/1005002851523297.html) | 2 | 3.78 CHF | 16 utilisés : 4 alim moteurs (X, Y1, Y2, Z) + 4 signaux moteurs + 6 capteurs + 1 arrêt d'urgence déporté + 1 palpeur (réserve). 4 de rechange. Option « M16 ». |
-| Presse-étoupes nylon IP68 M20 × 1,5 (câbles Ø 6–12 mm), sachet de 10 | AliExpress | [lien](https://de.aliexpress.com/item/1005002851523297.html) | 1 | 2.70 CHF | 1 utilisé : câble secteur 3G1,5. Le reste en réserve. Option « M20 ». |
 | Presse-étoupe CEM M20 laiton nickelé | AliExpress | [lien](https://de.aliexpress.com/item/1005012866401898.html) | 1 | 9.00 CHF | À quoi il sert : c'est le passe-câble du câble broche blindé. Un presse-étoupe sert à faire entrer un câble dans l'armoire en le serrant : étanche à la poussière et aux copeaux, et le câble ne peut pas être arraché des borniers. La version CEM en laiton a en plus des lamelles qui pincent la tresse du blindage et la relient à la tôle du coffret mise à la terre, sur 360° : les parasites du VFD partent à la terre dès l'entrée. Pas indispensable si le blindage est relié au PE du VFD, mais c'est la meilleure solution et ça coûte peu. |
 | Pince à sertir auto-réglable + 1200 embouts | AliExpress | [lien](https://de.aliexpress.com/item/1005009515219923.html) | 1 | 16.15 CHF | Les embouts se sertissent au bout des fils souples avant de les visser dans un bornier : les brins ne s'écrasent pas et le contact ne se desserre pas. |
 | Goulotte de câblage à fentes | Galaxus |  | 1 | 6.60 CHF | Prix donné par jéjé, lien à compléter. Attention : l'article Galaxus à 6.60 CHF déjà repéré est le rail DIN Delock ; vérifier que c'est bien une goulotte (la Delock 30 × 30 × 1 m à fentes est à 12.30 CHF sur Galaxus). Avec la plaque 400 × 400, il faut ≈ 2 m. |
 
-## Câbles (à chiffrer par jéjé)
+## Petit matériel d'armoire
 
-Prix et liens vides : jéjé compare sur AliExpress. Les notes expliquent le rôle de chaque câble.
+Les petits oublis. Prix estimés, liens = recherches AliExpress / magasin.
+
+| Article | Fournisseur | Lien | Qté | Prix | Notes |
+|---|---|---|---|---|---|
+| Cosses à œillet M4 / M5 isolées (assortiment) | AliExpress | [lien](https://www.aliexpress.com/w/wholesale-insulated-ring-terminal-kit.html) | 1 lot | 5.00 CHF | Raccordement des fils de terre (PE) sur la plaque de montage, le coffret et la porte, sous une vis avec rondelle éventail. |
+| Cosses plates femelles isolées 4,8 mm pour fil 1,5 mm² (rouges) | Conrad.ch | [lien](https://www.conrad.ch/fr/search.html?search=Flachsteckh%C3%BClse%204.8%20isoliert%20rot) | 3 (+ réserve) |  | Pour brancher L, N et PE sur les languettes de l'embase C14, avec du fil 1,5 mm² (cosse rouge = 0,5–1,5 mm²). Vérifier sur la fiche de l'embase : la languette de terre est parfois plus large (6,3 mm), il faut alors 1 cosse 6,3 mm. Se sertissent avec une pince pour cosses isolées (pas la pince à embouts). |
+| Tresse de masse pour la porte (≈ 30 cm, 6–10 mm²) avec œillets | AliExpress | [lien](https://www.aliexpress.com/w/wholesale-earth-ground-braided-strap.html) | 1 | 3.00 CHF | Relie la porte métallique au coffret : la porte porte des boutons 230 V/24 V, elle doit être à la terre même quand elle est ouverte. |
+| Visserie de fixation : vis M4 × 10 + écrous freinés + rondelles (ou vis autoforeuses 4,2 × 13) | Bauhaus |  | 1 lot | 5.00 CHF | Fixe les rails DIN et les goulottes sur la plaque de montage (perçage Ø 4,2 puis vis + écrou, ou autoforeuses). |
+| Colliers de serrage nylon (100–200 mm) + embases à visser | AliExpress | [lien](https://www.aliexpress.com/w/wholesale-cable-tie-mount-base.html) | 1 lot | 5.00 CHF | Tiennent les câbles le long des profilés et dans la chaîne porte-câbles, et les faisceaux hors goulotte. |
+| Gaine spirale / gaine tressée extensible Ø 10–20 mm | AliExpress | [lien](https://www.aliexpress.com/w/wholesale-braided-cable-sleeve.html) | 2–3 m | 6.00 CHF | Protège et regroupe les câbles entre la sortie de chaîne et les moteurs/capteurs (copeaux, frottement). |
+| Repères de fils (manchons numérotés) + étiquettes de borniers | AliExpress | [lien](https://www.aliexpress.com/w/wholesale-wire-marker-number.html) | 1 lot | 5.00 CHF | Numéroter chaque fil aux deux bouts selon le schéma : indispensable pour le dépannage et pour le contrôle par l'électricien. Une étiqueteuse fait aussi l'affaire. |
+
+## Câbles
+
+Fils d'armoire choisis chez Conrad. Câbles machine (signaux, moteurs) : prix et liens vides, jéjé compare sur AliExpress. Les notes expliquent le rôle de chaque câble.
 
 | Article | Fournisseur | Lien | Qté | Prix | Notes |
 |---|---|---|---|---|---|
 | Câble signaux blindé LiYCY 4 × 0,25 mm² |  |  | ≈ 35 m |  | À quoi il sert : les ordres de la PiBot vers chaque moteur (pas, direction, activation) et le retour des 6 capteurs de fin de course. Ce sont de petits signaux, d'où 0,25 mm², mais blindés car ils passent à côté des câbles moteurs et du câble broche qui créent des parasites. ≈ 33 m : 4 moteurs + 6 capteurs. Idéalement une version souple pour chaîne porte-câbles (« TRVVP », « chain », « drag chain »). |
 | Câble alim moteurs 2 × 1 mm², spécial chaîne |  |  | ≈ 15 m |  | À quoi il sert : amène le 36 V de l'alim XDR-240E-36 à chacun des 4 moteurs iCL57 (le driver est intégré au moteur, donc il faut seulement + et −). 1 mm² car un moteur tire quelques ampères. Doit être prévu pour la chaîne porte-câbles (« TRVV », « FD », « chain »). Tronçons : Y1, Y2, X, Z. |
-| Fil souple H07V-K 1,5 mm² brun |  |  | 5 m |  | À quoi il sert : câblage 230 V à l'intérieur de l'armoire, la phase (L) : Q0 → F1 → K1 → VFD et alims. 1,5 mm² car c'est le circuit de puissance protégé par le C10. |
-| Fil souple H07V-K 1,5 mm² bleu |  |  | 5 m |  | À quoi il sert : comme le brun, mais pour le neutre (N). Bleu = neutre par convention. |
-| Fil souple H07V-K 1,5 mm² vert/jaune |  |  | 5 m |  | À quoi il sert : la terre (PE). Relie le bornier PE à la plaque de montage, à la porte, au coffret, au VFD et aux alims. Obligatoire pour la sécurité. |
-| Fil souple H05V-K 0,5 mm² rouge |  |  | 10 m |  | À quoi il sert : le +24 V du circuit de commande (alim HDR-60-24 → PiBot, boutons, bobine K1, relais, ventilateur). Petit courant, donc 0,5 mm². |
-| Fil souple H05V-K 0,5 mm² bleu (ou noir) |  |  | 10 m |  | À quoi il sert : le 0 V du circuit de commande 24 V, le retour du rouge. |
+| Fil souple HELU H07V-K 1,5 mm² brun, au mètre | Conrad.ch | [lien](https://www.conrad.ch/de/p/helu-29132-einzelader-h07v-k-1-x-1-50-mm-braun-meterware-1524999.html) | 10 m | 9.00 CHF | Choisi par jéjé : HELU 29132 (Conrad n° 1524999, 0.90 CHF/m). À quoi il sert : câblage 230 V à l'intérieur de l'armoire, la phase (L) : Q0 → F1 → K1 → VFD et alims. 1,5 mm² car c'est le circuit de puissance protégé par le C10. |
+| Fil souple HELU H07V-K 1,5 mm² bleu, au mètre | Conrad.ch | [lien](https://www.conrad.ch/de/p/1524998.html) | 10 m | 8.50 CHF | Choisi par jéjé : HELU 29131 (Conrad n° 1524998, 0.85 CHF/m). À quoi il sert : comme le brun, mais pour le neutre (N). Bleu = neutre par convention. |
+| Fil souple HELU H07V-K 1,5 mm² vert/jaune, au mètre | Conrad.ch | [lien](https://www.conrad.ch/de/p/1524575.html) | 10 m | 8.50 CHF | Choisi par jéjé : HELU 29130 (Conrad n° 1524575, 0.85 CHF/m). À quoi il sert : la terre (PE). Relie le bornier PE à la plaque de montage, à la porte, au coffret, au VFD et aux alims. Obligatoire pour la sécurité. |
+| Fil de câblage BKL Electronic H05V-K 1 × 0,75 mm² rouge, 10 m (1502010) | Conrad.ch | [lien](https://www.conrad.ch/fr/p/bkl-electronic-1502010-10-fil-de-cablage-h05v-k-1-x-0-75-mm-rouge-10-m-1548742.html) | 10 m |  | Choisi par jéjé. À quoi il sert : le +24 V du circuit de commande (alim HDR-60-24 → PiBot, boutons, bobine K1, relais, ventilateur). Petit courant : 0,75 mm² est largement suffisant. Conrad n° 1548742, prix à relever. |
+| Fil de câblage BKL Electronic H05V-K 1 × 0,75 mm² noir, 10 m | Conrad.ch | [lien](https://www.conrad.ch/fr/search.html?search=BKL%20H05V-K%200%2C75%20schwarz%2010%20m) | 10 m |  | Choisi par jéjé, même série que le rouge. À quoi il sert : le 0 V du circuit de commande 24 V, le retour du rouge. Lien exact et prix à relever. |
 
 ## Mécanique (hors JLC)
 
 | Article | Fournisseur | Lien | Qté | Prix | Notes |
 |---|---|---|---|---|---|
 | Vis fraisées Torx M5 × 12 (DIN 7991 / ISO 10642 équivalente) | Bauhaus |  | 16 | 5.00 CHF | 14 fixent les 2 profilés 20 × 40 sur la plaque arrière du chariot X (MP-018), + 2 de réserve. Prix estimé. |
-| Chaîne porte-câbles BKLL-F37-R75-N28 | AliExpress |  | 1 |  | À commander sur AliExpress au lieu de JLCMC. Chercher une chaîne équivalente : rayon de courbure 75 mm (R75), 28 maillons (N28) ; vérifier la section intérieure par rapport au modèle JLCMC avant d'acheter. |
+| Chaîne porte-câbles du portique (axe X), 18 × 37 mm, R75, pont non ouvrable, 1 m | AliExpress | [lien](https://de.aliexpress.com/item/32852122851.html) | 1 × 1 m | 8.63 CHF | Remplace la BKLL-F37-R75-N28 de JLCMC (non commandée, sur devis). Cloudray, options « 18x37mm » + « 75 mm ». Même section intérieure (18 × 37) et même rayon (R75) que l'originale : c'est la chaîne du portique, entre le profilé du portique et le chariot X (la grande chaîne de l'axe Y, 20 séries, est déjà commandée chez JLCMC). Longueur : l'originale fait 28 maillons × 30,5 mm ≈ 855 mm ; raccourcir le mètre à ≈ 855 mm et garder les maillons en trop. Fixation à vérifier à réception : les embouts JLCMC ont 2 trous M5 fraisés à 20 mm d'entraxe, comme les 2 trous Ø 5,2 du chariot X (MP-017). Si les embouts AliExpress ont un autre entraxe (souvent 25 mm), percer un trou Ø 5,2 de plus dans MP-017 ou dans l'embout. Câbles à y passer : broche 4G1 CY, moteur Z (alim 2 × 1 + signaux), capteur(s) du chariot, palpeur : ≈ 35 mm de large en une couche, ça passe. Variantes : JFLO https://de.aliexpress.com/item/32331238273.html (21.41 CHF, trous 5,2 × 7 à 25 mm) ; https://de.aliexpress.com/item/1005007763354700.html (20.59 CHF, longueur à vérifier). |
 
 ## Total (lignes chiffrées)
 
 - **102.25 USD**
-- **633.29 CHF**
+- **688.77 CHF**
 - À décider, hors total : 60.95 CHF (coffret Tibox + plaque)
 
-Sans les câbles ni la chaîne porte-câbles (à chiffrer), ni les ports Galaxus et AliExpress.
+Sans les câbles (à chiffrer), ni les ports Galaxus et AliExpress.
 
 ## Retiré pour l'instant
 
