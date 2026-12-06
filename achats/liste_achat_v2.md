@@ -38,7 +38,7 @@ Nouvelle liste propre, sans variantes. Généré par `achats/sources/liste_v2.py
 | Ventilateur à filtre Elmeko LV 80, 24 V DC, 80 × 80 mm | Conrad.ch | [lien](https://www.conrad.ch/de/p/elmeko-lv-80-24v-dc-filterluefter-24-v-dc-2-6-w-b-x-h-x-t-80-x-80-x-44-5-mm-piece-1-st-2267197.html) | 1 | 41.95 CHF | Le VFD chauffe : le ventilateur souffle de l'air frais filtré, en bas d'un flanc. Découpe 68 × 68 mm. Conrad n° 2267197. |
 | Grille de sortie avec filtre Elmeko GV 80, 80 × 80 mm | Conrad.ch | [lien](https://www.conrad.ch/de/p/elmeko-gv-80-austrittsfilter-b-x-h-x-t-80-x-80-x-16-mm-piece-1-st-2267215.html) | 1 | 16.95 CHF | La sortie d'air assortie au ventilateur, en haut du flanc opposé. Sans sortie, pas de débit. Conrad n° 2267215. |
 | Rail DIN Delock 35 × 7,5 mm acier, 1 m | Galaxus | [lien](https://www.galaxus.ch/fr/s1/product/delock-profile-chapeau-35-x-75-mm-100cm-en-acier-avec-trous-pour-fentes-armoire-serveur-accessoires-12720155) | 1 | 6.60 CHF | Pour 2 rails sur la plaque de montage (≈ 2 × 380 mm avec la plaque 400 × 400). Dans la même commande Galaxus que le coffret. |
-| Port Conrad | Conrad.ch |  | 1 | 9.95 CHF | Une seule commande Conrad pour tout (alims, câble broche, embase C14, cordon, boutons, K1, relais, Q0, ventilateur, grille, AU). |
+| Port Conrad | Conrad.ch |  | 1 | 9.95 CHF | Une seule commande Conrad pour tout (alims, câble broche, embase C14, cordon, fils 24 V rouge et noir, boutons, K1, relais, Q0, ventilateur, grille, AU). |
 
 ## Borniers, presse-étoupes, goulotte, sertissage
 
@@ -79,8 +79,8 @@ Prix et liens vides : jéjé compare sur AliExpress. Les notes expliquent le rô
 | Fil souple H07V-K 1,5 mm² brun |  |  | 5 m |  | À quoi il sert : câblage 230 V à l'intérieur de l'armoire, la phase (L) : Q0 → F1 → K1 → VFD et alims. 1,5 mm² car c'est le circuit de puissance protégé par le C10. |
 | Fil souple H07V-K 1,5 mm² bleu |  |  | 5 m |  | À quoi il sert : comme le brun, mais pour le neutre (N). Bleu = neutre par convention. |
 | Fil souple H07V-K 1,5 mm² vert/jaune |  |  | 5 m |  | À quoi il sert : la terre (PE). Relie le bornier PE à la plaque de montage, à la porte, au coffret, au VFD et aux alims. Obligatoire pour la sécurité. |
-| Fil souple H05V-K 0,5 mm² rouge |  |  | 10 m |  | À quoi il sert : le +24 V du circuit de commande (alim HDR-60-24 → PiBot, boutons, bobine K1, relais, ventilateur). Petit courant, donc 0,5 mm². |
-| Fil souple H05V-K 0,5 mm² bleu (ou noir) |  |  | 10 m |  | À quoi il sert : le 0 V du circuit de commande 24 V, le retour du rouge. |
+| Fil de câblage BKL Electronic H05V-K 1 × 0,75 mm² rouge, 10 m (1502010) | Conrad.ch | [lien](https://www.conrad.ch/fr/p/bkl-electronic-1502010-10-fil-de-cablage-h05v-k-1-x-0-75-mm-rouge-10-m-1548742.html) | 10 m |  | Choisi par jéjé. À quoi il sert : le +24 V du circuit de commande (alim HDR-60-24 → PiBot, boutons, bobine K1, relais, ventilateur). Petit courant : 0,75 mm² est largement suffisant. Conrad n° 1548742, prix à relever. |
+| Fil de câblage BKL Electronic H05V-K 1 × 0,75 mm² noir, 10 m | Conrad.ch | [lien](https://www.conrad.ch/fr/search.html?search=BKL%20H05V-K%200%2C75%20schwarz%2010%20m) | 10 m |  | Choisi par jéjé, même série que le rouge. À quoi il sert : le 0 V du circuit de commande 24 V, le retour du rouge. Lien exact et prix à relever. |
 
 ## Mécanique (hors JLC)
 
