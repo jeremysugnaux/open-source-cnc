@@ -39,5 +39,5 @@ Recherche du 6 déc 2026 sur de.aliexpress.com, livraison Suisse, prix TTC affic
 ## Risques
 
 - **Jamais de M3 avec le palpeur dans la pince** : prévoir une macro qui bloque la broche (ou au minimum une étiquette sur le palpeur).
-- Si le 0 V 24 V est relié à la terre et la broche aussi, la pince croco reste nécessaire tant que les roulements isolent mal/variablement : toujours la mettre.
+- Touchplate : toujours mettre la pince sur la fraise. Ne pas compter sur la masse de la broche, le contact par les roulements n'est pas fiable.
 - Vendeurs AliExpress : faux « V6 » à quelques CHF (prix d'une variante accessoire), vérifier le prix de la variante choisie au panier.
