@@ -2,7 +2,7 @@
 Usage : python3 build.py sortie.qet
 Source des données : electronique/sources/schema.py (rév. D, PR #8) + achats/liste_achat_v2.md.
 """
-import sys, os
+import sys, os, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from qetlib import Project, std, custom, T
 
@@ -89,6 +89,7 @@ INFO = dict(author="jéjé (généré par Claude)", date="20261206", filename="a
             plant="CNC Teys Cocset", locmach="Armoire électrique", indexrev="D")
 
 f1 = P.folio("Page de garde, sommaire, points à vérifier")
+f0 = P.folio("Synthèse : vue d'ensemble de l'armoire", cols=26, rows=11)
 f2 = P.folio("Puissance 230 V : arrivée, Q0, F1, K1, terre")
 f3 = P.folio("Alimentations 24 V (G2) et 36 V (G1), ventilateur")
 f4 = P.folio("Commande 24 V : arrêt d'urgence, Arrêt, Marche, K1")
@@ -97,6 +98,11 @@ f6 = P.folio("Moteurs pas à pas iCL57-23 (X, Y1, Y2, Z)")
 f7 = P.folio("Broche 2,2 kW et variateur U1")
 f8 = P.folio("Borniers X1, X2, X3")
 f9 = P.folio("Nomenclature")
+
+
+def shift(t):
+    """Folios de détail décalés d'un cran par la synthèse (folio 2)."""
+    return re.sub(r"\d", lambda m: str(int(m.group(0)) + 1), t)
 
 
 def report(da, xa, ya, db, xb, yb, name, oa=1, ob=1):
@@ -132,7 +138,7 @@ f2.wire(f1d.t(3), x1n1.t(0), "N", BL)
 f2.wire(x1l1.t(0), x1l2.t(0), "pont", BR)
 f2.wire(x1n1.t(0), x1n2.t(0), "pont", BL)
 k1p = f2.add(KPUI, 150, 590, "K1", lpos=(-70, -10),
-             texts=[(15, -12, "Finder 22.32.0.024.4320"), (15, -1, "2 NO 25 A, bobine au folio 4")])
+             texts=[(15, -12, "Finder 22.32.0.024.4320"), (15, -1, "2 NO 25 A, bobine au folio 5")])
 f2.wire(x1l1.t(1), k1p.t(0), "L", BR)
 f2.wire(x1n1.t(1), k1p.t(2), "N", BL)
 # sorties K1 : L' N' vers G1 (f3) et U1 (f7)
@@ -219,7 +225,7 @@ f3.wire(g1.t("-V"), g.t(0), "0V36", BK, "FD 810 2×1")
 f3.text(600, 470, "X3 : bornier 24 V (rouge = +24, bleu = 0 V, ponts FBS)", 9, True)
 for k, s in enumerate([
         "+24 : X3:1…10   ·   0 V : X3:11…20   ·   fil H05V-K 0,75 mm² rouge (+24) / noir (0 V)",
-        "X3:3…9 et X3:13…19 sont dessinés au folio 5 (PiBot et capteurs).",
+        "X3:3…9 et X3:13…19 sont dessinés au folio 6 (PiBot et capteurs).",
         "Le 0 V 24 V est relié au PE en un seul point (X3:11 → X1:PE8) : TBTP/PELV.",
         "Le 0 V 36 V (G1) n'est PAS relié au PE.",
         "G1 → X2 : chute de câble FD 810 2×1. G1 : réglage de tension sur la face avant, vérifier 36 V à vide avant de brancher les moteurs."]):
@@ -379,7 +385,7 @@ rows8 = [
 cols8 = [40, 120, 190, 280, 420, 700]
 for r, row in enumerate(rows8):
     for c, s in enumerate(row):
-        f8.text(cols8[c], 60 + 22 * r, s, 9, bold=(r == 0))
+        f8.text(cols8[c], 60 + 22 * r, shift(s) if (c == 5 and r) else s, 9, bold=(r == 0))
 f8.text(760, 60, "Matériel des borniers", 9, True)
 for k, s in enumerate([
         "Borniers à vis PT2.5 sur rail DIN 35 mm :",
@@ -422,7 +428,7 @@ rows9 = [
 cols9 = [40, 110, 420, 760, 940]
 for r, row in enumerate(rows9):
     for c, s in enumerate(row):
-        f9.text(cols9[c], 60 + 24 * r, s, 9, bold=(r == 0))
+        f9.text(cols9[c], 60 + 24 * r, shift(s) if (c == 4 and r) else s, 9, bold=(r == 0))
 f9.text(40, 640, "Coffret : Schneider Spacial S3D NSYS3D5525P 500×500×250 avec plaque (Conrad 2972338). Références et prix : achats/liste_achat_v2.md.", 8)
 
 # =============================================================== F1 PAGE DE GARDE
@@ -431,10 +437,10 @@ f1.text(60, 110, "Schéma QElectroTech du 6 décembre 2026, tiré de electroniqu
 f1.text(60, 126, "Repères identiques au plan d'implantation. Schéma de principe, non certifié.", 9)
 f1.text(60, 170, "Sommaire", 11, True)
 for k, s in enumerate([
-        "1  Page de garde, sommaire, points à vérifier", "2  Puissance 230 V : X0, Q0, F1, X1, K1, terre PE1…PE9",
-        "3  Alimentations G2 (24 V) et G1 (36 V), ventilateur E1, bornier X3", "4  Commande 24 V : S0 (AU), S2 (Arrêt), S1 (Marche), K1, KA1",
-        "5  PiBot A1 : alimentation et entrées, capteurs B1…B6, palpeur B7", "6  Moteurs pas à pas M2…M5 (iCL57-23), bornier X2",
-        "7  Broche M1 et variateur U1", "8  Borniers X1, X2, X3", "9  Nomenclature"]):
+        "1  Page de garde, sommaire, points à vérifier", "2  Synthèse : vue d'ensemble sur une page", "3  Puissance 230 V : X0, Q0, F1, X1, K1, terre PE1…PE9",
+        "4  Alimentations G2 (24 V) et G1 (36 V), ventilateur E1, bornier X3", "5  Commande 24 V : S0 (AU), S2 (Arrêt), S1 (Marche), K1, KA1",
+        "6  PiBot A1 : alimentation et entrées, capteurs B1…B6, palpeur B7", "7  Moteurs pas à pas M2…M5 (iCL57-23), bornier X2",
+        "8  Broche M1 et variateur U1", "9  Borniers X1, X2, X3", "10  Nomenclature"]):
     f1.text(70, 192 + 16 * k, s, 9)
 f1.text(60, 360, "Points incertains à vérifier avant de câbler", 11, True)
 for k, s in enumerate([
@@ -455,5 +461,8 @@ for k, s in enumerate([
     f1.text(70, 542 + 16 * k, s, 8)
 f1.text(60, 630, "Couleurs des fils : brun L · bleu N · vert-jaune PE · rouge +24 V · noir 0 V · orange +36 V · violet signaux · noir U V W broche", 8)
 
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "synthese.py"), encoding="utf-8").read())
+P.diagrams.remove(f0)
+P.diagrams.insert(1, f0)
 P.write(sys.argv[1], INFO)
 print("ok", sys.argv[1])

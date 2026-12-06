@@ -1,6 +1,6 @@
 # Schéma de l'armoire dans QElectroTech
 
-`armoire_CNC.qet` est le schéma électrique de l'armoire au format QElectroTech (projet de 9 folios, en français). Il reprend le schéma rév. D (`../schema_armoire_CNC.svg`, PR #8, coffret Schneider S3D 500×500) et la liste d'achat v2 (`../../achats/liste_achat_v2.md`), avec les mêmes repères que le plan d'implantation.
+`armoire_CNC.qet` est le schéma électrique de l'armoire au format QElectroTech (projet de 10 folios, en français). Il reprend le schéma rév. D (`../schema_armoire_CNC.svg`, PR #8, coffret Schneider S3D 500×500) et la liste d'achat v2 (`../../achats/liste_achat_v2.md`), avec les mêmes repères que le plan d'implantation.
 
 ## Ouvrir le fichier
 
@@ -10,21 +10,22 @@
 4. Les folios apparaissent à gauche dans « Projets » et en onglets. Double-cliquer sur un folio pour l'afficher.
 5. Pour sauver les modifications : **Fichier > Enregistrer**. Pour une image ou un PDF : **Fichier > Exporter** ou **Fichier > Exporter en PDF**.
 
-Testé avec QElectroTech 0.90 (Linux) : le fichier s'ouvre sans erreur, les 9 folios s'affichent et s'exportent (images dans `apercu/`). Les versions plus récentes (0.100…) ouvrent les fichiers 0.90.
+Testé avec QElectroTech 0.90 (Linux) : le fichier s'ouvre sans erreur, les 10 folios s'affichent et s'exportent (images dans `apercu/`). Les versions plus récentes (0.100…) ouvrent les fichiers 0.90.
 
 ## Contenu
 
 | Folio | Contenu |
 |---|---|
 | 1 | Page de garde, sommaire, points à vérifier, sécurité |
-| 2 | Puissance 230 V : embase C14 (X0), Q0, F1, bornier X1, contacteur K1, terre PE1…PE9 |
-| 3 | Alimentations G2 24 V (avant K1) et G1 36 V (après K1), bornier X3, ventilateur E1 |
-| 4 | Commande 24 V : arrêt d'urgence S0 (11-12), Arrêt S2, Marche S1, auto-maintien KA1, bobine K1 ; 2e contact S0 (21-22) vers la PiBot |
-| 5 | PiBot A1 : alimentation et entrées, capteurs B1…B6, palpeur B7, entrée AU |
-| 6 | PiBot A1 : sorties drivers, moteurs M2…M5 (iCL57-23), bornier X2 |
-| 7 | Variateur U1, broche M1, commande 0–10 V et relais depuis la PiBot |
-| 8 | Liste des bornes X1, X2, X3 |
-| 9 | Nomenclature |
+| 2 | **Synthèse** : vue d'ensemble de toute l'armoire sur une page (blocs et liaisons : 230 V, alims, AU/K1, PiBot, moteurs, broche) |
+| 3 | Puissance 230 V : embase C14 (X0), Q0, F1, bornier X1, contacteur K1, terre PE1…PE9 |
+| 4 | Alimentations G2 24 V (avant K1) et G1 36 V (après K1), bornier X3, ventilateur E1 |
+| 5 | Commande 24 V : arrêt d'urgence S0 (11-12), Arrêt S2, Marche S1, auto-maintien KA1, bobine K1 ; 2e contact S0 (21-22) vers la PiBot |
+| 6 | PiBot A1 : alimentation et entrées, capteurs B1…B6, palpeur B7, entrée AU |
+| 7 | PiBot A1 : sorties drivers, moteurs M2…M5 (iCL57-23), bornier X2 |
+| 8 | Variateur U1, broche M1, commande 0–10 V et relais depuis la PiBot |
+| 9 | Liste des bornes X1, X2, X3 |
+| 10 | Nomenclature |
 
 Les renvois entre folios (petites flèches) sont liés : QElectroTech affiche le folio et la case de l'autre bout (ex. « 3-B2 »). Les bobines K1 et KA1 sont liées à leurs contacts (références croisées).
 
