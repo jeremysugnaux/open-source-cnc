@@ -32,11 +32,13 @@ Nouvelle liste propre, sans variantes. Généré par `achats/sources/liste_v2.py
 | Relais d'auto-maintien Finder 38.51.0.024.0060 (24 V) | Conrad.ch | [lien](https://www.conrad.ch/de/p/503116.html) | 1 | 17.95 CHF | En parallèle de la bobine K1, son contact NO shunte le bouton Marche : K1 reste enclenché quand on lâche le bouton. Conrad n° 503116. |
 | Disjoncteur C10 1P+N (F1) | Jumbo (ou Galaxus, à comparer) |  | 1 | 15.00 CHF | Protège toute l'armoire contre les surintensités et les courts-circuits. Prix estimé chez Jumbo ; comparer avec Galaxus. |
 | Interrupteur principal TRU COMPONENTS TC-LW26-20 (Q0), rouge/jaune, 20 A | Conrad.ch | [lien](https://www.conrad.ch/de/p/tru-components-tc-lw26-20-20gs-04-2-nockenschalter-20-a-690-v-1-x-90-gelb-rot-1-st-3758672.html) | 1 | 9.05 CHF | Sur le flanc de l'armoire : on allume et coupe tout sans ouvrir la porte. On utilise 2 pôles (L et N). Conrad n° 3758672. |
-| Câble secteur Lapp ÖLFLEX CLASSIC 110 BLACK 3G1,5, au mètre | Conrad.ch | [lien](https://www.conrad.ch/de/p/lapp-oelflex-classic-black-110-steuerleitung-3-g-1-5-mm-schwarz-1120307-1-meterware-602525.html) | 3 m | 7.20 CHF | À quoi il sert : c'est le cordon d'alimentation de la machine, de la prise murale 230 V jusqu'à l'interrupteur Q0 de l'armoire. 3G1,5 = 3 fils de 1,5 mm² : phase (brun), neutre (bleu), terre (vert/jaune). Gaine noire résistante aux UV et aux huiles, assez souple pour traîner au sol. Fiche T12 à acheter en quincaillerie. 2.40 CHF/m, Conrad n° 602525. |
+| Embase secteur C14 encastrable, 10 A, avec porte-fusible et interrupteur 2 pôles (type Schurter DD11) | Conrad.ch | [lien](https://www.conrad.ch/de/search.html?search=Schurter%20DD11) | 1 |  | Remplace le câble secteur fixe et son presse-étoupe : on branche la machine avec un cordon amovible. Prendre une version à visser (pas « snap-in ») pour la tôle du coffret, avec cosses Faston 6,3 mm ou bornes à vis. 10 A suffisent : le C10 limite déjà à 10 A. Fusible temporisé T 10 A 5 × 20 (le VFD tire un pic à l'allumage, un fusible rapide sauterait). Découpe rectangulaire dans la tôle : percer aux coins puis scier et limer. Référence de qualité : Schurter DD11.0114.1111 (voir aussi chez RS). Prix et lien Conrad exact à vérifier : la page Conrad n'a pas pu être lue d'ici. |
+| Fusibles temporisés T 10 A 5 × 20 mm | Conrad.ch | [lien](https://www.conrad.ch/de/search.html?search=Feinsicherung%20T%2010%20A%205x20) | 1 lot |  | Pour l'embase C14, + rechanges. |
+| Cordon d'alimentation T12 → C13, 10 A, 1 mm² min., 2–3 m | Conrad.ch | [lien](https://www.conrad.ch/de/search.html?search=Netzkabel%20T12%20C13) | 1 |  | Le cordon amovible entre la prise murale suisse (fiche T12) et l'embase C14. Vérifier 10 A et 1 mm² minimum (pas un cordon fin d'ordinateur en 0,75 mm²). |
 | Ventilateur à filtre Elmeko LV 80, 24 V DC, 80 × 80 mm | Conrad.ch | [lien](https://www.conrad.ch/de/p/elmeko-lv-80-24v-dc-filterluefter-24-v-dc-2-6-w-b-x-h-x-t-80-x-80-x-44-5-mm-piece-1-st-2267197.html) | 1 | 41.95 CHF | Le VFD chauffe : le ventilateur souffle de l'air frais filtré, en bas d'un flanc. Découpe 68 × 68 mm. Conrad n° 2267197. |
 | Grille de sortie avec filtre Elmeko GV 80, 80 × 80 mm | Conrad.ch | [lien](https://www.conrad.ch/de/p/elmeko-gv-80-austrittsfilter-b-x-h-x-t-80-x-80-x-16-mm-piece-1-st-2267215.html) | 1 | 16.95 CHF | La sortie d'air assortie au ventilateur, en haut du flanc opposé. Sans sortie, pas de débit. Conrad n° 2267215. |
 | Rail DIN Delock 35 × 7,5 mm acier, 1 m | Galaxus | [lien](https://www.galaxus.ch/fr/s1/product/delock-profile-chapeau-35-x-75-mm-100cm-en-acier-avec-trous-pour-fentes-armoire-serveur-accessoires-12720155) | 1 | 6.60 CHF | Pour 2 rails sur la plaque de montage (≈ 2 × 380 mm avec la plaque 400 × 400). Dans la même commande Galaxus que le coffret. |
-| Port Conrad | Conrad.ch |  | 1 | 9.95 CHF | Une seule commande Conrad pour tout (alims, câble broche, câble secteur, boutons, K1, relais, Q0, ventilateur, grille, AU). |
+| Port Conrad | Conrad.ch |  | 1 | 9.95 CHF | Une seule commande Conrad pour tout (alims, câble broche, embase C14, cordon, boutons, K1, relais, Q0, ventilateur, grille, AU). |
 
 ## Borniers, presse-étoupes, goulotte, sertissage
 
@@ -49,10 +51,22 @@ Nouvelle liste propre, sans variantes. Généré par `achats/sources/liste_v2.py
 | Ponts FBS10-5 (à couper), sachet de 10 | AliExpress | [lien](https://de.aliexpress.com/item/1005009111968715.html) | 1 | 6.39 CHF | Variante « FBS10-5 ». |
 | Butées d'arrêt E/UK, sachet de 10 | AliExpress | [lien](https://de.aliexpress.com/item/1005007374030805.html) | 1 | 3.30 CHF | Bloquent les rangées de borniers sur le rail DIN pour qu'elles ne glissent pas. |
 | Presse-étoupes nylon IP68 M16 × 1,5 (câbles Ø 4–8 mm), sachet de 10 | AliExpress | [lien](https://de.aliexpress.com/item/1005002851523297.html) | 2 | 3.78 CHF | 16 utilisés : 4 alim moteurs (X, Y1, Y2, Z) + 4 signaux moteurs + 6 capteurs + 1 arrêt d'urgence déporté + 1 palpeur (réserve). 4 de rechange. Option « M16 ». |
-| Presse-étoupes nylon IP68 M20 × 1,5 (câbles Ø 6–12 mm), sachet de 10 | AliExpress | [lien](https://de.aliexpress.com/item/1005002851523297.html) | 1 | 2.70 CHF | 1 utilisé : câble secteur 3G1,5. Le reste en réserve. Option « M20 ». |
 | Presse-étoupe CEM M20 laiton nickelé | AliExpress | [lien](https://de.aliexpress.com/item/1005012866401898.html) | 1 | 9.00 CHF | À quoi il sert : c'est le passe-câble du câble broche blindé. Un presse-étoupe sert à faire entrer un câble dans l'armoire en le serrant : étanche à la poussière et aux copeaux, et le câble ne peut pas être arraché des borniers. La version CEM en laiton a en plus des lamelles qui pincent la tresse du blindage et la relient à la tôle du coffret mise à la terre, sur 360° : les parasites du VFD partent à la terre dès l'entrée. Pas indispensable si le blindage est relié au PE du VFD, mais c'est la meilleure solution et ça coûte peu. |
 | Pince à sertir auto-réglable + 1200 embouts | AliExpress | [lien](https://de.aliexpress.com/item/1005009515219923.html) | 1 | 16.15 CHF | Les embouts se sertissent au bout des fils souples avant de les visser dans un bornier : les brins ne s'écrasent pas et le contact ne se desserre pas. |
 | Goulotte de câblage à fentes | Galaxus |  | 1 | 6.60 CHF | Prix donné par jéjé, lien à compléter. Attention : l'article Galaxus à 6.60 CHF déjà repéré est le rail DIN Delock ; vérifier que c'est bien une goulotte (la Delock 30 × 30 × 1 m à fentes est à 12.30 CHF sur Galaxus). Avec la plaque 400 × 400, il faut ≈ 2 m. |
+
+## Petit matériel d'armoire
+
+Les petits oublis. Prix estimés, liens = recherches AliExpress / magasin.
+
+| Article | Fournisseur | Lien | Qté | Prix | Notes |
+|---|---|---|---|---|---|
+| Cosses à œillet M4 / M5 isolées (assortiment) + cosses Faston 6,3 mm | AliExpress | [lien](https://www.aliexpress.com/w/wholesale-insulated-ring-terminal-kit.html) | 1 lot | 5.00 CHF | Œillets : raccordement des fils de terre (PE) sur la plaque de montage, le coffret et la porte, sous une vis avec rondelle éventail. Faston : raccordement de l'embase C14. |
+| Tresse de masse pour la porte (≈ 30 cm, 6–10 mm²) avec œillets | AliExpress | [lien](https://www.aliexpress.com/w/wholesale-earth-ground-braided-strap.html) | 1 | 3.00 CHF | Relie la porte métallique au coffret : la porte porte des boutons 230 V/24 V, elle doit être à la terre même quand elle est ouverte. |
+| Visserie de fixation : vis M4 × 10 + écrous freinés + rondelles (ou vis autoforeuses 4,2 × 13) | Bauhaus |  | 1 lot | 5.00 CHF | Fixe les rails DIN et les goulottes sur la plaque de montage (perçage Ø 4,2 puis vis + écrou, ou autoforeuses). |
+| Colliers de serrage nylon (100–200 mm) + embases à visser | AliExpress | [lien](https://www.aliexpress.com/w/wholesale-cable-tie-mount-base.html) | 1 lot | 5.00 CHF | Tiennent les câbles le long des profilés et dans la chaîne porte-câbles, et les faisceaux hors goulotte. |
+| Gaine spirale / gaine tressée extensible Ø 10–20 mm | AliExpress | [lien](https://www.aliexpress.com/w/wholesale-braided-cable-sleeve.html) | 2–3 m | 6.00 CHF | Protège et regroupe les câbles entre la sortie de chaîne et les moteurs/capteurs (copeaux, frottement). |
+| Repères de fils (manchons numérotés) + étiquettes de borniers | AliExpress | [lien](https://www.aliexpress.com/w/wholesale-wire-marker-number.html) | 1 lot | 5.00 CHF | Numéroter chaque fil aux deux bouts selon le schéma : indispensable pour le dépannage et pour le contrôle par l'électricien. Une étiqueteuse fait aussi l'affaire. |
 
 ## Câbles (à chiffrer par jéjé)
 
@@ -78,7 +92,7 @@ Prix et liens vides : jéjé compare sur AliExpress. Les notes expliquent le rô
 ## Total (lignes chiffrées)
 
 - **102.25 USD**
-- **641.92 CHF**
+- **661.02 CHF**
 - À décider, hors total : 60.95 CHF (coffret Tibox + plaque)
 
 Sans les câbles (à chiffrer), ni les ports Galaxus et AliExpress.
