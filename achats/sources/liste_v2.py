@@ -31,19 +31,19 @@ DATA = [
   "https://www.aliexpress.com/w/wholesale-2.2kw-air-cooled-square-spindle-flange.html", "1", 265.00, "CHF",
   "Même ligne qu'avant (fourchette 230–300 CHF). Vérifie la bride : 8 × M6, 2 rangées à 95 mm, pas de 35 mm (plaque MP-014)."),
  ("Câble broche Lapp ÖLFLEX CHAIN 809 CY 4G1, blindé, au mètre", CONRAD,
-  "https://www.conrad.ch/de/search.html?search=CY%204%20G%201%20mm%C2%B2%20Meterware", "4 m", 18.40, "CHF",
+  "https://www.conrad.ch/de/search.html?search=CY%204%20G%201%20mm%C2%B2%20Meterware", "5 m", 23.00, "CHF",
   "À quoi il sert : relie le VFD (dans l'armoire) au moteur de la broche, en passant dans la chaîne porte-câbles. "
   "4G1 = 4 fils de 1 mm² : 3 phases (U, V, W) + la terre vert/jaune. « CY » = blindé (tresse de cuivre autour des fils) : "
   "le VFD hache le courant à haute fréquence, et sans blindage ce câble rayonne des parasites qui perturbent les capteurs et la PiBot. "
-  "« CHAIN » = prévu pour plier des millions de fois dans une chaîne. 4 m × 4.60 CHF, Conrad n° 609489 (revérifié 6 déc : 110 m en stock, rayon de courbure en mouvement 10 × Ø). Connecteur GX16 pour débrancher la broche : déconseillé, les GX16-5 Conrad (TRU TC-13895608, n° 3473902, 3.35 CHF) sont donnés pour 5 A / 125 V et fils de 0,82 mm² max, trop peu pour une broche 2,2 kW en 230 V."),
+  "« CHAIN » = prévu pour plier des millions de fois dans une chaîne. 5 m × 4.60 CHF (longueur choisie par jéjé), Conrad n° 609489 (revérifié 6 déc : 110 m en stock, rayon de courbure en mouvement 10 × Ø). Connecteur GX16 pour débrancher la broche : déconseillé, les GX16-5 Conrad (TRU TC-13895608, n° 3473902, 3.35 CHF) sont donnés pour 5 A / 125 V et fils de 0,82 mm² max, trop peu pour une broche 2,2 kW en 230 V."),
 ]),
 ("Armoire électrique", "", [
- ("Coffret Tibox Metal Shield 500 × 400 × 250 mm, acier, IP66, serrure", GALAXUS,
-  "https://www.galaxus.ch/fr/s4/product/tibox-coffret-metallique-500x400x250-mm-ip66-armoire-de-commande-37770105",
-  "1", 38.50, "CHF", "À décider : jéjé n'est pas encore sûr de prendre ce coffret. Plus petit que la Rittal AX 500 × 700 prévue avant : le plan d'implantation (450 × 675) est à refaire pour une plaque 400 × 400. Pas de plaque passe-câbles : les presse-étoupes se percent dans le fond du coffret."),
- ("Plaque de montage Rittal KX 1571.800, 400 × 400 mm, tôle d'acier", GALAXUS,
-  "https://www.galaxus.ch/fr/s1/product/rittal-kx-1571800-plaque-de-montage-l-x-l-400-mm-x-400-mm-tole-dacier-1-pc-armoire-serveur-accessoir-14172868",
-  "1", 22.45, "CHF", "Plaque sur laquelle on visse les rails DIN et les goulottes, puis qu'on fixe au fond du coffret. Vérifie qu'elle entre dans la Tibox (cotes intérieures et goujons de fixation)."),
+ ("Coffret Schneider Spacial S3D NSYS3D5525P 500 × 500 × 250 mm, acier, IP66, porte pleine, plaque de montage et plaque passe-câbles fournies", CONRAD,
+  "https://www.conrad.ch/fr/p/2972338.html", "1", 125.95, "CHF",
+  "Choisi par jéjé le 6 déc (porte pleine, pas la version vitrée). Conrad n° 2972338, livr. 8 janv., pas de majoration encombrant affichée. "
+  "Plaque NSYMM55 450 × 450 × 1,8 mm (fiche Schneider), fixée par 4 vis M8 sur les goujons : rien à percer pour la fixer. "
+  "Plaque passe-câbles en bas (≈ 445 × 130, à mesurer) : on y perce les 14 M16 + 1 M20. "
+  "Remplace la Tibox 500 × 400 + plaque Rittal (trop justes : 43 borniers). Plan : electronique/implantation_armoire_CNC (rév. B)."),
  ("Arrêt d'urgence en boîtier Pizzato ES AC31003 (1 NF, déverrouillage par rotation, IP67)", CONRAD,
   "https://www.conrad.ch/fr/p/pizzato-elettrica-es-ac31003-arret-d-urgence-en-boitier-250-v-ac-6-a-1-nf-r-ip67-1-set-701404.html",
   "1", 26.95, "CHF",
@@ -66,12 +66,12 @@ DATA = [
  ("Interrupteur principal TRU COMPONENTS TC-LW26-20 (Q0), rouge/jaune, 20 A", CONRAD,
   "https://www.conrad.ch/de/p/tru-components-tc-lw26-20-20gs-04-2-nockenschalter-20-a-690-v-1-x-90-gelb-rot-1-st-3758672.html",
   "1", 9.05, "CHF", "Sur le flanc de l'armoire : on allume et coupe tout sans ouvrir la porte. On utilise 2 pôles (L et N). Conrad n° 3758672."),
- ("Embase secteur C14 TRU COMPONENTS TC-10088384, mâle, 10 A, à visser", CONRAD,
+ ("Embase secteur C14 TRU COMPONENTS TC-10088384, mâle, 10 A, à encliqueter", CONRAD,
   "https://www.conrad.ch/fr/p/tru-components-tc-10088384-connectique-pour-appareils-refrigerants-c14-embase-male-verticale-nombre-total-de-poles-3-10-2522096.html",
-  "1", 1.75, "CHF",
-  "Choisie par jéjé. Remplace le câble secteur fixe et son presse-étoupe : on branche la machine avec un cordon amovible. "
+  "2", 3.50, "CHF",
+  "Choisie par jéjé, 2 pièces (1 de réserve, voulu). Remplace le câble secteur fixe et son presse-étoupe : on branche la machine avec un cordon amovible. "
   "Sans fusible ni interrupteur : pas besoin, l'interrupteur Q0 coupe et le disjoncteur C10 protège. 10 A, comme le C10. "
-  "Sur la fiche Conrad, vérifier la découpe (rectangle ≈ 27 × 20 mm + 2 trous de vis M3 à ≈ 40 mm) et la taille des cosses (4,8 ou 6,3 mm). "
+  "À encliqueter (pas de vis) : découpe 27,5 × 19,9 mm pour une tôle de 1,5 mm (fiche Conrad), en bas du flanc droit. "
   "Découpe dans la tôle : percer aux coins, scier, limer. Conrad n° 2522096."),
  ("Cordon d'alimentation Value 19.99.1220, fiche T12 → C13, 10 A, 1,8 m", CONRAD, "https://www.conrad.ch/fr/p/2341708.html", "1", 4.25, "CHF",
   "Le cordon amovible entre la prise murale suisse (fiche T12) et l'embase C14. 10 A indiqué sur la fiche Conrad (vérifié 6 déc, 91 en stock). Conrad n° 2341708. "
@@ -84,8 +84,8 @@ DATA = [
   "1", 16.95, "CHF", "La sortie d'air assortie au ventilateur, en haut du flanc opposé. Sans sortie, pas de débit. Conrad n° 2267215."),
  ("Rail DIN Delock 35 × 7,5 mm acier, 1 m", GALAXUS,
   "https://www.galaxus.ch/fr/s1/product/delock-profile-chapeau-35-x-75-mm-100cm-en-acier-avec-trous-pour-fentes-armoire-serveur-accessoires-12720155",
-  "1", 6.60, "CHF", "Pour 2 rails sur la plaque de montage (≈ 2 × 380 mm avec la plaque 400 × 400). Dans la même commande Galaxus que le coffret."),
- ("Port Conrad", CONRAD, "-", "1", 9.95, "CHF", "Une seule commande Conrad pour tout (alims, câble broche, câbles signaux et moteurs, cosses, embase C14, cordon, fils 24 V rouge et noir, boutons, K1, relais, Q0, ventilateur, grille, AU)."),
+  "1", 6.60, "CHF", "3 rails sur la plaque 450 × 450 : 256 + 256 + 420 = 932 mm, ça tient dans 1 m (couper juste). Dans la même commande Galaxus que la goulotte."),
+ ("Port Conrad", CONRAD, "-", "1", 9.95, "CHF", "Une seule commande Conrad pour tout (coffret, alims, câble broche, câbles signaux et moteurs, cosses, embase C14, cordon, fils 24 V rouge et noir, boutons, K1, relais, Q0, ventilateur, grille, AU)."),
 ]),
 ("Borniers, presse-étoupes, goulotte, sertissage", "", [
  ("Borniers PT2.5 gris, sachet de 10", ALI, BORN, "2", 7.04, "CHF", "Même annonce pour tous les borniers (même pas, mêmes ponts). Variante « PT2.5-gray »."),
@@ -95,16 +95,17 @@ DATA = [
  ("Ponts FBS10-5 (à couper), sachet de 10", ALI, BORN, "1", 6.39, "CHF", "Variante « FBS10-5 »."),
  ("Butées d'arrêt E/UK, sachet de 10", ALI, "https://de.aliexpress.com/item/1005007374030805.html", "1", 3.30, "CHF",
   "Bloquent les rangées de borniers sur le rail DIN pour qu'elles ne glissent pas."),
- ("Presse-étoupes nylon IP68 M16 × 1,5 (câbles Ø 4–8 mm), sachet de 10", ALI, PE_ALI, "2", 3.78, "CHF",
-  "16 utilisés : 4 alim moteurs (X, Y1, Y2, Z) + 4 signaux moteurs + 6 capteurs + 1 arrêt d'urgence déporté + 1 palpeur (réserve). 4 de rechange. Option « M16 »."),
+ ("Presse-étoupes M16 × 1,5 TRU COMPONENTS (choisis par jéjé)", CONRAD, "-", "14", None, "CHF",
+  "Pris par jéjé dans son panier Conrad (14 voulus). Prix à reporter. Remplacent les sachets AliExpress (doublon retiré). "
+  "Câbles prévus : 4 alim moteurs + 4 signaux moteurs + 6 capteurs + AU = 15 : il en manque 1 si B5/B6 sont tous deux câblés. Palpeur plus tard."),
  ("Presse-étoupe CEM M20 laiton nickelé", ALI, "https://de.aliexpress.com/item/1005012866401898.html", "1", 9.00, "CHF",
   "À quoi il sert : c'est le passe-câble du câble broche blindé. Un presse-étoupe sert à faire entrer un câble dans l'armoire en le serrant : étanche à la poussière et aux copeaux, et le câble ne peut pas être arraché des borniers. "
   "La version CEM en laiton a en plus des lamelles qui pincent la tresse du blindage et la relient à la tôle du coffret mise à la terre, sur 360° : "
   "les parasites du VFD partent à la terre dès l'entrée. Pas indispensable si le blindage est relié au PE du VFD, mais c'est la meilleure solution et ça coûte peu."),
  ("Pince à sertir auto-réglable + 1200 embouts", ALI, "https://de.aliexpress.com/item/1005009515219923.html", "1", 16.15, "CHF",
   "Les embouts se sertissent au bout des fils souples avant de les visser dans un bornier : les brins ne s'écrasent pas et le contact ne se desserre pas."),
- ("Goulotte de câblage à fentes", GALAXUS, "", "1", 6.60, "CHF",
-  "Prix donné par jéjé, lien à compléter. Attention : l'article Galaxus à 6.60 CHF déjà repéré est le rail DIN Delock ; vérifier que c'est bien une goulotte (la Delock 30 × 30 × 1 m à fentes est à 12.30 CHF sur Galaxus). Avec la plaque 400 × 400, il faut ≈ 2 m."),
+ ("Goulotte de câblage à fentes Delock 30 × 30 mm, 1 m (proposée)", GALAXUS, "", "2", 24.60, "CHF",
+  "Proposée, lien à compléter. Le 6.60 CHF noté avant était le prix du rail DIN Delock. 30 × 30 à fentes, 12.30 CHF le mètre sur Galaxus. Plan rév. B : 450 + 260 + 325 + 450 ≈ 1,5 m. Éviter la goulotte OBO de Conrad (+ 17 CHF de colis encombrant)."),
 ]),
 ("Petit matériel d'armoire", "Les petits oublis. Prix estimés, liens = recherches AliExpress / magasin.", [
  ("Assortiment de cosses à sertir TRU COMPONENTS TC-12888380, 500 pièces, 0,5–2,5 mm² (choisi par jéjé)", CONRAD, "https://www.conrad.ch/fr/p/3222095.html", "1", 22.95, "CHF",
@@ -167,7 +168,7 @@ DATA = [
 ]
 
 # Lignes pas encore décidées : affichées, mais hors du total ferme.
-A_DECIDER = ("Coffret Tibox", "Plaque de montage Rittal KX")
+A_DECIDER = ()
 
 
 A_MESURER = ("Câble signaux Lapp", "Câble alim moteurs Lapp")

@@ -14,7 +14,7 @@ Légende : ❌ manque (à acheter) · ⚠️ incohérence à corriger · ❓ à 
 | ❌ | **Disjoncteur C10 1P+N (F1)** | Pas encore choisi. | ABB SN201-C10 Conrad 2321189 (33.95, livr. 20 janv.) ou Jumbo/Galaxus ≈ 15. Prendre une **courbe C** (appel de courant du VFD). |
 | ❌ | **Goulotte à fentes** ≈ 2 m | Lien manquant : le 6.60 CHF connu est le rail DIN. | Galaxus Delock 30 × 30 × 1 m à fentes, 2 × 12.30. Éviter l'OBO Conrad (9.35 + **17 CHF de colis encombrant**). |
 | ❌ | **Fil vert-jaune 2,5 mm²**, ≈ 3 m | Le schéma (PE7) relie le châssis de la machine en ≥ 2,5 mm². Seul le 1,5 mm² est acheté. | HELU H07V-K 2,5 vert-jaune au mètre, Conrad |
-| ❌ | **Œillets M6** (1,5–2,5 mm²) + quelques **rondelles éventail** M5/M6 | L'assortiment Conrad s'arrête à M5. Goujon de terre du coffret et châssis souvent en M6 ; l'éventail mord à travers la peinture. | Sachet Conrad ou Bauhaus |
+| ❌ | **Œillets M6 et M8** (1,5–2,5 mm²) + quelques **rondelles éventail** M6/M8 | L'assortiment Conrad s'arrête à M5. La plaque Schneider est fixée par des vis M8 (fiche NSYMM55) : la liaison PE de la plaque se fait en M8 ; goujons du coffret et châssis en M6/M8 à vérifier. L'éventail mord à travers la peinture. | Sachet Conrad ou Bauhaus |
 | ❌ | **Barrette de terre laiton** (6–12 trous) ou 1 sachet de PT2.5-PE en plus | 10 borniers PE achetés, 8 déjà pris (PE1…PE8). Il reste 2 places pour ≈ 6 blindages (4 câbles signaux moteurs, commande VFD, AU) depuis le retrait des étriers WAGO. | Barrette ≈ 5 CHF (AliExpress/Conrad), ou PT2.5-PE (même annonce que les autres borniers) |
 | ❌ | **Embouts doubles** (jumelés) 2 × 1,5 mm², ≈ 10 pièces | 2 fils par borne sur K1 (L', N' vers G1 et VFD) et sur F1. La pince est livrée avec des embouts simples. | AliExpress / Conrad, ≈ 3 CHF |
 | ❌ | **Gaine thermorétractable** (assortiment) | La liste demande de couvrir les cosses 230 V de l'embase C14 (cosses de l'assortiment isolées seulement sur le fût). Sert aussi aux raccords soudés queues XH ↔ câbles blindés. | Assortiment ≈ 5–8 CHF |
@@ -34,6 +34,8 @@ Légende : ❌ manque (à acheter) · ⚠️ incohérence à corriger · ❓ à 
 | ⚠️ | **Boîtier de l'AU Pizzato** : il faut aussi un presse-étoupe côté boîtier AU. | Vérifier le taraudage d'entrée du ES AC31003 à réception (M20 ou M16) et prendre le presse-étoupe assorti. |
 
 ## 3. À décider
+
+**Mise à jour 6 déc. 18 h :** jéjé a choisi le **Schneider NSYS3D5525P porte pleine** (Conrad 2972338, 125.95 CHF). Liste v2, plan d'implantation (rév. B) et schéma (rév. C) sont à jour, les 11 corrections du § 5 sont faites.
 
 | | Question | Recommandation |
 |---|---|---|
@@ -56,7 +58,7 @@ Profondeur : 250 extérieur, ≈ 215–220 utiles devant la plaque. VFD ≈ 160�
 
 ## 5. À mettre à jour dans le schéma et l'implantation
 
-Une fois le coffret choisi (un seul passage pour les deux plans) :
+✅ Fait le 6 déc. (schéma rév. C, implantation rév. B) :
 
 1. **Cartouche** : « Rittal AX 500 × 700 × 250 » → coffret retenu. Implantation 450 × 675 à refaire à la taille de la nouvelle plaque.
 2. **Arrivée secteur** : « câble ÖLFLEX 110 3G1,5 + fiche T12 + presse-étoupe M20 » → **cordon T12 → C13 10 A + embase C14 TRU TC-10088384 (sans fusible ni interrupteur)**, découpe 27,5 × 19,9.
