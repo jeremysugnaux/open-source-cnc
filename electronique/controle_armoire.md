@@ -37,7 +37,7 @@ Légende : ❌ manque (à acheter) · ⚠️ incohérence à corriger · ❓ à 
 
 | | Question | Recommandation |
 |---|---|---|
-| ❓ | **Coffret** : Tibox 500 × 400 × 250 + plaque Rittal (375 × 385 réels) ou plus grand. | **600 × 400 × 250 avec sa plaque.** La 500 × 400 passe « tout juste » (PR #7) avec 30 borniers estimés ; il en faut 43 (≈ 70 mm de rail en plus). Si 600 × 400 avec plaque : la plaque Rittal devient inutile. Ex. Schneider NSYS3D5425P Conrad 2972307, 95.95 (livr. 8 janv.). |
+| ❓ | **Coffret** : Tibox 500 × 400 × 250 + plaque Rittal (375 × 385 réels) ou plus grand. | **Schneider NSYS3D5525P 500 × 500 × 250, Conrad 2972338, 125.95 CHF** (plaque ≈ 450 × 450 et plaque passe-câbles fournies, pas de majoration encombrant, livr. 8 janv. ; comparatif en PR #7 §6). La Tibox passe « tout juste » avec 30 borniers estimés ; il en faut 43 (≈ 70 mm de rail en plus). Le 600 × 400 reste serré en largeur (plaque 350). Avec un Schneider, la plaque Rittal devient inutile (à retirer de la liste). |
 | ❓ | **Puissance secteur** : rester en 10 A (prise normale) ou passer en 16 A. | **Rester en 10 A.** Pour l'usage prévu (petites pièces alu, bois, gravure) la broche tire bien moins de 1,5 kW. Passer en 16 A demande une prise T23, un cordon et une embase 16 A (C20/C19), un C16 et revoir les sections : pas utile ici. |
 | ❓ | **Broche + VFD** | Attend ton OK sur l'offre eBay.de (notes_broche.md, PR #5). Vérifier à réception que le kit a la fiche aviation côté broche et la notice du VFD. |
 | ❓ | **Câbles de chaîne** | À mesurer sur la machine montée (décidé). |
@@ -59,7 +59,7 @@ Une fois le coffret choisi (un seul passage pour les deux plans) :
 6. **X2** : « fil 1,5 mm² depuis G1 » → chute FD 810 2 × 1.
 7. **Broche** : « ≈ 4 m » → **5 m**.
 8. **Blindages** : dessiner la barrette de terre (ou les PE en plus) qui reçoit les tresses côté armoire.
-9. **Plaque passe-câbles** (implantation) : « 16 × M16 + 2 × M20 » → **14 × M16 + 1 × M20 laiton CEM + découpe C14**, percés dans le fond ou un flanc (la Tibox n'a pas de plaque passe-câbles).
+9. **Plaque passe-câbles** (implantation) : « 16 × M16 + 2 × M20 » → **14 × M16 + 1 × M20 laiton CEM + découpe C14**, dans la plaque passe-câbles du Schneider (ou percés dans le fond si Tibox, qui n'en a pas).
 10. **Antenne PiBot** : ajouter la traversée SMA sur le coffret.
 11. **Ventilateur** : bas d'un flanc, hors de la colonne VFD (PR #7) ; grille en haut du flanc opposé.
 
