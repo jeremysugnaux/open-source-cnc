@@ -105,3 +105,19 @@ Recommandation : prendre plutôt un coffret **600 × 400 × 250** (ou 500 × 500
 ## Fiches utilisées
 
 Les PDF n'ont pas pu être enregistrés dans le dépôt (le cloud n'a pas accès à ces sites ; lus dans le navigateur de jéjé). Liens dans [`fiches_techniques/LIENS.md`](fiches_techniques/LIENS.md).
+
+## 6. Coffrets plus grands chez Conrad (relevé du 6 déc 2026)
+
+Tous Schneider Spacial S3D (série PanelSeT S3DB), acier 1,5 mm, IP66, IK10, porte pleine avec serrure, **plaque de montage galvanisée et plaque passe-câbles (en bas) fournies**. La plaque Schneider tombe sur les goujons du coffret : rien à percer pour la fixer. Prix TTC lus sur conrad.ch.
+
+| Coffret (H × L × P) | Conrad n° | Prix | Plaque fournie (H × L) | Port | Livraison | Place pour l'implantation (365 × 380 + marges) |
+|---|---|---|---|---|---|---|
+| **NSYS3D5525P 500 × 500 × 250** | [2972338](https://www.conrad.ch/fr/p/2972338.html) | 125.95 CHF | ≈ 450 × 450 🟡 (NSYMM55, cotes distributeur) | 9.95, pas de majoration encombrant affichée | 8 janv. | **+85 mm en largeur, +70 mm en hauteur** : colonne VFD et colonne alims à l'aise, goulotte verticale possible |
+| NSYS3D6425P 600 × 400 × 250 | [2972370](https://www.conrad.ch/fr/p/2972370.html) | 117.95 CHF | 550 × 350 ✅ (NSYMM64, fiche Schneider) | 9.95, pas de majoration affichée | 8 janv. | +170 mm en hauteur mais **largeur 340 / 350** sans goulotte entre les colonnes : serré en largeur |
+| NSYS3D6625P 600 × 600 × 250 | [2972418](https://www.conrad.ch/fr/p/2972418.html) | 151.95 CHF | ≈ 550 × 550 🔴 (estimé) | 9.95 **+ 17.00 encombrant** | 8 janv. | très large, VFD à 10 cm et réserve |
+| *Comparaison :* Tibox 500 × 400 × 250 + plaque Rittal KX 1571.800 (Galaxus) | — | 38.50 + 22.45 = 60.95 CHF | 385 × 375 ✅, à percer soi-même | port Galaxus | 14–16 déc. | 365 / 375 et 380 / 385 : aucune réserve |
+| *Pour mémoire :* NSYS3D5425P 500 × 400 × 250 | [2972307](https://www.conrad.ch/fr/p/2972307.html) | 95.95 CHF | ≈ 450 × 350 🟡 | 9.95 | 8 janv. | plus étroit que la Rittal 375 : trop juste |
+
+Port : la page produit Conrad indique « frais de port CHF 9.95 » et aucune majoration encombrant pour les trois premiers (sauf le 600 × 600). Commandé avec le reste du matériel Conrad, le coffret ne coûte donc pas de port en plus. Non vérifié dans un panier.
+
+**Choix conseillé : NSYS3D5525P 500 × 500 × 250 (125.95 CHF).** Il élargit la plaque là où l'implantation coince (la largeur), plaque et passe-câbles inclus, sans majoration. Le 600 × 400 est 8 CHF moins cher mais reste juste en largeur.
