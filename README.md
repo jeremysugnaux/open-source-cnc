@@ -5,7 +5,7 @@ Ce fork ajoute tout ce qui a servi à préparer ma machine (le reste du README e
 | Dossier / fichier | Contenu |
 |---|---|
 | [`NOTES_PROJET.md`](NOTES_PROJET.md) | Décisions prises, écarts avec le manuel et la BOM, points à vérifier |
-| [`achats/`](achats/) | Liste d'achat complète (`liste_achat.md`, `liste_achat.html`), BOM JLCMC au format template (`JLCMC_BOM_CNC.xlsx`, `jlcmc_bom_panier.csv`), budget (`frais_CNC.xlsx`), borniers et câbles (`galaxus_armoire_cables.md`) |
+| [`achats/`](achats/) | **Liste d'achat v2 propre** (`liste_achat_v2.md`, `liste_achat_v2.html`, générées par `sources/liste_v2.py`), ancienne liste avec variantes (`liste_achat.md`, `liste_achat.html`), BOM JLCMC au format template (`JLCMC_BOM_CNC.xlsx`, `jlcmc_bom_panier.csv`), budget (`frais_CNC.xlsx`), borniers et câbles (`galaxus_armoire_cables.md`) |
 | [`mecanique/jlccnc/`](mecanique/jlccnc/) | Pièces MP001…MP018 prêtes pour JLCCNC (STEP + PDF de taraudage renommés) |
 | [`mecanique/`](mecanique/) | Plan de taraudage corrigé en RH, plans du plateau martyr (`martyr/`) |
 | [`electronique/`](electronique/) | Schéma électrique de l'armoire, plan d'implantation à l'échelle, sources des dimensions, générateurs des plans |

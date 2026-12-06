@@ -1,0 +1,246 @@
+# -*- coding: utf-8 -*-
+"""Génère achats/liste_achat_v2.md et achats/liste_achat_v2.html.
+
+Usage : python3 achats/sources/liste_v2.py   (depuis la racine du dépôt)
+Toutes les lignes sont dans DATA : modifier ici puis relancer.
+Prix = prix total de la ligne. None = à compléter.
+"""
+import html, os
+
+CONRAD = "Conrad.ch"
+ALI = "AliExpress"
+GALAXUS = "Galaxus"
+BORN = "https://de.aliexpress.com/item/1005009111968715.html"
+PE_ALI = "https://de.aliexpress.com/item/1005002851523297.html"
+
+# (article, fournisseur, lien, quantité, prix, devise, notes)
+DATA = [
+("Électronique de commande", "", [
+ ("Contrôleur PiBot V5.88 Ultra + antenne + boîtier + relay board + câbles", "PiBot", "https://www.pibot.com", "1 kit", 92.95, "USD",
+  "Montant total donné par jéjé pour le kit complet. ESP32-S3, 6+1 axes, 10 entrées isolées, sortie 0–10 V et RS485 pour piloter le VFD de la broche."),
+ ("Frais d'importation PiBot (estimation 10 % du prix)", "Douane CH / transporteur", "-", "1", 9.30, "USD",
+  "Forfait de 10 % de 92.95 USD, à ajuster quand la facture du transporteur arrive (TVA 8,1 % + frais de dédouanement)."),
+ ("Alim moteurs Mean Well XDR-240E-36, rail DIN (36 V, 6,66 A, 240 W)", CONRAD,
+  "https://www.conrad.ch/de/p/mean-well-xdr-240e-36-hutschienen-netzteil-din-rail-verbrauch-standby-1-2-w-36-v-6-66-a-240-w-inhalt-1-st-3431212.html",
+  "1", 53.95, "CHF", "Alimente les 4 moteurs iCL57-23. Se clipse sur le rail DIN. 240 W suffisent : les moteurs ne tirent pas tous leur courant max en même temps. Conrad n° 3431212."),
+ ("Alim 24 V Mean Well HDR-60-24, rail DIN (60 W)", CONRAD, "https://www.conrad.ch/de/p/1894079.html",
+  "1", 20.95, "CHF", "Alimente la PiBot, la bobine de K1, le relais d'auto-maintien, les capteurs et le ventilateur. Conrad n° 1894079."),
+]),
+("Broche", "", [
+ ("Kit broche carrée 2,2 kW refroidie par air + VFD Huanyang + pinces ER20", ALI,
+  "https://www.aliexpress.com/w/wholesale-2.2kw-air-cooled-square-spindle-flange.html", "1", 265.00, "CHF",
+  "Même ligne qu'avant (fourchette 230–300 CHF). Vérifie la bride : 8 × M6, 2 rangées à 95 mm, pas de 35 mm (plaque MP-014)."),
+ ("Câble broche Lapp ÖLFLEX CHAIN 809 CY 4G1, blindé, au mètre", CONRAD,
+  "https://www.conrad.ch/de/search.html?search=CY%204%20G%201%20mm%C2%B2%20Meterware", "4 m", 18.40, "CHF",
+  "À quoi il sert : relie le VFD (dans l'armoire) au moteur de la broche, en passant dans la chaîne porte-câbles. "
+  "4G1 = 4 fils de 1 mm² : 3 phases (U, V, W) + la terre vert/jaune. « CY » = blindé (tresse de cuivre autour des fils) : "
+  "le VFD hache le courant à haute fréquence, et sans blindage ce câble rayonne des parasites qui perturbent les capteurs et la PiBot. "
+  "« CHAIN » = prévu pour plier des millions de fois dans une chaîne. 4 m × 4.60 CHF, Conrad n° 609489."),
+]),
+("Armoire électrique", "", [
+ ("Coffret Tibox Metal Shield 500 × 400 × 250 mm, acier, IP66, serrure", GALAXUS,
+  "https://www.galaxus.ch/fr/s4/product/tibox-coffret-metallique-500x400x250-mm-ip66-armoire-de-commande-37770105",
+  "1", 38.50, "CHF", "À décider : jéjé n'est pas encore sûr de prendre ce coffret. Plus petit que la Rittal AX 500 × 700 prévue avant : le plan d'implantation (450 × 675) est à refaire pour une plaque 400 × 400. Pas de plaque passe-câbles : les presse-étoupes se percent dans le fond du coffret."),
+ ("Plaque de montage Rittal KX 1571.800, 400 × 400 mm, tôle d'acier", GALAXUS,
+  "https://www.galaxus.ch/fr/s1/product/rittal-kx-1571800-plaque-de-montage-l-x-l-400-mm-x-400-mm-tole-dacier-1-pc-armoire-serveur-accessoir-14172868",
+  "1", 22.45, "CHF", "Plaque sur laquelle on visse les rails DIN et les goulottes, puis qu'on fixe au fond du coffret. Vérifie qu'elle entre dans la Tibox (cotes intérieures et goujons de fixation)."),
+ ("Arrêt d'urgence en boîtier Pizzato ES AC31003 (1 NF, déverrouillage par rotation, IP67)", CONRAD,
+  "https://www.conrad.ch/fr/p/pizzato-elettrica-es-ac31003-arret-d-urgence-en-boitier-250-v-ac-6-a-1-nf-r-ip67-1-set-701404.html",
+  "1", 25.00, "CHF",
+  "≈ 25 CHF (prix donné par jéjé, la page Conrad n'a pas pu être relue). Conrad n° 701404. Livré avec 1 seul contact NF : il coupe la bobine de K1. "
+  "Le schéma en prévoit un 2e pour prévenir la PiBot : ajouter le bloc ci-dessous (le boîtier accepte jusqu'à 3 blocs)."),
+ ("Bloc de contact Pizzato E2 CF01G2V1 (1 NF, montage sur le fond du boîtier ES)", CONRAD, "", "1", None, "",
+  "2e contact NF de l'arrêt d'urgence, pour que la PiBot sache que l'AU est enfoncé (arrêt du programme, alarme). C'est le même bloc que celui livré dans l'ES AC31003. Lien et prix à trouver."),
+ ("Bouton Marche Schneider XB5AA31, vert, 1 NO, Ø 22 mm", CONRAD, "https://www.conrad.ch/de/p/449790.html",
+  "1", 11.95, "CHF", "Enclenche K1. Conrad n° 449790."),
+ ("Bouton Arrêt Schneider XB5AA42, rouge, 1 NF, Ø 22 mm", CONRAD,
+  "https://www.conrad.ch/de/p/schneider-electric-xb5aa42-harmony-xb5aa42-drucktaster-betaetiger-flach-1-taste-rot-druckentriegelung-1-st-piece-449877.html",
+  "1", 10.95, "CHF", "En série avec l'AU : coupe le VFD et les moteurs (changement d'outil), la PiBot reste allumée et garde sa position. Conrad n° 449877."),
+ ("Contacteur K1 Finder 22.32.0.024.4320 (2 NO 25 A, bobine 24 V)", CONRAD, "https://www.conrad.ch/de/p/1217470.html",
+  "1", 24.95, "CHF", "Coupe le VFD et l'alim 36 V. Pas de contact auxiliaire : l'auto-maintien passe par le relais ci-dessous. Conrad n° 1217470."),
+ ("Relais d'auto-maintien Finder 38.51.0.024.0060 (24 V)", CONRAD, "https://www.conrad.ch/de/p/503116.html",
+  "1", 17.95, "CHF", "En parallèle de la bobine K1, son contact NO shunte le bouton Marche : K1 reste enclenché quand on lâche le bouton. Conrad n° 503116."),
+ ("Disjoncteur C10 1P+N (F1)", "Jumbo (ou Galaxus, à comparer)", "-", "1", 15.00, "CHF",
+  "Protège toute l'armoire contre les surintensités et les courts-circuits. Prix estimé chez Jumbo ; comparer avec Galaxus."),
+ ("Interrupteur principal TRU COMPONENTS TC-LW26-20 (Q0), rouge/jaune, 20 A", CONRAD,
+  "https://www.conrad.ch/de/p/tru-components-tc-lw26-20-20gs-04-2-nockenschalter-20-a-690-v-1-x-90-gelb-rot-1-st-3758672.html",
+  "1", 9.05, "CHF", "Sur le flanc de l'armoire : on allume et coupe tout sans ouvrir la porte. On utilise 2 pôles (L et N). Conrad n° 3758672."),
+ ("Câble secteur Lapp ÖLFLEX CLASSIC 110 BLACK 3G1,5, au mètre", CONRAD,
+  "https://www.conrad.ch/de/p/lapp-oelflex-classic-black-110-steuerleitung-3-g-1-5-mm-schwarz-1120307-1-meterware-602525.html",
+  "3 m", 7.20, "CHF",
+  "À quoi il sert : c'est le cordon d'alimentation de la machine, de la prise murale 230 V jusqu'à l'interrupteur Q0 de l'armoire. "
+  "3G1,5 = 3 fils de 1,5 mm² : phase (brun), neutre (bleu), terre (vert/jaune). Gaine noire résistante aux UV et aux huiles, assez souple pour traîner au sol. "
+  "Fiche T12 à acheter en quincaillerie. 2.40 CHF/m, Conrad n° 602525."),
+ ("Ventilateur à filtre Elmeko LV 80, 24 V DC, 80 × 80 mm", CONRAD,
+  "https://www.conrad.ch/de/p/elmeko-lv-80-24v-dc-filterluefter-24-v-dc-2-6-w-b-x-h-x-t-80-x-80-x-44-5-mm-piece-1-st-2267197.html",
+  "1", 41.95, "CHF", "Le VFD chauffe : le ventilateur souffle de l'air frais filtré, en bas d'un flanc. Découpe 68 × 68 mm. Conrad n° 2267197."),
+ ("Grille de sortie avec filtre Elmeko GV 80, 80 × 80 mm", CONRAD,
+  "https://www.conrad.ch/de/p/elmeko-gv-80-austrittsfilter-b-x-h-x-t-80-x-80-x-16-mm-piece-1-st-2267215.html",
+  "1", 16.95, "CHF", "La sortie d'air assortie au ventilateur, en haut du flanc opposé. Sans sortie, pas de débit. Conrad n° 2267215."),
+ ("Rail DIN Delock 35 × 7,5 mm acier, 1 m", GALAXUS,
+  "https://www.galaxus.ch/fr/s1/product/delock-profile-chapeau-35-x-75-mm-100cm-en-acier-avec-trous-pour-fentes-armoire-serveur-accessoires-12720155",
+  "1", 6.60, "CHF", "Pour 2 rails sur la plaque de montage (≈ 2 × 380 mm avec la plaque 400 × 400). Dans la même commande Galaxus que le coffret."),
+ ("Port Conrad", CONRAD, "-", "1", 9.95, "CHF", "Une seule commande Conrad pour tout (alims, câble broche, câble secteur, boutons, K1, relais, Q0, ventilateur, grille, AU)."),
+]),
+("Borniers, presse-étoupes, goulotte, sertissage", "", [
+ ("Borniers PT2.5 gris, sachet de 10", ALI, BORN, "2", 7.04, "CHF", "Même annonce pour tous les borniers (même pas, mêmes ponts). Variante « PT2.5-gray »."),
+ ("Borniers PT2.5 bleus, sachet de 10", ALI, BORN, "2", 7.96, "CHF", "Variante « PT2.5-blue » (0 V et neutre)."),
+ ("Borniers PT2.5-PE vert-jaune, sachet de 10", ALI, BORN, "1", 7.10, "CHF", "Variante « PT2.5-PE » (terre)."),
+ ("Couvercles d'extrémité PT2.5, sachet de 10", ALI, BORN, "1", 2.47, "CHF", "Variante « End Cover »."),
+ ("Ponts FBS10-5 (à couper), sachet de 10", ALI, BORN, "1", 6.39, "CHF", "Variante « FBS10-5 »."),
+ ("Butées d'arrêt E/UK, sachet de 10", ALI, "https://de.aliexpress.com/item/1005007374030805.html", "1", 3.30, "CHF",
+  "Bloquent les rangées de borniers sur le rail DIN pour qu'elles ne glissent pas."),
+ ("Presse-étoupes nylon IP68 M16 × 1,5 (câbles Ø 4–8 mm), sachet de 10", ALI, PE_ALI, "2", 3.78, "CHF",
+  "16 utilisés : 4 alim moteurs (X, Y1, Y2, Z) + 4 signaux moteurs + 6 capteurs + 1 arrêt d'urgence déporté + 1 palpeur (réserve). 4 de rechange. Option « M16 »."),
+ ("Presse-étoupes nylon IP68 M20 × 1,5 (câbles Ø 6–12 mm), sachet de 10", ALI, PE_ALI, "1", 2.70, "CHF",
+  "1 utilisé : câble secteur 3G1,5. Le reste en réserve. Option « M20 »."),
+ ("Presse-étoupe CEM M20 laiton nickelé", ALI, "https://de.aliexpress.com/item/1005012866401898.html", "1", 9.00, "CHF",
+  "À quoi il sert : c'est le passe-câble du câble broche blindé. Un presse-étoupe sert à faire entrer un câble dans l'armoire en le serrant : étanche à la poussière et aux copeaux, et le câble ne peut pas être arraché des borniers. "
+  "La version CEM en laiton a en plus des lamelles qui pincent la tresse du blindage et la relient à la tôle du coffret mise à la terre, sur 360° : "
+  "les parasites du VFD partent à la terre dès l'entrée. Pas indispensable si le blindage est relié au PE du VFD, mais c'est la meilleure solution et ça coûte peu."),
+ ("Pince à sertir auto-réglable + 1200 embouts", ALI, "https://de.aliexpress.com/item/1005009515219923.html", "1", 16.15, "CHF",
+  "Les embouts se sertissent au bout des fils souples avant de les visser dans un bornier : les brins ne s'écrasent pas et le contact ne se desserre pas."),
+ ("Goulotte de câblage à fentes", GALAXUS, "", "1", 6.60, "CHF",
+  "Prix donné par jéjé, lien à compléter. Attention : l'article Galaxus à 6.60 CHF déjà repéré est le rail DIN Delock ; vérifier que c'est bien une goulotte (la Delock 30 × 30 × 1 m à fentes est à 12.30 CHF sur Galaxus). Avec la plaque 400 × 400, il faut ≈ 2 m."),
+]),
+("Câbles (à chiffrer par jéjé)", "Prix et liens vides : jéjé compare sur AliExpress. Les notes expliquent le rôle de chaque câble.", [
+ ("Câble signaux blindé LiYCY 4 × 0,25 mm²", "", "", "≈ 35 m", None, "",
+  "À quoi il sert : les ordres de la PiBot vers chaque moteur (pas, direction, activation) et le retour des 6 capteurs de fin de course. "
+  "Ce sont de petits signaux, d'où 0,25 mm², mais blindés car ils passent à côté des câbles moteurs et du câble broche qui créent des parasites. "
+  "≈ 33 m : 4 moteurs + 6 capteurs. Idéalement une version souple pour chaîne porte-câbles (« TRVVP », « chain », « drag chain »)."),
+ ("Câble alim moteurs 2 × 1 mm², spécial chaîne", "", "", "≈ 15 m", None, "",
+  "À quoi il sert : amène le 36 V de l'alim XDR-240E-36 à chacun des 4 moteurs iCL57 (le driver est intégré au moteur, donc il faut seulement + et −). "
+  "1 mm² car un moteur tire quelques ampères. Doit être prévu pour la chaîne porte-câbles (« TRVV », « FD », « chain »). Tronçons : Y1, Y2, X, Z."),
+ ("Fil souple H07V-K 1,5 mm² brun", "", "", "5 m", None, "",
+  "À quoi il sert : câblage 230 V à l'intérieur de l'armoire, la phase (L) : Q0 → F1 → K1 → VFD et alims. 1,5 mm² car c'est le circuit de puissance protégé par le C10."),
+ ("Fil souple H07V-K 1,5 mm² bleu", "", "", "5 m", None, "", "À quoi il sert : comme le brun, mais pour le neutre (N). Bleu = neutre par convention."),
+ ("Fil souple H07V-K 1,5 mm² vert/jaune", "", "", "5 m", None, "",
+  "À quoi il sert : la terre (PE). Relie le bornier PE à la plaque de montage, à la porte, au coffret, au VFD et aux alims. Obligatoire pour la sécurité."),
+ ("Fil souple H05V-K 0,5 mm² rouge", "", "", "10 m", None, "",
+  "À quoi il sert : le +24 V du circuit de commande (alim HDR-60-24 → PiBot, boutons, bobine K1, relais, ventilateur). Petit courant, donc 0,5 mm²."),
+ ("Fil souple H05V-K 0,5 mm² bleu (ou noir)", "", "", "10 m", None, "", "À quoi il sert : le 0 V du circuit de commande 24 V, le retour du rouge."),
+]),
+("Mécanique (hors JLC)", "", [
+ ("Vis fraisées Torx M5 × 12 (DIN 7991 / ISO 10642 équivalente)", "Bauhaus", "-", "16", 5.00, "CHF",
+  "14 fixent les 2 profilés 20 × 40 sur la plaque arrière du chariot X (MP-018), + 2 de réserve. Prix estimé."),
+ ("Chaîne porte-câbles BKLL-F37-R75-N28", ALI, "", "1", None, "",
+  "À commander sur AliExpress au lieu de JLCMC. Chercher une chaîne équivalente : rayon de courbure 75 mm (R75), 28 maillons (N28) ; vérifier la section intérieure par rapport au modèle JLCMC avant d'acheter."),
+]),
+]
+
+# Lignes pas encore décidées : affichées, mais hors du total ferme.
+A_DECIDER = ("Coffret Tibox", "Plaque de montage Rittal KX")
+
+
+def decide(a):
+    return a.startswith(A_DECIDER)
+
+
+RETIRE = [
+ "Plateau martyr (MDF, écrous à frapper, brides) : plus tard.",
+ "Outillage (Loctite, Torx, fraises, palpeur, étau…) : plus tard.",
+ "Pendant PiBot et les variantes non retenues (autres alims, Rittal AX, Reichelt…) : voir l'ancienne liste `liste_achat.md`.",
+]
+
+DEJA = [
+ ("JLCMC : 56 lignes (profilés, vis à billes, rails, moteurs, capteurs, visserie)", "994.43 USD"),
+ ("JLCCNC : 18 références de plaques alu (22 pièces)", "755.25 USD"),
+ ("TVA 8,1 % + dédouanement UPS", "à payer à la livraison"),
+]
+
+
+def money(p, cur):
+    return "" if p is None else f"{p:,.2f} {cur}".replace(",", "’")
+
+
+def totals(dec=False):
+    t = {}
+    for _, _, rows in DATA:
+        for r in rows:
+            if r[4] is not None and decide(r[0]) == dec:
+                t[r[5]] = t.get(r[5], 0) + r[4]
+    return t
+
+
+def md():
+    o = ["# Liste d'achat CNC v2 (6 déc. 2026)", "",
+         "Nouvelle liste propre, sans variantes. Généré par `achats/sources/liste_v2.py` (version page : `liste_achat_v2.html`). "
+         "Prix = total de la ligne, relevés en déc. 2026. Case vide = à compléter.", ""]
+    for title, intro, rows in DATA:
+        o += [f"## {title}", ""]
+        if intro:
+            o += [intro, ""]
+        o += ["| Article | Fournisseur | Lien | Qté | Prix | Notes |", "|---|---|---|---|---|---|"]
+        for a, f, u, q, p, c, n in rows:
+            link = f"[lien]({u})" if u and u != "-" else ""
+            tag = " **(à décider)**" if decide(a) else ""
+            o.append(f"| {a}{tag} | {f} | {link} | {q} | {money(p, c)} | {n} |")
+        o.append("")
+    t = totals()
+    o += ["## Total (lignes chiffrées)", ""]
+    for c, v in t.items():
+        o.append(f"- **{v:,.2f} {c}**".replace(",", "’"))
+    for c, v in totals(True).items():
+        o.append(f"- À décider, hors total : {money(v, c)} (coffret Tibox + plaque)")
+    o += ["", "Sans les câbles ni la chaîne porte-câbles (à chiffrer), ni les ports Galaxus et AliExpress.", "",
+          "## Retiré pour l'instant", ""] + [f"- {x}" for x in RETIRE]
+    o += ["", "## Déjà commandé (pour mémoire, hors total)", ""] + [f"- {a} : {p}" for a, p in DEJA]
+    return "\n".join(o) + "\n"
+
+
+def htm():
+    e = html.escape
+    t = totals()
+    parts = []
+    for title, intro, rows in DATA:
+        st = {}
+        for r in rows:
+            if r[4] is not None and not decide(r[0]):
+                st[r[5]] = st.get(r[5], 0) + r[4]
+        s = " + ".join(f"{v:.2f} {c}" for c, v in st.items())
+        tr = []
+        for a, f, u, q, p, c, n in rows:
+            link = ('—' if u == "-" else f'<a href="{e(u)}" target="_blank" rel="noopener">ouvrir</a>') if u else ('<span class="todo">à compléter</span>' if f else '—')
+            price = e(money(p, c)) if p is not None else '<span class="todo">—</span>'
+            tag = ' <span class="dec">à décider</span>' if decide(a) else ""
+            tr.append(f"<tr><td><input type=checkbox></td><td class=art>{e(a)}{tag}</td><td>{e(f) or '—'}</td><td>{link}</td>"
+                      f"<td class=q>{e(q)}</td><td class=p>{price}</td><td class=n>{e(n)}</td></tr>")
+        sub = f'<span class="sub">{s}</span>' if s else ""
+        parts.append(f"<h2>{e(title)} {sub}</h2>" + (f"<p class=intro>{e(intro)}</p>" if intro else "") +
+                     "<table><colgroup><col style=width:32px><col style=width:26%><col style=width:11%><col style=width:7%><col style=width:6%><col style=width:9%><col></colgroup><thead><tr><th></th><th>Article</th><th>Fournisseur</th><th>Lien</th><th>Qté</th><th>Prix</th><th>Notes</th></tr></thead><tbody>"
+                     + "".join(tr) + "</tbody></table>")
+    tot = " + ".join(f"{v:,.2f} {c}".replace(",", "’") for c, v in t.items())
+    dt = totals(True)
+    dec = ("À décider, hors total : " + " + ".join(f"{v:.2f} {c}" for c, v in dt.items()) + " (coffret Tibox + plaque)<br>") if dt else ""
+    return f"""<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Liste d'achat CNC v2</title>
+<style>
+body{{font:14px/1.45 system-ui,sans-serif;margin:0 auto;max-width:1300px;padding:24px;color:#1d1d1f;background:#fafafa}}
+h1{{margin:0 0 4px}} h2{{margin:32px 0 8px;font-size:18px}} .sub{{font-weight:400;color:#666;font-size:14px;margin-left:8px}}
+.intro,.lead{{color:#555;margin:4px 0 10px}}
+.total{{background:#fff;border:1px solid #ddd;border-radius:8px;padding:12px 16px;margin:16px 0;font-size:16px}}
+table{{width:100%;table-layout:fixed;border-collapse:collapse;background:#fff;border:1px solid #e3e3e3}}
+th,td{{text-align:left;vertical-align:top;padding:7px 9px;border-bottom:1px solid #eee}}
+th{{background:#f2f2f2;font-weight:600;font-size:13px}} td.art{{font-weight:500;min-width:220px}}
+td.q,td.p{{white-space:nowrap}} td.p{{text-align:right}} td.n{{color:#444;font-size:13px;max-width:520px}}
+.dec{{background:#fff1d6;color:#8a5300;border-radius:4px;padding:1px 6px;font-size:12px;font-weight:600;white-space:nowrap}}
+.todo{{color:#b26b00;font-style:italic}} a{{color:#0b62c4}}
+tr:has(input:checked) td{{color:#999;text-decoration:line-through}}
+ul{{color:#444}}
+</style></head><body>
+<h1>Liste d'achat CNC v2</h1>
+<p class=lead>6 déc. 2026. Liste propre sans variantes. Coche une ligne quand elle est commandée (non enregistré). Généré par <code>achats/sources/liste_v2.py</code>.</p>
+<div class=total>Total des lignes chiffrées : <b>{tot}</b><br>{dec}<small>Sans les câbles ni la chaîne porte-câbles (à chiffrer), ni les ports Galaxus et AliExpress.</small></div>
+{''.join(parts)}
+<h2>Retiré pour l'instant</h2><ul>{''.join(f'<li>{e(x)}</li>' for x in RETIRE)}</ul>
+<h2>Déjà commandé (pour mémoire, hors total)</h2><ul>{''.join(f'<li>{e(a)} : {e(p)}</li>' for a, p in DEJA)}</ul>
+</body></html>
+"""
+
+
+if __name__ == "__main__":
+    d = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+    open(os.path.join(d, "liste_achat_v2.md"), "w").write(md())
+    open(os.path.join(d, "liste_achat_v2.html"), "w").write(htm())
+    print(totals())

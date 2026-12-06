@@ -1,0 +1,96 @@
+# Liste d'achat CNC v2 (6 déc. 2026)
+
+Nouvelle liste propre, sans variantes. Généré par `achats/sources/liste_v2.py` (version page : `liste_achat_v2.html`). Prix = total de la ligne, relevés en déc. 2026. Case vide = à compléter.
+
+## Électronique de commande
+
+| Article | Fournisseur | Lien | Qté | Prix | Notes |
+|---|---|---|---|---|---|
+| Contrôleur PiBot V5.88 Ultra + antenne + boîtier + relay board + câbles | PiBot | [lien](https://www.pibot.com) | 1 kit | 92.95 USD | Montant total donné par jéjé pour le kit complet. ESP32-S3, 6+1 axes, 10 entrées isolées, sortie 0–10 V et RS485 pour piloter le VFD de la broche. |
+| Frais d'importation PiBot (estimation 10 % du prix) | Douane CH / transporteur |  | 1 | 9.30 USD | Forfait de 10 % de 92.95 USD, à ajuster quand la facture du transporteur arrive (TVA 8,1 % + frais de dédouanement). |
+| Alim moteurs Mean Well XDR-240E-36, rail DIN (36 V, 6,66 A, 240 W) | Conrad.ch | [lien](https://www.conrad.ch/de/p/mean-well-xdr-240e-36-hutschienen-netzteil-din-rail-verbrauch-standby-1-2-w-36-v-6-66-a-240-w-inhalt-1-st-3431212.html) | 1 | 53.95 CHF | Alimente les 4 moteurs iCL57-23. Se clipse sur le rail DIN. 240 W suffisent : les moteurs ne tirent pas tous leur courant max en même temps. Conrad n° 3431212. |
+| Alim 24 V Mean Well HDR-60-24, rail DIN (60 W) | Conrad.ch | [lien](https://www.conrad.ch/de/p/1894079.html) | 1 | 20.95 CHF | Alimente la PiBot, la bobine de K1, le relais d'auto-maintien, les capteurs et le ventilateur. Conrad n° 1894079. |
+
+## Broche
+
+| Article | Fournisseur | Lien | Qté | Prix | Notes |
+|---|---|---|---|---|---|
+| Kit broche carrée 2,2 kW refroidie par air + VFD Huanyang + pinces ER20 | AliExpress | [lien](https://www.aliexpress.com/w/wholesale-2.2kw-air-cooled-square-spindle-flange.html) | 1 | 265.00 CHF | Même ligne qu'avant (fourchette 230–300 CHF). Vérifie la bride : 8 × M6, 2 rangées à 95 mm, pas de 35 mm (plaque MP-014). |
+| Câble broche Lapp ÖLFLEX CHAIN 809 CY 4G1, blindé, au mètre | Conrad.ch | [lien](https://www.conrad.ch/de/search.html?search=CY%204%20G%201%20mm%C2%B2%20Meterware) | 4 m | 18.40 CHF | À quoi il sert : relie le VFD (dans l'armoire) au moteur de la broche, en passant dans la chaîne porte-câbles. 4G1 = 4 fils de 1 mm² : 3 phases (U, V, W) + la terre vert/jaune. « CY » = blindé (tresse de cuivre autour des fils) : le VFD hache le courant à haute fréquence, et sans blindage ce câble rayonne des parasites qui perturbent les capteurs et la PiBot. « CHAIN » = prévu pour plier des millions de fois dans une chaîne. 4 m × 4.60 CHF, Conrad n° 609489. |
+
+## Armoire électrique
+
+| Article | Fournisseur | Lien | Qté | Prix | Notes |
+|---|---|---|---|---|---|
+| Coffret Tibox Metal Shield 500 × 400 × 250 mm, acier, IP66, serrure **(à décider)** | Galaxus | [lien](https://www.galaxus.ch/fr/s4/product/tibox-coffret-metallique-500x400x250-mm-ip66-armoire-de-commande-37770105) | 1 | 38.50 CHF | À décider : jéjé n'est pas encore sûr de prendre ce coffret. Plus petit que la Rittal AX 500 × 700 prévue avant : le plan d'implantation (450 × 675) est à refaire pour une plaque 400 × 400. Pas de plaque passe-câbles : les presse-étoupes se percent dans le fond du coffret. |
+| Plaque de montage Rittal KX 1571.800, 400 × 400 mm, tôle d'acier **(à décider)** | Galaxus | [lien](https://www.galaxus.ch/fr/s1/product/rittal-kx-1571800-plaque-de-montage-l-x-l-400-mm-x-400-mm-tole-dacier-1-pc-armoire-serveur-accessoir-14172868) | 1 | 22.45 CHF | Plaque sur laquelle on visse les rails DIN et les goulottes, puis qu'on fixe au fond du coffret. Vérifie qu'elle entre dans la Tibox (cotes intérieures et goujons de fixation). |
+| Arrêt d'urgence en boîtier Pizzato ES AC31003 (1 NF, déverrouillage par rotation, IP67) | Conrad.ch | [lien](https://www.conrad.ch/fr/p/pizzato-elettrica-es-ac31003-arret-d-urgence-en-boitier-250-v-ac-6-a-1-nf-r-ip67-1-set-701404.html) | 1 | 25.00 CHF | ≈ 25 CHF (prix donné par jéjé, la page Conrad n'a pas pu être relue). Conrad n° 701404. Livré avec 1 seul contact NF : il coupe la bobine de K1. Le schéma en prévoit un 2e pour prévenir la PiBot : ajouter le bloc ci-dessous (le boîtier accepte jusqu'à 3 blocs). |
+| Bloc de contact Pizzato E2 CF01G2V1 (1 NF, montage sur le fond du boîtier ES) | Conrad.ch |  | 1 |  | 2e contact NF de l'arrêt d'urgence, pour que la PiBot sache que l'AU est enfoncé (arrêt du programme, alarme). C'est le même bloc que celui livré dans l'ES AC31003. Lien et prix à trouver. |
+| Bouton Marche Schneider XB5AA31, vert, 1 NO, Ø 22 mm | Conrad.ch | [lien](https://www.conrad.ch/de/p/449790.html) | 1 | 11.95 CHF | Enclenche K1. Conrad n° 449790. |
+| Bouton Arrêt Schneider XB5AA42, rouge, 1 NF, Ø 22 mm | Conrad.ch | [lien](https://www.conrad.ch/de/p/schneider-electric-xb5aa42-harmony-xb5aa42-drucktaster-betaetiger-flach-1-taste-rot-druckentriegelung-1-st-piece-449877.html) | 1 | 10.95 CHF | En série avec l'AU : coupe le VFD et les moteurs (changement d'outil), la PiBot reste allumée et garde sa position. Conrad n° 449877. |
+| Contacteur K1 Finder 22.32.0.024.4320 (2 NO 25 A, bobine 24 V) | Conrad.ch | [lien](https://www.conrad.ch/de/p/1217470.html) | 1 | 24.95 CHF | Coupe le VFD et l'alim 36 V. Pas de contact auxiliaire : l'auto-maintien passe par le relais ci-dessous. Conrad n° 1217470. |
+| Relais d'auto-maintien Finder 38.51.0.024.0060 (24 V) | Conrad.ch | [lien](https://www.conrad.ch/de/p/503116.html) | 1 | 17.95 CHF | En parallèle de la bobine K1, son contact NO shunte le bouton Marche : K1 reste enclenché quand on lâche le bouton. Conrad n° 503116. |
+| Disjoncteur C10 1P+N (F1) | Jumbo (ou Galaxus, à comparer) |  | 1 | 15.00 CHF | Protège toute l'armoire contre les surintensités et les courts-circuits. Prix estimé chez Jumbo ; comparer avec Galaxus. |
+| Interrupteur principal TRU COMPONENTS TC-LW26-20 (Q0), rouge/jaune, 20 A | Conrad.ch | [lien](https://www.conrad.ch/de/p/tru-components-tc-lw26-20-20gs-04-2-nockenschalter-20-a-690-v-1-x-90-gelb-rot-1-st-3758672.html) | 1 | 9.05 CHF | Sur le flanc de l'armoire : on allume et coupe tout sans ouvrir la porte. On utilise 2 pôles (L et N). Conrad n° 3758672. |
+| Câble secteur Lapp ÖLFLEX CLASSIC 110 BLACK 3G1,5, au mètre | Conrad.ch | [lien](https://www.conrad.ch/de/p/lapp-oelflex-classic-black-110-steuerleitung-3-g-1-5-mm-schwarz-1120307-1-meterware-602525.html) | 3 m | 7.20 CHF | À quoi il sert : c'est le cordon d'alimentation de la machine, de la prise murale 230 V jusqu'à l'interrupteur Q0 de l'armoire. 3G1,5 = 3 fils de 1,5 mm² : phase (brun), neutre (bleu), terre (vert/jaune). Gaine noire résistante aux UV et aux huiles, assez souple pour traîner au sol. Fiche T12 à acheter en quincaillerie. 2.40 CHF/m, Conrad n° 602525. |
+| Ventilateur à filtre Elmeko LV 80, 24 V DC, 80 × 80 mm | Conrad.ch | [lien](https://www.conrad.ch/de/p/elmeko-lv-80-24v-dc-filterluefter-24-v-dc-2-6-w-b-x-h-x-t-80-x-80-x-44-5-mm-piece-1-st-2267197.html) | 1 | 41.95 CHF | Le VFD chauffe : le ventilateur souffle de l'air frais filtré, en bas d'un flanc. Découpe 68 × 68 mm. Conrad n° 2267197. |
+| Grille de sortie avec filtre Elmeko GV 80, 80 × 80 mm | Conrad.ch | [lien](https://www.conrad.ch/de/p/elmeko-gv-80-austrittsfilter-b-x-h-x-t-80-x-80-x-16-mm-piece-1-st-2267215.html) | 1 | 16.95 CHF | La sortie d'air assortie au ventilateur, en haut du flanc opposé. Sans sortie, pas de débit. Conrad n° 2267215. |
+| Rail DIN Delock 35 × 7,5 mm acier, 1 m | Galaxus | [lien](https://www.galaxus.ch/fr/s1/product/delock-profile-chapeau-35-x-75-mm-100cm-en-acier-avec-trous-pour-fentes-armoire-serveur-accessoires-12720155) | 1 | 6.60 CHF | Pour 2 rails sur la plaque de montage (≈ 2 × 380 mm avec la plaque 400 × 400). Dans la même commande Galaxus que le coffret. |
+| Port Conrad | Conrad.ch |  | 1 | 9.95 CHF | Une seule commande Conrad pour tout (alims, câble broche, câble secteur, boutons, K1, relais, Q0, ventilateur, grille, AU). |
+
+## Borniers, presse-étoupes, goulotte, sertissage
+
+| Article | Fournisseur | Lien | Qté | Prix | Notes |
+|---|---|---|---|---|---|
+| Borniers PT2.5 gris, sachet de 10 | AliExpress | [lien](https://de.aliexpress.com/item/1005009111968715.html) | 2 | 7.04 CHF | Même annonce pour tous les borniers (même pas, mêmes ponts). Variante « PT2.5-gray ». |
+| Borniers PT2.5 bleus, sachet de 10 | AliExpress | [lien](https://de.aliexpress.com/item/1005009111968715.html) | 2 | 7.96 CHF | Variante « PT2.5-blue » (0 V et neutre). |
+| Borniers PT2.5-PE vert-jaune, sachet de 10 | AliExpress | [lien](https://de.aliexpress.com/item/1005009111968715.html) | 1 | 7.10 CHF | Variante « PT2.5-PE » (terre). |
+| Couvercles d'extrémité PT2.5, sachet de 10 | AliExpress | [lien](https://de.aliexpress.com/item/1005009111968715.html) | 1 | 2.47 CHF | Variante « End Cover ». |
+| Ponts FBS10-5 (à couper), sachet de 10 | AliExpress | [lien](https://de.aliexpress.com/item/1005009111968715.html) | 1 | 6.39 CHF | Variante « FBS10-5 ». |
+| Butées d'arrêt E/UK, sachet de 10 | AliExpress | [lien](https://de.aliexpress.com/item/1005007374030805.html) | 1 | 3.30 CHF | Bloquent les rangées de borniers sur le rail DIN pour qu'elles ne glissent pas. |
+| Presse-étoupes nylon IP68 M16 × 1,5 (câbles Ø 4–8 mm), sachet de 10 | AliExpress | [lien](https://de.aliexpress.com/item/1005002851523297.html) | 2 | 3.78 CHF | 16 utilisés : 4 alim moteurs (X, Y1, Y2, Z) + 4 signaux moteurs + 6 capteurs + 1 arrêt d'urgence déporté + 1 palpeur (réserve). 4 de rechange. Option « M16 ». |
+| Presse-étoupes nylon IP68 M20 × 1,5 (câbles Ø 6–12 mm), sachet de 10 | AliExpress | [lien](https://de.aliexpress.com/item/1005002851523297.html) | 1 | 2.70 CHF | 1 utilisé : câble secteur 3G1,5. Le reste en réserve. Option « M20 ». |
+| Presse-étoupe CEM M20 laiton nickelé | AliExpress | [lien](https://de.aliexpress.com/item/1005012866401898.html) | 1 | 9.00 CHF | À quoi il sert : c'est le passe-câble du câble broche blindé. Un presse-étoupe sert à faire entrer un câble dans l'armoire en le serrant : étanche à la poussière et aux copeaux, et le câble ne peut pas être arraché des borniers. La version CEM en laiton a en plus des lamelles qui pincent la tresse du blindage et la relient à la tôle du coffret mise à la terre, sur 360° : les parasites du VFD partent à la terre dès l'entrée. Pas indispensable si le blindage est relié au PE du VFD, mais c'est la meilleure solution et ça coûte peu. |
+| Pince à sertir auto-réglable + 1200 embouts | AliExpress | [lien](https://de.aliexpress.com/item/1005009515219923.html) | 1 | 16.15 CHF | Les embouts se sertissent au bout des fils souples avant de les visser dans un bornier : les brins ne s'écrasent pas et le contact ne se desserre pas. |
+| Goulotte de câblage à fentes | Galaxus |  | 1 | 6.60 CHF | Prix donné par jéjé, lien à compléter. Attention : l'article Galaxus à 6.60 CHF déjà repéré est le rail DIN Delock ; vérifier que c'est bien une goulotte (la Delock 30 × 30 × 1 m à fentes est à 12.30 CHF sur Galaxus). Avec la plaque 400 × 400, il faut ≈ 2 m. |
+
+## Câbles (à chiffrer par jéjé)
+
+Prix et liens vides : jéjé compare sur AliExpress. Les notes expliquent le rôle de chaque câble.
+
+| Article | Fournisseur | Lien | Qté | Prix | Notes |
+|---|---|---|---|---|---|
+| Câble signaux blindé LiYCY 4 × 0,25 mm² |  |  | ≈ 35 m |  | À quoi il sert : les ordres de la PiBot vers chaque moteur (pas, direction, activation) et le retour des 6 capteurs de fin de course. Ce sont de petits signaux, d'où 0,25 mm², mais blindés car ils passent à côté des câbles moteurs et du câble broche qui créent des parasites. ≈ 33 m : 4 moteurs + 6 capteurs. Idéalement une version souple pour chaîne porte-câbles (« TRVVP », « chain », « drag chain »). |
+| Câble alim moteurs 2 × 1 mm², spécial chaîne |  |  | ≈ 15 m |  | À quoi il sert : amène le 36 V de l'alim XDR-240E-36 à chacun des 4 moteurs iCL57 (le driver est intégré au moteur, donc il faut seulement + et −). 1 mm² car un moteur tire quelques ampères. Doit être prévu pour la chaîne porte-câbles (« TRVV », « FD », « chain »). Tronçons : Y1, Y2, X, Z. |
+| Fil souple H07V-K 1,5 mm² brun |  |  | 5 m |  | À quoi il sert : câblage 230 V à l'intérieur de l'armoire, la phase (L) : Q0 → F1 → K1 → VFD et alims. 1,5 mm² car c'est le circuit de puissance protégé par le C10. |
+| Fil souple H07V-K 1,5 mm² bleu |  |  | 5 m |  | À quoi il sert : comme le brun, mais pour le neutre (N). Bleu = neutre par convention. |
+| Fil souple H07V-K 1,5 mm² vert/jaune |  |  | 5 m |  | À quoi il sert : la terre (PE). Relie le bornier PE à la plaque de montage, à la porte, au coffret, au VFD et aux alims. Obligatoire pour la sécurité. |
+| Fil souple H05V-K 0,5 mm² rouge |  |  | 10 m |  | À quoi il sert : le +24 V du circuit de commande (alim HDR-60-24 → PiBot, boutons, bobine K1, relais, ventilateur). Petit courant, donc 0,5 mm². |
+| Fil souple H05V-K 0,5 mm² bleu (ou noir) |  |  | 10 m |  | À quoi il sert : le 0 V du circuit de commande 24 V, le retour du rouge. |
+
+## Mécanique (hors JLC)
+
+| Article | Fournisseur | Lien | Qté | Prix | Notes |
+|---|---|---|---|---|---|
+| Vis fraisées Torx M5 × 12 (DIN 7991 / ISO 10642 équivalente) | Bauhaus |  | 16 | 5.00 CHF | 14 fixent les 2 profilés 20 × 40 sur la plaque arrière du chariot X (MP-018), + 2 de réserve. Prix estimé. |
+| Chaîne porte-câbles BKLL-F37-R75-N28 | AliExpress |  | 1 |  | À commander sur AliExpress au lieu de JLCMC. Chercher une chaîne équivalente : rayon de courbure 75 mm (R75), 28 maillons (N28) ; vérifier la section intérieure par rapport au modèle JLCMC avant d'acheter. |
+
+## Total (lignes chiffrées)
+
+- **102.25 USD**
+- **633.29 CHF**
+- À décider, hors total : 60.95 CHF (coffret Tibox + plaque)
+
+Sans les câbles ni la chaîne porte-câbles (à chiffrer), ni les ports Galaxus et AliExpress.
+
+## Retiré pour l'instant
+
+- Plateau martyr (MDF, écrous à frapper, brides) : plus tard.
+- Outillage (Loctite, Torx, fraises, palpeur, étau…) : plus tard.
+- Pendant PiBot et les variantes non retenues (autres alims, Rittal AX, Reichelt…) : voir l'ancienne liste `liste_achat.md`.
+
+## Déjà commandé (pour mémoire, hors total)
+
+- JLCMC : 56 lignes (profilés, vis à billes, rails, moteurs, capteurs, visserie) : 994.43 USD
+- JLCCNC : 18 références de plaques alu (22 pièces) : 755.25 USD
+- TVA 8,1 % + dédouanement UPS : à payer à la livraison
