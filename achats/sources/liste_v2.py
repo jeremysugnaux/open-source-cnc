@@ -106,12 +106,11 @@ DATA = [
   "Prix donné par jéjé, lien à compléter. Attention : l'article Galaxus à 6.60 CHF déjà repéré est le rail DIN Delock ; vérifier que c'est bien une goulotte (la Delock 30 × 30 × 1 m à fentes est à 12.30 CHF sur Galaxus). Avec la plaque 400 × 400, il faut ≈ 2 m."),
 ]),
 ("Petit matériel d'armoire", "Les petits oublis. Prix estimés, liens = recherches AliExpress / magasin.", [
- ("Assortiment de cosses à sertir TRU COMPONENTS TC-9904304, 230 pièces, 0,5–6 mm²", CONRAD, "https://www.conrad.ch/fr/p/2476076.html", "1", 7.95, "CHF",
-  "Choisi par jéjé (6 déc). Tout en un, remplace les sachets de cosses 4,8 / 6,3 et l'assortiment d'œillets AliExpress. 7.95 CHF en promo (au lieu de 10.95), 297 en stock le 6 déc. Conrad n° 2476076. "
-  "Contenu (fiche Conrad) : par 30 : cosses plates femelles rouges 0,5–1,5 et bleues 1,5–2,5 mm², mâles rouges et bleues, œillets bleus, fiches rondes bleues ; "
-  "par 15 : prolongateurs bout à bout rouges et bleus ; par 10 : œillets et fiches jaunes 4–6 mm². "
-  "À vérifier à réception : la largeur des cosses plates (4,8 ou 6,3 mm ?) et le diamètre des œillets (M4 / M5 / M6 ?), non indiqués sur la fiche. "
-  "Isolation partielle : sur l'embase C14 en 230 V, couvrir les cosses (gaine thermo)."),
+ ("Assortiment de cosses à sertir TRU COMPONENTS TC-12888380, 500 pièces, 0,5–2,5 mm² (choisi par jéjé)", CONRAD, "https://www.conrad.ch/fr/p/3222095.html", "1", 22.95, "CHF",
+  "Choisi par jéjé le 6 déc. Tout en un, remplace les sachets de cosses 4,8 / 6,3 et l'assortiment d'œillets AliExpress. Contenu (fiche Conrad) : œillets Ø 3,1 / 4,1 / 5,2 mm (M3, M4, M5 ; 50+50+40), "
+  "fourches mêmes tailles (50+50+40), cosses femelles 2,8 / 4,8 / 6,3 mm (25+25+20), mâles 2,8 / 4,8 / 6,3 (25+25+20), fiches et douilles rondes (40+40). "
+  "4,8 mm pour 0,5–1,5 mm², 6,3 mm pour 1,5–2,5 mm² : OK pour le fil 1,5 mm². Pas d'œillet M6 ni de prolongateur bout à bout. "
+  "Attention : isolation partielle (fût seulement) et 1 seul coffret en stock le 6 déc. Sur l'embase C14 en 230 V, couvrir les cosses (gaine thermo ou capot). Conrad n° 3222095."),
  ("Tresse de masse pour la porte (≈ 30 cm, 6–10 mm²) avec œillets", ALI, "https://www.aliexpress.com/w/wholesale-earth-ground-braided-strap.html", "1", 3.00, "CHF",
   "Relie la porte métallique au coffret : la porte porte des boutons 230 V/24 V, elle doit être à la terre même quand elle est ouverte."),
  ("Visserie de fixation : vis M4 × 10 + écrous freinés + rondelles (ou vis autoforeuses 4,2 × 13)", "Bauhaus", "-", "1 lot", 5.00, "CHF",
