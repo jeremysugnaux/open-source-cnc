@@ -46,11 +46,12 @@ DATA = [
   "1", 22.45, "CHF", "Plaque sur laquelle on visse les rails DIN et les goulottes, puis qu'on fixe au fond du coffret. Vérifie qu'elle entre dans la Tibox (cotes intérieures et goujons de fixation)."),
  ("Arrêt d'urgence en boîtier Pizzato ES AC31003 (1 NF, déverrouillage par rotation, IP67)", CONRAD,
   "https://www.conrad.ch/fr/p/pizzato-elettrica-es-ac31003-arret-d-urgence-en-boitier-250-v-ac-6-a-1-nf-r-ip67-1-set-701404.html",
-  "1", 25.00, "CHF",
-  "≈ 25 CHF (prix donné par jéjé, la page Conrad n'a pas pu être relue). Conrad n° 701404. Livré avec 1 seul contact NF : il coupe la bobine de K1. "
+  "1", 26.95, "CHF",
+  "Choisi par jéjé (avec le 2e contact NF ci-dessous). 26.95 CHF, 209 en stock (vérifié 6 déc). Conrad n° 701404. Livré avec 1 seul contact NF : il coupe la bobine de K1. "
   "Le schéma en prévoit un 2e pour prévenir la PiBot : ajouter le bloc ci-dessous (le boîtier accepte jusqu'à 3 blocs)."),
- ("Bloc de contact Pizzato E2 CF01G2V1 (1 NF, montage sur le fond du boîtier ES)", CONRAD, "", "1", None, "",
-  "2e contact NF de l'arrêt d'urgence, pour que la PiBot sache que l'AU est enfoncé (arrêt du programme, alarme). C'est le même bloc que celui livré dans l'ES AC31003. Lien et prix à trouver."),
+ ("Bloc de contact Pizzato E2 CF01G2V1 (1 NF, montage sur le fond du boîtier ES)", CONRAD, "https://www.conrad.ch/fr/p/708606.html", "1", 4.85, "CHF",
+  "2e contact NF de l'arrêt d'urgence, pour que la PiBot sache que l'AU est enfoncé (arrêt du programme, alarme). C'est le même bloc que celui livré dans l'ES AC31003. Conrad n° 708606, 4.85 CHF, 33 en stock (vérifié 6 déc). "
+  "Alternative tout montée : Schneider XALK178F, boîtier avec 2 NF d'origine, n° 1668056, 41.95 CHF."),
  ("Bouton Marche Schneider XB5AA31, vert, 1 NO, Ø 22 mm", CONRAD, "https://www.conrad.ch/de/p/449790.html",
   "1", 11.95, "CHF", "Enclenche K1. Conrad n° 449790."),
  ("Bouton Arrêt Schneider XB5AA42, rouge, 1 NF, Ø 22 mm", CONRAD,
@@ -148,8 +149,9 @@ DATA = [
   "Choisi par jéjé, même série que le rouge. À quoi il sert : le 0 V du circuit de commande 24 V, le retour du rouge. Conrad n° 1548822, 8.40 CHF (25 en stock le 6 déc)."),
 ]),
 ("Mécanique (hors JLC)", "", [
- ("Vis fraisées Torx M5 × 12 (DIN 7991 / ISO 10642 équivalente)", "Bauhaus", "-", "16", 5.00, "CHF",
-  "14 fixent les 2 profilés 20 × 40 sur la plaque arrière du chariot X (MP-018), + 2 de réserve. Prix estimé."),
+ ("Vis fraisées Torx M5 × 12 inox A2, DIN 965, TOOLCRAFT", CONRAD, "https://www.conrad.ch/fr/p/889799.html", "16", 1.60, "CHF",
+  "14 fixent les 2 profilés 20 × 40 sur la plaque arrière du chariot X (MP-018), + 2 de réserve. 0.10 CHF pièce, 1242 en stock (vérifié 6 déc), Conrad n° 889799. "
+  "DIN 965 : tête fraisée 90° comme la DIN 7991, un peu plus petite (≈ 9,3 au lieu de 10 mm) : elle se loge dans le fraisage."),
  ("Chaîne porte-câbles du portique (axe X), 18 × 37 mm, R75, pont non ouvrable, 1 m", ALI,
   "https://de.aliexpress.com/item/32852122851.html", "1 × 1 m", 8.63, "CHF",
   "Remplace la BKLL-F37-R75-N28 de JLCMC (non commandée, sur devis). Cloudray, options « 18x37mm » + « 75 mm ». "
