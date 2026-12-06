@@ -38,10 +38,17 @@ Légende : ❌ manque (à acheter) · ⚠️ incohérence à corriger · ❓ à 
 | | Question | Recommandation |
 |---|---|---|
 | ❓ | **Coffret** : Tibox 500 × 400 × 250 + plaque Rittal (375 × 385 réels) ou plus grand. | **Schneider NSYS3D5525P 500 × 500 × 250, Conrad 2972338, 125.95 CHF** (plaque ≈ 450 × 450 et plaque passe-câbles fournies, pas de majoration encombrant, livr. 8 janv. ; comparatif en PR #7 §6). La Tibox passe « tout juste » avec 30 borniers estimés ; il en faut 43 (≈ 70 mm de rail en plus). Le 600 × 400 reste serré en largeur (plaque 350). Avec un Schneider, la plaque Rittal devient inutile (à retirer de la liste). |
+| ❓ | **Porte vitrée ?** | Existe : **NSYS3D5525T** 500 × 500 × 250, porte transparente, IK08 (au lieu de IK10), Conrad [2972344](https://www.conrad.ch/fr/p/2972344.html), 153.95 CHF, **sans plaque** : ajouter la plaque NSYMM55, Conrad [1867433](https://www.conrad.ch/fr/p/1867433.html), 31.95 (livr. 1er févr.). Total 185.90 contre 125.95 pour la version pleine avec plaque. |
 | ❓ | **Puissance secteur** : rester en 10 A (prise normale) ou passer en 16 A. | **Rester en 10 A.** Pour l'usage prévu (petites pièces alu, bois, gravure) la broche tire bien moins de 1,5 kW. Passer en 16 A demande une prise T23, un cordon et une embase 16 A (C20/C19), un C16 et revoir les sections : pas utile ici. |
 | ❓ | **Broche + VFD** | Attend ton OK sur l'offre eBay.de (notes_broche.md, PR #5). Vérifier à réception que le kit a la fiche aviation côté broche et la notice du VFD. |
 | ❓ | **Câbles de chaîne** | À mesurer sur la machine montée (décidé). |
 | ❓ | **Câbles des capteurs IWF12** : câble d'origine (pas prévu pour la chaîne) ou rallonge UNITRONIC via un bornier/soudure. | Câble d'origine si les capteurs sont fixes (bâti) ; ceux qui bougent avec le portique en câble de chaîne. Contrôler NPN/PNP au multimètre. |
+
+### Marge avec le Schneider 500 × 500 (plaque ≈ 450 × 450, 6 déc.)
+
+Surface occupée estimée, dégagements compris : VFD + 5 cm dessus/dessous ≈ 145 × 275, rail 1 (G1, G2, F1, K1, KA1) ≈ 190 × 185, PiBot ≈ 160 × 130, 43 borniers + butées ≈ 285 × 60, goulottes 30 mm ≈ 1,6 m. **≈ 160 000 mm² sur 202 500 : ≈ 20 % libres (≈ 4 dm²).** La Tibox (375 × 385 = 144 000 mm²) manquait de ≈ 10 %.
+En pratique : ≈ 70 mm de hauteur libre dans la colonne VFD (on peut lui donner ≈ 8 cm dessus et dessous au lieu de 5), ≈ 45 mm dans la colonne de droite, et la place de la carte relais PiBot. Confortable mais pas énorme : pas de deuxième VFD ni de grosse extension.
+Profondeur : 250 extérieur, ≈ 215–220 utiles devant la plaque. VFD ≈ 160–175 → reste ≈ 40–50 mm devant : pas de bouton sur la porte en face du VFD (ils sont sur les flancs). L'air du VFD circule de bas en haut, la profondeur ne le gêne pas. Porte vitrée : vérifier à réception que le cadre de la vitre ne mange pas de profondeur.
 
 ## 4. Ce qui est ok
 
