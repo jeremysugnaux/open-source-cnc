@@ -8,6 +8,7 @@ Ajouts à la CNC Teys Cocset (le dépôt d'origine ne couvre que la mécanique).
 | `implantation_armoire_CNC.svg/.png` | Plan d'implantation à l'échelle : plaque de montage 450 × 675 (rails, goulottes, appareils), flancs (Q0, Marche, Arrêt, ventilateur, grille), plaque passe-câbles (16 × M16 + 2 × M20) |
 | `../achats/` | Liste d’achat (v2 : `liste_achat_v2.md` / `.html`), borniers et câbles |
 | `controle_armoire.md` | Contrôle du 6 déc. : ce qui manque, incohérences, à décider, mises à jour du schéma |
+| `dimensions_composants.md` | Cotes, découpes et dégagements de chaque composant, bilan de place pour le coffret 500 × 400 × 250 |
 | `fiches_techniques/` | Liens vers les fiches des composants |
 | `sources/` | Générateurs Python des deux plans (`python3 schema.py sortie.svg`) |
 
