@@ -4,7 +4,7 @@ W,H=2300,1620
 s=S(W,H)
 BR="#6d4c41"; BL="#1565c0"; GY="#2e7d32"; RD="#c62828"; OR="#ef6c00"; PU="#6a1b9a"; DK="#333"
 s.text(20,36,"Armoire électrique CNC (Teys Cocset modifiée) — schéma électrique",24,bold=True)
-s.text(20,60,"Rév. C du 6 déc. 2026 · coffret Schneider Spacial S3D 500×500×250 · PiBot V5.88 Ultra · 4× iCL57-23 · VFD Huanyang 2,2 kW · 6 capteurs 24 V · remplace la rév. B",14,fill="#555")
+s.text(20,60,"Rév. D du 6 déc. 2026 · coffret Schneider Spacial S3D 500×500×250 · PiBot V5.88 Ultra · 4× iCL57-23 · VFD Huanyang 2,2 kW · 6 capteurs 24 V · remplace la rév. C",14,fill="#555")
 # zones
 s.rect(15,80,935,1100,fill="#fff4f2",stroke=RD,sw=2,rx=10,dash="10,6")
 s.text(30,104,"ZONE 230 V AC — danger · fil H07V-K 1,5 mm² : brun L, bleu N, vert-jaune PE",15,bold=True,fill=RD)
@@ -139,7 +139,7 @@ for i in range(10):
 s.rect(1262,170,24,28,fill="#fff",stroke=GY,sw=2,rx=2); s.text(1274,189,"PE",9,anchor="middle",bold=True,fill=GY)
 s.lines(1295,160,["+24 : PiBot, circuit Marche/AU,","6 capteurs, ventilateur, réserve","0 V relié au PE en 1 seul point","(PELV) → X1:PE8"],11,lh=14)
 # G2 → X3 link
-s.text(990,240,"← G2 (+V / −V) arrive sur X3 : 2 fils 0,75–1 mm²",11,fill="#555",italic=True)
+
 # X2 36V
 s.rect(1560,125,330,95,fill="#fff")
 s.text(1568,143,"X2 — bornier 36 V (+36 ×5, 0 V ×5)",13,bold=True)
@@ -147,7 +147,19 @@ for i in range(5):
     x=1568+i*30; s.rect(x,152,26,28,fill="#fff",stroke=OR,sw=2,rx=2); s.text(x+13,171,"+36",9,anchor="middle",bold=True,fill=OR)
     s.rect(x,184,26,28,fill="#fff",stroke=DK,sw=2,rx=2); s.text(x+13,203,"0V",9,anchor="middle",bold=True)
 s.lines(1725,160,["1 arrivée G1","+ 4 moteurs","chute FD 810 2×1 depuis G1"],11,lh=14)
-s.text(1560,240,"← G1 (+V / −V) arrive sur X2 · 0 V 36 V séparé du PE",11,fill="#555",italic=True)
+# --- liaisons alims -> borniers TBT (traversent la frontière des zones)
+# G2 24 V -> X3
+wire([(270,665),(290,665),(290,566),(650,566),(650,166),(990,166)],RD,2.2)
+wire([(270,680),(300,680),(300,571),(660,571),(660,198),(990,198)],DK,2.2)
+lab(278,658,"+V",RD); lab(278,695,"−V",DK)
+s.text(672,300,"G2 +V → X3 +24 (rouge 0,75 mm²)",11,bold=True,fill=RD)
+s.text(672,315,"G2 −V → X3 0 V (noir 0,75 mm²)",11,bold=True,fill=DK)
+s.text(672,330,"traversent vers la zone TBT",11,fill="#555",italic=True)
+# G1 36 V -> X2 (par la gauche et le haut)
+wire([(40,895),(20,895),(20,113),(1580,113),(1580,125)],OR,2.2)
+wire([(40,910),(24,910),(24,118),(1600,118),(1600,125)],DK,2.2)
+s.text(1560,240,"↑ G1 +V → +36 (orange), G1 −V → 0 V (noir), arrivée par le haut",11,bold=True,fill=OR)
+s.text(1560,254,"chute FD 810 2×1 · 0 V 36 V séparé du PE",11,fill="#555",italic=True)
 
 # PiBot
 px,py=1580,290
@@ -215,9 +227,9 @@ wire([(1560,460),(1580,460)],PU,1.8,dash="6,4")
 ly=1195
 s.rect(15,ly,2270,410,fill="#fafafa",stroke="#999",sw=1,rx=8)
 s.text(30,ly+24,"Légende",14,bold=True)
-leg=[(BR,"L phase 230 V (brun)"),(BL,"N neutre (bleu)"),(GY,"PE terre (vert-jaune)"),(PU,"violet : U V W broche (plein), signaux PiBot (pointillé)"),(OR,"+36 V moteurs"),(RD,"+24 V")]
+leg=[(BR,"L phase 230 V (brun)"),(BL,"N neutre (bleu)"),(GY,"PE terre (vert-jaune)"),(PU,"violet : U V W broche (plein), signaux PiBot (pointillé)"),(OR,"+36 V moteurs"),(RD,"+24 V"),(DK,"0 V 24 V / 36 V (noir)")]
 for i,(c,t) in enumerate(leg):
-    x=30+i*370; s.pl([(x,ly+45),(x+40,ly+45)],c,3, dash="6,4" if "pointillé" in t else None); s.text(x+48,ly+49,t,12)
+    x=[30,290,550,800,1290,1500,1700][i]; s.pl([(x,ly+45),(x+40,ly+45)],c,3, dash="6,4" if "pointillé" in t else None); s.text(x+48,ly+49,t,12)
 s.text(30,ly+82,"Points incertains à vérifier avant de câbler",14,bold=True,fill=RD)
 s.lines(30,ly+104,[
 "1. Brochage PiBot V5.88 Ultra (n° des entrées, entrée AU, cavalier NPN/PNP, sortie 0–10 V et relais) : pas de schéma public trouvé, suivre le wiki PiBot.",
@@ -236,6 +248,6 @@ s.lines(30,ly+254,[
 ],12,lh=18)
 s.text(30,ly+340,"Changements depuis la rév. A : Q0 sur le flanc (TC-LW26-20) au lieu du rail · F1 en 1P+N · bouton Arrêt ajouté · auto-maintien par relais KA1 (K1 sans contact aux.) · AU déporté en boîtier ·",12,fill="#555")
 s.text(30,ly+358,"alim 36 V XDR-240E-36 sur rail · ventilateur 24 V · repères (Q0, F1, K1, KA1, G1, G2, U1, A1, S0–S2, X1–X3) identiques au plan d'implantation.",12,fill="#555")
-s.text(30,ly+376,"Rév. C : coffret Schneider S3D 500×500 · arrivée par cordon T12 + embase C14 · AU Pizzato + 2e NF · fils 0,75 rouge/noir · UNITRONIC FD CY · broche 5 m · barrette PE des blindages · antenne hors coffret.",12,fill="#555")
+s.text(30,ly+376,"Rév. C : coffret Schneider S3D 500×500 · arrivée par cordon T12 + embase C14 · AU Pizzato + 2e NF · fils 0,75 rouge/noir · UNITRONIC FD CY · broche 5 m · barrette PE des blindages · antenne hors coffret. Rév. D : liaisons G2 → X3 et G1 → X2 dessinées.",12,fill="#555")
 s.text(30,ly+398,"Schéma de principe, non certifié. Les repères correspondent au plan d'implantation (implantation_armoire_CNC).",11,fill="#777",italic=True)
 s.save(sys.argv[1])
