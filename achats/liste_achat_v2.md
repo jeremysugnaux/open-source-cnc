@@ -73,15 +73,15 @@ Prix et liens vides : jéjé compare sur AliExpress. Les notes expliquent le rô
 | Article | Fournisseur | Lien | Qté | Prix | Notes |
 |---|---|---|---|---|---|
 | Vis fraisées Torx M5 × 12 (DIN 7991 / ISO 10642 équivalente) | Bauhaus |  | 16 | 5.00 CHF | 14 fixent les 2 profilés 20 × 40 sur la plaque arrière du chariot X (MP-018), + 2 de réserve. Prix estimé. |
-| Chaîne porte-câbles BKLL-F37-R75-N28 | AliExpress |  | 1 |  | À commander sur AliExpress au lieu de JLCMC. Chercher une chaîne équivalente : rayon de courbure 75 mm (R75), 28 maillons (N28) ; vérifier la section intérieure par rapport au modèle JLCMC avant d'acheter. |
+| Chaîne porte-câbles du portique (axe X), 18 × 37 mm, R75, pont non ouvrable, 1 m | AliExpress | [lien](https://de.aliexpress.com/item/32852122851.html) | 1 × 1 m | 8.63 CHF | Remplace la BKLL-F37-R75-N28 de JLCMC (non commandée, sur devis). Cloudray, options « 18x37mm » + « 75 mm ». Même section intérieure (18 × 37) et même rayon (R75) que l'originale : c'est la chaîne du portique, entre le profilé du portique et le chariot X (la grande chaîne de l'axe Y, 20 séries, est déjà commandée chez JLCMC). Longueur : l'originale fait 28 maillons × 30,5 mm ≈ 855 mm ; raccourcir le mètre à ≈ 855 mm et garder les maillons en trop. Fixation à vérifier à réception : les embouts JLCMC ont 2 trous M5 fraisés à 20 mm d'entraxe, comme les 2 trous Ø 5,2 du chariot X (MP-017). Si les embouts AliExpress ont un autre entraxe (souvent 25 mm), percer un trou Ø 5,2 de plus dans MP-017 ou dans l'embout. Câbles à y passer : broche 4G1 CY, moteur Z (alim 2 × 1 + signaux), capteur(s) du chariot, palpeur : ≈ 35 mm de large en une couche, ça passe. Variantes : JFLO https://de.aliexpress.com/item/32331238273.html (21.41 CHF, trous 5,2 × 7 à 25 mm) ; https://de.aliexpress.com/item/1005007763354700.html (20.59 CHF, longueur à vérifier). |
 
 ## Total (lignes chiffrées)
 
 - **102.25 USD**
-- **633.29 CHF**
+- **641.92 CHF**
 - À décider, hors total : 60.95 CHF (coffret Tibox + plaque)
 
-Sans les câbles ni la chaîne porte-câbles (à chiffrer), ni les ports Galaxus et AliExpress.
+Sans les câbles (à chiffrer), ni les ports Galaxus et AliExpress.
 
 ## Retiré pour l'instant
 

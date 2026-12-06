@@ -123,8 +123,17 @@ DATA = [
 ("Mécanique (hors JLC)", "", [
  ("Vis fraisées Torx M5 × 12 (DIN 7991 / ISO 10642 équivalente)", "Bauhaus", "-", "16", 5.00, "CHF",
   "14 fixent les 2 profilés 20 × 40 sur la plaque arrière du chariot X (MP-018), + 2 de réserve. Prix estimé."),
- ("Chaîne porte-câbles BKLL-F37-R75-N28", ALI, "", "1", None, "",
-  "À commander sur AliExpress au lieu de JLCMC. Chercher une chaîne équivalente : rayon de courbure 75 mm (R75), 28 maillons (N28) ; vérifier la section intérieure par rapport au modèle JLCMC avant d'acheter."),
+ ("Chaîne porte-câbles du portique (axe X), 18 × 37 mm, R75, pont non ouvrable, 1 m", ALI,
+  "https://de.aliexpress.com/item/32852122851.html", "1 × 1 m", 8.63, "CHF",
+  "Remplace la BKLL-F37-R75-N28 de JLCMC (non commandée, sur devis). Cloudray, options « 18x37mm » + « 75 mm ». "
+  "Même section intérieure (18 × 37) et même rayon (R75) que l'originale : c'est la chaîne du portique, entre le profilé du portique et le chariot X "
+  "(la grande chaîne de l'axe Y, 20 séries, est déjà commandée chez JLCMC). "
+  "Longueur : l'originale fait 28 maillons × 30,5 mm ≈ 855 mm ; raccourcir le mètre à ≈ 855 mm et garder les maillons en trop. "
+  "Fixation à vérifier à réception : les embouts JLCMC ont 2 trous M5 fraisés à 20 mm d'entraxe, comme les 2 trous Ø 5,2 du chariot X (MP-017). "
+  "Si les embouts AliExpress ont un autre entraxe (souvent 25 mm), percer un trou Ø 5,2 de plus dans MP-017 ou dans l'embout. "
+  "Câbles à y passer : broche 4G1 CY, moteur Z (alim 2 × 1 + signaux), capteur(s) du chariot, palpeur : ≈ 35 mm de large en une couche, ça passe. "
+  "Variantes : JFLO https://de.aliexpress.com/item/32331238273.html (21.41 CHF, trous 5,2 × 7 à 25 mm) ; "
+  "https://de.aliexpress.com/item/1005007763354700.html (20.59 CHF, longueur à vérifier)."),
 ]),
 ]
 
@@ -182,7 +191,7 @@ def md():
         o.append(f"- **{v:,.2f} {c}**".replace(",", "’"))
     for c, v in totals(True).items():
         o.append(f"- À décider, hors total : {money(v, c)} (coffret Tibox + plaque)")
-    o += ["", "Sans les câbles ni la chaîne porte-câbles (à chiffrer), ni les ports Galaxus et AliExpress.", "",
+    o += ["", "Sans les câbles (à chiffrer), ni les ports Galaxus et AliExpress.", "",
           "## Retiré pour l'instant", ""] + [f"- {x}" for x in RETIRE]
     o += ["", "## Déjà commandé (pour mémoire, hors total)", ""] + [f"- {a} : {p}" for a, p in DEJA]
     return "\n".join(o) + "\n"
@@ -231,7 +240,7 @@ ul{{color:#444}}
 </style></head><body>
 <h1>Liste d'achat CNC v2</h1>
 <p class=lead>6 déc. 2026. Liste propre sans variantes. Coche une ligne quand elle est commandée (non enregistré). Généré par <code>achats/sources/liste_v2.py</code>.</p>
-<div class=total>Total des lignes chiffrées : <b>{tot}</b><br>{dec}<small>Sans les câbles ni la chaîne porte-câbles (à chiffrer), ni les ports Galaxus et AliExpress.</small></div>
+<div class=total>Total des lignes chiffrées : <b>{tot}</b><br>{dec}<small>Sans les câbles (à chiffrer), ni les ports Galaxus et AliExpress.</small></div>
 {''.join(parts)}
 <h2>Retiré pour l'instant</h2><ul>{''.join(f'<li>{e(x)}</li>' for x in RETIRE)}</ul>
 <h2>Déjà commandé (pour mémoire, hors total)</h2><ul>{''.join(f'<li>{e(a)} : {e(p)}</li>' for a, p in DEJA)}</ul>
