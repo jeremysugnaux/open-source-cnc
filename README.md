@@ -1,3 +1,17 @@
+# Fork : ma construction de la CNC Teys Cocset
+
+Ce fork ajoute tout ce qui a servi à préparer ma machine (le reste du README est celui du projet d'origine) :
+
+| Dossier / fichier | Contenu |
+|---|---|
+| [`NOTES_PROJET.md`](NOTES_PROJET.md) | Décisions prises, écarts avec le manuel et la BOM, points à vérifier |
+| [`achats/`](achats/) | Liste d'achat complète (`liste_achat.md`, `liste_achat.html`), BOM JLCMC au format template (`JLCMC_BOM_CNC.xlsx`, `jlcmc_bom_panier.csv`), budget (`frais_CNC.xlsx`), borniers et câbles (`galaxus_armoire_cables.md`) |
+| [`mecanique/jlccnc/`](mecanique/jlccnc/) | Pièces MP001…MP018 prêtes pour JLCCNC (STEP + PDF de taraudage renommés) |
+| [`mecanique/`](mecanique/) | Plan de taraudage corrigé en RH, plans du plateau martyr (`martyr/`) |
+| [`electronique/`](electronique/) | Schéma électrique de l'armoire, plan d'implantation à l'échelle, sources des dimensions, générateurs des plans |
+
+---
+
 # Teys COCSET — CNC Machine
 
 **Designed for builders. Built to be shared.**
