@@ -84,7 +84,7 @@ DATA = [
  ("Rail DIN Delock 35 × 7,5 mm acier, 1 m", GALAXUS,
   "https://www.galaxus.ch/fr/s1/product/delock-profile-chapeau-35-x-75-mm-100cm-en-acier-avec-trous-pour-fentes-armoire-serveur-accessoires-12720155",
   "1", 6.60, "CHF", "Pour 2 rails sur la plaque de montage (≈ 2 × 380 mm avec la plaque 400 × 400). Dans la même commande Galaxus que le coffret."),
- ("Port Conrad", CONRAD, "-", "1", 9.95, "CHF", "Une seule commande Conrad pour tout (alims, câble broche, câbles signaux et moteurs, cosses, blindage, embase C14, cordon, fils 24 V rouge et noir, boutons, K1, relais, Q0, ventilateur, grille, AU)."),
+ ("Port Conrad", CONRAD, "-", "1", 9.95, "CHF", "Une seule commande Conrad pour tout (alims, câble broche, câbles signaux et moteurs, cosses, embase C14, cordon, fils 24 V rouge et noir, boutons, K1, relais, Q0, ventilateur, grille, AU)."),
 ]),
 ("Borniers, presse-étoupes, goulotte, sertissage", "", [
  ("Borniers PT2.5 gris, sachet de 10", ALI, BORN, "2", 7.04, "CHF", "Même annonce pour tous les borniers (même pas, mêmes ponts). Variante « PT2.5-gray »."),
@@ -113,12 +113,6 @@ DATA = [
   "Se sertissent avec une pince pour cosses isolées (pas la pince à embouts). Pour du fil 2,5 mm² : version bleue 1,5–2,5 mm², T1904C116, n° 2109205, 4.40 CHF."),
  ("Cosses plates femelles 6,3 mm entièrement isolées, rouges 0,5–1,5 mm², sachet de 25 (TRU T1904C117)", CONRAD, "https://www.conrad.ch/fr/p/2109203.html", "1", 4.70, "CHF",
   "Si la languette de terre de l'embase fait 6,3 mm (à vérifier sur l'embase reçue). Conrad n° 2109203. Version bleue 1,5–2,5 mm² : T1904C118, n° 2109206, 4.85 CHF."),
- ("Étrier de blindage WAGO 790-108 (câbles ≈ 3–8 mm)", CONRAD, "https://www.conrad.ch/fr/p/735618.html", "4", 28.20, "CHF",
-  "Serre la tresse des câbles signaux (Ø 5,8 mm) sur une barre de cuivre reliée à la terre, à l'entrée de l'armoire. 7.05 CHF pièce, Conrad n° 735618, 121 en stock. "
-  "Plage 3–8 mm et barre 10 × 3 mm selon le catalogue WAGO (pas écrit sur la fiche Conrad). 4 = câbles signaux des moteurs ; jusqu'à 10 si les capteurs aussi. "
-  "Moins cher pour 10 câbles : presse-étoupes CEM M16 en laiton (AliExpress), qui reprennent le blindage sur 360°."),
- ("Barre de cuivre WAGO 210-133 (10 × 3 mm) pour les étriers de blindage", CONRAD, "https://www.conrad.ch/fr/p/730334.html", "1", 15.95, "CHF",
-  "Support des étriers 790-108, à couper à ≈ 10 cm, poser sur 2 entretoises M4 et relier au bornier PE. Conrad n° 730334 (vendue comme barre de neutre), 66 en stock. Longueur 1 m selon WAGO, non affichée sur Conrad."),
  ("Tresse de masse pour la porte (≈ 30 cm, 6–10 mm²) avec œillets", ALI, "https://www.aliexpress.com/w/wholesale-earth-ground-braided-strap.html", "1", 3.00, "CHF",
   "Relie la porte métallique au coffret : la porte porte des boutons 230 V/24 V, elle doit être à la terre même quand elle est ouverte."),
  ("Visserie de fixation : vis M4 × 10 + écrous freinés + rondelles (ou vis autoforeuses 4,2 × 13)", "Bauhaus", "-", "1 lot", 5.00, "CHF",

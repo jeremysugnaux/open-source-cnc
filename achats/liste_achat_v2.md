@@ -37,7 +37,7 @@ Nouvelle liste propre, sans variantes. Généré par `achats/sources/liste_v2.py
 | Ventilateur à filtre Elmeko LV 80, 24 V DC, 80 × 80 mm | Conrad.ch | [lien](https://www.conrad.ch/de/p/elmeko-lv-80-24v-dc-filterluefter-24-v-dc-2-6-w-b-x-h-x-t-80-x-80-x-44-5-mm-piece-1-st-2267197.html) | 1 | 41.95 CHF | Le VFD chauffe : le ventilateur souffle de l'air frais filtré, en bas d'un flanc. Découpe 68 × 68 mm. Conrad n° 2267197. |
 | Grille de sortie avec filtre Elmeko GV 80, 80 × 80 mm | Conrad.ch | [lien](https://www.conrad.ch/de/p/elmeko-gv-80-austrittsfilter-b-x-h-x-t-80-x-80-x-16-mm-piece-1-st-2267215.html) | 1 | 16.95 CHF | La sortie d'air assortie au ventilateur, en haut du flanc opposé. Sans sortie, pas de débit. Conrad n° 2267215. |
 | Rail DIN Delock 35 × 7,5 mm acier, 1 m | Galaxus | [lien](https://www.galaxus.ch/fr/s1/product/delock-profile-chapeau-35-x-75-mm-100cm-en-acier-avec-trous-pour-fentes-armoire-serveur-accessoires-12720155) | 1 | 6.60 CHF | Pour 2 rails sur la plaque de montage (≈ 2 × 380 mm avec la plaque 400 × 400). Dans la même commande Galaxus que le coffret. |
-| Port Conrad | Conrad.ch |  | 1 | 9.95 CHF | Une seule commande Conrad pour tout (alims, câble broche, câbles signaux et moteurs, cosses, blindage, embase C14, cordon, fils 24 V rouge et noir, boutons, K1, relais, Q0, ventilateur, grille, AU). |
+| Port Conrad | Conrad.ch |  | 1 | 9.95 CHF | Une seule commande Conrad pour tout (alims, câble broche, câbles signaux et moteurs, cosses, embase C14, cordon, fils 24 V rouge et noir, boutons, K1, relais, Q0, ventilateur, grille, AU). |
 
 ## Borniers, presse-étoupes, goulotte, sertissage
 
@@ -63,8 +63,6 @@ Les petits oublis. Prix estimés, liens = recherches AliExpress / magasin.
 | Cosses à œillet M4 / M5 isolées (assortiment) | AliExpress | [lien](https://www.aliexpress.com/w/wholesale-insulated-ring-terminal-kit.html) | 1 lot | 5.00 CHF | Raccordement des fils de terre (PE) sur la plaque de montage, le coffret et la porte, sous une vis avec rondelle éventail. |
 | Cosses plates femelles 4,8 mm entièrement isolées, rouges 0,5–1,5 mm², sachet de 25 (TRU T1904C115) | Conrad.ch | [lien](https://www.conrad.ch/fr/p/2109156.html) | 1 | 4.40 CHF | Pour brancher L, N et PE sur les languettes de l'embase C14, avec du fil 1,5 mm². Conrad n° 2109156 (12 sachets en stock le 6 déc). Se sertissent avec une pince pour cosses isolées (pas la pince à embouts). Pour du fil 2,5 mm² : version bleue 1,5–2,5 mm², T1904C116, n° 2109205, 4.40 CHF. |
 | Cosses plates femelles 6,3 mm entièrement isolées, rouges 0,5–1,5 mm², sachet de 25 (TRU T1904C117) | Conrad.ch | [lien](https://www.conrad.ch/fr/p/2109203.html) | 1 | 4.70 CHF | Si la languette de terre de l'embase fait 6,3 mm (à vérifier sur l'embase reçue). Conrad n° 2109203. Version bleue 1,5–2,5 mm² : T1904C118, n° 2109206, 4.85 CHF. |
-| Étrier de blindage WAGO 790-108 (câbles ≈ 3–8 mm) | Conrad.ch | [lien](https://www.conrad.ch/fr/p/735618.html) | 4 | 28.20 CHF | Serre la tresse des câbles signaux (Ø 5,8 mm) sur une barre de cuivre reliée à la terre, à l'entrée de l'armoire. 7.05 CHF pièce, Conrad n° 735618, 121 en stock. Plage 3–8 mm et barre 10 × 3 mm selon le catalogue WAGO (pas écrit sur la fiche Conrad). 4 = câbles signaux des moteurs ; jusqu'à 10 si les capteurs aussi. Moins cher pour 10 câbles : presse-étoupes CEM M16 en laiton (AliExpress), qui reprennent le blindage sur 360°. |
-| Barre de cuivre WAGO 210-133 (10 × 3 mm) pour les étriers de blindage | Conrad.ch | [lien](https://www.conrad.ch/fr/p/730334.html) | 1 | 15.95 CHF | Support des étriers 790-108, à couper à ≈ 10 cm, poser sur 2 entretoises M4 et relier au bornier PE. Conrad n° 730334 (vendue comme barre de neutre), 66 en stock. Longueur 1 m selon WAGO, non affichée sur Conrad. |
 | Tresse de masse pour la porte (≈ 30 cm, 6–10 mm²) avec œillets | AliExpress | [lien](https://www.aliexpress.com/w/wholesale-earth-ground-braided-strap.html) | 1 | 3.00 CHF | Relie la porte métallique au coffret : la porte porte des boutons 230 V/24 V, elle doit être à la terre même quand elle est ouverte. |
 | Visserie de fixation : vis M4 × 10 + écrous freinés + rondelles (ou vis autoforeuses 4,2 × 13) | Bauhaus |  | 1 lot | 5.00 CHF | Fixe les rails DIN et les goulottes sur la plaque de montage (perçage Ø 4,2 puis vis + écrou, ou autoforeuses). |
 | Colliers de serrage nylon (100–200 mm) + embases à visser | AliExpress | [lien](https://www.aliexpress.com/w/wholesale-cable-tie-mount-base.html) | 1 lot | 5.00 CHF | Tiennent les câbles le long des profilés et dans la chaîne porte-câbles, et les faisceaux hors goulotte. |
@@ -95,7 +93,7 @@ Tous chez Conrad (vérifié le 6 déc 2026 : prix TTC, stock et caractéristique
 ## Total (lignes chiffrées)
 
 - **102.25 USD**
-- **764.37 CHF**
+- **720.22 CHF**
 - À décider, hors total : 60.95 CHF (coffret Tibox + plaque)
 - À mesurer, hors total (estimation) : 110.50 CHF (câbles de chaîne, à mesurer sur la machine montée)
 
