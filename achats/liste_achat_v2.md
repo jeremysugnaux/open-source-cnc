@@ -15,7 +15,7 @@ Nouvelle liste propre, sans variantes. Généré par `achats/sources/liste_v2.py
 
 | Article | Fournisseur | Lien | Qté | Prix | Notes |
 |---|---|---|---|---|---|
-| Kit broche carrée 2,2 kW refroidie par air + VFD Huanyang + pinces ER20 | AliExpress | [lien](https://www.aliexpress.com/w/wholesale-2.2kw-air-cooled-square-spindle-flange.html) | 1 | 265.00 CHF | Même ligne qu'avant (fourchette 230–300 CHF). Vérifie la bride : 8 × M6, 2 rangées à 95 mm, pas de 35 mm (plaque MP-014). |
+| Kit broche carrée 2,2 kW refroidie par air + VFD Huanyang + pinces ER20 **(à décider)** | eBay.de (reco, pas encore choisi) | [lien](https://www.ebay.de/itm/117203072284) | 1 | 280.00 CHF | Pas encore décidé par jéjé. Reco du comparatif achats/notes_broche.md : Powace/RATTM carrée + VFD Huanyang, stock en Allemagne, 297.28 EUR + 8.65 port, ≈ 257–305 CHF livrés (eBay perçoit la TVA suisse) ; 280 CHF = estimation. Vérifier la bride : 8 × M6, 2 rangées à 95 mm (entraxe à demander au vendeur), pas de 35 mm (plaque MP-014). Les entrepôts UE d'AliExpress ne livrent pas la Suisse. |
 | Câble broche Lapp ÖLFLEX CHAIN 809 CY 4G1, blindé, au mètre | Conrad.ch | [lien](https://www.conrad.ch/de/search.html?search=CY%204%20G%201%20mm%C2%B2%20Meterware) | 5 m | 23.00 CHF | À quoi il sert : relie le VFD (dans l'armoire) au moteur de la broche, en passant dans la chaîne porte-câbles. 4G1 = 4 fils de 1 mm² : 3 phases (U, V, W) + la terre vert/jaune. « CY » = blindé (tresse de cuivre autour des fils) : le VFD hache le courant à haute fréquence, et sans blindage ce câble rayonne des parasites qui perturbent les capteurs et la PiBot. « CHAIN » = prévu pour plier des millions de fois dans une chaîne. 5 m × 4.60 CHF (longueur choisie par jéjé), Conrad n° 609489 (revérifié 6 déc : 110 m en stock, rayon de courbure en mouvement 10 × Ø). Connecteur GX16 pour débrancher la broche : déconseillé, les GX16-5 Conrad (TRU TC-13895608, n° 3473902, 3.35 CHF) sont donnés pour 5 A / 125 V et fils de 0,82 mm² max, trop peu pour une broche 2,2 kW en 230 V. |
 
 ## Armoire électrique
@@ -29,14 +29,14 @@ Nouvelle liste propre, sans variantes. Généré par `achats/sources/liste_v2.py
 | Bouton Arrêt Schneider XB5AA42, rouge, 1 NF, Ø 22 mm | Conrad.ch | [lien](https://www.conrad.ch/de/p/schneider-electric-xb5aa42-harmony-xb5aa42-drucktaster-betaetiger-flach-1-taste-rot-druckentriegelung-1-st-piece-449877.html) | 1 | 10.95 CHF | En série avec l'AU : coupe le VFD et les moteurs (changement d'outil), la PiBot reste allumée et garde sa position. Conrad n° 449877. |
 | Contacteur K1 Finder 22.32.0.024.4320 (2 NO 25 A, bobine 24 V) | Conrad.ch | [lien](https://www.conrad.ch/de/p/1217470.html) | 1 | 24.95 CHF | Coupe le VFD et l'alim 36 V. Pas de contact auxiliaire : l'auto-maintien passe par le relais ci-dessous. Conrad n° 1217470. |
 | Relais d'auto-maintien Finder 38.51.0.024.0060 (24 V) | Conrad.ch | [lien](https://www.conrad.ch/de/p/503116.html) | 1 | 17.95 CHF | En parallèle de la bobine K1, son contact NO shunte le bouton Marche : K1 reste enclenché quand on lâche le bouton. Conrad n° 503116. |
-| Disjoncteur C10 1P+N (F1) | Jumbo (ou Galaxus, à comparer) |  | 1 | 15.00 CHF | Protège toute l'armoire contre les surintensités et les courts-circuits. Prix estimé chez Jumbo ; comparer avec Galaxus. |
+| Disjoncteur ABB SN201-C10, 1P+N, 10 A courbe C (F1) | Conrad.ch | [lien](https://www.conrad.ch/fr/p/2321189.html) | 1 | 33.95 CHF | Pris par jéjé chez Conrad le 6 déc (livraison annoncée le 20 janv.). Protège toute l'armoire contre les surintensités et les courts-circuits. Conrad n° 2321189. 1P+N en 1 module : coupe la phase et le neutre. Le Hager NCN 010 a été écarté (1 seul pôle). |
 | Interrupteur principal TRU COMPONENTS TC-LW26-20 (Q0), rouge/jaune, 20 A | Conrad.ch | [lien](https://www.conrad.ch/de/p/tru-components-tc-lw26-20-20gs-04-2-nockenschalter-20-a-690-v-1-x-90-gelb-rot-1-st-3758672.html) | 1 | 9.05 CHF | Sur le flanc de l'armoire : on allume et coupe tout sans ouvrir la porte. On utilise 2 pôles (L et N). Conrad n° 3758672. |
 | Embase secteur C14 TRU COMPONENTS TC-10088384, mâle, 10 A, à encliqueter | Conrad.ch | [lien](https://www.conrad.ch/fr/p/tru-components-tc-10088384-connectique-pour-appareils-refrigerants-c14-embase-male-verticale-nombre-total-de-poles-3-10-2522096.html) | 2 | 3.50 CHF | Choisie par jéjé, 2 pièces (1 de réserve, voulu). Remplace le câble secteur fixe et son presse-étoupe : on branche la machine avec un cordon amovible. Sans fusible ni interrupteur : pas besoin, l'interrupteur Q0 coupe et le disjoncteur C10 protège. 10 A, comme le C10. À encliqueter (pas de vis) : découpe 27,5 × 19,9 mm pour une tôle de 1,5 mm (fiche Conrad), en bas du flanc droit. Découpe dans la tôle : percer aux coins, scier, limer. Conrad n° 2522096. |
 | Cordon d'alimentation Value 19.99.1220, fiche T12 → C13, 10 A, 1,8 m | Conrad.ch | [lien](https://www.conrad.ch/fr/p/2341708.html) | 1 | 4.25 CHF | Le cordon amovible entre la prise murale suisse (fiche T12) et l'embase C14. 10 A indiqué sur la fiche Conrad (vérifié 6 déc, 91 en stock). Conrad n° 2341708. Section des fils non indiquée sur la fiche. Plus long : Value T12 → C13 3 m, Conrad n° 2887681, 8.40 CHF (10 A non écrit sur sa fiche, mais sur la version 0,8 m de la même série). |
 | Ventilateur à filtre Elmeko LV 80, 24 V DC, 80 × 80 mm | Conrad.ch | [lien](https://www.conrad.ch/de/p/elmeko-lv-80-24v-dc-filterluefter-24-v-dc-2-6-w-b-x-h-x-t-80-x-80-x-44-5-mm-piece-1-st-2267197.html) | 1 | 41.95 CHF | Le VFD chauffe : le ventilateur souffle de l'air frais filtré, en bas d'un flanc. Découpe 68 × 68 mm. Conrad n° 2267197. |
 | Grille de sortie avec filtre Elmeko GV 80, 80 × 80 mm | Conrad.ch | [lien](https://www.conrad.ch/de/p/elmeko-gv-80-austrittsfilter-b-x-h-x-t-80-x-80-x-16-mm-piece-1-st-2267215.html) | 1 | 16.95 CHF | La sortie d'air assortie au ventilateur, en haut du flanc opposé. Sans sortie, pas de débit. Conrad n° 2267215. |
 | Rail DIN Delock 35 × 7,5 mm acier, 1 m | Galaxus | [lien](https://www.galaxus.ch/fr/s1/product/delock-profile-chapeau-35-x-75-mm-100cm-en-acier-avec-trous-pour-fentes-armoire-serveur-accessoires-12720155) | 1 | 6.60 CHF | 3 rails sur la plaque 450 × 450 : 256 + 256 + 420 = 932 mm, ça tient dans 1 m (couper juste). Dans la même commande Galaxus que la goulotte. |
-| Port Conrad | Conrad.ch |  | 1 | 9.95 CHF | Une seule commande Conrad pour tout (coffret, alims, câble broche, câbles signaux et moteurs, cosses, embase C14, cordon, fils 24 V rouge et noir, boutons, K1, relais, Q0, ventilateur, grille, AU). |
+| Port Conrad | Conrad.ch |  | 1 | 9.95 CHF | Une seule commande Conrad pour tout (passée par jéjé dans son propre panier) : coffret, alims, C10, câble broche, cosses, embase C14, cordon, fils, boutons, K1, relais, Q0, ventilateur, grille, AU, presse-étoupes M16, petit matériel de terre, repères. Les câbles de chaîne viendront plus tard (à mesurer). |
 
 ## Borniers, presse-étoupes, goulotte, sertissage
 
@@ -55,7 +55,7 @@ Nouvelle liste propre, sans variantes. Généré par `achats/sources/liste_v2.py
 
 ## Petit matériel d'armoire
 
-Les petits oublis. Prix estimés, liens = recherches AliExpress / magasin.
+Les petits oublis. Lignes Conrad : prix relevés le 6 déc. Lignes AliExpress / Bauhaus : prix estimés, liens = recherches.
 
 | Article | Fournisseur | Lien | Qté | Prix | Notes |
 |---|---|---|---|---|---|
@@ -72,7 +72,7 @@ Les petits oublis. Prix estimés, liens = recherches AliExpress / magasin.
 | Visserie de fixation : vis M4 × 10 + écrous freinés + rondelles (ou vis autoforeuses 4,2 × 13) | Bauhaus |  | 1 lot | 5.00 CHF | Fixe les rails DIN et les goulottes sur la plaque de montage (perçage Ø 4,2 puis vis + écrou, ou autoforeuses). |
 | Colliers de serrage nylon (100–200 mm) + embases à visser | AliExpress | [lien](https://www.aliexpress.com/w/wholesale-cable-tie-mount-base.html) | 1 lot | 5.00 CHF | Tiennent les câbles le long des profilés et dans la chaîne porte-câbles, et les faisceaux hors goulotte. |
 | Gaine spirale / gaine tressée extensible Ø 10–20 mm | AliExpress | [lien](https://www.aliexpress.com/w/wholesale-braided-cable-sleeve.html) | 2–3 m | 6.00 CHF | Protège et regroupe les câbles entre la sortie de chaîne et les moteurs/capteurs (copeaux, frottement). |
-| Repères de fils (manchons numérotés) + étiquettes de borniers | AliExpress | [lien](https://www.aliexpress.com/w/wholesale-wire-marker-number.html) | 1 lot | 5.00 CHF | Numéroter chaque fil aux deux bouts selon le schéma : indispensable pour le dépannage et pour le contrôle par l'électricien. Une étiqueteuse fait aussi l'affaire. |
+| Repères de fils à clipser TRU COMPONENTS ECMKS-2, couleurs, 250 clips, fils Ø 2–5 mm | Conrad.ch | [lien](https://www.conrad.ch/fr/p/1570071.html) | 1 | 20.95 CHF | Retenus le 6 déc. Numéroter chaque fil aux deux bouts selon le schéma : indispensable pour le dépannage et pour le contrôle par l'électricien. Conrad n° 1570071. Attention : 15 clips de chaque chiffre seulement, juste pour ≈ 60 fils repérés aux deux bouts ; complément possible : livrets d'étiquettes TRU 1566879 (1–45) et 1565168 (A–Z), 5.75 CHF chacun. |
 
 ## Câbles
 
@@ -88,6 +88,16 @@ Tous chez Conrad (vérifié le 6 déc 2026 : prix TTC, stock et caractéristique
 | Fil de câblage BKL Electronic H05V-K 1 × 0,75 mm² rouge, 10 m (1502010) | Conrad.ch | [lien](https://www.conrad.ch/fr/p/bkl-electronic-1502010-10-fil-de-cablage-h05v-k-1-x-0-75-mm-rouge-10-m-1548742.html) | 10 m | 9.70 CHF | Choisi par jéjé. À quoi il sert : le +24 V du circuit de commande (alim HDR-60-24 → PiBot, boutons, bobine K1, relais, ventilateur). Petit courant : 0,75 mm² est largement suffisant. Conrad n° 1548742, 9.70 CHF (vérifié 6 déc). |
 | Fil de câblage BKL Electronic H05V-K 1 × 0,75 mm² noir, 10 m (1502012/10) | Conrad.ch | [lien](https://www.conrad.ch/fr/p/1548822.html) | 10 m | 8.40 CHF | Choisi par jéjé, même série que le rouge. À quoi il sert : le 0 V du circuit de commande 24 V, le retour du rouge. Conrad n° 1548822, 8.40 CHF (25 en stock le 6 déc). |
 
+## Outils pour l'armoire
+
+Proposés le 6 déc (Conrad), pas encore choisis par jéjé : hors total ferme. Voir aussi achats/checklist_finale.md (frein-filet, graisse, tournevis dynamométrique).
+
+| Article | Fournisseur | Lien | Qté | Prix | Notes |
+|---|---|---|---|---|---|
+| Pince à sertir à cliquet pour cosses isolées TOOLCRAFT 1486609 (rouge / bleu / jaune, 0,5–6 mm²) **(à décider)** | Conrad.ch | [lien](https://www.conrad.ch/fr/p/1486609.html) | 1 | 22.95 CHF | Reco. Sertit les cosses isolées de l'assortiment TC-12888380 ; la pince à embouts AliExpress écrase mal le manchon plastique. 404 en stock, livr. 10 déc. Version pro : Cimco 106144 (Conrad n° 809525), 103.95 CHF. |
+| Foret étagé RUKO 101096, 6–32 mm (paliers 16 / 20 / 22,5) **(à décider)** | Conrad.ch | [lien](https://www.conrad.ch/fr/p/2205521.html) | 1 | 35.95 CHF | Reco. Perce presque tous les trous du coffret : 16 pour les M16, 20 pour le M20, 22,5 pour les boutons. 22 en stock, livr. 10 déc. Budget : jeu de 3 Brüder Mannesmann M54603 (Conrad n° 2138891), 17.95 CHF, trous de 22 à agrandir à 22,5 à la lime. |
+| Lames de scie sauteuse métal Wolfcraft 8021100, tige T, tôle ≤ 3 mm, 10 pièces **(à décider)** | Conrad.ch | [lien](https://www.conrad.ch/fr/p/3805260.html) | 1 | 16.95 CHF | Pour les découpes du ventilateur, de la grille et de l'embase C14. Livr. annoncée le 7 janv. Plus rapide : Bosch Set Metal Advanced (Conrad n° 3757640), 12.95 CHF, livr. 10 déc. Vérifier que la scie prend la tige T. |
+
 ## Mécanique (hors JLC)
 
 | Article | Fournisseur | Lien | Qté | Prix | Notes |
@@ -98,15 +108,16 @@ Tous chez Conrad (vérifié le 6 déc 2026 : prix TTC, stock et caractéristique
 ## Total (lignes chiffrées)
 
 - **102.25 USD**
-- **922.94 CHF**
+- **692.84 CHF**
+- À décider, hors total : 355.85 CHF (broche + VFD, outils pour l'armoire)
 - À mesurer, hors total (estimation) : 110.50 CHF (câbles de chaîne, à mesurer sur la machine montée)
 
-Sans les ports Galaxus et AliExpress.
+Sans les ports Galaxus et AliExpress, et sans le prix des 15 presse-étoupes M16 (à reporter).
 
 ## Retiré pour l'instant
 
 - Plateau martyr (MDF, écrous à frapper, brides) : plus tard.
-- Outillage (Loctite, Torx, fraises, palpeur, étau…) : plus tard.
+- Outillage de montage et d'usinage (Loctite, graisse, tournevis dynamométrique, fraises, palpeur, étau…) : voir achats/checklist_finale.md. Seuls les 3 outils pour l'armoire sont ici.
 - Pendant PiBot et les variantes non retenues (autres alims, Rittal AX, Reichelt…) : voir l'ancienne liste `liste_achat.md`.
 
 ## Déjà commandé (pour mémoire, hors total)
