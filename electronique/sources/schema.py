@@ -205,7 +205,7 @@ for i in range(6):
 s.pl([(sx+300,sy),(sx+300,770)],PU,1.8,dash="6,4")
 
 # Ventilateur + palpeur
-box(990,240+40,270,95,"E1 ventilateur à filtre 24 V",["Elmeko LV 80, 2,6 W","+ / − sur X3 (réserve)","grille de sortie en haut, côté opposé"],fill="#fff")
+box(990,240+40,270,95,"E1 ventilateur à filtre 24 V",["Elmeko LV 80, 2,6 W, + / − sur X3","sortie : grille Elmeko GV 80","en haut, flanc opposé (découpe 68×68)"],fill="#fff")
 box(1280,280,280,95,"Palpeur de longueur d'outil",["sur l'entrée palpeur de la PiBot","presse-étoupe M16 (réserve)","option : pendant PiBot V4 (RJ12)"],fill="#fff")
 # VFD control box
 box(990,400,570,120,"Commande du VFD (TBT, côté bornier de commande U1)",["VI (0–10 V) ← PiBot 0–10 V   ·   ACM ← GND 0–10 V","FOR ← relais PiBot NO   ·   DCM ← relais PiBot COM","câble LiYCY 4×0,25 ≤ 1 m, blindage au PE d'un seul côté (VFD)","Noms des bornes à confirmer sur la notice du VFD reçu (VI/AVI, ACM/GND)"],fill="#fff3e0")

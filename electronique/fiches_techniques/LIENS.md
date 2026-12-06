@@ -15,6 +15,7 @@ Liens vers les fiches utilisées pour le plan d'implantation :
 | Finder série 38 (KA1, 38.51) | https://cdn.findernet.com/app/uploads/S38EN.pdf | 6,2 mm de large |
 | PiBot V5.88 Ultra (A1) | https://www.tindie.com/products/pibot/pibot-v588-ultra-esp32-s3-61-axis-cnc/ | PCB 146,5 × 87 mm, 4 trous Ø 3,5, alim 12–24 V |
 | VFD Huanyang 2,2 kW (U1) | https://www.mycncuk.com/archive/index.php/t-13369.html | ≈ 130 × 175 × 175 mm (forum, à mesurer) ; 50 mm latéral / 120 mm vertical conseillés |
+| Grille de sortie Elmeko GV 80 | https://assets.sparepartsnow.de/product-assets/160948/de/GV_80_data-sheet.pdf | découpe 68 × 68 mm, filtre G2, IP54 · Conrad n° 2267215, 16.95 CHF |
 | Ventilateur Elmeko LV 80 (E1) | https://www.conrad.ch/de/p/elmeko-lv-80-24v-dc-filterluefter-24-v-dc-2-6-w-b-x-h-x-t-80-x-80-x-44-5-mm-piece-1-st-2267197.html | 80 × 80 × 44,5 mm |
 
 À compléter avec les notices reçues (VFD, PiBot, Q0 TC-LW26-20, disjoncteur C10).

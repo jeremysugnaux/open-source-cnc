@@ -105,7 +105,7 @@ def lcirc(x,y,r,fill,lab,sub):
 a,b=L(85,50); s.rect(a,b,80*k,80*k,fill="#e0e0e0",stroke=DK,sw=1.5)
 for i in range(6):
     s.pl([(a+6,b+10+i*13),(a+80*k-6,b+10+i*13)],"#777",1.5)
-s.text(a+40*k,b+80*k+16,"grille de sortie Elmeko (à acheter)",11,anchor="middle",bold=True); s.text(a+40*k,b+80*k+30,"centre y 90, x 125",10,anchor="middle",fill="#555")
+s.text(a+40*k,b+80*k+16,"sortie d'air Elmeko GV 80",11,anchor="middle",bold=True); s.text(a+40*k,b+80*k+30,"découpe 68×68 · centre y 90, x 125",10,anchor="middle",fill="#555")
 # Q0
 a,b=L(160,230); s.rect(a-32*k,b-32*k,64*k,64*k,fill="#ffeb3b",stroke=DK,sw=1.8,rx=3); s.circle(a,b,18*k,fill=RD,stroke=DK); s.pl([(a-16*k,b),(a+16*k,b)],"#fff",4)
 s.text(a-40*k,b+4,"Q0",13,anchor="end",bold=True); s.text(a-40*k,b+19,"centre y 230, x 160",10,anchor="end",fill="#555")
@@ -122,8 +122,8 @@ s.text(a+4,b-6,"← avant (porte)",11,fill="#555"); s.text(a+250*k-4,b-6,"fond �
 a,b=Rr(85,570); s.rect(a,b,80*k,80*k,fill="#e0e0e0",stroke=DK,sw=1.5); s.circle(a+40*k,b+40*k,34*k,fill="#fff",stroke="#777")
 s.text(a+40*k,b-10,"E1 ventilateur LV 80",12,anchor="middle",bold=True)
 s.text(a+40*k,b+80*k+16,"entrée d'air, centre y 610, x 125",10,anchor="middle",fill="#555")
-s.text(a+40*k,b+80*k+30,"découpe selon gabarit Elmeko",10,anchor="middle",fill=RD)
-s.lines(RX,RY+700*k+25,["Air : entre en bas à droite (filtre),","balaye la PiBot puis le VFD,","sort en haut à gauche (grille).","Rien de chaud sous la PiBot."],11,lh=15)
+s.text(a+40*k,b+80*k+30,"découpe 68×68 (même que GV 80)",10,anchor="middle",fill=RD)
+s.lines(RX,RY+700*k+25,["Air : entre en bas à droite (LV 80),","balaye la PiBot puis le VFD,","sort en haut à gauche (grille GV 80).","Pas de sortie = pas de débit : la grille","est obligatoire, même découpe 68 × 68.","Rien de chaud sous la PiBot."],11,lh=15)
 
 # ---------- GLAND PLATE
 GX,GY=1610,180
@@ -165,7 +165,7 @@ rows=[("Plaque Rittal 5051.376","450 × 675 × 2,5","fiche Rittal ✓"),
 ("A1 PiBot V5.88","PCB 146,5 × 87","Tindie PiBot ✓ ; boîtier DIN inconnu"),
 ("U1 VFD Huanyang 2,2 kW","≈130 × 175 × 175","forum MyCNCUK, à mesurer"),
 ("Goulotte Sygonix","25 × 40","Conrad ✓"),
-("E1 Elmeko LV 80","80 × 80 × 44,5","Conrad ✓ (découpe : notice)"),
+("E1 Elmeko LV 80 / GV 80","80 × 80, découpe 68 × 68","fiche Elmeko GV 80 ✓, Conrad ✓"),
 ("Q0 TC-LW26-20","≈64 × 64 façade","estimé, notice à lire")]
 for i,(a1,b1,c1) in enumerate(rows):
     y=TY+24+i*19
