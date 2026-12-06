@@ -22,8 +22,8 @@ Nouvelle liste propre, sans variantes. Généré par `achats/sources/liste_v2.py
 
 | Article | Fournisseur | Lien | Qté | Prix | Notes |
 |---|---|---|---|---|---|
-| Coffret Tibox Metal Shield 500 × 400 × 250 mm, acier, IP66, serrure | Galaxus | [lien](https://www.galaxus.ch/fr/s4/product/tibox-coffret-metallique-500x400x250-mm-ip66-armoire-de-commande-37770105) | 1 | 38.50 CHF | Plus petit que la Rittal AX 500 × 700 prévue avant : le plan d'implantation (450 × 675) est à refaire pour une plaque 400 × 400. Pas de plaque passe-câbles : les presse-étoupes se percent dans le fond du coffret. |
-| Plaque de montage Rittal KX 1571.800, 400 × 400 mm, tôle d'acier | Galaxus | [lien](https://www.galaxus.ch/fr/s1/product/rittal-kx-1571800-plaque-de-montage-l-x-l-400-mm-x-400-mm-tole-dacier-1-pc-armoire-serveur-accessoir-14172868) | 1 | 22.45 CHF | Plaque sur laquelle on visse les rails DIN et les goulottes, puis qu'on fixe au fond du coffret. Vérifie qu'elle entre dans la Tibox (cotes intérieures et goujons de fixation). |
+| Coffret Tibox Metal Shield 500 × 400 × 250 mm, acier, IP66, serrure **(à décider)** | Galaxus | [lien](https://www.galaxus.ch/fr/s4/product/tibox-coffret-metallique-500x400x250-mm-ip66-armoire-de-commande-37770105) | 1 | 38.50 CHF | À décider : jéjé n'est pas encore sûr de prendre ce coffret. Plus petit que la Rittal AX 500 × 700 prévue avant : le plan d'implantation (450 × 675) est à refaire pour une plaque 400 × 400. Pas de plaque passe-câbles : les presse-étoupes se percent dans le fond du coffret. |
+| Plaque de montage Rittal KX 1571.800, 400 × 400 mm, tôle d'acier **(à décider)** | Galaxus | [lien](https://www.galaxus.ch/fr/s1/product/rittal-kx-1571800-plaque-de-montage-l-x-l-400-mm-x-400-mm-tole-dacier-1-pc-armoire-serveur-accessoir-14172868) | 1 | 22.45 CHF | Plaque sur laquelle on visse les rails DIN et les goulottes, puis qu'on fixe au fond du coffret. Vérifie qu'elle entre dans la Tibox (cotes intérieures et goujons de fixation). |
 | Arrêt d'urgence en boîtier Pizzato ES AC31003 (1 NF, déverrouillage par rotation, IP67) | Conrad.ch | [lien](https://www.conrad.ch/fr/p/pizzato-elettrica-es-ac31003-arret-d-urgence-en-boitier-250-v-ac-6-a-1-nf-r-ip67-1-set-701404.html) | 1 | 25.00 CHF | ≈ 25 CHF (prix donné par jéjé, la page Conrad n'a pas pu être relue). Conrad n° 701404. Livré avec 1 seul contact NF : il coupe la bobine de K1. Le schéma en prévoit un 2e pour prévenir la PiBot : ajouter le bloc ci-dessous (le boîtier accepte jusqu'à 3 blocs). |
 | Bloc de contact Pizzato E2 CF01G2V1 (1 NF, montage sur le fond du boîtier ES) | Conrad.ch |  | 1 |  | 2e contact NF de l'arrêt d'urgence, pour que la PiBot sache que l'AU est enfoncé (arrêt du programme, alarme). C'est le même bloc que celui livré dans l'ES AC31003. Lien et prix à trouver. |
 | Bouton Marche Schneider XB5AA31, vert, 1 NO, Ø 22 mm | Conrad.ch | [lien](https://www.conrad.ch/de/p/449790.html) | 1 | 11.95 CHF | Enclenche K1. Conrad n° 449790. |
@@ -78,7 +78,8 @@ Prix et liens vides : jéjé compare sur AliExpress. Les notes expliquent le rô
 ## Total (lignes chiffrées)
 
 - **102.25 USD**
-- **694.24 CHF**
+- **633.29 CHF**
+- À décider’ hors total : 60.95 CHF (coffret Tibox + plaque)
 
 Sans les câbles ni la chaîne porte-câbles (à chiffrer), ni les ports Galaxus et AliExpress.
 

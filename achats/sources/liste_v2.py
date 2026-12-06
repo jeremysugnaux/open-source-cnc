@@ -40,7 +40,7 @@ DATA = [
 ("Armoire électrique", "", [
  ("Coffret Tibox Metal Shield 500 × 400 × 250 mm, acier, IP66, serrure", GALAXUS,
   "https://www.galaxus.ch/fr/s4/product/tibox-coffret-metallique-500x400x250-mm-ip66-armoire-de-commande-37770105",
-  "1", 38.50, "CHF", "Plus petit que la Rittal AX 500 × 700 prévue avant : le plan d'implantation (450 × 675) est à refaire pour une plaque 400 × 400. Pas de plaque passe-câbles : les presse-étoupes se percent dans le fond du coffret."),
+  "1", 38.50, "CHF", "À décider : jéjé n'est pas encore sûr de prendre ce coffret. Plus petit que la Rittal AX 500 × 700 prévue avant : le plan d'implantation (450 × 675) est à refaire pour une plaque 400 × 400. Pas de plaque passe-câbles : les presse-étoupes se percent dans le fond du coffret."),
  ("Plaque de montage Rittal KX 1571.800, 400 × 400 mm, tôle d'acier", GALAXUS,
   "https://www.galaxus.ch/fr/s1/product/rittal-kx-1571800-plaque-de-montage-l-x-l-400-mm-x-400-mm-tole-dacier-1-pc-armoire-serveur-accessoir-14172868",
   "1", 22.45, "CHF", "Plaque sur laquelle on visse les rails DIN et les goulottes, puis qu'on fixe au fond du coffret. Vérifie qu'elle entre dans la Tibox (cotes intérieures et goujons de fixation)."),
@@ -128,6 +128,14 @@ DATA = [
 ]),
 ]
 
+# Lignes pas encore décidées : affichées, mais hors du total ferme.
+A_DECIDER = ("Coffret Tibox", "Plaque de montage Rittal KX")
+
+
+def decide(a):
+    return a.startswith(A_DECIDER)
+
+
 RETIRE = [
  "Plateau martyr (MDF, écrous à frapper, brides) : plus tard.",
  "Outillage (Loctite, Torx, fraises, palpeur, étau…) : plus tard.",
@@ -145,11 +153,11 @@ def money(p, cur):
     return "" if p is None else f"{p:,.2f} {cur}".replace(",", "’")
 
 
-def totals():
+def totals(dec=False):
     t = {}
     for _, _, rows in DATA:
         for r in rows:
-            if r[4] is not None:
+            if r[4] is not None and decide(r[0]) == dec:
                 t[r[5]] = t.get(r[5], 0) + r[4]
     return t
 
@@ -165,12 +173,15 @@ def md():
         o += ["| Article | Fournisseur | Lien | Qté | Prix | Notes |", "|---|---|---|---|---|---|"]
         for a, f, u, q, p, c, n in rows:
             link = f"[lien]({u})" if u and u != "-" else ""
-            o.append(f"| {a} | {f} | {link} | {q} | {money(p, c)} | {n} |")
+            tag = " **(à décider)**" if decide(a) else ""
+            o.append(f"| {a}{tag} | {f} | {link} | {q} | {money(p, c)} | {n} |")
         o.append("")
     t = totals()
     o += ["## Total (lignes chiffrées)", ""]
     for c, v in t.items():
         o.append(f"- **{v:,.2f} {c}**".replace(",", "’"))
+    for c, v in totals(True).items():
+        o.append(f"- À décider, hors total : {v:,.2f} {c} (coffret Tibox + plaque)".replace(",", "’"))
     o += ["", "Sans les câbles ni la chaîne porte-câbles (à chiffrer), ni les ports Galaxus et AliExpress.", "",
           "## Retiré pour l'instant", ""] + [f"- {x}" for x in RETIRE]
     o += ["", "## Déjà commandé (pour mémoire, hors total)", ""] + [f"- {a} : {p}" for a, p in DEJA]
@@ -184,20 +195,23 @@ def htm():
     for title, intro, rows in DATA:
         st = {}
         for r in rows:
-            if r[4] is not None:
+            if r[4] is not None and not decide(r[0]):
                 st[r[5]] = st.get(r[5], 0) + r[4]
         s = " + ".join(f"{v:.2f} {c}" for c, v in st.items())
         tr = []
         for a, f, u, q, p, c, n in rows:
             link = ('—' if u == "-" else f'<a href="{e(u)}" target="_blank" rel="noopener">ouvrir</a>') if u else ('<span class="todo">à compléter</span>' if f else '—')
             price = e(money(p, c)) if p is not None else '<span class="todo">—</span>'
-            tr.append(f"<tr><td><input type=checkbox></td><td class=art>{e(a)}</td><td>{e(f) or '—'}</td><td>{link}</td>"
+            tag = ' <span class="dec">à décider</span>' if decide(a) else ""
+            tr.append(f"<tr><td><input type=checkbox></td><td class=art>{e(a)}{tag}</td><td>{e(f) or '—'}</td><td>{link}</td>"
                       f"<td class=q>{e(q)}</td><td class=p>{price}</td><td class=n>{e(n)}</td></tr>")
         sub = f'<span class="sub">{s}</span>' if s else ""
         parts.append(f"<h2>{e(title)} {sub}</h2>" + (f"<p class=intro>{e(intro)}</p>" if intro else "") +
                      "<table><colgroup><col style=width:32px><col style=width:26%><col style=width:11%><col style=width:7%><col style=width:6%><col style=width:9%><col></colgroup><thead><tr><th></th><th>Article</th><th>Fournisseur</th><th>Lien</th><th>Qté</th><th>Prix</th><th>Notes</th></tr></thead><tbody>"
                      + "".join(tr) + "</tbody></table>")
     tot = " + ".join(f"{v:,.2f} {c}".replace(",", "’") for c, v in t.items())
+    dt = totals(True)
+    dec = ("À décider, hors total : " + " + ".join(f"{v:.2f} {c}" for c, v in dt.items()) + " (coffret Tibox + plaque)<br>") if dt else ""
     return f"""<!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Liste d'achat CNC v2</title>
@@ -210,13 +224,14 @@ table{{width:100%;table-layout:fixed;border-collapse:collapse;background:#fff;bo
 th,td{{text-align:left;vertical-align:top;padding:7px 9px;border-bottom:1px solid #eee}}
 th{{background:#f2f2f2;font-weight:600;font-size:13px}} td.art{{font-weight:500;min-width:220px}}
 td.q,td.p{{white-space:nowrap}} td.p{{text-align:right}} td.n{{color:#444;font-size:13px;max-width:520px}}
+.dec{{background:#fff1d6;color:#8a5300;border-radius:4px;padding:1px 6px;font-size:12px;font-weight:600;white-space:nowrap}}
 .todo{{color:#b26b00;font-style:italic}} a{{color:#0b62c4}}
 tr:has(input:checked) td{{color:#999;text-decoration:line-through}}
 ul{{color:#444}}
 </style></head><body>
 <h1>Liste d'achat CNC v2</h1>
 <p class=lead>6 déc. 2026. Liste propre sans variantes. Coche une ligne quand elle est commandée (non enregistré). Généré par <code>achats/sources/liste_v2.py</code>.</p>
-<div class=total>Total des lignes chiffrées : <b>{tot}</b><br><small>Sans les câbles ni la chaîne porte-câbles (à chiffrer), ni les ports Galaxus et AliExpress.</small></div>
+<div class=total>Total des lignes chiffrées : <b>{tot}</b><br>{dec}<small>Sans les câbles ni la chaîne porte-câbles (à chiffrer), ni les ports Galaxus et AliExpress.</small></div>
 {''.join(parts)}
 <h2>Retiré pour l'instant</h2><ul>{''.join(f'<li>{e(x)}</li>' for x in RETIRE)}</ul>
 <h2>Déjà commandé (pour mémoire, hors total)</h2><ul>{''.join(f'<li>{e(a)} : {e(p)}</li>' for a, p in DEJA)}</ul>
