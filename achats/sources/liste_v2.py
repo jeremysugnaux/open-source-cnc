@@ -131,15 +131,15 @@ DATA = [
   "Numéroter chaque fil aux deux bouts selon le schéma : indispensable pour le dépannage et pour le contrôle par l'électricien. Une étiqueteuse fait aussi l'affaire."),
 ]),
 ("Câbles", "Tous chez Conrad (vérifié le 6 déc 2026 : prix TTC, stock et caractéristiques lus sur les fiches conrad.ch). Les notes expliquent le rôle de chaque câble.", [
- ("Câble signaux Lapp UNITRONIC FD CY 4 × 0,25 mm², blindé, spécial chaîne, au mètre (27427/1)", CONRAD, "https://www.conrad.ch/fr/p/609214.html", "35 m", 124.25, "CHF",
-  "35 m × 3.55 CHF, Conrad n° 609214 (61 m en stock). Ø 5,8 mm, tresse de cuivre, âme à brins superfins, rayon de courbure en mouvement 7,5 × Ø ≈ 44 mm : OK pour les chaînes R75. "
+ ("Câble signaux Lapp UNITRONIC FD CY 4 × 0,25 mm², blindé, spécial chaîne, au mètre (27427/1)", CONRAD, "https://www.conrad.ch/fr/p/609214.html", "≈ 25 m (à mesurer)", 88.75, "CHF",
+  "Mis de côté par jéjé : longueur à mesurer une fois la machine montée, estimation 25 m × 3.55 CHF. Conrad n° 609214 (61 m en stock). Ø 5,8 mm, tresse de cuivre, âme à brins superfins, rayon de courbure en mouvement 7,5 × Ø ≈ 44 mm : OK pour les chaînes R75. "
   "Passe dans les presse-étoupes M16 (4–8 mm). Couleurs DIN 47100 (blanc, brun, vert, jaune). "
   "À quoi il sert : les ordres de la PiBot vers chaque moteur (pas, direction, activation) et le retour des 6 capteurs de fin de course. "
   "Ce sont de petits signaux, d'où 0,25 mm², mais blindés car ils passent à côté des câbles moteurs et du câble broche qui créent des parasites. "
-  "≈ 33 m : 4 moteurs + 6 capteurs, + marge."),
- ("Câble alim moteurs Lapp ÖLFLEX FD CLASSIC 810 2 × 1 mm², spécial chaîne, au mètre (26130/1)", CONRAD, "https://www.conrad.ch/fr/p/600775.html", "15 m", 21.75, "CHF",
+  "4 moteurs + 6 capteurs."),
+ ("Câble alim moteurs Lapp ÖLFLEX FD CLASSIC 810 2 × 1 mm², spécial chaîne, au mètre (26130/1)", CONRAD, "https://www.conrad.ch/fr/p/600775.html", "≈ 15 m (à mesurer)", 21.75, "CHF",
   "À quoi il sert : amène le 36 V de l'alim XDR-240E-36 à chacun des 4 moteurs iCL57 (le driver est intégré au moteur, donc il faut seulement + et −). "
-  "1 mm² car un moteur tire quelques ampères. 15 m × 1.45 CHF, Conrad n° 600775 (420 m en stock). Non blindé (inutile en 36 V continu), Ø 6,6 mm, "
+  "1 mm² car un moteur tire quelques ampères. Mis de côté par jéjé : à mesurer sur la machine montée, estimation 15 m × 1.45 CHF, Conrad n° 600775 (420 m en stock). Non blindé (inutile en 36 V continu), Ø 6,6 mm, "
   "rayon de courbure en mouvement 7,5 × Ø ≈ 50 mm : OK pour R75. Fils noirs numérotés 1 et 2 (repérer + et −). Tronçons : Y gauche ≈ 1,5 m, Y droite ≈ 2,5 m, X ≈ 3 m, Z ≈ 3,5 m, + marge. "
   "Attention : l'ÖLFLEX CLASSIC 110 (sans « FD ») n'est pas fait pour une chaîne ; ici c'est bien la gamme FD."),
  ("Fil souple HELU H07V-K 1,5 mm² brun, au mètre", CONRAD, "https://www.conrad.ch/de/p/helu-29132-einzelader-h07v-k-1-x-1-50-mm-braun-meterware-1524999.html", "10 m", 9.00, "CHF",
@@ -176,8 +176,35 @@ DATA = [
 A_DECIDER = ("Coffret Tibox", "Plaque de montage Rittal KX")
 
 
+A_MESURER = ("Câble signaux Lapp", "Câble alim moteurs Lapp")
+
+
+def mesurer(a):
+    return a.startswith(A_MESURER)
+
+
 def decide(a):
-    return a.startswith(A_DECIDER)
+    """Vrai pour toute ligne hors total ferme (à décider ou à mesurer)."""
+    return a.startswith(A_DECIDER) or mesurer(a)
+
+
+def tagtxt(a):
+    return "à mesurer" if mesurer(a) else "à décider"
+
+
+def hors_total():
+    """[(libellé, {devise: somme})] des lignes hors total ferme."""
+    out = []
+    for lab, f in (("À décider, hors total", lambda a: a.startswith(A_DECIDER)),
+                   ("À mesurer, hors total (estimation)", mesurer)):
+        t = {}
+        for _, _, rows in DATA:
+            for r in rows:
+                if r[4] is not None and f(r[0]):
+                    t[r[5]] = t.get(r[5], 0) + r[4]
+        if t:
+            out.append((lab, t))
+    return out
 
 
 RETIRE = [
@@ -217,15 +244,15 @@ def md():
         o += ["| Article | Fournisseur | Lien | Qté | Prix | Notes |", "|---|---|---|---|---|---|"]
         for a, f, u, q, p, c, n in rows:
             link = f"[lien]({u})" if u and u != "-" else ""
-            tag = " **(à décider)**" if decide(a) else ""
+            tag = f" **({tagtxt(a)})**" if decide(a) else ""
             o.append(f"| {a}{tag} | {f} | {link} | {q} | {money(p, c)} | {n} |")
         o.append("")
     t = totals()
     o += ["## Total (lignes chiffrées)", ""]
     for c, v in t.items():
         o.append(f"- **{v:,.2f} {c}**".replace(",", "’"))
-    for c, v in totals(True).items():
-        o.append(f"- À décider, hors total : {money(v, c)} (coffret Tibox + plaque)")
+    for lab, d in hors_total():
+        o.append(f"- {lab} : " + " + ".join(money(v, c) for c, v in d.items()) + (" (coffret Tibox + plaque)" if lab.startswith("À décider") else " (câbles de chaîne, à mesurer sur la machine montée)"))
     o += ["", "Sans les ports Galaxus et AliExpress.", "",
           "## Retiré pour l'instant", ""] + [f"- {x}" for x in RETIRE]
     o += ["", "## Déjà commandé (pour mémoire, hors total)", ""] + [f"- {a} : {p}" for a, p in DEJA]
@@ -246,7 +273,7 @@ def htm():
         for a, f, u, q, p, c, n in rows:
             link = ('—' if u == "-" else f'<a href="{e(u)}" target="_blank" rel="noopener">ouvrir</a>') if u else ('<span class="todo">à compléter</span>' if f else '—')
             price = e(money(p, c)) if p is not None else '<span class="todo">—</span>'
-            tag = ' <span class="dec">à décider</span>' if decide(a) else ""
+            tag = f' <span class="dec">{tagtxt(a)}</span>' if decide(a) else ""
             tr.append(f"<tr><td><input type=checkbox></td><td class=art>{e(a)}{tag}</td><td>{e(f) or '—'}</td><td>{link}</td>"
                       f"<td class=q>{e(q)}</td><td class=p>{price}</td><td class=n>{e(n)}</td></tr>")
         sub = f'<span class="sub">{s}</span>' if s else ""
@@ -254,8 +281,9 @@ def htm():
                      "<table><colgroup><col style=width:32px><col style=width:26%><col style=width:11%><col style=width:7%><col style=width:6%><col style=width:9%><col></colgroup><thead><tr><th></th><th>Article</th><th>Fournisseur</th><th>Lien</th><th>Qté</th><th>Prix</th><th>Notes</th></tr></thead><tbody>"
                      + "".join(tr) + "</tbody></table>")
     tot = " + ".join(f"{v:,.2f} {c}".replace(",", "’") for c, v in t.items())
-    dt = totals(True)
-    dec = ("À décider, hors total : " + " + ".join(f"{v:.2f} {c}" for c, v in dt.items()) + " (coffret Tibox + plaque)<br>") if dt else ""
+    dec = "".join(f"{lab} : " + " + ".join(f"{v:.2f} {c}" for c, v in d.items())
+                  + (" (coffret Tibox + plaque)" if lab.startswith("À décider") else " (câbles de chaîne, à mesurer sur la machine montée)") + "<br>"
+                  for lab, d in hors_total())
     return f"""<!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Liste d'achat CNC v2</title>
