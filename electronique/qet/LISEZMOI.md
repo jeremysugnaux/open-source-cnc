@@ -1,6 +1,6 @@
 # Schéma de l'armoire dans QElectroTech
 
-`armoire_CNC.qet` est le schéma électrique de l'armoire au format QElectroTech (projet de 9 folios, en français). Il reprend le schéma rév. B (`../schema_armoire_CNC.svg`) et la liste d'achat v2 (`../../achats/liste_achat_v2.md`), avec les mêmes repères que le plan d'implantation.
+`armoire_CNC.qet` est le schéma électrique de l'armoire au format QElectroTech (projet de 9 folios, en français). Il reprend le schéma rév. D (`../schema_armoire_CNC.svg`, PR #8, coffret Schneider S3D 500×500) et la liste d'achat v2 (`../../achats/liste_achat_v2.md`), avec les mêmes repères que le plan d'implantation.
 
 ## Ouvrir le fichier
 
@@ -17,7 +17,7 @@ Testé avec QElectroTech 0.90 (Linux) : le fichier s'ouvre sans erreur, les 9 fo
 | Folio | Contenu |
 |---|---|
 | 1 | Page de garde, sommaire, points à vérifier, sécurité |
-| 2 | Puissance 230 V : embase C14 (XS0), Q0, F1, bornier X1, contacteur K1, terre PE1…PE8 |
+| 2 | Puissance 230 V : embase C14 (X0), Q0, F1, bornier X1, contacteur K1, terre PE1…PE9 |
 | 3 | Alimentations G2 24 V (avant K1) et G1 36 V (après K1), bornier X3, ventilateur E1 |
 | 4 | Commande 24 V : arrêt d'urgence S0 (11-12), Arrêt S2, Marche S1, auto-maintien KA1, bobine K1 ; 2e contact S0 (21-22) vers la PiBot |
 | 5 | PiBot A1 : alimentation et entrées, capteurs B1…B6, palpeur B7, entrée AU |
