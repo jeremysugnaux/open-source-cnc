@@ -48,10 +48,10 @@ Nouvelle liste propre, sans variantes. Généré par `achats/sources/liste_v2.py
 | Couvercles d'extrémité PT2.5, sachet de 10 | AliExpress | [lien](https://de.aliexpress.com/item/1005009111968715.html) | 1 | 2.47 CHF | Variante « End Cover ». |
 | Ponts FBS10-5 (à couper), sachet de 10 | AliExpress | [lien](https://de.aliexpress.com/item/1005009111968715.html) | 1 | 6.39 CHF | Variante « FBS10-5 ». |
 | Butées d'arrêt E/UK, sachet de 10 | AliExpress | [lien](https://de.aliexpress.com/item/1005007374030805.html) | 1 | 3.30 CHF | Bloquent les rangées de borniers sur le rail DIN pour qu'elles ne glissent pas. |
-| Presse-étoupes M16 × 1,5 TRU COMPONENTS (choisis par jéjé) | Conrad.ch |  | 14 |  | Pris par jéjé dans son panier Conrad (14 voulus). Prix à reporter. Remplacent les sachets AliExpress (doublon retiré). Câbles prévus : 4 alim moteurs + 4 signaux moteurs + 6 capteurs + AU = 15 : il en manque 1 si B5/B6 sont tous deux câblés. Palpeur plus tard. |
+| Presse-étoupes M16 × 1,5 TRU COMPONENTS (choisis par jéjé) | Conrad.ch |  | 15 |  | Pris par jéjé dans son panier Conrad (15, confirmé le 6 déc). Prix à reporter. Remplacent les sachets AliExpress (doublon retiré). Câbles prévus : 4 alim moteurs + 4 signaux moteurs + 6 capteurs + AU = 15. Palpeur plus tard. |
 | Presse-étoupe CEM M20 laiton nickelé | AliExpress | [lien](https://de.aliexpress.com/item/1005012866401898.html) | 1 | 9.00 CHF | À quoi il sert : c'est le passe-câble du câble broche blindé. Un presse-étoupe sert à faire entrer un câble dans l'armoire en le serrant : étanche à la poussière et aux copeaux, et le câble ne peut pas être arraché des borniers. La version CEM en laiton a en plus des lamelles qui pincent la tresse du blindage et la relient à la tôle du coffret mise à la terre, sur 360° : les parasites du VFD partent à la terre dès l'entrée. Pas indispensable si le blindage est relié au PE du VFD, mais c'est la meilleure solution et ça coûte peu. |
 | Pince à sertir auto-réglable + 1200 embouts | AliExpress | [lien](https://de.aliexpress.com/item/1005009515219923.html) | 1 | 16.15 CHF | Les embouts se sertissent au bout des fils souples avant de les visser dans un bornier : les brins ne s'écrasent pas et le contact ne se desserre pas. |
-| Goulotte de câblage à fentes Delock 30 × 30 mm, 1 m (proposée) | Galaxus |  | 2 | 24.60 CHF | Proposée, lien à compléter. Le 6.60 CHF noté avant était le prix du rail DIN Delock. 30 × 30 à fentes, 12.30 CHF le mètre sur Galaxus. Plan rév. B : 450 + 260 + 325 + 450 ≈ 1,5 m. Éviter la goulotte OBO de Conrad (+ 17 CHF de colis encombrant). |
+| Goulotte de câblage à fentes Delock 30 × 40 mm, 1 m | Galaxus | [lien](https://www.galaxus.ch/fr/s4/product/delock-goulotte-de-cablage-30-x-40-mm-conduite-de-cable-100-cm-goulotte-passe-cables-76473718) | 2 | 33.80 CHF | 16.90 CHF le mètre (Galaxus, 6 déc), livraison 11–19 déc. La Delock 30 × 30 (12.30) n'avait plus qu'1 pièce en stock. Plan rév. B : ≈ 1,5 m (450 + 260 + 325 + 450). 40 mm de haut : OK pour la profondeur. |
 
 ## Petit matériel d'armoire
 
@@ -59,6 +59,14 @@ Les petits oublis. Prix estimés, liens = recherches AliExpress / magasin.
 
 | Article | Fournisseur | Lien | Qté | Prix | Notes |
 |---|---|---|---|---|---|
+| Fil HELU H07V-K 2,5 mm² vert-jaune (29146), au mètre | Conrad.ch | [lien](https://www.conrad.ch/fr/p/1524361.html) | 3 m | 4.05 CHF | Terre du châssis de la machine (PE7 du schéma, ≥ 2,5 mm²). 1.35 CHF/m, Conrad n° 1524361 (6 déc). |
+| Cosses à œillet M6, 2,5 mm², bleues TRU T2010C289, 25 pièces | Conrad.ch | [lien](https://www.conrad.ch/fr/p/2380607.html) | 1 | 6.60 CHF | Goujons de terre du coffret, de la porte et du châssis en M6. Conrad n° 2380607. |
+| Cosses à œillet M8, 2,5 mm², bleues TRU 1583001, à la pièce (min. 20) | Conrad.ch | [lien](https://www.conrad.ch/fr/p/1583001.html) | 20 | 2.60 CHF | Liaison PE de la plaque de montage (vis M8 sur les goujons, fiche NSYMM55). 0.13 CHF/pièce, Conrad n° 1583001. |
+| Rondelles à dents (éventail) 6,4 mm Toolcraft, 100 pièces | Conrad.ch | [lien](https://www.conrad.ch/fr/p/815144.html) | 1 | 2.60 CHF | Sous chaque cosse de terre M6 : les dents mordent à travers la peinture. Conrad n° 815144. |
+| Rondelles à dents (éventail) 8,4 mm Toolcraft, 100 pièces | Conrad.ch | [lien](https://www.conrad.ch/fr/p/815110.html) | 1 | 4.10 CHF | Même chose pour les vis M8 de la plaque de montage. Conrad n° 815110. |
+| Bornes de terre rail DIN Degson DC2.5-PE (vert-jaune, à vis) | Conrad.ch | [lien](https://www.conrad.ch/fr/p/2135350.html) | 6 | 5.70 CHF | À la place d'une barrette de terre (les barres Conrad coûtent 34–52 CHF) : 6 bornes PE de plus sur le rail 3 pour les blindages (4 câbles signaux moteurs, commande VFD, AU). 0.95 CHF pièce, Conrad n° 2135350. Vérifier à réception qu'elles s'alignent avec les PT2.5 (pas 5,2). |
+| Embouts doubles 2 × 1,5 mm² TRU TE15-08BK, noirs, 100 pièces | Conrad.ch | [lien](https://www.conrad.ch/fr/p/1571005.html) | 1 | 2.90 CHF | 2 fils dans une même borne (K1 : L' et N' vers G1 et VFD ; F1). Se sertissent avec la pince AliExpress. Conrad n° 1571005. |
+| Gaine thermorétractable TRU TC-9206232, assortiment noir 2:1, 170 pièces | Conrad.ch | [lien](https://www.conrad.ch/fr/p/2301558.html) | 1 | 6.20 CHF | Isoler les cosses 230 V de l'embase C14 et les raccords soudés queues XH ↔ câbles blindés. Conrad n° 2301558. |
 | Assortiment de cosses à sertir TRU COMPONENTS TC-12888380, 500 pièces, 0,5–2,5 mm² (choisi par jéjé) | Conrad.ch | [lien](https://www.conrad.ch/fr/p/3222095.html) | 1 | 22.95 CHF | Choisi par jéjé le 6 déc. Tout en un, remplace les sachets de cosses 4,8 / 6,3 et l'assortiment d'œillets AliExpress. Contenu (fiche Conrad) : œillets Ø 3,1 / 4,1 / 5,2 mm (M3, M4, M5 ; 50+50+40), fourches mêmes tailles (50+50+40), cosses femelles 2,8 / 4,8 / 6,3 mm (25+25+20), mâles 2,8 / 4,8 / 6,3 (25+25+20), fiches et douilles rondes (40+40). 4,8 mm pour 0,5–1,5 mm², 6,3 mm pour 1,5–2,5 mm² : OK pour le fil 1,5 mm². Pas d'œillet M6 ni de prolongateur bout à bout. Attention : isolation partielle (fût seulement) et 1 seul coffret en stock le 6 déc. Sur l'embase C14 en 230 V, couvrir les cosses (gaine thermo ou capot). Conrad n° 3222095. |
 | Tresse de masse pour la porte (≈ 30 cm, 6–10 mm²) avec œillets | AliExpress | [lien](https://www.aliexpress.com/w/wholesale-earth-ground-braided-strap.html) | 1 | 3.00 CHF | Relie la porte métallique au coffret : la porte porte des boutons 230 V/24 V, elle doit être à la terre même quand elle est ouverte. |
 | Visserie de fixation : vis M4 × 10 + écrous freinés + rondelles (ou vis autoforeuses 4,2 × 13) | Bauhaus |  | 1 lot | 5.00 CHF | Fixe les rails DIN et les goulottes sur la plaque de montage (perçage Ø 4,2 puis vis + écrou, ou autoforeuses). |
@@ -90,7 +98,7 @@ Tous chez Conrad (vérifié le 6 déc 2026 : prix TTC, stock et caractéristique
 ## Total (lignes chiffrées)
 
 - **102.25 USD**
-- **878.99 CHF**
+- **922.94 CHF**
 - À mesurer, hors total (estimation) : 110.50 CHF (câbles de chaîne, à mesurer sur la machine montée)
 
 Sans les ports Galaxus et AliExpress.

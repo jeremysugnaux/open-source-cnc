@@ -95,19 +95,35 @@ DATA = [
  ("Ponts FBS10-5 (à couper), sachet de 10", ALI, BORN, "1", 6.39, "CHF", "Variante « FBS10-5 »."),
  ("Butées d'arrêt E/UK, sachet de 10", ALI, "https://de.aliexpress.com/item/1005007374030805.html", "1", 3.30, "CHF",
   "Bloquent les rangées de borniers sur le rail DIN pour qu'elles ne glissent pas."),
- ("Presse-étoupes M16 × 1,5 TRU COMPONENTS (choisis par jéjé)", CONRAD, "-", "14", None, "CHF",
-  "Pris par jéjé dans son panier Conrad (14 voulus). Prix à reporter. Remplacent les sachets AliExpress (doublon retiré). "
-  "Câbles prévus : 4 alim moteurs + 4 signaux moteurs + 6 capteurs + AU = 15 : il en manque 1 si B5/B6 sont tous deux câblés. Palpeur plus tard."),
+ ("Presse-étoupes M16 × 1,5 TRU COMPONENTS (choisis par jéjé)", CONRAD, "-", "15", None, "CHF",
+  "Pris par jéjé dans son panier Conrad (15, confirmé le 6 déc). Prix à reporter. Remplacent les sachets AliExpress (doublon retiré). "
+  "Câbles prévus : 4 alim moteurs + 4 signaux moteurs + 6 capteurs + AU = 15. Palpeur plus tard."),
  ("Presse-étoupe CEM M20 laiton nickelé", ALI, "https://de.aliexpress.com/item/1005012866401898.html", "1", 9.00, "CHF",
   "À quoi il sert : c'est le passe-câble du câble broche blindé. Un presse-étoupe sert à faire entrer un câble dans l'armoire en le serrant : étanche à la poussière et aux copeaux, et le câble ne peut pas être arraché des borniers. "
   "La version CEM en laiton a en plus des lamelles qui pincent la tresse du blindage et la relient à la tôle du coffret mise à la terre, sur 360° : "
   "les parasites du VFD partent à la terre dès l'entrée. Pas indispensable si le blindage est relié au PE du VFD, mais c'est la meilleure solution et ça coûte peu."),
  ("Pince à sertir auto-réglable + 1200 embouts", ALI, "https://de.aliexpress.com/item/1005009515219923.html", "1", 16.15, "CHF",
   "Les embouts se sertissent au bout des fils souples avant de les visser dans un bornier : les brins ne s'écrasent pas et le contact ne se desserre pas."),
- ("Goulotte de câblage à fentes Delock 30 × 30 mm, 1 m (proposée)", GALAXUS, "", "2", 24.60, "CHF",
-  "Proposée, lien à compléter. Le 6.60 CHF noté avant était le prix du rail DIN Delock. 30 × 30 à fentes, 12.30 CHF le mètre sur Galaxus. Plan rév. B : 450 + 260 + 325 + 450 ≈ 1,5 m. Éviter la goulotte OBO de Conrad (+ 17 CHF de colis encombrant)."),
+ ("Goulotte de câblage à fentes Delock 30 × 40 mm, 1 m", GALAXUS, "https://www.galaxus.ch/fr/s4/product/delock-goulotte-de-cablage-30-x-40-mm-conduite-de-cable-100-cm-goulotte-passe-cables-76473718", "2", 33.80, "CHF",
+  "16.90 CHF le mètre (Galaxus, 6 déc), livraison 11–19 déc. La Delock 30 × 30 (12.30) n'avait plus qu'1 pièce en stock. Plan rév. B : ≈ 1,5 m (450 + 260 + 325 + 450). 40 mm de haut : OK pour la profondeur."),
 ]),
 ("Petit matériel d'armoire", "Les petits oublis. Prix estimés, liens = recherches AliExpress / magasin.", [
+ ("Fil HELU H07V-K 2,5 mm² vert-jaune (29146), au mètre", CONRAD, "https://www.conrad.ch/fr/p/1524361.html", "3 m", 4.05, "CHF",
+  "Terre du châssis de la machine (PE7 du schéma, ≥ 2,5 mm²). 1.35 CHF/m, Conrad n° 1524361 (6 déc)."),
+ ("Cosses à œillet M6, 2,5 mm², bleues TRU T2010C289, 25 pièces", CONRAD, "https://www.conrad.ch/fr/p/2380607.html", "1", 6.60, "CHF",
+  "Goujons de terre du coffret, de la porte et du châssis en M6. Conrad n° 2380607."),
+ ("Cosses à œillet M8, 2,5 mm², bleues TRU 1583001, à la pièce (min. 20)", CONRAD, "https://www.conrad.ch/fr/p/1583001.html", "20", 2.60, "CHF",
+  "Liaison PE de la plaque de montage (vis M8 sur les goujons, fiche NSYMM55). 0.13 CHF/pièce, Conrad n° 1583001."),
+ ("Rondelles à dents (éventail) 6,4 mm Toolcraft, 100 pièces", CONRAD, "https://www.conrad.ch/fr/p/815144.html", "1", 2.60, "CHF",
+  "Sous chaque cosse de terre M6 : les dents mordent à travers la peinture. Conrad n° 815144."),
+ ("Rondelles à dents (éventail) 8,4 mm Toolcraft, 100 pièces", CONRAD, "https://www.conrad.ch/fr/p/815110.html", "1", 4.10, "CHF",
+  "Même chose pour les vis M8 de la plaque de montage. Conrad n° 815110."),
+ ("Bornes de terre rail DIN Degson DC2.5-PE (vert-jaune, à vis)", CONRAD, "https://www.conrad.ch/fr/p/2135350.html", "6", 5.70, "CHF",
+  "À la place d'une barrette de terre (les barres Conrad coûtent 34–52 CHF) : 6 bornes PE de plus sur le rail 3 pour les blindages (4 câbles signaux moteurs, commande VFD, AU). 0.95 CHF pièce, Conrad n° 2135350. Vérifier à réception qu'elles s'alignent avec les PT2.5 (pas 5,2)."),
+ ("Embouts doubles 2 × 1,5 mm² TRU TE15-08BK, noirs, 100 pièces", CONRAD, "https://www.conrad.ch/fr/p/1571005.html", "1", 2.90, "CHF",
+  "2 fils dans une même borne (K1 : L' et N' vers G1 et VFD ; F1). Se sertissent avec la pince AliExpress. Conrad n° 1571005."),
+ ("Gaine thermorétractable TRU TC-9206232, assortiment noir 2:1, 170 pièces", CONRAD, "https://www.conrad.ch/fr/p/2301558.html", "1", 6.20, "CHF",
+  "Isoler les cosses 230 V de l'embase C14 et les raccords soudés queues XH ↔ câbles blindés. Conrad n° 2301558."),
  ("Assortiment de cosses à sertir TRU COMPONENTS TC-12888380, 500 pièces, 0,5–2,5 mm² (choisi par jéjé)", CONRAD, "https://www.conrad.ch/fr/p/3222095.html", "1", 22.95, "CHF",
   "Choisi par jéjé le 6 déc. Tout en un, remplace les sachets de cosses 4,8 / 6,3 et l'assortiment d'œillets AliExpress. Contenu (fiche Conrad) : œillets Ø 3,1 / 4,1 / 5,2 mm (M3, M4, M5 ; 50+50+40), "
   "fourches mêmes tailles (50+50+40), cosses femelles 2,8 / 4,8 / 6,3 mm (25+25+20), mâles 2,8 / 4,8 / 6,3 (25+25+20), fiches et douilles rondes (40+40). "
