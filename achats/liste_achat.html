@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Liste d'achat CNC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a build log you shop from, dense and exact
+   IDEA the label strip of an electrical cabinet: grey/blue/PE terminals, one per budget block
+   PICTURE the budget drawn as a terminal rail, each category a block sized by its CHF
+   COLOUR white, ink, terminal blue, PE green-yellow, emergency red for open points
+   TYPE Archivo wide 800 for titles and figures, Archivo for text
+   LAYOUT title + 3 big figures, rail full width, filters, then tables; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101214);--ink:light-dark(#15171a,#eceef0);--mut:light-dark(#5d636b,#9aa1a9);--line:light-dark(#d9dde2,#2b3036);--pan:light-dark(#f2f4f6,#181b1f);--blue:light-dark(#1f5fbf,#6ea2f0);--pe:light-dark(#2f8a3a,#7cc985);--yel:#e3c51b;--red:light-dark(#c8102e,#ff6b7d);--grey:light-dark(#8b9299,#6c737b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--blue)}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;letter-spacing:-.02em;font-weight:800;font-stretch:115%;margin:0 0 8px;text-wrap:balance}
+h2{font-size:24px;font-weight:800;font-stretch:110%;margin:0;letter-spacing:-.01em}
+h3{font-size:17px;margin:20px 0 6px}
+.lead{max-width:70ch;color:var(--mut);margin:0}
+.top{border-top:8px solid var(--ink)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:12px 28px;margin:24px 0 18px}
+.fg b{display:block;font-size:clamp(28px,4vw,40px);font-weight:800;font-stretch:112%;line-height:1.1;white-space:nowrap;font-variant-numeric:tabular-nums}
+.fg span{color:var(--mut);font-size:14px}
+.fg.k b{color:var(--red)}
+.rail{display:flex;height:64px;border:2px solid var(--ink);background:var(--pan);border-radius:3px;overflow:hidden}
+.rail div{border-right:2px solid var(--bg);position:relative;display:flex;align-items:flex-end;padding:4px 6px;font-size:13px;font-weight:700;color:#fff;overflow:hidden;white-space:nowrap}
+.rail .s-cmd{background:var(--grey)}.rail .s-buy{background:var(--blue)}.rail .s-opt{background:repeating-linear-gradient(135deg,var(--pe) 0 10px,var(--yel) 10px 20px);color:#111}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mut);margin-top:8px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:2px;vertical-align:-2px;margin-right:6px}
+.bars{display:grid;grid-template-columns:max-content minmax(0,1fr) max-content;gap:6px 12px;align-items:center;margin-top:18px;font-size:14px}
+.bars .tr{height:14px;background:var(--pan);border-radius:2px;display:flex;overflow:hidden}
+.bars .tr i{display:block;height:100%}
+.bars .v{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bars a{color:var(--ink);text-decoration:none}
+.tools{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+.tools .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:22px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+#q{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border:1.5px solid var(--line);border-radius:22px;background:var(--bg);color:var(--ink);flex:1 1 12em}
+.rate{font-size:14px;color:var(--mut);display:flex;align-items:center;gap:6px}
+.rate input{width:5.2em;font:inherit;font-size:16px;min-height:44px;padding:0 8px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.cat{margin-top:34px}
+.cat header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px;border-bottom:3px solid var(--ink);padding-bottom:6px}
+.cat header .tot{font-size:14px;color:var(--mut);font-variant-numeric:tabular-nums}
+.cat header .tot b{color:var(--ink);font-size:17px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{font-size:13px;color:var(--mut);font-weight:600;text-align:left;padding:8px 8px;border-bottom:1px solid var(--line)}
+td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td.ck{width:44px}
+td.ck input{width:22px;height:22px;accent-color:var(--blue);margin:2px 0 0}
+.it b{font-weight:650}
+.it small{display:block;color:var(--mut);font-size:13.5px;line-height:1.45;margin-top:2px}
+tr.done .it b{text-decoration:line-through;color:var(--mut)}
+tr.done{opacity:.62}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;border-radius:10px;white-space:nowrap}
+.t-cmd{background:color-mix(in srgb,var(--grey) 22%,transparent)}
+.t-buy{background:color-mix(in srgb,var(--blue) 18%,transparent);color:var(--blue)}
+.t-opt{background:color-mix(in srgb,var(--pe) 20%,transparent);color:var(--pe)}
+.t-alt{border:1px dashed var(--mut);color:var(--mut)}
+.est{color:var(--mut);font-size:12.5px;display:block}
+.empty{color:var(--mut);padding:14px 0}
+.notes{background:var(--pan);border-top:8px solid var(--red)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22em),1fr));gap:8px 48px}
+.notes ul{padding-left:1.2em;margin:6px 0}
+.notes li{margin:6px 0}
+.open li::marker{color:var(--red)}
+.foot{font-size:14px;color:var(--mut)}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;grid-template-columns:36px minmax(0,1fr);padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0;grid-column:2}.stack td.ck{grid-column:1;grid-row:1 / span 6;width:auto}.stack td.n,.stack td.w,.stack td.st{display:flex;justify-content:space-between;gap:12px;text-align:right}.stack td.n::before,.stack td.w::before,.stack td.st::before{content:attr(data-l);color:var(--mut);text-align:left}.stack td:empty{display:none}.bars{grid-template-columns:minmax(0,1fr) max-content}.bars .tr{grid-column:1 / -1;order:3}.rail{height:44px}.rail div{font-size:0}}
+@media(prefers-reduced-motion:no-preference){tr{transition:opacity .2s}}
+</style>
+</head>
+<body>
+<section class="band top"><div class="wrap">
+<h1>CNC Teys Cocset : tout ce qu'il faut acheter</h1>
+<p class="lead">La mécanique JLC est commandée (5 déc.). Il reste l'électronique, l'armoire, la broche, les câbles, le plateau martyr et l'outillage. Coche ce que tu achètes : la page s'en souvient sur cet appareil.</p>
+<div class="figs" id="figs"></div>
+<div class="rail" id="rail" aria-hidden="true"></div>
+<div class="legend"><span><i style="background:var(--grey)"></i>Commandé</span><span><i style="background:var(--blue)"></i>À acheter</span><span><i style="background:repeating-linear-gradient(135deg,var(--pe) 0 4px,var(--yel) 4px 8px)"></i>Optionnel</span><span>Les variantes ne sont pas comptées.</span></div>
+<div class="bars" id="bars"></div>
+</div></section>
+
+<div class="tools"><div class="wrap">
+<button class="chip" data-f="all" aria-pressed="true">Tout</button>
+<button class="chip" data-f="buy" aria-pressed="false">À acheter</button>
+<button class="chip" data-f="cmd" aria-pressed="false">Commandé</button>
+<button class="chip" data-f="opt" aria-pressed="false">Optionnel</button>
+<button class="chip" data-f="alt" aria-pressed="false">Variantes</button>
+<button class="chip" id="hide" aria-pressed="false">Masquer les cochés</button>
+<input id="q" type="search" placeholder="Rechercher (ex. Galaxus, M5, câble)" aria-label="Rechercher">
+<label class="rate">1 USD = <input id="rate" type="number" step="0.01" min="0.5" max="1.5" value="0.80"> CHF</label>
+</div></div>
+
+<main class="band" style="padding-top:8px"><div class="wrap" id="list"></div></main>
+
+<section class="band notes" id="notes"><div class="wrap">
+<h2>Notes de ce qu'on a décidé</h2>
+<div class="cols">
+<div>
+<h3>Points ouverts</h3>
+<ul class="open">
+<li><b>Taraudages MP010 / MP011 / MP012 :</b> le plan de l'auteur dit M6 « LH » (à gauche), probablement une erreur (le manuel et la BOM utilisent des vis M6 standard). Le plan corrigé en RH est prêt ; on attend le nouveau plan de l'auteur.</li>
+<li><b>JLCCNC :</b> pièces partiellement validées, réponse attendue lundi 7 déc.</li>
+<li><b>Armoire Rittal AX 1057.000 :</b> stock Galaxus à vérifier avant de commander.</li>
+<li><b>Pendant PiBot V4 :</b> brochage RJ12 à vérifier avant d'acheter ou de faire un pendant ESP32.</li>
+<li><b>Broche :</b> la référence n'est pas dans le dépôt. Vérifie avant d'acheter que la bride a 8 × M6 en 2 rangées à 95 mm, avec un pas de 35 mm (plaque MP-014).</li>
+<li><b>Entretoises :</b> on garde les M5 × 50 commandées (BOM de l'auteur). Au montage, vérifie que les arbres ne se touchent pas dans l'accouplement, sinon une cale de 5 mm.</li>
+<li><b>Pas encore chiffrés :</b> fiche T12, découpe MDF, fraise à surfacer.</li>
+</ul>
+<h3>Mécanique et montage</h3>
+<ul>
+<li>Avant de fermer le cadre : au moins 4 écrous en T M5 dans chaque fente du dessus des traverses, plus 3 dans le rebord intérieur de chaque 40 × 80 du bas (pour le martyr).</li>
+<li>Profilés série 20 : écrous en T <b>M5</b> uniquement.</li>
+<li>Vis fraisées LC-TAU32 = Torx : prévoir T10, T25, T30. Loctite 243 (démontable) et 222 (petites vis).</li>
+<li>Premier essai sans broche, lentement : vérifie que les deux moteurs Y tournent dans le même sens.</li>
+</ul>
+</div>
+<div>
+<h3>Câblage de l'armoire</h3>
+<ul>
+<li><b>Presse-étoupes partout</b>, pas de connecteurs GX ni d'embase C14 : 14 × M16 (moteurs et capteurs), 2 × M20 (broche et secteur), dans la plaque passe-câbles du bas.</li>
+<li><b>Borniers seulement pour distribuer les alimentations</b>, en 3 groupes : X1 230 V (L ×2, N ×2, PE ×8), X2 36 V (5 + 5), X3 24 V (10 + 10, PE ×1). Total 17 gris, 17 bleus, 9 PE.</li>
+<li><b>Signaux directement sur la PiBot</b> (connecteurs JST XH 2,54 débrochables). Prends le kit de câbles XH à 1.99 USD et raccorde-le au LiYCY avec de la gaine thermo.</li>
+<li><b>Embouts sertis</b> sur chaque fil souple qui entre dans un bornier.</li>
+<li><b>Ne jamais mélanger 230 V et 24 V :</b> X1 en bout de rail, fermé par couvercle et butée, puis 2 à 3 cm de vide avant X2 et X3.</li>
+<li>Arrêt d'urgence câblé en dur sur K1, jamais seulement via le pendant.</li>
+<li>Commandes : interrupteur principal Q0 rouge/jaune sur le flanc de l'armoire (tout allumer ou couper). Marche (vert) enclenche K1 pour le VFD et le 36 V, le relais Finder 38.51 le maintient. Arrêt (rouge, pour les changements d'outil) et AU coupent K1 ; la PiBot reste alimentée. Après une coupure de courant, rien ne redémarre seul.</li>
+<li>Capteurs NPN : brun sur +24 V, bleu sur 0 V, noir sur l'entrée PiBot ; cavalier des entrées sur 24 V. STEP/DIR/EN en 5 V : compatible iCL57.</li>
+<li>Blindages reliés au PE côté armoire seulement. Pas de 12 V dans l'armoire.</li>
+<li>Implantation : VFD en haut à gauche, alim 36 V en haut à droite ; rail 1 Q0, F1, K1, alim 24 V, X1 ; rail 2 X2, X3, PiBot sur entretoises ; Q0, Marche et Arrêt sur le flanc de l'armoire côté machine (pas de câbles qui plient dans la charnière) ; AU en boîtier fixé là où tu te tiens pour travailler ; ventilo 24 V en bas, sortie d'air en haut.</li>
+<li>Longueurs de câble : Y gauche ≈ 1,5 m, Y droite ≈ 2,5 m, X ≈ 3 m, Z ≈ 3,5 m. En chaîne, rayon de courbure ≥ 10 × le diamètre du câble.</li>
+<li>Pas à l'aise avec le 230 V ? Fais contrôler l'armoire par un électricien avant la première mise sous tension.</li>
+</ul>
+<h3>Reichelt vers la Suisse : TVA et port</h3>
+<ul><li>Sur reichelt.com/ch, les prix en CHF incluent déjà la <b>TVA suisse de 8,1 %</b>, et Reichelt dédouane lui-même : pas de frais de douane ni de facture de la Poste à la livraison. Port DPD : EUR 10.30 jusqu’à 10 kg.</li><li>On ne « récupère » pas de TVA : la TVA allemande (19 %) n’est jamais facturée pour une livraison en Suisse, mais la TVA suisse est due quand même. Seule une entreprise inscrite à la TVA pourrait la déduire.</li><li>Commande depuis le site suisse (reichelt.com/ch), pas depuis le site français : les prix y sont affichés avec 20 % de TVA française.</li></ul>
+<h3>Volant MPG</h3>
+<ul><li>FluidNC n'a pas d'entrée quadrature : les volants AliExpress classiques ne se branchent pas sur la PiBot. Compatibles : Pendant PiBot V4 (RJ12) ou FluidDial (M5Dial / CYD), ou un ESP32 maison qui envoie des commandes $J.</li></ul>
+</div>
+</div>
+<h3>Documents</h3>
+<ul>
+<li><a href="https://github.com/teyscocset/open-source-cnc">Dépôt GitHub de la CNC</a> (manuel, BOM, STEP)</li>
+<li><a href="https://claude.ai/artifact/UncDgzYFpvCF4YALDyUfXX">Ancienne liste d'achat (Claude Doc)</a> et <a href="https://claude.ai/artifact/1ebYXHUKemzLtfdwGQEhcW">plan du plateau martyr</a></li>
+<li>Dans les fichiers du projet : schema_armoire_CNC (.png/.svg), plan_martyr (.png/.svg), frais_CNC.xlsx, galaxus_armoire_cables.md, jlccnc_a_envoyer.zip</li>
+</ul>
+<p class="foot">Prix relevés du 4 au 6 déc. 2026 ; « estim. » = ordre de grandeur, à remplacer par le vrai prix. Les liens viennent des notes du projet et n'ont pas été recontrôlés aujourd'hui.</p>
+</div></section>
+
+<script>
+{
+const G='https://www.galaxus.ch/fr/s4/product/',A='https://de.aliexpress.com/item/',AB=A+'1005009111968715.html';
+const CATS=[
+['jlc','Mécanique commandée chez JLC'],
+['elec','Électronique de commande'],
+['broche','Broche'],
+['armoire','Armoire et sécurité'],
+['born','Borniers, presse-étoupes, sertissage'],
+['cab','Câbles'],
+['meca','Pièces mécaniques restantes'],
+['mart','Plateau martyr double couche'],
+['out','Outillage et consommables']];
+/* c cat, n name, d note, w where, u url, q qty, p price, cur, s status, e estimate, pt price text */
+const I=[
+{c:'jlc',n:'JLCMC : 56 lignes',d:'Profilés, vis à billes, rails, paliers, chaîne 20 séries, visserie avec marge, 4 moteurs iCL57-23, accouplements, capteurs IWF12-04NO-L22 ×6 + supports L-M12 ×6, extras M5×8 ×48 et M6×10 ×6. 626.26 + port UPS 428.17 − bon 60.',w:'jlcmc.com',u:'https://jlcmc.com',q:'1 cmd',p:994.43,cur:'USD',s:'cmd'},
+{c:'jlc',n:'JLCCNC : 18 références de plaques alu (22 pièces)',d:'Alu 6061, Threads=Yes sur MP010/011/012/014. Port compris (95.65 USD).',w:'jlccnc.com',u:'https://jlccnc.com',q:'1 cmd',p:755.25,cur:'USD',s:'cmd'},
+{c:'jlc',n:'TVA 8,1 % + dédouanement UPS',d:'À payer au livreur (commandes CPT). TVA calculée sur 1’749.68 USD, + ≈ 30 CHF de frais UPS.',w:'UPS à la livraison',q:'',p:'vat',cur:'CHF',s:'buy',e:1},
+{c:'elec',n:'Contrôleur PiBot V5.88 Ultra + antenne + boîtier',d:'ESP32-S3, 6+1 axes, 10 entrées isolées, 0–10 V et RS485 pour le VFD. Coche le kit de câbles JST XH (+1.99 USD). Montant donné par toi.',w:'pibot.com',u:'https://www.pibot.com',q:'1',p:172,cur:'USD',s:'buy'},
+{c:'elec',n:'TVA + frais sur la PiBot',d:'Si non payés à l’achat.',w:'Douane CH',q:'',p:'vatp',cur:'CHF',s:'buy',e:1},
+{c:'elec',n:'Alim moteurs Mean Well XDR-240E-36, rail DIN (36 V, 6,66 A, 240 W)',d:'Se clipse sur le rail, dans la même commande que les câbles Conrad. 240 W suffisent en usage normal (les moteurs ne tirent pas tous leur courant max en même temps).',w:'Conrad.ch',u:'https://www.conrad.ch/de/p/mean-well-xdr-240e-36-hutschienen-netzteil-din-rail-verbrauch-standby-1-2-w-36-v-6-66-a-240-w-inhalt-1-st-3431212.html',q:'1',p:53.95,cur:'CHF',s:'buy'},
+{c:'elec',n:'Variante : Mean Well RSP-320-36 (36 V, 8,9 A, 320 W, boîtier)',d:'Le moins cher avec de la marge, PFC, mais pas en rail DIN.',w:'Reichelt',u:'https://www.reichelt.com/ch/de/shop/suche/RSP-320-36?SEARCH=RSP-320-36',q:'1',p:47.34,cur:'CHF',s:'alt'},
+{c:'elec',n:'Variante : Mean Well XDR-480E-36, rail DIN (36 V, 13,3 A)',d:'Si tu veux le maximum de marge en DIN.',w:'Conrad.ch',u:'https://www.conrad.ch/de/p/mean-well-xdr-480e-36-hutschienen-netzteil-din-rail-36-v-13-3-a-478-8-w-inhalt-1-st-3431216.html',q:'1',p:113.95,cur:'CHF',s:'alt'},
+{c:'elec',n:'Variante : Mean Well UHP-350-36 (36 V, 9,7 A, 350 W)',d:'Les iCL57 acceptent 20–50 V. En stock.',w:'Reichelt',u:'https://www.reichelt.com/ch/de/shop/suche/UHP-350-36?SEARCH=UHP-350-36',q:'1',p:75.39,cur:'CHF',s:'alt'},
+{c:'elec',n:'Variante : Mean Well UHP-350-36 chez Digitec',d:'Même alim, 20 CHF plus chère.',w:'Digitec',u:'https://www.digitec.ch/en/s1/product/meanwell-mean-well-uhp-350-36-90-264-v-350-w-36-v-rohs-62-mm-220-mm-power-inverters-59373474',q:'1',p:95.95,cur:'CHF',s:'alt'},
+{c:'elec',n:'Variante : Mean Well LRS-350-36',d:'Ni chez Reichelt ni chez Conrad. Boîtier ajouré, pas en DIN.',w:'Audiophonics',u:'https://www.audiophonics.fr/fr/alimentations-smps/mean-well-lrs-350-36-module-d-alimentation-a-decoupage-smps-36v-97a-350w-p-12169.html',q:'1',p:45,cur:'CHF',s:'alt',e:1},
+{c:'elec',n:'Alim 24 V Mean Well HDR-60-24, rail DIN, 60 W',d:'Le modèle exact prévu. PiBot, bobine K1, capteurs, ventilo. Conrad n° 1894079.',w:'Conrad.ch',u:'https://www.conrad.ch/de/p/1894079.html',q:'1',p:20.95,cur:'CHF',s:'buy'},
+{c:'elec',n:'Variante : alim 24 V Mean Well HDR-60-24, rail DIN, 60 W',d:'Le modèle exact prévu. PiBot, bobine K1, capteurs, ventilo. Pas de Mean Well AliExpress (contrefaçons).',w:'Reichelt',u:'https://www.reichelt.com/ch/de/shop/suche/HDR-60-24?SEARCH=HDR-60-24',q:'1',p:21.10,cur:'CHF',s:'alt'},
+{c:'elec',n:'Variante : alim 24 V Mean Well rail DIN 60 W chez Galaxus',d:'Probablement MDR-60-24.',w:'Galaxus',u:G+'meanwell-din-schienennetzgeraet-60-w-24-v-convertisseur-de-tension-55028005',q:'1',p:25.35,cur:'CHF',s:'alt'},
+{c:'elec',n:'Pendant PiBot V4 (RJ12)',d:'Volant compatible FluidNC. ≈ 70 USD sur AliExpress. Brochage RJ12 à vérifier.',w:'pibot.com',u:'https://www.pibot.com',q:'1',p:79.99,cur:'USD',s:'opt'},
+{c:'elec',n:'Option : FluidDial (M5Dial ou CYD) ou ESP32 maison',d:'Alternative au pendant, envoie des $J par UART/RJ12.',w:'à choisir',q:'1',p:null,pt:'à chiffrer',cur:'CHF',s:'opt'},
+{c:'broche',n:'Kit broche carrée 2,2 kW air + VFD Huanyang + pinces ER20',d:'Vérifie la bride : 8 × M6, 2 rangées à 95 mm, pas 35 mm (plaque MP-014). Fourchette 230–300 CHF.',w:'AliExpress (recherche)',u:'https://www.aliexpress.com/w/wholesale-2.2kw-air-cooled-square-spindle-flange.html',q:'1',p:265,cur:'CHF',s:'buy',e:1},
+{c:'broche',n:'Câble broche Lapp ÖLFLEX CHAIN 809 CY 4G1 blindé, au mètre',d:'Spécial chaîne porte-câbles, blindé. 4 m × 4.60 CHF (Conrad n° 609489, + port Conrad). 4G1 suffit pour 2,2 kW (≈ 9 A) ; existe aussi en 4G1,5 à 5.00 CHF/m (n° 609630).',w:'Conrad.ch',u:'https://www.conrad.ch/de/search.html?search=CY%204%20G%201%20mm%C2%B2%20Meterware',q:'4 m',p:18.40,cur:'CHF',s:'buy'},
+{c:'broche',n:'Variante : Lapp ÖLFLEX CLASSIC 110 CY 4G1 blindé, 10 m',d:'Pas prévu pour la chaîne, et 6 m de trop.',w:'Galaxus',u:G+'lapp-10-metres-1135204-oelflex-classic-110-cy-cable-de-commande-blinde-4x1-mm-avec-protection-vert-j-53874903',q:'1',p:61.15,cur:'CHF',s:'alt'},
+{c:'broche',n:'Presse-étoupe M20 laiton nickelé (CEM)',d:'Pas obligatoire si le blindage est relié au PE du VFD.',w:'AliExpress',u:A+'1005012866401898.html',q:'1',p:9,cur:'CHF',s:'opt',e:1},
+{c:'armoire',n:'Rittal AX 1057.000, 500 × 700 × 250 (recommandée)',d:'Plaque de montage ≈ 450 × 675, plaque passe-câbles amovible, IP66. De l’air pour le VFD. Stock à vérifier. Reichelt : 169.89.',w:'Galaxus',u:G+'rittal-armoire-electrique-compacte-ax-1-porte-500x700x250-1057000-armoire-de-commande-14543928',q:'1',p:163,cur:'CHF',s:'buy'},
+{c:'armoire',n:'Variante : Rittal AX 1050.000, 500 × 500 × 210',d:'Pas de boutons de porte devant le VFD en 210 mm.',w:'Galaxus',u:G+'rittal-armoire-de-commande-compacte-ax-1-porte-500x500x210mm-105000000-armoire-de-commande-14526668',q:'1',p:109,cur:'CHF',s:'alt'},
+{c:'armoire',n:'Variante : Rittal AX 500 × 500 × 300',d:'',w:'Galaxus',u:G+'rittal-armoire-de-commande-compacte-ax-1-porte-500x500x300mm-armoire-de-commande-14555955',q:'1',p:155,cur:'CHF',s:'alt'},
+{c:'armoire',n:'Variante : Tibox 500 × 400 × 250 acier',d:'Plaque de montage non confirmée (+ 22.45 CHF pour une plaque Rittal).',w:'Galaxus',u:G+'tibox-coffret-metallique-500x400x250-mm-ip66-armoire-de-commande-37770105',q:'1',p:38.5,cur:'CHF',s:'alt'},
+{c:'armoire',n:'Arrêt d’urgence Schneider XALK178F en boîtier, 2 NF',d:'Bouton champignon compris. Un NF coupe K1, l’autre prévient la PiBot. Conrad n° 1668056 (25.21 chez Reichelt).',w:'Conrad.ch',u:'https://www.conrad.ch/de/p/schneider-electric-xalk178f-not-aus-schalter-im-gehaeuse-120-v-ac-6-a-2-oeffner-ip66-nach-en-60529-ip67-ip69-ip69k-1-1668056.html',q:'1',p:41.95,cur:'CHF',s:'buy'},
+{c:'armoire',n:'Variante : arrêt d’urgence Schneider XALK178F en boîtier, 2 NF',d:'Le modèle de ton lien, bouton champignon compris. Un NF coupe K1, l’autre prévient la PiBot. Le même coûte 41.95 chez Conrad.',w:'Reichelt',u:'https://www.reichelt.com/ch/de/shop/produkt/aufbaugehaeuse_not-halt_not-aus_2_effner_fuer_22_mm-221638',q:'1',p:25.21,cur:'CHF',s:'alt'},
+{c:'armoire',n:'Bouton Marche Schneider XB5AA31, vert, 1 NO, Ø 22 mm',d:'Conrad n° 449790.',w:'Conrad.ch',u:'https://www.conrad.ch/de/p/449790.html',q:'1',p:11.95,cur:'CHF',s:'buy'},
+{c:'armoire',n:'Bouton Arrêt Schneider XB5AA42, rouge, 1 NF, Ø 22 mm',d:'Sur le flanc de l’armoire, à côté de Marche. Câblé en série avec l’AU : coupe le VFD et les moteurs pour changer d’outil, la PiBot reste allumée et garde sa position. Conrad n° 449877.',w:'Conrad.ch',u:'https://www.conrad.ch/de/p/schneider-electric-xb5aa42-harmony-xb5aa42-drucktaster-betaetiger-flach-1-taste-rot-druckentriegelung-1-st-piece-449877.html',q:'1',p:10.95,cur:'CHF',s:'buy'},
+{c:'armoire',n:'Variante : bouton Marche Schneider XB5AA31, vert, 1 NO, Ø 22 mm',d:'10.64 chez Reichelt.',w:'Reichelt',u:'https://www.reichelt.com/ch/de/shop/suche/XB5AA31?SEARCH=XB5AA31',q:'1',p:10.64,cur:'CHF',s:'alt'},
+{c:'armoire',n:'Contacteur K1 Finder 22.32.0.024.4320 (2 NO 25 A, bobine 24 V)',d:'Coupe le VFD et l’alim 36 V. Pas de contact auxiliaire : l’auto-maintien passe par le relais ci-dessous. Conrad n° 1217470.',w:'Conrad.ch',u:'https://www.conrad.ch/de/p/1217470.html',q:'1',p:24.95,cur:'CHF',s:'buy'},
+{c:'armoire',n:'Relais d’auto-maintien Finder 38.51.0.024.0060 (24 V)',d:'En parallèle de la bobine K1, son contact NO shunte le bouton Marche. Conrad n° 503116.',w:'Conrad.ch',u:'https://www.conrad.ch/de/p/503116.html',q:'1',p:17.95,cur:'CHF',s:'buy'},
+{c:'armoire',n:'Variante : Contacteur K1 Finder 22.32 (2 NO 25 A, bobine 24 V)',d:'Coupe le VFD et l’alim 36 V. Il n’a pas de contact auxiliaire : l’auto-maintien passe par le relais ci-dessous.',w:'Reichelt',u:'https://www.reichelt.com/ch/de/shop/suche/FIN%2022.32.0%2024V4?SEARCH=FIN%2022.32.0%2024V4',q:'1',p:18.20,cur:'CHF',s:'alt'},
+{c:'armoire',n:'Variante : Relais d’auto-maintien Finder 38.51 (24 V)',d:'Câblé en parallèle de la bobine K1, son contact NO shunte le bouton Marche.',w:'Reichelt',u:'https://www.reichelt.com/ch/de/shop/suche/FIN%2038.51.0%2024V2?SEARCH=FIN%2038.51.0%2024V2',q:'1',p:12.23,cur:'CHF',s:'alt'},
+{c:'armoire',n:'Variante : Port Reichelt (DPD, sans frais de douane)',d:'EUR 10.30, pas de frais de dédouanement pour la Suisse.',w:'Reichelt',q:'1',p:9.50,cur:'CHF',s:'alt',e:1},
+{c:'armoire',n:'Disjoncteur C10 1P+N (F1)',d:'Reichelt n’a que des C10 unipolaires (ABB S201-C10, 12.52) ou des FI/LS à 55 CHF et plus.',w:'Jumbo / Hornbach',q:'1',p:15,cur:'CHF',s:'buy',e:1},
+{c:'armoire',n:'Interrupteur principal TRU COMPONENTS TC-LW26-20 (Q0), rouge/jaune, 20 A, 4 pôles',d:'OFF/ON, 1 × 90°. Se monte sur le flanc de l’armoire : on allume et coupe tout sans ouvrir la porte. On utilise 2 pôles (L et N). 20 A suffisent derrière le C10. Pas cadenassable. Conrad n° 3758672.',w:'Conrad.ch',u:'https://www.conrad.ch/de/p/tru-components-tc-lw26-20-20gs-04-2-nockenschalter-20-a-690-v-1-x-90-gelb-rot-1-st-3758672.html',q:'1',p:9.05,cur:'CHF',s:'buy'},
+{c:'armoire',n:'Variante : interrupteur Kraus & Naimer KG32B (Q0), rouge/jaune, cadenassable',d:'Marque haut de gamme, 32 A, 3 pôles (on en utilise 2 : L et N). Se monte sur le flanc de l’armoire : on allume et coupe tout sans ouvrir la porte, et on peut le cadenasser pendant l’entretien. Conrad n° 703952.',w:'Conrad.ch',u:'https://www.conrad.ch/de/p/kraus-naimer-kg32b-t203-01-e-lasttrennschalter-absperrbar-32-a-1-x-90-rot-gelb-1-st-piece-703952.html',q:'1',p:39.95,cur:'CHF',s:'alt'},
+{c:'armoire',n:'Variante : interrupteur ABB E463/3KB (Q0), rail DIN',d:'3 NO, 63 A : on n’utilise que 2 pôles (L et N). Sur rail DIN dans l’armoire : il faut ouvrir la porte pour allumer. Conrad n° 2319714.',w:'Conrad.ch',u:'https://www.conrad.ch/de/p/2319714.html',q:'1',p:16.95,cur:'CHF',s:'alt'},
+{c:'armoire',n:'Variante : interrupteur principal ABB E463 3-KB (Q0), rail DIN',d:'3 NO, 63 A : on n’utilise que 2 pôles (L et N).',w:'Reichelt',u:'https://www.reichelt.com/ch/de/shop/suche/E463%203-KB?SEARCH=E463%203-KB',q:'1',p:16.92,cur:'CHF',s:'alt'},
+{c:'armoire',n:'Câble secteur Lapp ÖLFLEX CLASSIC 110 BLACK 3G1,5, au mètre',d:'2.40 CHF/m (Conrad n° 602525). Fiche T12 à prendre en quincaillerie (pas trouvée chez Conrad).',w:'Conrad.ch',u:'https://www.conrad.ch/de/p/lapp-oelflex-classic-black-110-steuerleitung-3-g-1-5-mm-schwarz-1120307-1-meterware-602525.html',q:'3 m',p:7.20,cur:'CHF',s:'buy'},
+{c:'armoire',n:'Ventilateur à filtre Elmeko LV 80, 24 V DC, 80 × 80 mm',d:'Le VFD chauffe. Branché sur la réserve de X3. Monté en bas du flanc droit, il souffle l’air frais dans l’armoire. Conrad n° 2267197.',w:'Conrad.ch',u:'https://www.conrad.ch/de/p/elmeko-lv-80-24v-dc-filterluefter-24-v-dc-2-6-w-b-x-h-x-t-80-x-80-x-44-5-mm-piece-1-st-2267197.html',q:'1',p:41.95,cur:'CHF',s:'buy'},
+{c:'armoire',n:'Grille de sortie avec filtre Elmeko GV 80, 80 × 80 mm',d:'La sortie d’air assortie au ventilateur LV 80 : même découpe carrée de 68 × 68 mm, filtre G2 fourni, IP54. En haut du flanc gauche, à l’opposé du ventilateur. Conrad n° 2267215.',w:'Conrad.ch',u:'https://www.conrad.ch/de/p/elmeko-gv-80-austrittsfilter-b-x-h-x-t-80-x-80-x-16-mm-piece-1-st-2267215.html',q:'1',p:16.95,cur:'CHF',s:'buy'},
+{c:'born',n:'Variante : vrais borniers Phoenix PT 2,5 chez Reichelt',d:'17 gris à 0.73, 17 bleus à 0.76, 9 PE (PT 2,5/1P-PE) à 2.22, 3 couvercles D-PT à 0.73, 4 ponts FBS 10-5 à 2.05, 6 butées CLIPFIX à 0.81. Plus cher qu’AliExpress mais d’origine, dans le même colis que le reste.',w:'Reichelt',u:'https://www.reichelt.com/ch/de/shop/suche/PT%202%2C5?SEARCH=PT%202%2C5',q:'1 lot',p:60.56,cur:'CHF',s:'alt'},
+{c:'born',n:'Borniers PT2.5 gris, sachet de 10',d:'Même annonce pour tous les borniers : même pas, mêmes ponts. Variante « PT2.5-gray ».',w:'AliExpress',u:AB,q:'2',p:7.04,cur:'CHF',s:'buy'},
+{c:'born',n:'Borniers PT2.5 bleus, sachet de 10',d:'Variante « PT2.5-blue ».',w:'AliExpress',u:AB,q:'2',p:7.96,cur:'CHF',s:'buy'},
+{c:'born',n:'Borniers PT2.5-PE vert-jaune, sachet de 10',d:'Variante « PT2.5-PE ».',w:'AliExpress',u:AB,q:'1',p:7.10,cur:'CHF',s:'buy'},
+{c:'born',n:'Couvercles d’extrémité PT2.5, sachet de 10',d:'Variante « End Cover ».',w:'AliExpress',u:AB,q:'1',p:2.47,cur:'CHF',s:'buy'},
+{c:'born',n:'Ponts FBS10-5 (à couper), sachet de 10',d:'Variante « FBS10-5 ».',w:'AliExpress',u:AB,q:'1',p:6.39,cur:'CHF',s:'buy'},
+{c:'born',n:'Butées E/UK, sachet de 10',d:'',w:'AliExpress',u:A+'1005007374030805.html',q:'1',p:3.30,cur:'CHF',s:'buy',e:1},
+{c:'born',n:'Presse-étoupes TRU M16 polyamide noir',d:'14 pour moteurs et capteurs. Vérifie si le contre-écrou est fourni (sinon taraude la plaque passe-câbles). Conrad n° 1593300.',w:'Conrad.ch',u:'https://www.conrad.ch/de/p/1593300.html',q:'14',p:9.10,cur:'CHF',s:'buy'},
+{c:'born',n:'Presse-étoupes TRU M20 polyamide noir',d:'Broche + secteur. Conrad n° 1593301.',w:'Conrad.ch',u:'https://www.conrad.ch/de/p/1593301.html',q:'2',p:1.10,cur:'CHF',s:'buy'},
+{c:'born',n:'Variante : presse-étoupes nylon IP68 M16 (4–8 mm), sachet de 10',d:'14 utilisés.',w:'AliExpress',u:A+'1005002851523297.html',q:'2',p:3.78,cur:'CHF',s:'alt'},
+{c:'born',n:'Variante : presse-étoupes nylon IP68 M20 (6–12 mm), sachet de 10',d:'Broche + secteur.',w:'AliExpress',u:A+'1005002851523297.html',q:'1',p:2.70,cur:'CHF',s:'alt'},
+{c:'born',n:'Variante : presse-étoupes Agro Syntec chez Reichelt',d:'14 × M16 (5–10 mm) à 0.68 et 2 × M20 (7–13 mm) à 0.91, + contre-écrous Lapp 0.43 / 0.60.',w:'Reichelt',u:'https://www.reichelt.com/ch/de/shop/suche/Kabelverschraubung%20Syntec?SEARCH=Kabelverschraubung%20Syntec',q:'16',p:18.56,cur:'CHF',s:'alt'},
+{c:'born',n:'Pince à sertir auto-réglable + 1200 embouts',d:'',w:'AliExpress',u:A+'1005009515219923.html',q:'1',p:16.15,cur:'CHF',s:'buy',e:1},
+{c:'born',n:'Variante : pince Electraline + 1200 embouts',d:'',w:'Galaxus',u:'https://www.galaxus.ch/fr/s4/product/electraline-crimpzange-set-inkl-1200-aderendhuelsen-234-mm-pinces-74014269',q:'1',p:28.90,cur:'CHF',s:'alt'},
+{c:'born',n:'Goulotte de câblage à fentes Sygonix 25 × 40 mm, gris, 5 × 2 m',d:'≈ 3 m utiles : une goulotte au-dessus et au-dessous de chaque rail, plus les 2 côtés. Une goulotte à part pour le 230 V. Coupe à la scie à métaux, fixe avec des rivets ou des vis M4. Conrad n° 3400580.',w:'Conrad.ch',u:'https://www.conrad.ch/de/p/sygonix-sy-6801160-verdrahtungskanal-l-x-b-x-h-2000-x-25-x-40-mm-5-st-grau-3400580.html',q:'1 lot',p:10.90,cur:'CHF',s:'buy'},
+{c:'born',n:'Variante : rail DIN Phoenix NS 35 × 7,5, 955 mm',d:'Assez pour les 2 rails de la plaque de montage (≈ 450 mm chacun).',w:'Reichelt',u:'https://www.reichelt.com/ch/de/shop/suche/NS%2035X7%2C5%20955?SEARCH=NS%2035X7%2C5%20955',q:'1',p:5.00,cur:'CHF',s:'alt'},
+{c:'born',n:'Rail DIN Delock 35 × 7,5 acier, 1 m',d:'Dans la même commande Galaxus que l’armoire Rittal. Assez pour les 2 rails (≈ 450 mm chacun).',w:'Galaxus',u:'https://www.galaxus.ch/fr/s1/product/delock-profile-chapeau-35-x-75-mm-100cm-en-acier-avec-trous-pour-fentes-armoire-serveur-accessoires-12720155',q:'1',p:6.60,cur:'CHF',s:'buy'},
+{c:'cab',n:'Lapp UNITRONIC LiYCY 4 × 0,25 blindé, 50 m',d:'Signaux des 4 moteurs + 6 capteurs (≈ 33 m).',w:'Galaxus',u:G+'lapp-unitronic-liycy-cable-de-donnees-50-m-cable-electrique-10389651',q:'1',p:54.95,cur:'CHF',s:'buy'},
+{c:'cab',n:'Variante : Lapp ÖLFLEX CLASSIC FD 810 2 × 1, spécial chaîne, 10 m',d:'Alim 36 V des 4 moteurs (≈ 11–14 m). Marque reconnue, ≈ 28 CHF de plus.',w:'Galaxus',u:G+'lapp-10-meter-0026130-oelflex-classic-fd-810-steuerleitung-2x1-mm-grau-ohne-schutzleiter-i-hochflexi-53880404',q:'2',p:82.70,cur:'CHF',s:'alt'},
+{c:'cab',n:'Variante : câble moteurs TRVVPS 2 × 1,0 blindé haute flexibilité (chaîne), 5 m',d:'Alim 36 V des 4 moteurs. Tronçons : Y1+Y2, X, Z. Option « 17 AWG 1.0mm2, 2 Cores 5M ».',w:'AliExpress',u:A+'1005004178571358.html',q:'3',p:54.60,cur:'CHF',s:'alt'},
+{c:'cab',n:'Câble moteurs Lapp ÖLFLEX FD CLASSIC 810 2 × 1, spécial chaîne, au mètre',d:'Alim 36 V des 4 moteurs, même câble que le Galaxus mais au mètre. 15 m × 1.45 CHF (Conrad n° 600775).',w:'Conrad.ch',u:'https://www.conrad.ch/de/p/lapp-26130-1-schleppkettenleitung-oelflex-fd-classic-810-2-x-1-mm-grau-meterware-600775.html',q:'15 m',p:21.75,cur:'CHF',s:'buy'},
+{c:'cab',n:'Variante : Lapp H07V-K 1,5 mm² brun, 100 m',d:'Fil souple certifié, mais 100 m alors qu’il en faut quelques mètres.',w:'Galaxus',u:G+'lapp-toron-h07v-k-1-x-150-mm-brau-100-m-cable-electrique-8413477',q:'1',p:40.95,cur:'CHF',s:'alt'},
+{c:'cab',n:'Variante : Lapp H07V-K 1,5 mm² bleu clair, 100 m',d:'',w:'Galaxus',u:G+'lapp-toron-h07v-k-1-x-150-mm-leger-100-m-cable-electrique-8415432',q:'1',p:34.95,cur:'CHF',s:'alt'},
+{c:'cab',n:'Variante : Lapp 1,5 mm² vert/jaune (PE), 100 m',d:'',w:'Galaxus',u:G+'lapp-toron-150-mm-vertjaune-toron-de-cuivre-nu-fils-fins-pvc-100-m-cable-electrique-34368693',q:'1',p:39.50,cur:'CHF',s:'alt'},
+{c:'cab',n:'Variante : fil 230 V Steffen « Fil en T » 1,5 mm², anneaux 20 m (brun, bleu, vert/jaune)',d:'Fil rigide : OK en armoire fixe, pas pour ce qui bouge. Liens : brun, bleu et vert/jaune.',w:'Galaxus',u:G+'steffen-fil-en-t-15mm-brun-anneau-20m-20-m-cable-electrique-20448124',q:'3',p:45,cur:'CHF',s:'alt',e:1,x:[['bleu',G+'steffen-fil-en-t-15mm-bleu-anneau-20m-20-m-cable-electrique-20448319'],['vert/jaune',G+'steffen-fil-en-t-15mm-jaunevert-anneau-20m-20-m-cable-electrique-21590373']]},
+{c:'cab',n:'Fil 230 V HELU H07V-K 1,5 mm² au mètre : brun, bleu, vert/jaune',d:'Fil souple certifié, 5 m de chaque : brun 0.90, bleu 0.85, vert/jaune 0.85 CHF/m (Conrad n° 1524999, 1524998, 1524575). Liens : bleu et vert/jaune.',w:'Conrad.ch',u:'https://www.conrad.ch/de/p/helu-29132-einzelader-h07v-k-1-x-1-50-mm-braun-meterware-1524999.html',q:'3 × 5 m',p:13.00,cur:'CHF',s:'buy',x:[['bleu','https://www.conrad.ch/de/p/helu-29131-einzelader-h07v-k-1-x-1-50-mm-blau-meterware-1524998.html'],['vert/jaune','https://www.conrad.ch/de/p/helu-29130-einzelader-h07v-k-1-g-1-50-mm-gelb-gruen-meterware-1524575.html']]},
+{c:'cab',n:'Variante : Lapp H05V-K 0,5 mm² jaune (+24 V), 100 m',d:'',w:'Galaxus',u:G+'lapp-toron-h05v-k-1-x-050-mm-jaune-100-m-cable-electrique-8412817',q:'1',p:13.45,cur:'CHF',s:'alt'},
+{c:'cab',n:'Variante : Lapp H05V-K 0,5 mm² vert (0 V), 100 m',d:'',w:'Galaxus',u:G+'lapp-toron-h05v-k-1-x-050-mm-vert-100-m-cable-electrique-8411010',q:'1',p:14.45,cur:'CHF',s:'alt'},
+{c:'cab',n:'Fil 24 V HELU H05V-K 0,5 mm² au mètre : rouge (+24 V) et bleu (0 V)',d:'10 m de chaque à 0.12 CHF/m (Conrad n° 1524354 et 1524350).',w:'Conrad.ch',u:'https://www.conrad.ch/de/p/helu-29085-einzelader-h05v-k-1-x-0-50-mm-rot-meterware-1524354.html',q:'2 × 10 m',p:2.40,cur:'CHF',s:'buy',x:[['bleu','https://www.conrad.ch/de/p/helu-29083-einzelader-h05v-k-1-x-0-50-mm-blau-meterware-1524350.html']]},
+{c:'cab',n:'Port Conrad',d:'Une seule commande pour tous les câbles Conrad (câble broche compris).',w:'Conrad.ch',q:'1',p:9.95,cur:'CHF',s:'buy'},
+{c:'meca',n:'Vis fraisées Torx M5 × 12 (LC-TAU32-M5-L12)',d:'14 fixent les 2 profilés 20×40 sur la plaque arrière du chariot X (MP-018), + 2 de réserve. Une vis fraisée M5×12 DIN 7991 / ISO 10642 (six pans creux) fait le même travail que la Torx.',w:'Quincaillerie (Bauhaus, Hornbach, Jumbo)',q:'16',p:5,cur:'CHF',s:'buy',e:1},
+{c:'meca',n:'Chaîne porte-câbles BKLL-F37-R75-N28',d:'Sur devis JLCMC, ou équivalent Igus.',w:'JLCMC (devis)',u:'https://jlcmc.com',q:'1',p:15,cur:'CHF',s:'buy',e:1},
+{c:'mart',n:'MDF brut 18 mm, 2800 × 2070 (base 615 × 895)',d:'Art. 5962314, en magasin. Demande des chutes au comptoir découpe : il te faut 0,55 m².',w:'Hornbach CH',u:'https://www.hornbach.ch/shop/Construction-de-meubles/Panneaux-MDF/S20211/categorie.html',q:'1',p:112,cur:'CHF',s:'buy'},
+{c:'mart',n:'MDF brut 12 mm, 2800 × 2070 (martyr 600 × 545)',d:'Art. 5962312, découpe en ligne, retrait Bienne. 4 à 6 martyrs d’avance.',w:'Hornbach CH',u:'https://www.hornbach.ch/de/conf/mdf-roh-2800x2070x12-mm/5962312/',q:'1',p:85,cur:'CHF',s:'buy'},
+{c:'mart',n:'Découpe en magasin (≈ 6 coupes)',d:'Tarif non affiché.',w:'Hornbach',q:'1',p:null,pt:'quelques CHF',cur:'CHF',s:'buy'},
+{c:'mart',n:'Écrous à frapper M6, fût Ø8 × 15 (Werkstarck), 100 pcs',d:'Grille de 30 inserts au pas de 100 mm, enfoncés par-dessous.',w:'Galaxus',u:'https://www.galaxus.ch/en/s4/product/werkstarck-einschlagmuttern-m6-nuts-washers-15867613',q:'1',p:16.90,cur:'CHF',s:'buy'},
+{c:'mart',n:'Vis CHC M5 × 14 + rondelles (base sur écrous en T)',d:'Surplus JLCMC, sinon DIN 912 M5 × 16 sur Galaxus.',w:'Surplus JLCMC',q:'20',p:null,pt:'0 à ≈ 10',cur:'CHF',s:'buy'},
+{c:'mart',n:'Écrous en T M5 série 20',d:'Réserve JLCMC (TPAE). Secours : lot AliExpress.',w:'AliExpress (recherche)',u:'https://www.aliexpress.com/w/wholesale-cnc-clamping-kit-m6.html',q:'20',p:null,pt:'0 à ≈ 3.55',cur:'CHF',s:'buy'},
+{c:'mart',n:'Vis fraisées nylon PA66 M6 × 20',d:'La fraise peut les couper sans casse.',w:'AliExpress',u:A+'1005012660060030.html',q:'20',p:3,cur:'CHF',s:'buy',e:1},
+{c:'mart',n:'Brides de serrage M6 zamak, lot de 4',d:'',w:'AliExpress',u:A+'1005013681950057.html',q:'1',p:9.99,cur:'CHF',s:'buy'},
+{c:'mart',n:'Brides latérales « OK » M6 (alu)',d:'≈ 4.45 CHF pièce.',w:'AliExpress',u:A+'1005008487389018.html',q:'4',p:17.80,cur:'CHF',s:'buy',e:1},
+{c:'mart',n:'Tige filetée M6 1 m + 10 écrous à embase + rondelles',d:'',w:'Hornbach / Galaxus',q:'1',p:10,cur:'CHF',s:'buy',e:1},
+{c:'out',n:'Loctite 243 + 222',d:'Demandé par le manuel.',w:'Quincaillerie',q:'1+1',p:12,cur:'CHF',s:'buy',e:1},
+{c:'out',n:'Clés Torx T10 / T25 / T30',d:'',w:'Quincaillerie',q:'1 jeu',p:15,cur:'CHF',s:'buy',e:1},
+{c:'out',n:'Tournevis dynamométrique 1–10 N·m',d:'',w:'Quincaillerie',q:'1',p:40,cur:'CHF',s:'buy',e:1},
+{c:'out',n:'Graisse lithium NLGI 1–2 (ex. SKF LGMT 2)',d:'Vis à billes et rails.',w:'Quincaillerie',q:'1',p:10,cur:'CHF',s:'buy',e:1},
+{c:'out',n:'Fraises carbure de départ',d:'1 dent alu Ø6, 2 dents bois Ø6 et Ø3, fraise en V 60°/90°.',w:'AliExpress / Sorotec',q:'1 lot',p:50,cur:'CHF',s:'buy',e:1},
+{c:'out',n:'Fraise à surfacer Ø25–32 mm',d:'Pour le martyr, queue selon la pince ER20.',w:'AliExpress / Sorotec',q:'1',p:null,pt:'à chiffrer',cur:'CHF',s:'buy'},
+{c:'out',n:'Palpeur de longueur d’outil',d:'Entrée probe de la PiBot, macro FluidNC.',w:'AliExpress',q:'1',p:25,cur:'CHF',s:'buy',e:1},
+{c:'out',n:'Petit étau de fraisage + spray de coupe',d:'',w:'AliExpress / Jumbo',q:'1',p:50,cur:'CHF',s:'buy',e:1},
+{c:'out',n:'Comparateur 0,01 mm + base magnétique',d:'Tramming de la broche avant de surfacer.',w:'AliExpress',q:'1',p:25,cur:'CHF',s:'opt',e:1},
+{c:'out',n:'Équerre de mécanicien',d:'',w:'AliExpress / quincaillerie',q:'1',p:15,cur:'CHF',s:'opt',e:1},
+{c:'out',n:'Soufflets de protection',d:'',w:'AliExpress',q:'',p:30,cur:'CHF',s:'opt',e:1},
+{c:'out',n:'Logiciels : FluidNC, gSender ou CNCjs, Fusion perso ou FreeCAD',d:'',w:'Gratuits',q:'',p:0,cur:'CHF',s:'buy'}
+];
+const ST={cmd:'Commandé',buy:'À acheter',opt:'Optionnel',alt:'Variante'};
+const esc=t=>String(t).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const S=Object.assign({f:'all',hide:false,q:'',rate:0.8,done:{}},ls.get('cnc-liste')||{});
+I.forEach((x,i)=>x.id=x.c+i);
+const chf=x=>{if(x.p==='vat')return 1749.68*S.rate*0.081+30;if(x.p==='vatp')return 172*S.rate*0.081+15;if(x.p==null)return null;return x.cur==='USD'?x.p*S.rate:x.p};
+const f0=v=>v.toLocaleString('fr-CH',{minimumFractionDigits:0,maximumFractionDigits:0});
+const f2=v=>v.toLocaleString('fr-CH',{minimumFractionDigits:2,maximumFractionDigits:2});
+function price(x){const v=chf(x);if(v==null)return esc(x.pt||'');let s=(x.e?'≈ ':'')+f2(v)+' CHF';if(x.cur==='USD')s+='<span class="est">'+f2(x.p)+' USD</span>';if(x.e)s+='<span class="est">estim.</span>';return s}
+function sums(list){const r={cmd:0,buy:0,opt:0,left:0,todo:0};list.forEach(x=>{const v=chf(x);if(x.s==='alt')return;if(v==null){if(x.s==='buy')r.todo++;return}r[x.s]+=v;if(x.s==='buy'&&!S.done[x.id])r.left+=v});return r}
+function head(){const t=sums(I);document.getElementById('figs').innerHTML=
+`<div class="fg"><b>${f0(t.cmd+t.buy)} CHF</b><span>Total projet (commandé + à acheter)</span></div>`+
+`<div class="fg"><b>${f0(t.cmd)} CHF</b><span>Déjà commandé chez JLC</span></div>`+
+`<div class="fg k"><b>${f0(t.left)} CHF</b><span>Reste à acheter${t.todo?`, + ${t.todo} postes à chiffrer`:''}</span></div>`+
+`<div class="fg"><b>${f0(t.opt)} CHF</b><span>Options en plus</span></div>`;
+const all=t.cmd+t.buy+t.opt;
+document.getElementById('rail').innerHTML=['cmd','buy','opt'].map(k=>`<div class="s-${k}" style="width:${(t[k]/all*100).toFixed(2)}%">${ST[k]}</div>`).join('');
+const rows=CATS.map(([c,l])=>[c,l,sums(I.filter(x=>x.c===c))]);const mx=Math.max(...rows.map(r=>r[2].cmd+r[2].buy+r[2].opt));
+document.getElementById('bars').innerHTML=rows.map(([c,l,s])=>`<a href="#${c}">${esc(l)}</a><div class="tr"><i style="width:${s.cmd/mx*100}%;background:var(--grey)"></i><i style="width:${s.buy/mx*100}%;background:var(--blue)"></i><i style="width:${s.opt/mx*100}%;background:var(--pe)"></i></div><span class="v">${f0(s.cmd+s.buy)} CHF</span>`).join('')}
+function body(){const q=S.q.trim().toLowerCase();let out='';
+CATS.forEach(([c,l])=>{const all=I.filter(x=>x.c===c);const s=sums(all);
+const vis=all.filter(x=>(S.f==='all'||x.s===S.f)&&!(S.hide&&S.done[x.id])&&(!q||(x.n+' '+x.d+' '+x.w).toLowerCase().includes(q)));
+if(!vis.length&&(S.f!=='all'||q||S.hide))return;
+out+=`<section class="cat" id="${c}"><header><h2>${esc(l)}</h2><span class="tot">${s.cmd?`commandé ${f0(s.cmd)} · `:''}${s.buy?`à acheter <b>${f0(s.buy)} CHF</b>`:''}${s.opt?` · options ${f0(s.opt)}`:''}${s.buy&&s.left!==s.buy?` · reste ${f0(s.left)}`:''}</span></header>`;
+out+=vis.length?`<div class="scroll"><table class="stack"><thead><tr><th>✓</th><th>Article</th><th>Où</th><th class="n">Qté</th><th class="n">Prix</th><th>Statut</th></tr></thead><tbody>`+vis.map(x=>`<tr class="${S.done[x.id]?'done':''}"><td class="ck"><input type="checkbox" data-id="${x.id}" aria-label="Acheté : ${esc(x.n)}" ${S.done[x.id]?'checked':''}></td><td class="it"><b>${esc(x.n)}</b>${x.d?`<small>${esc(x.d)}${x.x?' '+x.x.map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join(' · '):''}</small>`:''}</td><td class="w" data-l="Où">${x.u?`<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.w)} ↗</a>`:esc(x.w)}</td><td class="n" data-l="Qté">${esc(x.q)}</td><td class="n" data-l="Prix">${price(x)}</td><td class="st" data-l="Statut"><span class="tag t-${x.s}">${ST[x.s]}</span></td></tr>`).join('')+`</tbody></table></div>`:'<p class="empty">Rien avec ce filtre.</p>';
+out+='</section>'});
+document.getElementById('list').innerHTML=out||'<p class="empty">Aucun article ne correspond.</p>'}
+function draw(){ls.set('cnc-liste',S);head();body()}
+document.querySelectorAll('.chip[data-f]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.f===S.f);b.addEventListener('click',()=>{S.f=b.dataset.f;document.querySelectorAll('.chip[data-f]').forEach(o=>o.setAttribute('aria-pressed',o===b));draw()})});
+const hb=document.getElementById('hide');hb.setAttribute('aria-pressed',S.hide);hb.addEventListener('click',()=>{S.hide=!S.hide;hb.setAttribute('aria-pressed',S.hide);draw()});
+const qi=document.getElementById('q');qi.value=S.q;qi.addEventListener('input',()=>{S.q=qi.value;draw()});
+const ri=document.getElementById('rate');ri.value=S.rate;ri.addEventListener('input',()=>{const v=parseFloat(ri.value);if(v>0.3&&v<2){S.rate=v;draw()}});
+document.getElementById('list').addEventListener('change',e=>{const id=e.target.dataset.id;if(!id)return;if(e.target.checked)S.done[id]=1;else delete S.done[id];draw()});
+draw();
+}
+</script>
+</body>
+</html>

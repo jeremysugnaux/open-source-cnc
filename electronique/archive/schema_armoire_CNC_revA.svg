@@ -1,0 +1,396 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="1300" viewBox="0 0 1900 1300" font-family="Helvetica, Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<rect x="0" y="0" width="1900" height="1300" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<text x="20" y="34" font-size="22" text-anchor="start" font-weight="bold" fill="#222">Armoire électrique CNC Teys Cocset — schéma de principe</text>
+<text x="20" y="56" font-size="13" text-anchor="start" font-weight="normal" fill="#555">PiBot FluidNC V5.88 Ultra · 4× Leadshine iCL57 · broche 2,2 kW + VFD · 6 capteurs inductifs 24 V · borniers 2,5 mm² push-in sur rail DIN 35</text>
+<rect x="15" y="75" width="800" height="1205" rx="10" fill="#fff3f0" stroke="#c62828" stroke-width="2" stroke-dasharray="10,6"/>
+<text x="30" y="100" font-size="15" text-anchor="start" font-weight="bold" fill="#c62828">ZONE 230 V AC (danger) — fils 1,5 mm² brun / bleu / vert-jaune</text>
+<rect x="835" y="75" width="1050" height="1205" rx="10" fill="#f0f6ff" stroke="#1565c0" stroke-width="2" stroke-dasharray="10,6"/>
+<text x="850" y="100" font-size="15" text-anchor="start" font-weight="bold" fill="#1565c0">ZONE TRÈS BASSE TENSION (36 V et 24 V DC) — signaux 0,5 mm² et LiYCY</text>
+<rect x="40" y="120" width="170" height="70" rx="6" fill="#fde0dc" stroke="#333" stroke-width="1.5"/>
+<text x="125.0" y="139" font-size="14" text-anchor="middle" font-weight="bold" fill="#222">Arrivée 230 V</text>
+<text x="48" y="158" font-size="12" text-anchor="start" font-weight="normal" fill="#222">câble 3G1,5 + fiche T12</text>
+<text x="48" y="174" font-size="12" text-anchor="start" font-weight="normal" fill="#222">presse-étoupe M20</text>
+<rect x="40" y="225" width="170" height="60" rx="6" fill="#fff" stroke="#333" stroke-width="1.5"/>
+<text x="125.0" y="244" font-size="14" text-anchor="middle" font-weight="bold" fill="#222">Q0 interrupteur</text>
+<text x="48" y="263" font-size="12" text-anchor="start" font-weight="normal" fill="#222">sectionneur 2P rail DIN</text>
+<rect x="40" y="320" width="170" height="60" rx="6" fill="#fff" stroke="#333" stroke-width="1.5"/>
+<text x="125.0" y="339" font-size="14" text-anchor="middle" font-weight="bold" fill="#222">F1 disjoncteur</text>
+<text x="48" y="358" font-size="12" text-anchor="start" font-weight="normal" fill="#222">C10 2P (L+N)</text>
+<polyline points="95,190 95,225" fill="none" stroke="#6d4c41" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="155,190 155,225" fill="none" stroke="#1565c0" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="95,285 95,320" fill="none" stroke="#6d4c41" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="155,285 155,320" fill="none" stroke="#1565c0" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="102" y="210" font-size="11" text-anchor="start" font-weight="bold" fill="#6d4c41">L</text>
+<text x="162" y="210" font-size="11" text-anchor="start" font-weight="bold" fill="#1565c0">N</text>
+<text x="40" y="432" font-size="12" text-anchor="start" font-weight="bold" fill="#222">X1 — 230 V : L ×2, N ×2 (avant K1), PE ×8</text>
+<rect x="40" y="440" width="26" height="58" rx="2" fill="#9e9e9e" stroke="#333" stroke-width="1"/>
+<text x="53" y="474" font-size="10" text-anchor="middle" font-weight="bold" fill="#000">L</text>
+<rect x="70" y="440" width="26" height="58" rx="2" fill="#9e9e9e" stroke="#333" stroke-width="1"/>
+<text x="83" y="474" font-size="10" text-anchor="middle" font-weight="bold" fill="#000">L</text>
+<rect x="100" y="440" width="26" height="58" rx="2" fill="#1565c0" stroke="#333" stroke-width="1"/>
+<text x="113" y="474" font-size="10" text-anchor="middle" font-weight="bold" fill="#fff">N</text>
+<rect x="130" y="440" width="26" height="58" rx="2" fill="#1565c0" stroke="#333" stroke-width="1"/>
+<text x="143" y="474" font-size="10" text-anchor="middle" font-weight="bold" fill="#fff">N</text>
+<rect x="160" y="440" width="26" height="58" rx="2" fill="#cddc39" stroke="#333" stroke-width="1"/>
+<text x="173" y="474" font-size="10" text-anchor="middle" font-weight="bold" fill="#000">PE</text>
+<rect x="190" y="440" width="26" height="58" rx="2" fill="#cddc39" stroke="#333" stroke-width="1"/>
+<text x="203" y="474" font-size="10" text-anchor="middle" font-weight="bold" fill="#000">PE</text>
+<rect x="220" y="440" width="26" height="58" rx="2" fill="#cddc39" stroke="#333" stroke-width="1"/>
+<text x="233" y="474" font-size="10" text-anchor="middle" font-weight="bold" fill="#000">PE</text>
+<rect x="250" y="440" width="26" height="58" rx="2" fill="#cddc39" stroke="#333" stroke-width="1"/>
+<text x="263" y="474" font-size="10" text-anchor="middle" font-weight="bold" fill="#000">PE</text>
+<rect x="280" y="440" width="26" height="58" rx="2" fill="#cddc39" stroke="#333" stroke-width="1"/>
+<text x="293" y="474" font-size="10" text-anchor="middle" font-weight="bold" fill="#000">PE</text>
+<rect x="310" y="440" width="26" height="58" rx="2" fill="#cddc39" stroke="#333" stroke-width="1"/>
+<text x="323" y="474" font-size="10" text-anchor="middle" font-weight="bold" fill="#000">PE</text>
+<rect x="340" y="440" width="26" height="58" rx="2" fill="#cddc39" stroke="#333" stroke-width="1"/>
+<text x="353" y="474" font-size="10" text-anchor="middle" font-weight="bold" fill="#000">PE</text>
+<rect x="370" y="440" width="26" height="58" rx="2" fill="#cddc39" stroke="#333" stroke-width="1"/>
+<text x="383" y="474" font-size="10" text-anchor="middle" font-weight="bold" fill="#000">PE</text>
+<rect x="49" y="441" width="38" height="8" rx="3" fill="#c62828" opacity="0.85"/>
+<rect x="109" y="441" width="38" height="8" rx="3" fill="#1565c0" opacity="0.85"/>
+<rect x="169" y="441" width="218" height="8" rx="3" fill="#2e7d32" opacity="0.85"/>
+<polyline points="95,380 95,410 53,410 53,440" fill="none" stroke="#6d4c41" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="155,380 155,420 113,420 113,440" fill="none" stroke="#1565c0" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="195,170 250,170 250,425 173,425 173,440" fill="none" stroke="#2e7d32" stroke-width="3" stroke-linejoin="round"/>
+<text x="255" y="300" font-size="11" text-anchor="start" font-weight="bold" fill="#2e7d32">PE</text>
+<polyline points="195,170 250,170 250,425 173,425 173,440" fill="none" stroke="#fdd835" stroke-width="3" stroke-dasharray="6,6" stroke-linejoin="round"/>
+<rect x="560" y="410" width="230" height="80" rx="6" fill="#fff8e1" stroke="#333" stroke-width="1.5"/>
+<text x="675.0" y="429" font-size="14" text-anchor="middle" font-weight="bold" fill="#222">G2 alim 24 V DC 60 W</text>
+<text x="568" y="448" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Mean Well rail DIN</text>
+<text x="568" y="464" font-size="12" text-anchor="start" font-weight="normal" fill="#222">L · N · PE  →  +V / −V</text>
+<polyline points="53,498 53,520 470,520 470,430 560,430" fill="none" stroke="#6d4c41" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="475" y="470" font-size="11" text-anchor="start" font-weight="bold" fill="#6d4c41">L</text>
+<polyline points="113,498 113,530 490,530 490,450 560,450" fill="none" stroke="#1565c0" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="495" y="500" font-size="11" text-anchor="start" font-weight="bold" fill="#1565c0">N</text>
+<polyline points="203,498 203,545 520,545 520,475 560,475" fill="none" stroke="#2e7d32" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="203,498 203,545 520,545 520,475 560,475" fill="none" stroke="#fdd835" stroke-width="3" stroke-dasharray="6,6" stroke-linejoin="round"/>
+<rect x="400" y="600" width="230" height="105" rx="6" fill="#ede7f6" stroke="#333" stroke-width="1.5"/>
+<text x="515.0" y="619" font-size="14" text-anchor="middle" font-weight="bold" fill="#222">K1 contacteur 2P</text>
+<text x="408" y="638" font-size="12" text-anchor="start" font-weight="normal" fill="#222">puissance 1-2 (L) / 3-4 (N)</text>
+<text x="408" y="654" font-size="12" text-anchor="start" font-weight="normal" fill="#222">aux. 13-14 (auto-maintien)</text>
+<text x="408" y="670" font-size="12" text-anchor="start" font-weight="normal" fill="#222">bobine A1/A2 24 V DC</text>
+<polyline points="83,498 83,580 440,580 440,600" fill="none" stroke="#6d4c41" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="410" y="575" font-size="11" text-anchor="start" font-weight="bold" fill="#6d4c41">L</text>
+<polyline points="143,498 143,570 560,570 560,600" fill="none" stroke="#1565c0" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="566" y="590" font-size="11" text-anchor="start" font-weight="bold" fill="#1565c0">N</text>
+<text x="40" y="718" font-size="12" text-anchor="start" font-weight="bold" fill="#555">L' / N' après K1 (coupés par l'AU) : 2 fils par borne de K1</text>
+<polyline points="440,705 440,740 140,740 140,800" fill="none" stroke="#6d4c41" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="380" y="735" font-size="11" text-anchor="start" font-weight="bold" fill="#6d4c41">L'</text>
+<polyline points="560,705 560,755 170,755 170,800" fill="none" stroke="#1565c0" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="470" y="770" font-size="11" text-anchor="start" font-weight="bold" fill="#1565c0">N'</text>
+<rect x="40" y="800" width="230" height="90" rx="6" fill="#fff3e0" stroke="#333" stroke-width="1.5"/>
+<text x="155.0" y="819" font-size="14" text-anchor="middle" font-weight="bold" fill="#222">G1 alim moteurs 36 V DC</text>
+<text x="48" y="838" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Mean Well (≈ 350 W, 36 V)</text>
+<text x="48" y="854" font-size="12" text-anchor="start" font-weight="normal" fill="#222">iCL57 : 20–50 V DC</text>
+<text x="48" y="870" font-size="12" text-anchor="start" font-weight="normal" fill="#222">L' · N' · PE  →  +V / −V</text>
+<polyline points="440,740 620,740 620,800" fill="none" stroke="#6d4c41" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="560,755 660,755 660,800" fill="none" stroke="#1565c0" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="440" cy="740" r="4" fill="#6d4c41"/>
+<circle cx="560" cy="755" r="4" fill="#1565c0"/>
+<rect x="500" y="800" width="280" height="150" rx="6" fill="#fffde7" stroke="#333" stroke-width="1.5"/>
+<text x="640.0" y="819" font-size="14" text-anchor="middle" font-weight="bold" fill="#222">VFD Huanyang 2,2 kW</text>
+<text x="508" y="838" font-size="12" text-anchor="start" font-weight="normal" fill="#222">entrée L' · N' (230 V mono)</text>
+<text x="508" y="854" font-size="12" text-anchor="start" font-weight="normal" fill="#222">sortie U · V · W → broche</text>
+<text x="508" y="870" font-size="12" text-anchor="start" font-weight="normal" fill="#222">AVI / ACM ← 0–10 V PiBot (vitesse)</text>
+<text x="508" y="886" font-size="12" text-anchor="start" font-weight="normal" fill="#222">FOR / DCM ← relais PiBot (marche)</text>
+<text x="508" y="902" font-size="12" text-anchor="start" font-weight="normal" fill="#222">PD001=1, PD002=1 (bornier ext.)</text>
+<text x="508" y="918" font-size="12" text-anchor="start" font-weight="normal" fill="#222">PE + blindage câble broche</text>
+<polyline points="233,498 233,780 290,780 290,850 270,850" fill="none" stroke="#2e7d32" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="233,498 233,780 290,780 290,850 270,850" fill="none" stroke="#fdd835" stroke-width="3" stroke-dasharray="6,6" stroke-linejoin="round"/>
+<polyline points="263,498 263,790 480,790 480,930 500,930" fill="none" stroke="#2e7d32" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="263,498 263,790 480,790 480,930 500,930" fill="none" stroke="#fdd835" stroke-width="3" stroke-dasharray="6,6" stroke-linejoin="round"/>
+<rect x="520" y="1060" width="240" height="105" rx="6" fill="#fffde7" stroke="#333" stroke-width="1.5"/>
+<text x="640.0" y="1079" font-size="14" text-anchor="middle" font-weight="bold" fill="#222">M5 broche 2,2 kW air</text>
+<text x="528" y="1098" font-size="12" text-anchor="start" font-weight="normal" fill="#222">ÖLFLEX 110 CY 4G1 blindé ≈ 4 m</text>
+<text x="528" y="1114" font-size="12" text-anchor="start" font-weight="normal" fill="#222">U · V · W + PE (pin 4)</text>
+<text x="528" y="1130" font-size="12" text-anchor="start" font-weight="normal" fill="#222">blindage → PE côté VFD</text>
+<text x="528" y="1146" font-size="12" text-anchor="start" font-weight="normal" fill="#222">presse-étoupe M20</text>
+<polyline points="560,950 560,1060" fill="none" stroke="#212121" stroke-width="4" stroke-linejoin="round"/>
+<text x="568" y="1010" font-size="11" text-anchor="start" font-weight="bold" fill="#212121">U V W</text>
+<polyline points="700,950 700,1060" fill="none" stroke="#2e7d32" stroke-width="3" stroke-linejoin="round"/>
+<text x="708" y="1010" font-size="11" text-anchor="start" font-weight="bold" fill="#2e7d32">PE</text>
+<polyline points="700,950 700,1060" fill="none" stroke="#fdd835" stroke-width="3" stroke-dasharray="6,6" stroke-linejoin="round"/>
+<polyline points="40,1180 790,1180" fill="none" stroke="#2e7d32" stroke-width="3" stroke-linejoin="round"/>
+<text x="45" y="1172" font-size="11" text-anchor="start" font-weight="bold" fill="#2e7d32">Barre PE : porte, fond d'armoire, châssis machine (≥ 2,5 mm² vert-jaune), 0 V 24 V relié au PE en 1 point</text>
+<polyline points="40,1180 790,1180" fill="none" stroke="#fdd835" stroke-width="3" stroke-dasharray="6,6" stroke-linejoin="round"/>
+<polyline points="293,498 293,1180" fill="none" stroke="#2e7d32" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="293,498 293,1180" fill="none" stroke="#fdd835" stroke-width="3" stroke-dasharray="6,6" stroke-linejoin="round"/>
+<text x="40" y="1215" font-size="12" text-anchor="start" font-weight="normal" fill="#555" font-style="italic">Le 24 V reste alimenté pendant un AU (la PiBot voit l'AU). K1 coupe moteurs + broche.</text>
+<polyline points="790,430 860,430 860,180" fill="none" stroke="#d32f2f" stroke-width="3" stroke-linejoin="round"/>
+<text x="800" y="423" font-size="11" text-anchor="start" font-weight="bold" fill="#d32f2f">+24 V</text>
+<polyline points="790,470 880,470 880,240" fill="none" stroke="#0d47a1" stroke-width="3" stroke-linejoin="round"/>
+<text x="800" y="488" font-size="11" text-anchor="start" font-weight="bold" fill="#0d47a1">0 V</text>
+<text x="900" y="132" font-size="12" text-anchor="start" font-weight="bold" fill="#222">X3 — 24 V : +24 ×10 et 0 V ×10 (ponts FBS) : PiBot, AU/K1, 6 capteurs, ventilo 24 V, réserve</text>
+<rect x="900" y="140" width="26" height="58" rx="2" fill="#9e9e9e" stroke="#333" stroke-width="1"/>
+<text x="913" y="174" font-size="10" text-anchor="middle" font-weight="bold" fill="#000">+24</text>
+<rect x="930" y="140" width="26" height="58" rx="2" fill="#9e9e9e" stroke="#333" stroke-width="1"/>
+<text x="943" y="174" font-size="10" text-anchor="middle" font-weight="bold" fill="#000">+24</text>
+<rect x="960" y="140" width="26" height="58" rx="2" fill="#9e9e9e" stroke="#333" stroke-width="1"/>
+<text x="973" y="174" font-size="10" text-anchor="middle" font-weight="bold" fill="#000">+24</text>
+<rect x="990" y="140" width="26" height="58" rx="2" fill="#9e9e9e" stroke="#333" stroke-width="1"/>
+<text x="1003" y="174" font-size="10" text-anchor="middle" font-weight="bold" fill="#000">+24</text>
+<rect x="1020" y="140" width="26" height="58" rx="2" fill="#9e9e9e" stroke="#333" stroke-width="1"/>
+<text x="1033" y="174" font-size="10" text-anchor="middle" font-weight="bold" fill="#000">+24</text>
+<rect x="1050" y="140" width="26" height="58" rx="2" fill="#9e9e9e" stroke="#333" stroke-width="1"/>
+<text x="1063" y="174" font-size="10" text-anchor="middle" font-weight="bold" fill="#000">+24</text>
+<rect x="1080" y="140" width="26" height="58" rx="2" fill="#9e9e9e" stroke="#333" stroke-width="1"/>
+<text x="1093" y="174" font-size="10" text-anchor="middle" font-weight="bold" fill="#000">+24</text>
+<rect x="1110" y="140" width="26" height="58" rx="2" fill="#9e9e9e" stroke="#333" stroke-width="1"/>
+<text x="1123" y="174" font-size="10" text-anchor="middle" font-weight="bold" fill="#000">+24</text>
+<rect x="1140" y="140" width="26" height="58" rx="2" fill="#9e9e9e" stroke="#333" stroke-width="1"/>
+<text x="1153" y="174" font-size="10" text-anchor="middle" font-weight="bold" fill="#000">+24</text>
+<rect x="1170" y="140" width="26" height="58" rx="2" fill="#9e9e9e" stroke="#333" stroke-width="1"/>
+<text x="1183" y="174" font-size="10" text-anchor="middle" font-weight="bold" fill="#000">+24</text>
+<rect x="1200" y="140" width="26" height="58" rx="2" fill="#1565c0" stroke="#333" stroke-width="1"/>
+<text x="1213" y="174" font-size="10" text-anchor="middle" font-weight="bold" fill="#fff">0V</text>
+<rect x="1230" y="140" width="26" height="58" rx="2" fill="#1565c0" stroke="#333" stroke-width="1"/>
+<text x="1243" y="174" font-size="10" text-anchor="middle" font-weight="bold" fill="#fff">0V</text>
+<rect x="1260" y="140" width="26" height="58" rx="2" fill="#1565c0" stroke="#333" stroke-width="1"/>
+<text x="1273" y="174" font-size="10" text-anchor="middle" font-weight="bold" fill="#fff">0V</text>
+<rect x="1290" y="140" width="26" height="58" rx="2" fill="#1565c0" stroke="#333" stroke-width="1"/>
+<text x="1303" y="174" font-size="10" text-anchor="middle" font-weight="bold" fill="#fff">0V</text>
+<rect x="1320" y="140" width="26" height="58" rx="2" fill="#1565c0" stroke="#333" stroke-width="1"/>
+<text x="1333" y="174" font-size="10" text-anchor="middle" font-weight="bold" fill="#fff">0V</text>
+<rect x="1350" y="140" width="26" height="58" rx="2" fill="#1565c0" stroke="#333" stroke-width="1"/>
+<text x="1363" y="174" font-size="10" text-anchor="middle" font-weight="bold" fill="#fff">0V</text>
+<rect x="1380" y="140" width="26" height="58" rx="2" fill="#1565c0" stroke="#333" stroke-width="1"/>
+<text x="1393" y="174" font-size="10" text-anchor="middle" font-weight="bold" fill="#fff">0V</text>
+<rect x="1410" y="140" width="26" height="58" rx="2" fill="#1565c0" stroke="#333" stroke-width="1"/>
+<text x="1423" y="174" font-size="10" text-anchor="middle" font-weight="bold" fill="#fff">0V</text>
+<rect x="1440" y="140" width="26" height="58" rx="2" fill="#1565c0" stroke="#333" stroke-width="1"/>
+<text x="1453" y="174" font-size="10" text-anchor="middle" font-weight="bold" fill="#fff">0V</text>
+<rect x="1470" y="140" width="26" height="58" rx="2" fill="#1565c0" stroke="#333" stroke-width="1"/>
+<text x="1483" y="174" font-size="10" text-anchor="middle" font-weight="bold" fill="#fff">0V</text>
+<rect x="1500" y="140" width="26" height="58" rx="2" fill="#cddc39" stroke="#333" stroke-width="1"/>
+<text x="1513" y="174" font-size="10" text-anchor="middle" font-weight="bold" fill="#000">PE</text>
+<rect x="909" y="141" width="278" height="8" rx="3" fill="#c62828" opacity="0.85"/>
+<rect x="1209" y="141" width="278" height="8" rx="3" fill="#1565c0" opacity="0.85"/>
+<polyline points="860,180 913,180" fill="none" stroke="#d32f2f" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="880,240 880,250 1213,250 1213,198" fill="none" stroke="#0d47a1" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1513,198 1513,215 1560,215" fill="none" stroke="#2e7d32" stroke-width="3" stroke-linejoin="round"/>
+<text x="1520" y="232" font-size="11" text-anchor="start" font-weight="bold" fill="#2e7d32">0 V ↔ PE (PELV)</text>
+<polyline points="1513,198 1513,215 1560,215" fill="none" stroke="#fdd835" stroke-width="3" stroke-dasharray="6,6" stroke-linejoin="round"/>
+<rect x="1300" y="300" width="330" height="500" rx="6" fill="#e8f5e9" stroke="#333" stroke-width="1.5"/>
+<text x="1465.0" y="319" font-size="15" text-anchor="middle" font-weight="bold" fill="#222">PiBot FluidNC V5.88 Ultra</text>
+<circle cx="1300" cy="341" r="4" fill="#d32f2f"/>
+<text x="1310" y="345" font-size="12" text-anchor="start" font-weight="normal" fill="#d32f2f">ALIM 12–24 V  +</text>
+<circle cx="1300" cy="365" r="4" fill="#0d47a1"/>
+<text x="1310" y="369" font-size="12" text-anchor="start" font-weight="normal" fill="#0d47a1">ALIM  −</text>
+<circle cx="1300" cy="389" r="4" fill="#7b1fa2"/>
+<text x="1310" y="393" font-size="12" text-anchor="start" font-weight="normal" fill="#4a148c">E-STOP in (NF)</text>
+<circle cx="1630" cy="413" r="4" fill="#7b1fa2"/>
+<text x="1310" y="417" font-size="12" text-anchor="start" font-weight="normal" fill="#4a148c">IN1  fin course X</text>
+<circle cx="1630" cy="437" r="4" fill="#7b1fa2"/>
+<text x="1310" y="441" font-size="12" text-anchor="start" font-weight="normal" fill="#4a148c">IN2  fin course Y1</text>
+<circle cx="1630" cy="461" r="4" fill="#7b1fa2"/>
+<text x="1310" y="465" font-size="12" text-anchor="start" font-weight="normal" fill="#4a148c">IN3  fin course Y2</text>
+<circle cx="1630" cy="485" r="4" fill="#7b1fa2"/>
+<text x="1310" y="489" font-size="12" text-anchor="start" font-weight="normal" fill="#4a148c">IN4  fin course Z</text>
+<circle cx="1630" cy="509" r="4" fill="#7b1fa2"/>
+<text x="1310" y="513" font-size="12" text-anchor="start" font-weight="normal" fill="#4a148c">IN5  palpeur / réserve</text>
+<circle cx="1630" cy="533" r="4" fill="#7b1fa2"/>
+<text x="1310" y="537" font-size="12" text-anchor="start" font-weight="normal" fill="#4a148c">IN6  réserve</text>
+<circle cx="1300" cy="557" r="4" fill="#546e7a"/>
+<text x="1310" y="561" font-size="12" text-anchor="start" font-weight="normal" fill="#546e7a">IN COM (24 V / 0 V selon NPN)</text>
+<circle cx="1300" cy="581" r="4" fill="#7b1fa2"/>
+<text x="1310" y="585" font-size="12" text-anchor="start" font-weight="normal" fill="#4a148c">DRV X   STEP · DIR · EN · COM</text>
+<circle cx="1300" cy="605" r="4" fill="#7b1fa2"/>
+<text x="1310" y="609" font-size="12" text-anchor="start" font-weight="normal" fill="#4a148c">DRV Y1  STEP · DIR · EN · COM</text>
+<circle cx="1300" cy="629" r="4" fill="#7b1fa2"/>
+<text x="1310" y="633" font-size="12" text-anchor="start" font-weight="normal" fill="#4a148c">DRV Y2  STEP · DIR · EN · COM</text>
+<circle cx="1300" cy="653" r="4" fill="#7b1fa2"/>
+<text x="1310" y="657" font-size="12" text-anchor="start" font-weight="normal" fill="#4a148c">DRV Z   STEP · DIR · EN · COM</text>
+<circle cx="1300" cy="677" r="4" fill="#546e7a"/>
+<text x="1310" y="681" font-size="12" text-anchor="start" font-weight="normal" fill="#546e7a">0–10 V  out (vitesse broche)</text>
+<circle cx="1300" cy="701" r="4" fill="#546e7a"/>
+<text x="1310" y="705" font-size="12" text-anchor="start" font-weight="normal" fill="#546e7a">GND 0–10 V</text>
+<circle cx="1300" cy="725" r="4" fill="#546e7a"/>
+<text x="1310" y="729" font-size="12" text-anchor="start" font-weight="normal" fill="#546e7a">Relais NO (marche broche)</text>
+<circle cx="1300" cy="749" r="4" fill="#546e7a"/>
+<text x="1310" y="753" font-size="12" text-anchor="start" font-weight="normal" fill="#546e7a">Relais COM</text>
+<polyline points="943,198 943,280 1270,280 1270,341 1300,341" fill="none" stroke="#d32f2f" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="1243,198 1243,290 1260,290 1260,365 1300,365" fill="none" stroke="#0d47a1" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="870" y="330" width="330" height="190" rx="6" fill="#fce4ec" stroke="#333" stroke-width="1.5"/>
+<text x="1035.0" y="349" font-size="14" text-anchor="middle" font-weight="bold" fill="#222">Arrêt d'urgence + marche</text>
+<text x="878" y="368" font-size="12" text-anchor="start" font-weight="normal" fill="#222">S1 AU champignon, 2 contacts NF :</text>
+<text x="878" y="384" font-size="12" text-anchor="start" font-weight="normal" fill="#222">  · NF 11-12 en série dans la bobine K1</text>
+<text x="878" y="400" font-size="12" text-anchor="start" font-weight="normal" fill="#222">  · NF 21-22 → E-STOP de la PiBot</text>
+<text x="878" y="416" font-size="12" text-anchor="start" font-weight="normal" fill="#222">S2 bouton Marche (NO) // K1 13-14</text>
+<text x="878" y="432" font-size="12" text-anchor="start" font-weight="normal" fill="#222">  (auto-maintien)</text>
+<text x="878" y="448" font-size="12" text-anchor="start" font-weight="normal" fill="#222">K1 bobine A1 (+) / A2 (0 V) 24 V DC</text>
+<text x="878" y="464" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Ordre : +24 → S1 → S2//K1 → A1 · A2 → 0 V</text>
+<polyline points="973,198 973,330" fill="none" stroke="#d32f2f" stroke-width="2" stroke-linejoin="round"/>
+<text x="978" y="320" font-size="11" text-anchor="start" font-weight="bold" fill="#d32f2f">+24</text>
+<polyline points="1273,198 1273,300 1190,300 1190,330" fill="none" stroke="#0d47a1" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1200,400 1250,400 1250,385 1300,385" fill="none" stroke="#7b1fa2" stroke-width="2" stroke-linejoin="round"/>
+<text x="1205" y="395" font-size="11" text-anchor="start" font-weight="bold" fill="#7b1fa2">AU → PiBot</text>
+<polyline points="870,500 700,500 700,650 630,650" fill="none" stroke="#880e4f" stroke-width="2" stroke-dasharray="5,4" stroke-linejoin="round"/>
+<text x="640" y="640" font-size="11" text-anchor="start" font-weight="bold" fill="#880e4f">bobine K1</text>
+<text x="1660" y="300" font-size="13" text-anchor="start" font-weight="bold" fill="#222">6 capteurs inductifs</text>
+<text x="1660" y="316" font-size="11" text-anchor="start" font-weight="normal" fill="#555">NPN NO 24 V, M12</text>
+<rect x="1660" y="340" width="200" height="50" rx="6" fill="#fff" stroke="#333" stroke-width="1.5"/>
+<text x="1760.0" y="359" font-size="12" text-anchor="middle" font-weight="bold" fill="#222">B1 capteur · M16</text>
+<text x="1668" y="378" font-size="12" text-anchor="start" font-weight="normal" fill="#222">brun +24 · bleu 0V · noir sig.</text>
+<polyline points="1660,368 1640,368 1640,413 1630,413" fill="none" stroke="#7b1fa2" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="1660" y="402" width="200" height="50" rx="6" fill="#fff" stroke="#333" stroke-width="1.5"/>
+<text x="1760.0" y="421" font-size="12" text-anchor="middle" font-weight="bold" fill="#222">B2 capteur · M16</text>
+<text x="1668" y="440" font-size="12" text-anchor="start" font-weight="normal" fill="#222">brun +24 · bleu 0V · noir sig.</text>
+<polyline points="1660,430 1640,430 1640,437 1630,437" fill="none" stroke="#7b1fa2" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="1660" y="464" width="200" height="50" rx="6" fill="#fff" stroke="#333" stroke-width="1.5"/>
+<text x="1760.0" y="483" font-size="12" text-anchor="middle" font-weight="bold" fill="#222">B3 capteur · M16</text>
+<text x="1668" y="502" font-size="12" text-anchor="start" font-weight="normal" fill="#222">brun +24 · bleu 0V · noir sig.</text>
+<polyline points="1660,492 1640,492 1640,461 1630,461" fill="none" stroke="#7b1fa2" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="1660" y="526" width="200" height="50" rx="6" fill="#fff" stroke="#333" stroke-width="1.5"/>
+<text x="1760.0" y="545" font-size="12" text-anchor="middle" font-weight="bold" fill="#222">B4 capteur · M16</text>
+<text x="1668" y="564" font-size="12" text-anchor="start" font-weight="normal" fill="#222">brun +24 · bleu 0V · noir sig.</text>
+<polyline points="1660,554 1640,554 1640,485 1630,485" fill="none" stroke="#7b1fa2" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="1660" y="588" width="200" height="50" rx="6" fill="#fff" stroke="#333" stroke-width="1.5"/>
+<text x="1760.0" y="607" font-size="12" text-anchor="middle" font-weight="bold" fill="#222">B5 capteur · M16</text>
+<text x="1668" y="626" font-size="12" text-anchor="start" font-weight="normal" fill="#222">brun +24 · bleu 0V · noir sig.</text>
+<polyline points="1660,616 1640,616 1640,509 1630,509" fill="none" stroke="#7b1fa2" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="1660" y="650" width="200" height="50" rx="6" fill="#fff" stroke="#333" stroke-width="1.5"/>
+<text x="1760.0" y="669" font-size="12" text-anchor="middle" font-weight="bold" fill="#222">B6 capteur · M16</text>
+<text x="1668" y="688" font-size="12" text-anchor="start" font-weight="normal" fill="#222">brun +24 · bleu 0V · noir sig.</text>
+<polyline points="1660,678 1640,678 1640,533 1630,533" fill="none" stroke="#7b1fa2" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="1003,198 1003,270 1880,270 1880,700 1860,700" fill="none" stroke="#d32f2f" stroke-width="2" stroke-linejoin="round"/>
+<text x="1700" y="258" font-size="11" text-anchor="start" font-weight="bold" fill="#d32f2f">+24 / 0 V capteurs</text>
+<polyline points="1303,198 1303,262 1872,262 1872,710 1860,710" fill="none" stroke="#0d47a1" stroke-width="2" stroke-linejoin="round"/>
+<text x="1640" y="735" font-size="11" text-anchor="start" font-weight="normal" fill="#555">+24/0 V sur X3, signal noir direct PiBot</text>
+<text x="1640" y="750" font-size="11" text-anchor="start" font-weight="normal" fill="#555">LiYCY 4×0,25 ≈ 3–4 m, blindage au PE</text>
+<polyline points="1300,682 1250,682 1250,850 780,850" fill="none" stroke="#546e7a" stroke-width="2" stroke-linejoin="round"/>
+<text x="1060" y="845" font-size="11" text-anchor="start" font-weight="bold" fill="#546e7a">0–10 V → AVI</text>
+<polyline points="1300,706 1240,706 1240,866 780,866" fill="none" stroke="#546e7a" stroke-width="2" stroke-linejoin="round"/>
+<text x="1060" y="882" font-size="11" text-anchor="start" font-weight="bold" fill="#546e7a">GND → ACM</text>
+<polyline points="1300,730 1230,730 1230,900 780,900" fill="none" stroke="#546e7a" stroke-width="2" stroke-linejoin="round"/>
+<text x="1060" y="896" font-size="11" text-anchor="start" font-weight="bold" fill="#546e7a">relais NO → FOR</text>
+<polyline points="1300,754 1220,754 1220,920 780,920" fill="none" stroke="#546e7a" stroke-width="2" stroke-linejoin="round"/>
+<text x="1060" y="935" font-size="11" text-anchor="start" font-weight="bold" fill="#546e7a">relais COM → DCM</text>
+<polyline points="270,830 300,830 300,975 860,975 860,1000" fill="none" stroke="#ef6c00" stroke-width="3" stroke-linejoin="round"/>
+<text x="820" y="968" font-size="11" text-anchor="start" font-weight="bold" fill="#ef6c00">+36 V</text>
+<polyline points="270,860 290,860 290,990 880,990 880,1060" fill="none" stroke="#0d47a1" stroke-width="3" stroke-linejoin="round"/>
+<text x="820" y="1005" font-size="11" text-anchor="start" font-weight="bold" fill="#0d47a1">0 V 36</text>
+<text x="900" y="992" font-size="12" text-anchor="start" font-weight="bold" fill="#222">X2 — 36 V : +36 ×5, 0 V ×5 (ponts FBS) : 1 arrivée + 4 moteurs</text>
+<rect x="900" y="1000" width="26" height="58" rx="2" fill="#9e9e9e" stroke="#333" stroke-width="1"/>
+<text x="913" y="1034" font-size="10" text-anchor="middle" font-weight="bold" fill="#000">+36</text>
+<rect x="930" y="1000" width="26" height="58" rx="2" fill="#9e9e9e" stroke="#333" stroke-width="1"/>
+<text x="943" y="1034" font-size="10" text-anchor="middle" font-weight="bold" fill="#000">+36</text>
+<rect x="960" y="1000" width="26" height="58" rx="2" fill="#9e9e9e" stroke="#333" stroke-width="1"/>
+<text x="973" y="1034" font-size="10" text-anchor="middle" font-weight="bold" fill="#000">+36</text>
+<rect x="990" y="1000" width="26" height="58" rx="2" fill="#9e9e9e" stroke="#333" stroke-width="1"/>
+<text x="1003" y="1034" font-size="10" text-anchor="middle" font-weight="bold" fill="#000">+36</text>
+<rect x="1020" y="1000" width="26" height="58" rx="2" fill="#9e9e9e" stroke="#333" stroke-width="1"/>
+<text x="1033" y="1034" font-size="10" text-anchor="middle" font-weight="bold" fill="#000">+36</text>
+<rect x="1050" y="1000" width="26" height="58" rx="2" fill="#1565c0" stroke="#333" stroke-width="1"/>
+<text x="1063" y="1034" font-size="10" text-anchor="middle" font-weight="bold" fill="#fff">0V</text>
+<rect x="1080" y="1000" width="26" height="58" rx="2" fill="#1565c0" stroke="#333" stroke-width="1"/>
+<text x="1093" y="1034" font-size="10" text-anchor="middle" font-weight="bold" fill="#fff">0V</text>
+<rect x="1110" y="1000" width="26" height="58" rx="2" fill="#1565c0" stroke="#333" stroke-width="1"/>
+<text x="1123" y="1034" font-size="10" text-anchor="middle" font-weight="bold" fill="#fff">0V</text>
+<rect x="1140" y="1000" width="26" height="58" rx="2" fill="#1565c0" stroke="#333" stroke-width="1"/>
+<text x="1153" y="1034" font-size="10" text-anchor="middle" font-weight="bold" fill="#fff">0V</text>
+<rect x="1170" y="1000" width="26" height="58" rx="2" fill="#1565c0" stroke="#333" stroke-width="1"/>
+<text x="1183" y="1034" font-size="10" text-anchor="middle" font-weight="bold" fill="#fff">0V</text>
+<rect x="909" y="1001" width="128" height="8" rx="3" fill="#c62828" opacity="0.85"/>
+<rect x="1059" y="1001" width="128" height="8" rx="3" fill="#1565c0" opacity="0.85"/>
+<polyline points="860,1000 860,1030 913,1030" fill="none" stroke="#ef6c00" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="880,1060 1063,1060 1063,1058" fill="none" stroke="#0d47a1" stroke-width="3" stroke-linejoin="round"/>
+<rect x="1180" y="1090" width="160" height="125" rx="6" fill="#fff3e0" stroke="#333" stroke-width="1.5"/>
+<text x="1260.0" y="1109" font-size="13" text-anchor="middle" font-weight="bold" fill="#222">M X — iCL57</text>
+<text x="1188" y="1128" font-size="12" text-anchor="start" font-weight="normal" fill="#222">+Vdc / GND ← 36 V</text>
+<text x="1188" y="1144" font-size="12" text-anchor="start" font-weight="normal" fill="#222">PUL+/− ← STEP</text>
+<text x="1188" y="1160" font-size="12" text-anchor="start" font-weight="normal" fill="#222">DIR+/− ← DIR</text>
+<text x="1188" y="1176" font-size="12" text-anchor="start" font-weight="normal" fill="#222">ENA+/− ← EN</text>
+<text x="1188" y="1192" font-size="12" text-anchor="start" font-weight="normal" fill="#222">2 presse-étoupes M16</text>
+<polyline points="943,1058 943,1075 1210,1075 1210,1090" fill="none" stroke="#ef6c00" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1093,1058 1093,1080 1235,1080 1235,1090" fill="none" stroke="#0d47a1" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1300,581 1290,581 1290,1040 1290,1040 1290,1090" fill="none" stroke="#7b1fa2" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="1355" y="1090" width="160" height="125" rx="6" fill="#fff3e0" stroke="#333" stroke-width="1.5"/>
+<text x="1435.0" y="1109" font-size="13" text-anchor="middle" font-weight="bold" fill="#222">M Y1 — iCL57</text>
+<text x="1363" y="1128" font-size="12" text-anchor="start" font-weight="normal" fill="#222">+Vdc / GND ← 36 V</text>
+<text x="1363" y="1144" font-size="12" text-anchor="start" font-weight="normal" fill="#222">PUL+/− ← STEP</text>
+<text x="1363" y="1160" font-size="12" text-anchor="start" font-weight="normal" fill="#222">DIR+/− ← DIR</text>
+<text x="1363" y="1176" font-size="12" text-anchor="start" font-weight="normal" fill="#222">ENA+/− ← EN</text>
+<text x="1363" y="1192" font-size="12" text-anchor="start" font-weight="normal" fill="#222">2 presse-étoupes M16</text>
+<polyline points="973,1058 973,1078 1385,1078 1385,1090" fill="none" stroke="#ef6c00" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1123,1058 1123,1077 1410,1077 1410,1090" fill="none" stroke="#0d47a1" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1300,605 1282,605 1282,1048 1465,1048 1465,1090" fill="none" stroke="#7b1fa2" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="1530" y="1090" width="160" height="125" rx="6" fill="#fff3e0" stroke="#333" stroke-width="1.5"/>
+<text x="1610.0" y="1109" font-size="13" text-anchor="middle" font-weight="bold" fill="#222">M Y2 — iCL57</text>
+<text x="1538" y="1128" font-size="12" text-anchor="start" font-weight="normal" fill="#222">+Vdc / GND ← 36 V</text>
+<text x="1538" y="1144" font-size="12" text-anchor="start" font-weight="normal" fill="#222">PUL+/− ← STEP</text>
+<text x="1538" y="1160" font-size="12" text-anchor="start" font-weight="normal" fill="#222">DIR+/− ← DIR</text>
+<text x="1538" y="1176" font-size="12" text-anchor="start" font-weight="normal" fill="#222">ENA+/− ← EN</text>
+<text x="1538" y="1192" font-size="12" text-anchor="start" font-weight="normal" fill="#222">2 presse-étoupes M16</text>
+<polyline points="1003,1058 1003,1081 1560,1081 1560,1090" fill="none" stroke="#ef6c00" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1153,1058 1153,1074 1585,1074 1585,1090" fill="none" stroke="#0d47a1" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1300,629 1274,629 1274,1056 1640,1056 1640,1090" fill="none" stroke="#7b1fa2" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="1705" y="1090" width="160" height="125" rx="6" fill="#fff3e0" stroke="#333" stroke-width="1.5"/>
+<text x="1785.0" y="1109" font-size="13" text-anchor="middle" font-weight="bold" fill="#222">M Z — iCL57</text>
+<text x="1713" y="1128" font-size="12" text-anchor="start" font-weight="normal" fill="#222">+Vdc / GND ← 36 V</text>
+<text x="1713" y="1144" font-size="12" text-anchor="start" font-weight="normal" fill="#222">PUL+/− ← STEP</text>
+<text x="1713" y="1160" font-size="12" text-anchor="start" font-weight="normal" fill="#222">DIR+/− ← DIR</text>
+<text x="1713" y="1176" font-size="12" text-anchor="start" font-weight="normal" fill="#222">ENA+/− ← EN</text>
+<text x="1713" y="1192" font-size="12" text-anchor="start" font-weight="normal" fill="#222">2 presse-étoupes M16</text>
+<polyline points="1033,1058 1033,1084 1735,1084 1735,1090" fill="none" stroke="#ef6c00" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1183,1058 1183,1071 1760,1071 1760,1090" fill="none" stroke="#0d47a1" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1300,653 1266,653 1266,1064 1815,1064 1815,1090" fill="none" stroke="#7b1fa2" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="850" y="1238" font-size="12" text-anchor="start" font-weight="normal" fill="#555">Moteurs : ÖLFLEX FD 810 2×1 (36 V) + LiYCY 4×0,25 (signaux) par moteur, dans les chaînes. Y1 ≈ 1,5 m · Y2 ≈ 2,5 m · X ≈ 3 m · Z ≈ 3,5 m.</text>
+<text x="850" y="1262" font-size="12" text-anchor="start" font-weight="normal" fill="#c62828">PiBot : sorties STEP/DIR/EN en 5 V (niveau standard iCL57), connecteurs JST XH2.54 → kit de câbles XH en option. Entrées : cavalier d'alim sur 24 V pour les capteurs NPN.</text>
+<rect x="850" y="560" width="400" height="228" rx="6" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="860" y="580" font-size="13" text-anchor="start" font-weight="bold" fill="#222">Légende</text>
+<polyline points="862,596 902,596" fill="none" stroke="#6d4c41" stroke-width="3" stroke-linejoin="round"/>
+<text x="912" y="600" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Phase L (brun)</text>
+<polyline points="862,616 902,616" fill="none" stroke="#1565c0" stroke-width="3" stroke-linejoin="round"/>
+<text x="912" y="620" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Neutre N (bleu)</text>
+<polyline points="862,636 902,636" fill="none" stroke="#2e7d32" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="862,636 902,636" fill="none" stroke="#fdd835" stroke-width="3" stroke-dasharray="6,6" stroke-linejoin="round"/>
+<text x="912" y="640" font-size="12" text-anchor="start" font-weight="normal" fill="#222">PE vert-jaune</text>
+<polyline points="862,656 902,656" fill="none" stroke="#d32f2f" stroke-width="3" stroke-linejoin="round"/>
+<text x="912" y="660" font-size="12" text-anchor="start" font-weight="normal" fill="#222">+24 V DC</text>
+<polyline points="862,676 902,676" fill="none" stroke="#0d47a1" stroke-width="3" stroke-linejoin="round"/>
+<text x="912" y="680" font-size="12" text-anchor="start" font-weight="normal" fill="#222">0 V DC</text>
+<polyline points="862,696 902,696" fill="none" stroke="#ef6c00" stroke-width="3" stroke-linejoin="round"/>
+<text x="912" y="700" font-size="12" text-anchor="start" font-weight="normal" fill="#222">+36 V DC moteurs</text>
+<polyline points="862,716 902,716" fill="none" stroke="#7b1fa2" stroke-width="3" stroke-linejoin="round"/>
+<text x="912" y="720" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Signaux (STEP/DIR/EN, capteurs, AU)</text>
+<polyline points="862,736 902,736" fill="none" stroke="#546e7a" stroke-width="3" stroke-linejoin="round"/>
+<text x="912" y="740" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Commande VFD</text>
+<polygon points="1219.0,1083.0 1214.5000068942268,1090.7942246536722 1205.500013788464,1090.7942365948172 1201.0000000000316,1083.0000238823081 1205.499972423114,1075.2057872875275 1214.4999655288134,1075.2057514640928" fill="#fff" stroke="#37474f" stroke-width="2.5"/>
+<circle cx="1210" cy="1083" r="3.5" fill="#37474f"/>
+<polygon points="1299.0,1083.0 1294.5000068942268,1090.7942246536722 1285.500013788464,1090.7942365948172 1281.0000000000316,1083.0000238823081 1285.499972423114,1075.2057872875275 1294.4999655288134,1075.2057514640928" fill="#fff" stroke="#37474f" stroke-width="2.5"/>
+<circle cx="1290" cy="1083" r="3.5" fill="#37474f"/>
+<polygon points="1394.0,1083.0 1389.5000068942268,1090.7942246536722 1380.500013788464,1090.7942365948172 1376.0000000000316,1083.0000238823081 1380.499972423114,1075.2057872875275 1389.4999655288134,1075.2057514640928" fill="#fff" stroke="#37474f" stroke-width="2.5"/>
+<circle cx="1385" cy="1083" r="3.5" fill="#37474f"/>
+<polygon points="1474.0,1083.0 1469.5000068942268,1090.7942246536722 1460.500013788464,1090.7942365948172 1456.0000000000316,1083.0000238823081 1460.499972423114,1075.2057872875275 1469.4999655288134,1075.2057514640928" fill="#fff" stroke="#37474f" stroke-width="2.5"/>
+<circle cx="1465" cy="1083" r="3.5" fill="#37474f"/>
+<polygon points="1569.0,1083.0 1564.5000068942268,1090.7942246536722 1555.500013788464,1090.7942365948172 1551.0000000000316,1083.0000238823081 1555.499972423114,1075.2057872875275 1564.4999655288134,1075.2057514640928" fill="#fff" stroke="#37474f" stroke-width="2.5"/>
+<circle cx="1560" cy="1083" r="3.5" fill="#37474f"/>
+<polygon points="1649.0,1083.0 1644.5000068942268,1090.7942246536722 1635.500013788464,1090.7942365948172 1631.0000000000316,1083.0000238823081 1635.499972423114,1075.2057872875275 1644.4999655288134,1075.2057514640928" fill="#fff" stroke="#37474f" stroke-width="2.5"/>
+<circle cx="1640" cy="1083" r="3.5" fill="#37474f"/>
+<polygon points="1744.0,1083.0 1739.5000068942268,1090.7942246536722 1730.500013788464,1090.7942365948172 1726.0000000000316,1083.0000238823081 1730.499972423114,1075.2057872875275 1739.4999655288134,1075.2057514640928" fill="#fff" stroke="#37474f" stroke-width="2.5"/>
+<circle cx="1735" cy="1083" r="3.5" fill="#37474f"/>
+<polygon points="1824.0,1083.0 1819.5000068942268,1090.7942246536722 1810.500013788464,1090.7942365948172 1806.0000000000316,1083.0000238823081 1810.499972423114,1075.2057872875275 1819.4999655288134,1075.2057514640928" fill="#fff" stroke="#37474f" stroke-width="2.5"/>
+<circle cx="1815" cy="1083" r="3.5" fill="#37474f"/>
+<polygon points="1657.0,368.0 1652.5000068942268,375.7942246536722 1643.500013788464,375.7942365948171 1639.0000000000316,368.00002388230814 1643.499972423114,360.2057872875276 1652.4999655288134,360.2057514640928" fill="#fff" stroke="#37474f" stroke-width="2.5"/>
+<circle cx="1648" cy="368" r="3.5" fill="#37474f"/>
+<polygon points="1657.0,430.0 1652.5000068942268,437.7942246536722 1643.500013788464,437.7942365948171 1639.0000000000316,430.00002388230814 1643.499972423114,422.2057872875276 1652.4999655288134,422.2057514640928" fill="#fff" stroke="#37474f" stroke-width="2.5"/>
+<circle cx="1648" cy="430" r="3.5" fill="#37474f"/>
+<polygon points="1657.0,492.0 1652.5000068942268,499.7942246536722 1643.500013788464,499.7942365948171 1639.0000000000316,492.00002388230814 1643.499972423114,484.2057872875276 1652.4999655288134,484.2057514640928" fill="#fff" stroke="#37474f" stroke-width="2.5"/>
+<circle cx="1648" cy="492" r="3.5" fill="#37474f"/>
+<polygon points="1657.0,554.0 1652.5000068942268,561.7942246536722 1643.500013788464,561.7942365948171 1639.0000000000316,554.0000238823081 1643.499972423114,546.2057872875276 1652.4999655288134,546.2057514640928" fill="#fff" stroke="#37474f" stroke-width="2.5"/>
+<circle cx="1648" cy="554" r="3.5" fill="#37474f"/>
+<polygon points="1657.0,616.0 1652.5000068942268,623.7942246536722 1643.500013788464,623.7942365948171 1639.0000000000316,616.0000238823081 1643.499972423114,608.2057872875276 1652.4999655288134,608.2057514640928" fill="#fff" stroke="#37474f" stroke-width="2.5"/>
+<circle cx="1648" cy="616" r="3.5" fill="#37474f"/>
+<polygon points="1657.0,678.0 1652.5000068942268,685.7942246536722 1643.500013788464,685.7942365948171 1639.0000000000316,678.0000238823081 1643.499972423114,670.2057872875276 1652.4999655288134,670.2057514640928" fill="#fff" stroke="#37474f" stroke-width="2.5"/>
+<circle cx="1648" cy="678" r="3.5" fill="#37474f"/>
+<polygon points="569.0,1040.0 564.5000068942268,1047.7942246536722 555.5000137884641,1047.7942365948172 551.0000000000317,1040.0000238823081 555.4999724231141,1032.2057872875275 564.4999655288134,1032.2057514640928" fill="#fff" stroke="#37474f" stroke-width="2.5"/>
+<circle cx="560" cy="1040" r="3.5" fill="#37474f"/>
+<text x="572" y="1044" font-size="10" text-anchor="start" font-weight="bold" fill="#37474f">M20</text>
+<polygon points="237.0,150.0 232.50000689422677,157.79422465367222 223.5000137884641,157.79423659481714 219.0000000000317,150.00002388230814 223.4999724231141,142.20578728752758 232.49996552881342,142.20575146409283" fill="#fff" stroke="#37474f" stroke-width="2.5"/>
+<circle cx="228" cy="150" r="3.5" fill="#37474f"/>
+<text x="240" y="154" font-size="10" text-anchor="start" font-weight="bold" fill="#37474f">M20</text>
+<polygon points="891.0,775.0 886.5000068942268,782.7942246536722 877.5000137884641,782.7942365948171 873.0000000000317,775.0000238823081 877.4999724231141,767.2057872875276 886.4999655288134,767.2057514640928" fill="#fff" stroke="#37474f" stroke-width="2.5"/>
+<circle cx="882" cy="775" r="3.5" fill="#37474f"/>
+<text x="894" y="779" font-size="10" text-anchor="start" font-weight="bold" fill="#37474f">= presse-étoupe sur la paroi (M16 / M20)</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo2Y2VlZjExZS0yNjJiLTQyM2QtYWEyYS0zZjg3MjAwMGIzMDkAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaGl17VDaS73/EIA399FARToAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo5Y2I4OTcwYi1lMWFkLTQ1OTgtYTU1Ny1jYWVlZGI4ZjEyZmFscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNo54vSnNSNVCFI8ub1aB9T3AAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgg5EfdYe2my9bmrqtdhJvj9C4jv7oLgTQcnBqDwcPtDa+kZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaHKoyhPLpl/o6QhVxGeMwrQAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIB9yAR7Mi/dcWCbfghXpCy7EOGTEW6pp2r1TjFtBOrkJZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GbSSZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjZjZWVmMTFlLTI2MmItNDIzZC1hYTJhLTNmODcyMDAwYjMwOS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjJlZDY0MzQwLTA5OWYtNDFiZS04YWJmLTk1ZWU1OGE3YjllMXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDkR91h7abL1uauq12Em+P0LiO/uguBNBycGoPBw+0Nr6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggWwgfAjPhm8dCkD5cL9Q0oOspCk2KUm3GpX8U3B+wSbWiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggkVN76zD73B5aoxVjHmnViiMyWpbzZo/2vpPMm0vNOXV0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQM2KNmAylzq6jLoSEFGE5iIg4ZBnG02bn/rilMcCMVz0RcuyUKtJdA7QOVxBehqyPYEWPEqzdzgI+AX+0C9cxYQ=</c2pa:manifest></metadata></svg>
