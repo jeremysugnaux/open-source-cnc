@@ -121,7 +121,7 @@ DATA = [
  ("Repères de fils (manchons numérotés) + étiquettes de borniers", ALI, "https://www.aliexpress.com/w/wholesale-wire-marker-number.html", "1 lot", 5.00, "CHF",
   "Numéroter chaque fil aux deux bouts selon le schéma : indispensable pour le dépannage et pour le contrôle par l'électricien. Une étiqueteuse fait aussi l'affaire."),
 ]),
-("Câbles (à chiffrer par jéjé)", "Prix et liens vides : jéjé compare sur AliExpress. Les notes expliquent le rôle de chaque câble.", [
+("Câbles", "Fils d'armoire choisis chez Conrad. Câbles machine (signaux, moteurs) : prix et liens vides, jéjé compare sur AliExpress. Les notes expliquent le rôle de chaque câble.", [
  ("Câble signaux blindé LiYCY 4 × 0,25 mm²", "", "", "≈ 35 m", None, "",
   "À quoi il sert : les ordres de la PiBot vers chaque moteur (pas, direction, activation) et le retour des 6 capteurs de fin de course. "
   "Ce sont de petits signaux, d'où 0,25 mm², mais blindés car ils passent à côté des câbles moteurs et du câble broche qui créent des parasites. "

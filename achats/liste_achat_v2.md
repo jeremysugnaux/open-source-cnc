@@ -68,9 +68,9 @@ Les petits oublis. Prix estimés, liens = recherches AliExpress / magasin.
 | Gaine spirale / gaine tressée extensible Ø 10–20 mm | AliExpress | [lien](https://www.aliexpress.com/w/wholesale-braided-cable-sleeve.html) | 2–3 m | 6.00 CHF | Protège et regroupe les câbles entre la sortie de chaîne et les moteurs/capteurs (copeaux, frottement). |
 | Repères de fils (manchons numérotés) + étiquettes de borniers | AliExpress | [lien](https://www.aliexpress.com/w/wholesale-wire-marker-number.html) | 1 lot | 5.00 CHF | Numéroter chaque fil aux deux bouts selon le schéma : indispensable pour le dépannage et pour le contrôle par l'électricien. Une étiqueteuse fait aussi l'affaire. |
 
-## Câbles (à chiffrer par jéjé)
+## Câbles
 
-Prix et liens vides : jéjé compare sur AliExpress. Les notes expliquent le rôle de chaque câble.
+Fils d'armoire choisis chez Conrad. Câbles machine (signaux, moteurs) : prix et liens vides, jéjé compare sur AliExpress. Les notes expliquent le rôle de chaque câble.
 
 | Article | Fournisseur | Lien | Qté | Prix | Notes |
 |---|---|---|---|---|---|
