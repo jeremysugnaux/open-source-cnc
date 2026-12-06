@@ -4,7 +4,7 @@ W,H=2300,1620
 s=S(W,H)
 BR="#6d4c41"; BL="#1565c0"; GY="#2e7d32"; RD="#c62828"; OR="#ef6c00"; PU="#6a1b9a"; DK="#333"
 s.text(20,36,"Armoire électrique CNC (Teys Cocset modifiée) — schéma électrique",24,bold=True)
-s.text(20,60,"Rév. D du 6 déc. 2026 · coffret Schneider Spacial S3D 500×500×250 · PiBot V5.88 Ultra · 4× iCL57-23 · VFD Huanyang 2,2 kW · 6 capteurs 24 V · remplace la rév. C",14,fill="#555")
+s.text(20,60,"Rév. E du 6 déc. 2026 · coffret Schneider Spacial S3D 500×500×250 · PiBot V5.88 Ultra · 4× iCL57-23 · VFD Huanyang 2,2 kW · 6 capteurs 24 V · remplace la rév. D",14,fill="#555")
 # zones
 s.rect(15,80,935,1100,fill="#fff4f2",stroke=RD,sw=2,rx=10,dash="10,6")
 s.text(30,104,"ZONE 230 V AC — danger · fil H07V-K 1,5 mm² : brun L, bleu N, vert-jaune PE",15,bold=True,fill=RD)
@@ -61,7 +61,7 @@ box(40,860,250,95,"G1 alim moteurs 36 V DC",["Mean Well XDR-240E-36","240 W · 6
 wire([(400,800),(120,800),(120,860)],BR); wire([(500,812),(170,812),(170,860)],BL)
 wire([(xs["PE3"],548),(xs["PE3"],585),(310,585),(310,840),(250,840),(250,860)],GY)
 # VFD
-box(330,860,300,150,"U1 variateur Huanyang 2,2 kW",["HY02D223B (230 V mono → 3~ 0–400 Hz)","entrée R/S (= L'/N') · PE","sortie U · V · W → broche","PD001 = 1 (marche par bornier)","PD002 = 1 (vitesse par 0–10 V)","bornes de commande : voir zone 24 V"],fill="#fff3e0")
+box(330,860,300,150,"U1 variateur Huanyang 2,2 kW",["HY02D223B (230 V mono → 3~ 0–400 Hz)","entrée R/S (= L'/N') · PE","sortie U · V · W → broche","PD001 = 1 (marche par bornier)","PD002 = 1 (vitesse par 0–10 V)","commande (en haut à droite) ← PiBot :","FOR · DCM (relais) · VI · ACM (0–10 V)"],fill="#fff3e0")
 wire([(400,800),(400,860)],BR); wire([(500,812),(500,860)],BL)
 s.dot(400,800,BR); s.dot(500,812,BL)
 wire([(xs["PE4"],548),(xs["PE4"],578),(615,578),(615,860)],GY)
@@ -181,8 +181,8 @@ pl=["ALIM 12–24 V : + ← X3 +24 / − ← X3 0 V",
 "  X · Y1 · Y2 · Z : STEP · DIR · EN · GND",
 "",
 "Broche :",
-"  0–10 V + GND  → VFD VI / ACM",
-"  relais NO/COM → VFD FOR / DCM",
+"  0–10 V + GND  → VFD VI / ACM  (W1, ←)",
+"  relais NO/COM → VFD FOR / DCM (W1, ←)",
 "  (option : Modbus RS485 → VFD RS+/RS−)",
 "",
 "Connecteurs JST XH 2,54 (kit de câbles)","Antenne Wi-Fi hors du coffret (traversée SMA)",
@@ -220,8 +220,17 @@ s.pl([(sx+300,sy),(sx+300,770)],PU,1.8,dash="6,4")
 box(990,240+40,270,95,"E1 ventilateur à filtre 24 V",["Elmeko LV 80, 2,6 W, + / − sur X3","en bas du flanc gauche, sous le VFD","grille GV 80 en haut du flanc droit"],fill="#fff")
 box(1280,280,280,95,"Palpeur de longueur d'outil",["sur l'entrée palpeur de la PiBot","presse-étoupe M16 (réserve)","option : pendant PiBot V4 (RJ12)"],fill="#fff")
 # VFD control box
-box(990,400,570,120,"Commande du VFD (TBT, côté bornier de commande U1)",["VI (0–10 V) ← PiBot 0–10 V   ·   ACM ← GND 0–10 V","FOR ← relais PiBot NO   ·   DCM ← relais PiBot COM","UNITRONIC FD CY 4×0,25 ≤ 1 m, blindage au PE d'un seul côté","Noms des bornes à confirmer sur la notice du VFD reçu (VI/AVI, ACM/GND)"],fill="#fff3e0")
-wire([(1560,460),(1580,460)],PU,1.8,dash="6,4")
+box(990,400,500,120,"W1 commande du VFD : PiBot A1 → U1 (TBT)",["4 fils, UNITRONIC FD CY 4×0,25 blindé ≤ 1 m :","FOR ← relais NO · DCM ← relais COM (marche M3)","VI ← 0–10 V · ACM ← GND 0–10 V (vitesse S)","blindage au PE d'un seul côté (VFD) · noms à confirmer"],fill="#fff3e0",size=11)
+# 4 liaisons PiBot (bornes broche) -> W1 -> bornier de commande de U1 (zone 230 V)
+ctl=[("FOR","relais NO"),("DCM","relais COM"),("VI","0–10 V"),("ACM","GND 0–10 V")]
+for k,(tv,tp) in enumerate(ctl):
+    y=440+15*k; xv=956-6*k; yh=844-6*k; xu=592-28*k
+    wire([(1580,y),(1490,y)],PU,1.8,dash="6,4")
+    s.text(1500,y-3,tp,9,fill=PU)
+    wire([(990,y),(xv,y),(xv,yh),(xu,yh),(xu,860)],PU,1.8,dash="6,4")
+    s.dot(xu,860,PU,2.5)
+    s.text(xu+3,856,tv,9,bold=True,fill=PU)
+s.text(625,816,"W1 : commande broche PiBot → U1 (FOR, DCM, VI, ACM)",10.5,bold=True,fill=PU)
 
 # Legend
 ly=1195
@@ -248,6 +257,6 @@ s.lines(30,ly+254,[
 ],12,lh=18)
 s.text(30,ly+340,"Changements depuis la rév. A : Q0 sur le flanc (TC-LW26-20) au lieu du rail · F1 en 1P+N · bouton Arrêt ajouté · auto-maintien par relais KA1 (K1 sans contact aux.) · AU déporté en boîtier ·",12,fill="#555")
 s.text(30,ly+358,"alim 36 V XDR-240E-36 sur rail · ventilateur 24 V · repères (Q0, F1, K1, KA1, G1, G2, U1, A1, S0–S2, X1–X3) identiques au plan d'implantation.",12,fill="#555")
-s.text(30,ly+376,"Rév. C : coffret Schneider S3D 500×500 · arrivée par cordon T12 + embase C14 · AU Pizzato + 2e NF · fils 0,75 rouge/noir · UNITRONIC FD CY · broche 5 m · barrette PE des blindages · antenne hors coffret. Rév. D : liaisons G2 → X3 et G1 → X2 dessinées.",12,fill="#555")
+s.text(30,ly+376,"Rév. C : coffret Schneider S3D 500×500 · arrivée par cordon T12 + embase C14 · AU Pizzato + 2e NF · fils 0,75 rouge/noir · UNITRONIC FD CY · broche 5 m · barrette PE des blindages · antenne hors coffret. Rév. D : liaisons G2 → X3 et G1 → X2 dessinées. Rév. E : liaisons PiBot → U1 (W1 : FOR, DCM, VI, ACM) dessinées.",12,fill="#555")
 s.text(30,ly+398,"Schéma de principe, non certifié. Les repères correspondent au plan d'implantation (implantation_armoire_CNC).",11,fill="#777",italic=True)
 s.save(sys.argv[1])
