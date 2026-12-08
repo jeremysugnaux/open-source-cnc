@@ -9,6 +9,7 @@ Journal des choix faits pendant la préparation de la machine (déc. 2026). À r
 - BOM JLCMC au format du template officiel : `achats/JLCMC_BOM_CNC.xlsx`. Écarts relevés vs manuel : +6 vis M6×10 fraisées (supports chaîne) ; entretoises EJLD-S3-M5-L50 gardées (le manuel dit 55) : vérifier au montage moteur que les arbres ne se touchent pas dans l'accouplement.
 - Hors BOM : 16 vis fraisées M5×12 (DIN 7991 OK), clés Torx T10/T25/T30, tournevis dynamométrique 1–10 N·m, Loctite 243 + 222, graisse lithium NLGI 1-2.
 - Plateau : base MDF 18 mm 615 × 895 + martyr MDF 12 mm 600 × 545, grille de 30 écrous à frapper M6 au pas de 100 (`mecanique/martyr/`). Mettre les écrous en T M5 dans les rebords avant de fermer le cadre.
+- Table (8 déc.) : plateau 1200 × 1350 en 2 × MDF 18 collés (36 mm) sous la CNC + capot 30×30 rainure 8 B (Motedis), 650 de haut, 2 portes en PC massif 4 mm : `mecanique/plateau_capot/`. Pieds en bois faits par jéjé. Chaîne principale Y sur le côté (fig. 2 du manuel), sa boucle dépasse à l'avant : à vérifier sur la machine montée.
 
 ## Électronique
 - Contrôleur PiBot V5.88 Ultra (FluidNC, ESP32-S3, 10 entrées isolées, 0–10 V + RS485). 4 moteurs Leadshine iCL57-23 (driver intégré, 20–50 V).
