@@ -13,7 +13,7 @@ Rév. A, 8 déc. 2026. Plan : [`plan_base_alu.png`](plan_base_alu.png) / [`plan_
 | Stabilité dans le temps | Ne bouge pas avec l'humidité, reste d'équerre | Le bois travaille un peu (atelier, garage) |
 | Modularité | Rainures partout : capot, aspiration, support écran, chaîne, coffret, accessoires | Il faut visser / percer |
 | Montage | Coupes faites par le fournisseur, assemblage à la clé, démontable | Sciage + équerrage soi-même |
-| Prix (estimé) | **≈ 850–950 CHF** livré, plateaux compris | ≈ 200–300 CHF |
+| Prix (estimé) | **≈ 900–1000 CHF** livré, plateaux compris | ≈ 200–300 CHF |
 
 **Avis** : c'est une bonne option si tu veux une base propre, démontable et évolutive (caisson, aspiration, écran sur bras), dans le même esprit que la machine. Pour la seule rigidité, un établi bois bien fait fait aussi bien pour environ un tiers du prix. Le point faible de l'alu est la légèreté : le plan ci-dessous le compense avec un **plateau MDF 25 mm** (≈ 24 kg, il amortit) et une **étagère basse prévue pour 50–100 kg de lest** (dalles béton ou sacs de sable).
 
@@ -80,14 +80,27 @@ Fournisseur proposé : **Motedis.ch** (prix en CHF, coupe à la longueur, livrai
 | Base Ø90 série 15 + tige M8×80 série 15 + patin 90 | [base](https://www.motedis.ch/fr/Base-90-pour-pied-reglable-PA-Series-15), [tige](https://www.motedis.ch/fr/Tige-filetee-M8x80-pour-pieds-a-rotule-acier-serie-15), [patin](https://www.motedis.ch/fr/Plaque-antiderapante-90-pour-pieds-reglable-Serie-15) | 1.06 + 1.54 + 1.42 | 4 | ≈ 16 |
 | Vis M8×16, rondelles, vis M6, équerres CNC, écrous à frapper | quincaillerie (Jumbo, Hornbach, Bauhaus) ou Motedis | | | ≈ 50 |
 | MDF 25 1100×1200 + MDF 19 860×1200, coupe en magasin | Jumbo / Hornbach / Bauhaus | | 2 | ≈ 80–110 |
-| Port Motedis + TVA 8,1 % + dédouanement | | | | ≈ 100–130 (estimé) |
-| **Total** | | | | **≈ 850–950 CHF** |
+| Port Motedis CH (palier 565–1133 CHF : 56.69 + emballage 3.40 par colis de 25 kg + export 22.68) | [conditions](https://www.motedis.ch/fr/cout-de-livraison:_:1.html) | | | ≈ 86 |
+| TVA 8,1 % à l'import + frais de dédouanement du transporteur (livraison DAP) | | | | ≈ 75–85 (estimé) |
+| **Total** | | | | **≈ 900–1000 CHF** |
 
 Lest (non compté) : 4 à 6 dalles béton 40×40 (≈ 4 CHF pièce en magasin de bricolage).
 
 **Pour économiser** : traverses et longerons bas E/F en 40×40L (≈ −50 CHF, un peu moins rigide), équerres cubiques 40-2D à 2.55 au lieu des cornières (≈ −20 CHF). Le gros du prix reste le profilé.
 
-## 7. À vérifier avant de commander
+## 7. Plaques alu pour les premières pièces (même commande)
+
+Motedis ne vend pas de 6061 en plaque, mais de la **fonte laminée EN AW-5083 « feinstgefräst »** (surfacée fine, filmée, épaisseur −0,1/+0,18) : stable, plane, très bien pour débuter. Seulement en longueurs standard (40, 80, 120, 200, **245**, 490… mm), pas de coupe libre. Prix au mètre hors TVA relevés le 8 déc. :
+
+| Plaque | Prix/m | 200 × 245 (estimé) |
+|---|---|---|
+| [6 × 200](https://www.motedis.ch/fr/6x200mm-fraisage-fin-et-lamine) | 89.90 | ≈ 22 CHF |
+| [10 × 200](https://www.motedis.ch/fr/10x200-mm-fraisage-fin-et-lamine) | 117.99 | ≈ 29 CHF |
+| 6 × 120 / 10 × 120 (chutes pour essais) | 54.21 / 70.75 | ≈ 13 / 17 CHF |
+
+Ajoutées à la commande des profilés, elles ne changent pas le palier de port.
+
+## 8. À vérifier avant de commander
 
 1. Hauteur de travail voulue (900 par défaut).
 2. Côté des moteurs Y et sortie des chaînes sur la machine montée.
