@@ -1,0 +1,263 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1560" viewBox="0 0 2400 1560" font-family="DejaVu Sans, Helvetica, Arial, sans-serif">
+<defs><marker id="arr" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#333"/></marker></defs>
+<rect x="0" y="0" width="2400" height="1560" fill="#fff"/>
+<text x="1200.0" y="46.0" font-size="30" text-anchor="middle" font-weight="bold" fill="#222">CNC Teys Cocset – base en profilés alu 40×80 rainure 8 (établi)</text>
+<text x="1200.0" y="80.0" font-size="16" text-anchor="middle" font-weight="normal" fill="#555" font-style="italic">Cotes en mm. Plateau à 900 du sol (pieds à mi-réglage). Hypothèses à vérifier : voir README. Rév. A – 8 déc. 2026</text>
+<text x="341.0" y="128.0" font-size="20" text-anchor="middle" font-weight="bold" fill="#222">Vue de dessus (plateau retiré)</text>
+<rect x="110.0" y="140.0" width="462.0" height="504.0" rx="0" fill="#fff" stroke="#b08850" stroke-width="1.2" stroke-dasharray="8,5"/>
+<rect x="126.8" y="627.2" width="428.4" height="16.8" rx="0" fill="#9aa6b2" stroke="#333" stroke-width="1.5"/>
+<rect x="126.8" y="140.0" width="428.4" height="16.8" rx="0" fill="#9aa6b2" stroke="#333" stroke-width="1.5"/>
+<rect x="110.0" y="173.6" width="16.8" height="436.8" rx="0" fill="#9aa6b2" stroke="#333" stroke-width="1.5"/>
+<rect x="555.2" y="173.6" width="16.8" height="436.8" rx="0" fill="#9aa6b2" stroke="#333" stroke-width="1.5"/>
+<rect x="202.4" y="156.8" width="16.8" height="470.4" rx="0" fill="#c9d0d8" stroke="#333" stroke-width="1.5"/>
+<rect x="462.8" y="156.8" width="16.8" height="470.4" rx="0" fill="#c9d0d8" stroke="#333" stroke-width="1.5"/>
+<rect x="110.0" y="610.4" width="16.8" height="33.6" rx="0" fill="#5d6d7e" stroke="#333" stroke-width="1.5"/>
+<rect x="110.0" y="140.0" width="16.8" height="33.6" rx="0" fill="#5d6d7e" stroke="#333" stroke-width="1.5"/>
+<rect x="555.2" y="610.4" width="16.8" height="33.6" rx="0" fill="#5d6d7e" stroke="#333" stroke-width="1.5"/>
+<rect x="555.2" y="140.0" width="16.8" height="33.6" rx="0" fill="#5d6d7e" stroke="#333" stroke-width="1.5"/>
+<rect x="194.0" y="233.2" width="294.0" height="385.6" rx="0" fill="none" stroke="#2c6fbb" stroke-width="2" stroke-dasharray="10,6"/>
+<rect x="143.1" y="392.0" width="395.8" height="92.4" rx="0" fill="none" stroke="#2c6fbb" stroke-width="1.2" stroke-dasharray="4,4"/>
+<text x="341.0" y="438.2" font-size="13" text-anchor="middle" fill="#2c6fbb" font-weight="normal" stroke="#fff" stroke-width="3" paint-order="stroke">portique 942,5 (position quelconque)</text>
+<text x="341.0" y="350.0" font-size="14" text-anchor="middle" fill="#2c6fbb" font-weight="bold" stroke="#fff" stroke-width="3" paint-order="stroke">emprise base machine 700 × 918</text>
+<rect x="269.6" y="156.8" width="142.8" height="76.4" rx="0" fill="none" stroke="#2c6fbb" stroke-width="1" stroke-dasharray="3,4"/>
+<text x="341.0" y="190.4" font-size="12" text-anchor="middle" fill="#2c6fbb" font-weight="normal" stroke="#fff" stroke-width="3" paint-order="stroke">moteurs Y + chaîne (≈180, côté à vérifier)</text>
+<rect x="479.6" y="287.0" width="105.0" height="210.0" rx="0" fill="none" stroke="#c0392b" stroke-width="2" stroke-dasharray="6,4"/>
+<text x="588.0" y="375.2" font-size="13" text-anchor="start" fill="#c0392b" font-weight="bold" stroke="#fff" stroke-width="3" paint-order="stroke">coffret 500×500×250</text>
+<text x="588.0" y="389.9" font-size="12" text-anchor="start" fill="#c0392b" font-weight="normal" stroke="#fff" stroke-width="3" paint-order="stroke">sous le plateau,</text>
+<text x="588.0" y="404.6" font-size="12" text-anchor="start" fill="#c0392b" font-weight="normal" stroke="#fff" stroke-width="3" paint-order="stroke">porte vers l'extérieur</text>
+<rect x="462.8" y="446.6" width="16.8" height="16.8" rx="0" fill="#c0392b" stroke="#333" stroke-width="1.5" fill-opacity="0.5"/>
+<rect x="462.8" y="320.6" width="16.8" height="16.8" rx="0" fill="#c0392b" stroke="#333" stroke-width="1.5" fill-opacity="0.5"/>
+<circle cx="341.0" cy="635.6" r="11.0" fill="#fff" stroke="#222" stroke-width="1.2"/>
+<text x="341.0" y="640.6" font-size="13" text-anchor="middle" font-weight="bold" fill="#222">C</text>
+<circle cx="341.0" cy="148.4" r="11.0" fill="#fff" stroke="#222" stroke-width="1.2"/>
+<text x="341.0" y="153.4" font-size="13" text-anchor="middle" font-weight="bold" fill="#222">C</text>
+<circle cx="118.4" cy="329.0" r="11.0" fill="#fff" stroke="#222" stroke-width="1.2"/>
+<text x="118.4" y="334.0" font-size="13" text-anchor="middle" font-weight="bold" fill="#222">B</text>
+<circle cx="563.6" cy="329.0" r="11.0" fill="#fff" stroke="#222" stroke-width="1.2"/>
+<text x="563.6" y="334.0" font-size="13" text-anchor="middle" font-weight="bold" fill="#222">B</text>
+<circle cx="210.8" cy="560.0" r="11.0" fill="#fff" stroke="#222" stroke-width="1.2"/>
+<text x="210.8" y="565.0" font-size="13" text-anchor="middle" font-weight="bold" fill="#222">D</text>
+<circle cx="471.2" cy="560.0" r="11.0" fill="#fff" stroke="#222" stroke-width="1.2"/>
+<text x="471.2" y="565.0" font-size="13" text-anchor="middle" font-weight="bold" fill="#222">D</text>
+<circle cx="118.4" cy="627.2" r="11.0" fill="#fff" stroke="#222" stroke-width="1.2"/>
+<text x="118.4" y="632.2" font-size="13" text-anchor="middle" font-weight="bold" fill="#222">A</text>
+<polyline points="110.0,684.0 572.0,684.0" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="110.0,678.0 110.0,690.0" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="572.0,678.0 572.0,690.0" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<text x="341.0" y="679.0" font-size="14" text-anchor="middle" fill="#222" stroke="#fff" stroke-width="4" paint-order="stroke">1100</text>
+<polyline points="110.0,719.0 210.8,719.0" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="110.0,713.0 110.0,725.0" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="210.8,713.0 210.8,725.0" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<text x="160.4" y="714.0" font-size="14" text-anchor="middle" fill="#222" stroke="#fff" stroke-width="4" paint-order="stroke">240</text>
+<polyline points="110.0,749.0 471.2,749.0" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="110.0,743.0 110.0,755.0" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="471.2,743.0 471.2,755.0" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<text x="290.6" y="744.0" font-size="13" text-anchor="middle" fill="#222" stroke="#fff" stroke-width="4" paint-order="stroke">860 (axes sommiers = axes profilés machine)</text>
+<polyline points="70.0,644.0 70.0,140.0" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="64.0,644.0 76.0,644.0" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="64.0,140.0 76.0,140.0" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<text x="64.0" y="392.0" font-size="14" text-anchor="middle" fill="#222" stroke="#fff" stroke-width="4" paint-order="stroke" transform="rotate(-90 64.0 392.0)">1200</text>
+<polyline points="35.0,644.0 35.0,618.8" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="29.0,644.0 41.0,644.0" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="29.0,618.8 41.0,618.8" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<text x="29.0" y="631.4" font-size="12" text-anchor="middle" fill="#222" stroke="#fff" stroke-width="4" paint-order="stroke" transform="rotate(-90 29.0 631.4)">60</text>
+<polyline points="572.0,542.0 584.6,542.0" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="572.0,536.0 572.0,548.0" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="584.6,536.0 584.6,548.0" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<text x="578.3" y="537.0" font-size="12" text-anchor="middle" fill="#222" stroke="#fff" stroke-width="4" paint-order="stroke">+30</text>
+<text x="110.0" y="794.0" font-size="13" text-anchor="start" fill="#555" font-weight="normal" stroke="#fff" stroke-width="3" paint-order="stroke">Avant machine (opérateur) = Y 0, en bas.</text>
+<text x="1061.0" y="128.0" font-size="20" text-anchor="middle" font-weight="bold" fill="#222">Vue de face (depuis l'opérateur)</text>
+<polyline points="764.8,749.0 1302.4,749.0" fill="none" stroke="#555" stroke-width="1.5" stroke-linejoin="round"/>
+<rect x="874.0" y="337.4" width="294.0" height="33.6" rx="0" fill="none" stroke="#2c6fbb" stroke-width="1.5" stroke-dasharray="8,5"/>
+<rect x="823.1" y="161.0" width="395.8" height="176.4" rx="0" fill="none" stroke="#2c6fbb" stroke-width="1.2" stroke-dasharray="4,4"/>
+<text x="1021.0" y="245.0" font-size="15" text-anchor="middle" fill="#2c6fbb" font-weight="bold" stroke="#fff" stroke-width="3" paint-order="stroke">CNC (hauteur ≈ 500)</text>
+<polyline points="899.2,341.6 1142.8,341.6" fill="none" stroke="#2c6fbb" stroke-width="2" stroke-linejoin="round"/>
+<text x="1021.0" y="332.4" font-size="12" text-anchor="middle" fill="#2c6fbb" font-weight="normal" stroke="#fff" stroke-width="3" paint-order="stroke">martyr ≈ 970</text>
+<rect x="790.0" y="371.0" width="462.0" height="10.5" rx="0" fill="#d9b77a" stroke="#333" stroke-width="1.5"/>
+<rect x="790.0" y="381.5" width="16.8" height="342.3" rx="0" fill="#5d6d7e" stroke="#333" stroke-width="1.5"/>
+<rect x="1235.2" y="381.5" width="16.8" height="342.3" rx="0" fill="#5d6d7e" stroke="#333" stroke-width="1.5"/>
+<rect x="806.8" y="381.5" width="428.4" height="33.6" rx="0" fill="#9aa6b2" stroke="#333" stroke-width="1.5"/>
+<rect x="806.8" y="690.2" width="428.4" height="33.6" rx="0" fill="#9aa6b2" stroke="#333" stroke-width="1.5"/>
+<rect x="806.8" y="682.2" width="344.4" height="8.0" rx="0" fill="#e8cf9f" stroke="#333" stroke-width="1"/>
+<rect x="882.4" y="381.5" width="16.8" height="33.6" rx="0" fill="none" stroke="#333" stroke-width="1" stroke-dasharray="4,3"/>
+<rect x="1142.8" y="381.5" width="16.8" height="33.6" rx="0" fill="none" stroke="#333" stroke-width="1" stroke-dasharray="4,3"/>
+<rect x="1142.8" y="415.1" width="16.8" height="275.1" rx="0" fill="none" stroke="#c0392b" stroke-width="1.2" stroke-dasharray="5,4"/>
+<rect x="1159.6" y="438.2" width="105.0" height="210.0" rx="0" fill="#f4d6d2" stroke="#c0392b" stroke-width="1.8"/>
+<text x="1212.1" y="539.0" font-size="13" text-anchor="middle" fill="#c0392b" font-weight="bold" stroke="#fff" stroke-width="3" paint-order="stroke">coffret</text>
+<text x="1212.1" y="549.5" font-size="12" text-anchor="middle" fill="#c0392b" font-weight="normal" stroke="#fff" stroke-width="3" paint-order="stroke">(flanc)</text>
+<rect x="797.1" y="723.8" width="2.5" height="20.2" rx="0" fill="#777" stroke="#333" stroke-width="0.5"/>
+<rect x="779.5" y="744.0" width="37.8" height="5.0" rx="0" fill="#333" stroke="#333" stroke-width="0.5"/>
+<rect x="1242.3" y="723.8" width="2.5" height="20.2" rx="0" fill="#777" stroke="#333" stroke-width="0.5"/>
+<rect x="1224.7" y="744.0" width="37.8" height="5.0" rx="0" fill="#333" stroke="#333" stroke-width="0.5"/>
+<polyline points="765.0,749.0 765.0,723.8" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="759.0,749.0 771.0,749.0" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="759.0,723.8 771.0,723.8" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<text x="759.0" y="736.4" font-size="12" text-anchor="middle" fill="#222" stroke="#fff" stroke-width="4" paint-order="stroke" transform="rotate(-90 759.0 736.4)">60</text>
+<polyline points="735.0,749.0 735.0,690.2" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="729.0,749.0 741.0,749.0" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="729.0,690.2 741.0,690.2" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<text x="729.0" y="719.6" font-size="12" text-anchor="middle" fill="#222" stroke="#fff" stroke-width="4" paint-order="stroke" transform="rotate(-90 729.0 719.6)">140</text>
+<polyline points="705.0,749.0 705.0,415.1" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="699.0,749.0 711.0,749.0" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="699.0,415.1 711.0,415.1" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<text x="699.0" y="582.0" font-size="12" text-anchor="middle" fill="#222" stroke="#fff" stroke-width="4" paint-order="stroke" transform="rotate(-90 699.0 582.0)">795</text>
+<polyline points="675.0,749.0 675.0,371.0" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="669.0,749.0 681.0,749.0" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="669.0,371.0 681.0,371.0" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<text x="669.0" y="560.0" font-size="12" text-anchor="middle" fill="#222" stroke="#fff" stroke-width="4" paint-order="stroke" transform="rotate(-90 669.0 560.0)">900</text>
+<polyline points="645.0,749.0 645.0,161.0" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="639.0,749.0 651.0,749.0" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="639.0,161.0 651.0,161.0" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<text x="639.0" y="455.0" font-size="12" text-anchor="middle" fill="#222" stroke="#fff" stroke-width="4" paint-order="stroke" transform="rotate(-90 639.0 455.0)">≈ 1400</text>
+<polyline points="1323.4,648.2 1323.4,438.2" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="1317.4,648.2 1329.4,648.2" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="1317.4,438.2 1329.4,438.2" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<text x="1329.4" y="543.2" font-size="12" text-anchor="middle" fill="#222" stroke="#fff" stroke-width="4" paint-order="stroke" transform="rotate(-90 1329.4 543.2)">500</text>
+<polyline points="1323.4,749.0 1323.4,648.2" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="1317.4,749.0 1329.4,749.0" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="1317.4,648.2 1329.4,648.2" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<text x="1329.4" y="698.6" font-size="12" text-anchor="middle" fill="#222" stroke="#fff" stroke-width="4" paint-order="stroke" transform="rotate(-90 1329.4 698.6)">240</text>
+<polyline points="790.0,784.0 1252.0,784.0" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="790.0,778.0 790.0,790.0" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="1252.0,778.0 1252.0,790.0" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<text x="1021.0" y="779.0" font-size="14" text-anchor="middle" fill="#222" stroke="#fff" stroke-width="4" paint-order="stroke">1100</text>
+<polyline points="1159.6,819.0 1264.6,819.0" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="1159.6,813.0 1159.6,825.0" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="1264.6,813.0 1264.6,825.0" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<text x="1212.1" y="814.0" font-size="12" text-anchor="middle" fill="#222" stroke="#fff" stroke-width="4" paint-order="stroke">250</text>
+<text x="806.8" y="673.8" font-size="12" text-anchor="start" fill="#222" font-weight="normal" stroke="#fff" stroke-width="3" paint-order="stroke">étagère / lest</text>
+<text x="1772.0" y="128.0" font-size="20" text-anchor="middle" font-weight="bold" fill="#222">Vue de côté droit (porte du coffret)</text>
+<polyline points="1503.2,749.0 2049.2,749.0" fill="none" stroke="#555" stroke-width="1.5" stroke-linejoin="round"/>
+<rect x="1545.2" y="337.4" width="385.6" height="33.6" rx="0" fill="none" stroke="#2c6fbb" stroke-width="1.5" stroke-dasharray="8,5"/>
+<rect x="1679.6" y="161.0" width="92.4" height="176.4" rx="0" fill="none" stroke="#2c6fbb" stroke-width="1.2" stroke-dasharray="4,4"/>
+<rect x="1930.8" y="341.6" width="76.4" height="25.2" rx="0" fill="none" stroke="#2c6fbb" stroke-width="1" stroke-dasharray="3,4"/>
+<text x="1969.4" y="329.0" font-size="12" text-anchor="middle" fill="#2c6fbb" font-weight="normal" stroke="#fff" stroke-width="3" paint-order="stroke">moteurs Y</text>
+<text x="1725.8" y="245.0" font-size="13" text-anchor="middle" fill="#2c6fbb" font-weight="normal" stroke="#fff" stroke-width="3" paint-order="stroke">portique</text>
+<rect x="1520.0" y="371.0" width="504.0" height="10.5" rx="0" fill="#d9b77a" stroke="#333" stroke-width="1.5"/>
+<rect x="1520.0" y="381.5" width="33.6" height="342.3" rx="0" fill="#5d6d7e" stroke="#333" stroke-width="1.5"/>
+<rect x="1990.4" y="381.5" width="33.6" height="342.3" rx="0" fill="#5d6d7e" stroke="#333" stroke-width="1.5"/>
+<rect x="1553.6" y="381.5" width="436.8" height="33.6" rx="0" fill="#9aa6b2" stroke="#333" stroke-width="1.5"/>
+<rect x="1553.6" y="690.2" width="436.8" height="33.6" rx="0" fill="#9aa6b2" stroke="#333" stroke-width="1.5"/>
+<rect x="1700.6" y="415.1" width="16.8" height="275.1" rx="0" fill="none" stroke="#c0392b" stroke-width="1.2" stroke-dasharray="5,4"/>
+<rect x="1826.6" y="415.1" width="16.8" height="275.1" rx="0" fill="none" stroke="#c0392b" stroke-width="1.2" stroke-dasharray="5,4"/>
+<rect x="1667.0" y="438.2" width="210.0" height="210.0" rx="0" fill="#f4d6d2" stroke="#c0392b" stroke-width="1.8"/>
+<text x="1772.0" y="539.0" font-size="13" text-anchor="middle" fill="#c0392b" font-weight="bold" stroke="#fff" stroke-width="3" paint-order="stroke">coffret S3D 500×500 (porte)</text>
+<text x="1772.0" y="550.8" font-size="12" text-anchor="middle" fill="#c0392b" font-weight="normal" stroke="#fff" stroke-width="3" paint-order="stroke">fixé sur 2 montants H (4 × M6)</text>
+<text x="1664.9" y="623.0" font-size="11" text-anchor="end" fill="#c0392b" font-weight="normal" stroke="#fff" stroke-width="3" paint-order="stroke">ventilo</text>
+<text x="1879.1" y="463.4" font-size="11" text-anchor="start" fill="#c0392b" font-weight="normal" stroke="#fff" stroke-width="3" paint-order="stroke">Q0 / grille</text>
+<rect x="1535.5" y="723.8" width="2.5" height="20.2" rx="0" fill="#777" stroke="#333" stroke-width="0.5"/>
+<rect x="1517.9" y="744.0" width="37.8" height="5.0" rx="0" fill="#333" stroke="#333" stroke-width="0.5"/>
+<rect x="2005.9" y="723.8" width="2.5" height="20.2" rx="0" fill="#777" stroke="#333" stroke-width="0.5"/>
+<rect x="1988.3" y="744.0" width="37.8" height="5.0" rx="0" fill="#333" stroke="#333" stroke-width="0.5"/>
+<polyline points="1520.0,784.0 2024.0,784.0" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="1520.0,778.0 1520.0,790.0" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="2024.0,778.0 2024.0,790.0" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<text x="1772.0" y="779.0" font-size="14" text-anchor="middle" fill="#222" stroke="#fff" stroke-width="4" paint-order="stroke">1200</text>
+<polyline points="1520.0,819.0 1553.6,819.0" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="1520.0,813.0 1520.0,825.0" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="1553.6,813.0 1553.6,825.0" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<text x="1536.8" y="814.0" font-size="11" text-anchor="middle" fill="#222" stroke="#fff" stroke-width="4" paint-order="stroke">80</text>
+<polyline points="1553.6,819.0 1990.4,819.0" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="1553.6,813.0 1553.6,825.0" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="1990.4,813.0 1990.4,825.0" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<text x="1772.0" y="814.0" font-size="12" text-anchor="middle" fill="#222" stroke="#fff" stroke-width="4" paint-order="stroke">1040 (B, E)</text>
+<polyline points="1667.0,670.2 1877.0,670.2" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="1667.0,664.2 1667.0,676.2" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="1877.0,664.2 1877.0,676.2" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<text x="1772.0" y="665.2" font-size="12" text-anchor="middle" fill="#222" stroke="#fff" stroke-width="4" paint-order="stroke">500</text>
+<polyline points="1520.0,670.2 1667.0,670.2" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="1520.0,664.2 1520.0,676.2" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="1667.0,664.2 1667.0,676.2" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<text x="1593.5" y="665.2" font-size="12" text-anchor="middle" fill="#222" stroke="#fff" stroke-width="4" paint-order="stroke">350</text>
+<polyline points="1709.0,437.1 1835.0,437.1" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="1709.0,431.1 1709.0,443.1" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="1835.0,431.1 1835.0,443.1" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<text x="1772.0" y="432.1" font-size="11" text-anchor="middle" fill="#222" stroke="#fff" stroke-width="4" paint-order="stroke">300 entre axes</text>
+<polyline points="2040.8,690.2 2040.8,415.1" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="2034.8,690.2 2046.8,690.2" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="2034.8,415.1 2046.8,415.1" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<text x="2046.8" y="552.7" font-size="12" text-anchor="middle" fill="#222" stroke="#fff" stroke-width="4" paint-order="stroke" transform="rotate(-90 2046.8 552.7)">655 (H)</text>
+<polyline points="2055.5,723.8 2055.5,381.5" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="2049.5,723.8 2061.5,723.8" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="2049.5,381.5 2061.5,381.5" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<text x="2061.5" y="552.6" font-size="12" text-anchor="middle" fill="#222" stroke="#fff" stroke-width="4" paint-order="stroke" transform="rotate(-90 2061.5 552.6)">815 (A)</text>
+<text x="110.0" y="840.0" font-size="20" text-anchor="start" font-weight="bold" fill="#222">Détails</text>
+<rect x="150.0" y="910.0" width="128.0" height="160.0" rx="0" fill="#5d6d7e" stroke="#333" stroke-width="1.5"/>
+<text x="214.0" y="900.0" font-size="13" text-anchor="middle" font-weight="bold" fill="#222">pied A (40×80)</text>
+<circle cx="182.0" cy="1064.0" r="4.0" fill="#fff" stroke="#333" stroke-width="1.5"/>
+<circle cx="246.0" cy="1064.0" r="4.0" fill="#fff" stroke="#333" stroke-width="1.5"/>
+<rect x="178.0" y="1070.0" width="8.0" height="50.0" rx="0" fill="#888" stroke="#333" stroke-width="1.5"/>
+<rect x="134.0" y="1120.0" width="96.0" height="14.0" rx="3" fill="#333" stroke="#333" stroke-width="1.5"/>
+<text x="294.0" y="950.0" font-size="13" text-anchor="start" font-weight="normal" fill="#222">Taraudage M8 en bout du noyau</text>
+<text x="294.0" y="967.5" font-size="13" text-anchor="start" font-weight="normal" fill="#222">(option « usinage » Motedis,</text>
+<text x="294.0" y="985.1" font-size="13" text-anchor="start" font-weight="normal" fill="#222">côté sol, 1 noyau sur 2).</text>
+<text x="294.0" y="1002.6" font-size="13" text-anchor="start" font-weight="normal" fill="#222">Pied rotule : base Ø90 série 15</text>
+<text x="294.0" y="1020.2" font-size="13" text-anchor="start" font-weight="normal" fill="#222">+ tige M8×60 + patin antidérapant.</text>
+<text x="294.0" y="1037.8" font-size="13" text-anchor="start" font-weight="normal" fill="#222">Réglage ±15 ; serrer le contre-écrou.</text>
+<text x="294.0" y="1055.3" font-size="13" text-anchor="start" font-weight="normal" fill="#222">Option : roulettes à vérin (plus cher).</text>
+<rect x="150.0" y="1260.0" width="64.0" height="224.0" rx="0" fill="#5d6d7e" stroke="#333" stroke-width="1.5"/>
+<rect x="214.0" y="1270.0" width="220.0" height="128.0" rx="0" fill="#9aa6b2" stroke="#333" stroke-width="1.5"/>
+<path d="M214.0,1400.0 l40,0 l-40,40 z" fill="#444"/>
+<path d="M214.0,1268 l40,0 l-40,-40 z" fill="#444"/>
+<text x="444.0" y="1280.0" font-size="13" text-anchor="start" font-weight="normal" fill="#222">Longeron/traverse 40×80 sur pied :</text>
+<text x="444.0" y="1297.5" font-size="13" text-anchor="start" font-weight="normal" fill="#222">2 cornières 40 rainure 8 I par extrémité</text>
+<text x="444.0" y="1315.1" font-size="13" text-anchor="start" font-weight="normal" fill="#222">(une par rainure de la face de 80),</text>
+<text x="444.0" y="1332.7" font-size="13" text-anchor="start" font-weight="normal" fill="#222">vis M8×16 + écrous à guidage M8.</text>
+<text x="444.0" y="1350.2" font-size="13" text-anchor="start" font-weight="normal" fill="#222">Équerrer en mesurant les diagonales</text>
+<text x="444.0" y="1367.8" font-size="13" text-anchor="start" font-weight="normal" fill="#222">avant le serrage final (Loctite 243).</text>
+<text x="1060.0" y="860.0" font-size="20" text-anchor="start" font-weight="bold" fill="#222">Liste de coupe (coupe d'équerre ±0,5, extrémités ébavurées)</text>
+<text x="1060.0" y="894.0" font-size="14" text-anchor="start" font-weight="bold" fill="#222">Rep.</text>
+<text x="1110.0" y="894.0" font-size="14" text-anchor="start" font-weight="bold" fill="#222">Profilé</text>
+<text x="1320.0" y="894.0" font-size="14" text-anchor="start" font-weight="bold" fill="#222">Longueur</text>
+<text x="1420.0" y="894.0" font-size="14" text-anchor="start" font-weight="bold" fill="#222">Qté</text>
+<text x="1470.0" y="894.0" font-size="14" text-anchor="start" font-weight="bold" fill="#222">Rôle</text>
+<text x="1060.0" y="920.0" font-size="14" text-anchor="start" font-weight="normal" fill="#222">A</text>
+<text x="1110.0" y="920.0" font-size="14" text-anchor="start" font-weight="normal" fill="#222">40x80L I rainure 8</text>
+<text x="1320.0" y="920.0" font-size="14" text-anchor="start" font-weight="normal" fill="#222">815</text>
+<text x="1420.0" y="920.0" font-size="14" text-anchor="start" font-weight="normal" fill="#222">4</text>
+<text x="1470.0" y="920.0" font-size="14" text-anchor="start" font-weight="normal" fill="#222">pieds (taraudage M8 en bout, côté sol)</text>
+<text x="1060.0" y="946.0" font-size="14" text-anchor="start" font-weight="normal" fill="#222">B</text>
+<text x="1110.0" y="946.0" font-size="14" text-anchor="start" font-weight="normal" fill="#222">40x80L I rainure 8</text>
+<text x="1320.0" y="946.0" font-size="14" text-anchor="start" font-weight="normal" fill="#222">1040</text>
+<text x="1420.0" y="946.0" font-size="14" text-anchor="start" font-weight="normal" fill="#222">2</text>
+<text x="1470.0" y="946.0" font-size="14" text-anchor="start" font-weight="normal" fill="#222">longerons hauts (côtés longs)</text>
+<text x="1060.0" y="972.0" font-size="14" text-anchor="start" font-weight="normal" fill="#222">C</text>
+<text x="1110.0" y="972.0" font-size="14" text-anchor="start" font-weight="normal" fill="#222">40x80L I rainure 8</text>
+<text x="1320.0" y="972.0" font-size="14" text-anchor="start" font-weight="normal" fill="#222">1020</text>
+<text x="1420.0" y="972.0" font-size="14" text-anchor="start" font-weight="normal" fill="#222">2</text>
+<text x="1470.0" y="972.0" font-size="14" text-anchor="start" font-weight="normal" fill="#222">traverses hautes (avant / arrière)</text>
+<text x="1060.0" y="998.0" font-size="14" text-anchor="start" font-weight="normal" fill="#222">D</text>
+<text x="1110.0" y="998.0" font-size="14" text-anchor="start" font-weight="normal" fill="#222">40x80L I rainure 8</text>
+<text x="1320.0" y="998.0" font-size="14" text-anchor="start" font-weight="normal" fill="#222">1120</text>
+<text x="1420.0" y="998.0" font-size="14" text-anchor="start" font-weight="normal" fill="#222">2</text>
+<text x="1470.0" y="998.0" font-size="14" text-anchor="start" font-weight="normal" fill="#222">sommiers sous la machine</text>
+<text x="1060.0" y="1024.0" font-size="14" text-anchor="start" font-weight="normal" fill="#222">E</text>
+<text x="1110.0" y="1024.0" font-size="14" text-anchor="start" font-weight="normal" fill="#222">40x80L I rainure 8</text>
+<text x="1320.0" y="1024.0" font-size="14" text-anchor="start" font-weight="normal" fill="#222">1040</text>
+<text x="1420.0" y="1024.0" font-size="14" text-anchor="start" font-weight="normal" fill="#222">2</text>
+<text x="1470.0" y="1024.0" font-size="14" text-anchor="start" font-weight="normal" fill="#222">longerons bas</text>
+<text x="1060.0" y="1050.0" font-size="14" text-anchor="start" font-weight="normal" fill="#222">F</text>
+<text x="1110.0" y="1050.0" font-size="14" text-anchor="start" font-weight="normal" fill="#222">40x80L I rainure 8</text>
+<text x="1320.0" y="1050.0" font-size="14" text-anchor="start" font-weight="normal" fill="#222">1020</text>
+<text x="1420.0" y="1050.0" font-size="14" text-anchor="start" font-weight="normal" fill="#222">2</text>
+<text x="1470.0" y="1050.0" font-size="14" text-anchor="start" font-weight="normal" fill="#222">traverses basses</text>
+<text x="1060.0" y="1076.0" font-size="14" text-anchor="start" font-weight="normal" fill="#222">G</text>
+<text x="1110.0" y="1076.0" font-size="14" text-anchor="start" font-weight="normal" fill="#222">40x40L I rainure 8</text>
+<text x="1320.0" y="1076.0" font-size="14" text-anchor="start" font-weight="normal" fill="#222">1120</text>
+<text x="1420.0" y="1076.0" font-size="14" text-anchor="start" font-weight="normal" fill="#222">2</text>
+<text x="1470.0" y="1076.0" font-size="14" text-anchor="start" font-weight="normal" fill="#222">supports d'étagère (dont celui des montants)</text>
+<text x="1060.0" y="1102.0" font-size="14" text-anchor="start" font-weight="normal" fill="#222">H</text>
+<text x="1110.0" y="1102.0" font-size="14" text-anchor="start" font-weight="normal" fill="#222">40x40L I rainure 8</text>
+<text x="1320.0" y="1102.0" font-size="14" text-anchor="start" font-weight="normal" fill="#222">655</text>
+<text x="1420.0" y="1102.0" font-size="14" text-anchor="start" font-weight="normal" fill="#222">2</text>
+<text x="1470.0" y="1102.0" font-size="14" text-anchor="start" font-weight="normal" fill="#222">montants du coffret électrique</text>
+<text x="1060.0" y="1138.0" font-size="14" text-anchor="start" font-weight="bold" fill="#222">Total : 40×80L = 13.74 m (12 pièces + 4 pieds) ; 40×40L = 3.55 m</text>
+<text x="1060.0" y="1172.0" font-size="13" text-anchor="start" font-weight="normal" fill="#222">Plateau MDF 25 mm : 1100 × 1200 (ou multiplex 27), vissé sur B, C et D : 16 vis fraisées M6×40 + écrous à guidage M6.</text>
+<text x="1060.0" y="1194.0" font-size="13" text-anchor="start" font-weight="normal" fill="#222">Étagère MDF 19 mm : 860 × 1200, encoches 40×80 aux 2 pieds de gauche et 20×40 aux 2 montants H.</text>
+<text x="1060.0" y="1216.0" font-size="13" text-anchor="start" font-weight="normal" fill="#222">Sommiers D : axes sous les profilés 40×80 à plat de la machine (±310 du centre).</text>
+<text x="1060.0" y="1238.0" font-size="13" text-anchor="start" font-weight="normal" fill="#222">Machine fixée au plateau : 6 équerres acier (M5 + écrous en T série 20 côté machine, M6 + écrous à frapper côté plateau).</text>
+<text x="1060.0" y="1260.0" font-size="13" text-anchor="start" font-weight="normal" fill="#222">  → glisser 6 écrous M5 dans la rainure extérieure basse des 40×80 à plat AVANT de fermer le cadre machine (MP-001/002).</text>
+<text x="1060.0" y="1282.0" font-size="13" text-anchor="start" font-weight="normal" fill="#222">Coffret : 4 vis M6 à travers le fond (rondelles d'étanchéité) dans les montants H, ou pattes murales Schneider (réf. à vérifier).</text>
+<text x="1060.0" y="1328.0" font-size="13" text-anchor="start" font-weight="normal" fill="#a04000">Hypothèses : plateau à 900 → martyr ≈ 970 (travail debout) ; changer H puis relancer le script.</text>
+<text x="1060.0" y="1350.0" font-size="13" text-anchor="start" font-weight="normal" fill="#a04000">Côté des moteurs Y et place des chaînes à vérifier sur la machine montée ; laisser ≥ 180 mm derrière la base.</text>
+</svg>
