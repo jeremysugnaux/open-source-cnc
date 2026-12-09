@@ -10,8 +10,9 @@ VOLANT,J2,"TerminalBlock_Phoenix_MPT-0,5-4-2.54_1x04_P2.54mm_Horizontal",C474922
 BAT43,"D2,D3",D_DO-35_SOD27_P7.62mm_Horizontal,C2969830,2,Schottky petit signal (protège GPIO34 du 5 V)
 4k7,"R1,R2",R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,,2,Pull-up A
 1nF,"C3,C4",C_Disc_D3.0mm_W1.6mm_P2.50mm,,2,"Filtre A (option, anti-parasites)"
-BOUTONS,J3,TerminalBlock_2.54_1x03_Horizontal,C474921,1,"Bornier boutons AXE, PAS, 0V"
+SEL_AXE,J3,"TerminalBlock_Phoenix_MPT-0,5-5-2.54_1x05_P2.54mm_Horizontal",C474923,1,"Bornier sélecteur d'axe : X, Y, Z, A, commun 0V"
+BOUTONS,J6,"TerminalBlock_Phoenix_MPT-0,5-4-2.54_1x04_P2.54mm_Horizontal",C474922,1,"Bornier bouton ZÉRO, bouton PAUSE, LED d'état (+), 0V"
 ESP32-DevKitC V4 (38 broches),U2,ESP32_DevKitC_V4_socket,,1,Module ESP32 38 broches sur 2 barrettes femelles 1×19
-330,"R3,R4,R5,R6,R7,R8",R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,,6,LED X
-LED,J4,"TerminalBlock_Phoenix_MPT-0,5-7-2.54_1x07_P2.54mm_Horizontal",C474925,1,Bornier 6 LED (anodes) + 0V commun
-RESERVE,J5,PinHeader_1x06_P2.54mm_Vertical,,1,"Barrette réserve (bouton/arrêt en plus, 4e axe…)"
+330,R3,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,,1,LED d'état
+SEL_PAS,J4,"TerminalBlock_Phoenix_MPT-0,5-4-2.54_1x04_P2.54mm_Horizontal",C474922,1,"Bornier sélecteur de pas : 0,01, 0,1, 1, commun 0V"
+RESERVE,J5,PinHeader_1x05_P2.54mm_Vertical,,1,"Barrette réserve (bouton en plus, 4e position…)"

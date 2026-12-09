@@ -35,16 +35,15 @@ EX = 142.5  # centre ESP32
 POS = {
  "U2": (EX, 125.0, 0),
  # bord haut (borniers tournés 180° : entrée des fils vers le bord)
- "J1": (117.0, 104.2, 180), "J2": (130.0, 104.2, 180), "J3": (140.6, 104.2, 180),
- "J5": (146.5, 104.2, 90),
+ "J1": (117.0, 104.2, 180), "J2": (130.0, 104.2, 180), "J3": (145.5, 104.2, 180),
+ "J5": (150.0, 104.2, 90),
  # bord bas
- "J4": (108.5, 145.8, 0),
+ "J4": (108.5, 145.8, 0), "J6": (121.0, 145.8, 0),
  "C1": (137.0, 146.0, 0), "U1": (146.5, 146.2, 0), "C2": (158.6, 146.0, 0),
  # sous le module (entre les barrettes)
  "R1": (121.0, 116.8, 0), "R2": (131.0, 116.8, 0), "D2": (141.0, 116.8, 0), "D3": (151.5, 116.8, 0),
  "C3": (121.5, 120.4, 0), "C4": (126.5, 120.4, 0), "JP1": (133.0, 120.4, 0), "D1": (140.0, 120.4, 0),
- "R3": (121.0, 124.0, 0), "R4": (131.0, 124.0, 0), "R5": (141.0, 124.0, 0), "R6": (151.0, 124.0, 0),
- "R7": (121.0, 127.6, 0), "R8": (131.0, 127.6, 0), "R9": (141.0, 127.6, 0), "R10": (151.0, 127.6, 0),
+ "R3": (121.0, 124.0, 0), "R9": (131.0, 124.0, 0), "R10": (141.0, 124.0, 0),
  "H1": (103.0, 103.0, 0), "H2": (167.0, 103.0, 0), "H3": (103.0, 147.0, 0), "H4": (167.0, 147.0, 0),
 }
 for ref, lib_id, value, fpid, pn, _, lcsc, desc in PARTS:
@@ -94,18 +93,18 @@ def txt(t, x, y, size=1.0, layer=pcbnew.F_SilkS, rot=0):
     s.SetTextSize(pcbnew.VECTOR2I(mm(size), mm(size))); s.SetTextThickness(mm(size * 0.15)); s.SetLayer(layer)
     s.SetTextAngleDegrees(rot); b.Add(s)
 for x0, step, y, labs in [(117.0, -2.54, 109.4, ["24V", "0V", "TX", "RX"]), (130.0, -2.54, 109.4, ["5V", "0V", "A", "B"]),
-                          (140.6, -2.54, 109.4, ["AXE", "PAS", "0V"]), (146.5, 2.54, 106.9, ["3V3", "32", "33", "4", "13", "0V"]),
-                          (108.5, 2.54, 140.9, ["X", "Y", "Z", ".01", ".1", "1", "0V"])]:
+                          (145.5, -2.54, 109.4, ["X", "Y", "Z", "A", "0V"]), (150.0, 2.54, 106.9, ["3V3", "4", "13", "14", "0V"]),
+                          (108.5, 2.54, 140.9, [".01", ".1", "1", "0V"]), (121.0, 2.54, 140.9, ["ZER", "PAU", "LED", "0V"])]:
     for i, t in enumerate(labs):
         txt(t, x0 + i * step, y, 0.8)
-txt("PENDANT CNC rév. A", 106.6, 125.0, 1.0, rot=90)
+txt("PENDANT CNC rév. B", 106.6, 125.0, 1.0, rot=90)
 txt("open-source-cnc", 104.6, 125.0, 0.8, rot=90)
 B = pcbnew.B_SilkS
 for t, yy in [("J1 CÂBLE : +24V 0V TX RX   J2 VOLANT : +5V 0V A B", 118.6),
-              ("J3 BOUTONS : AXE PAS 0V   J5 : 3V3 32 33 4 13 0V", 122.2),
-              ("J4 LED : X Y Z 0,01 0,1 1 0V (cathodes)  C3 C4 = 1nF", 125.8),
+              ("J3 SÉLECTEUR AXE : X Y Z A COM   J5 : 3V3 4 13 14 0V", 122.2),
+              ("J4 SÉLECTEUR PAS : .01 .1 1 COM   J6 : ZÉRO PAUSE LED+ 0V", 125.8),
               ("JP1 : ponter SEULEMENT si le câble amène 5 V", 130.0),
-              ("(alors ne pas monter D1 ni U1)   PENDANT CNC rév. A", 132.4)]:
+              ("(alors ne pas monter D1 ni U1)   PENDANT CNC rév. B", 132.4)]:
     s_ = pcbnew.PCB_TEXT(b); s_.SetText(t); s_.SetPosition(pcbnew.VECTOR2I(mm(137), mm(yy)))
     s_.SetTextSize(pcbnew.VECTOR2I(mm(1.0), mm(1.0))); s_.SetTextThickness(mm(0.15)); s_.SetLayer(B); s_.SetMirrored(True); b.Add(s_)
 open(os.path.join(OUT, "pos.py"), "w").write(repr(POS))

@@ -1,8 +1,12 @@
-# PCB du pendant sans écran — carte ESP32 70 × 50 mm (rév. A, 9 déc. 2026)
+# PCB du pendant sans écran — carte ESP32 70 × 50 mm (rév. B, 9 déc. 2026)
 
 Carte sur mesure qui remplace la plaque à pastilles de l'option sans écran (`../README.md`) : même brochage que le
 programme `../pendant_sans_ecran.ino`, même taille (70 × 50) et mêmes 4 trous (entraxe 64 × 44) que les plots du
 boîtier `../boitier/`. Tout en traversant (THT), soudable au fer. **Rien n'est encore fabriqué ni testé.**
+
+**Rév. B (demande de jéjé)** : deux **sélecteurs rotatifs** remplacent les boutons AXE et PAS (on voit la
+position sur le bouton, plus besoin des 6 LED) ; il reste un bouton **ZÉRO**, un bouton **PAUSE** facultatif et une
+**LED d'état** (FluidNC répond / pause / alarme).
 
 | Dessus | Dessous |
 |---|---|
@@ -30,10 +34,13 @@ J1 CÂBLE   : +24V · 0V · TX · RX      (vers l'armoire / PiBot ; TX carte -> 
   TX GPIO17 -> R9 220 Ω -> J1.TX      RX GPIO16 <- R10 220 Ω <- J1.RX
 J2 VOLANT  : +5V · 0V · A · B
   A, B -> BAT43 (cathode côté volant) -> GPIO34 / GPIO35, pull-up 4k7 vers 3,3 V, 1 nF vers 0V (filtre, option)
-J3 BOUTONS : AXE (GPIO25) · PAS (GPIO26) · 0V            (pull-up interne de l'ESP32)
-J4 LED     : X · Y · Z · 0,01 · 0,1 · 1 · 0V              (GPIO 18, 19, 21, 22, 23, 27 via 330 Ω ; cathodes -> 0V)
-J5 RÉSERVE : 3V3 · GPIO32 · GPIO33 · GPIO4 · GPIO13 · 0V (3e bouton, sélecteur, axe A… plus tard)
+J3 SÉLECTEUR AXE : X (GPIO18) · Y (GPIO19) · Z (GPIO21) · A (GPIO22) · commun 0V
+  1re position du sélecteur non câblée = ARRÊT (volant inactif)
+J4 SÉLECTEUR PAS : 0,01 (GPIO23) · 0,1 (GPIO27) · 1 mm (GPIO32) · commun 0V
+J6 BOUTONS : ZÉRO (GPIO25) · PAUSE (GPIO26) · LED+ (GPIO33 via R3 330 Ω) · 0V
+J5 RÉSERVE : 3V3 · GPIO4 · GPIO13 · GPIO14 · 0V
 U2 ESP32-DevKitC V4 38 broches sur 2 barrettes femelles 1×19
+Entrées sélecteurs et boutons : pull-up interne de l'ESP32, contact vers 0V.
 ```
 
 - Les petites pièces (résistances, diodes, condensateurs 1 nF, JP1) sont **sous l'ESP32** : les souder d'abord,
@@ -66,7 +73,9 @@ U2 ESP32-DevKitC V4 38 broches sur 2 barrettes femelles 1×19
    modèle reçu.
 5. **Borniers** : empreinte KiCad Phoenix MPT 2,54 (trous 1,1 mm) utilisée pour les KF128-2.54 de LCSC ; le pas et
    les trous conviennent, le dessin du boîtier en sérigraphie peut différer de 1 mm.
-6. **Volant GTRIC** : sortie 5 V, A/B, 100 PPR à confirmer à réception (la diode + pull-up marchent avec une
+6. **Sélecteurs rotatifs** : position de l'ergot anti-rotation (7 mm du centre dans le boîtier, à mesurer) et
+   réglage de la butée (5 et 3 positions) ; la 1re position du sélecteur d'axe reste non câblée (ARRÊT).
+7. **Volant GTRIC** : sortie 5 V, A/B, 100 PPR à confirmer à réception (la diode + pull-up marchent avec une
    sortie NPN ou push-pull).
 
 ## Commander le PCB chez JLCPCB (≈ 10 CHF les 5 cartes, port compris)
@@ -98,16 +107,15 @@ demandent une vérification anti-robot, donc port et variantes **pas lus**. LCSC
 |---|---|---|---|
 | PCB 70 × 50, 5 pièces | 1 lot | JLCPCB, `gerber_jlcpcb.zip` | ≈ 11 port compris (lu) |
 | ESP32-DevKitC 38 broches USB-C CP2102 | 1 | [AliExpress 1005007820190456](https://de.aliexpress.com/item/1005007820190456.html) (+20 000 ventes, 4,8★) ; variante **32U = antenne externe** si boîtier alu | ≈ 4–5 |
-| Bornier KF128-2.54 **4 pôles** (J1, J2) | 2 | LCSC **C474922** | 2 × 0.52 USD |
-| Bornier KF128-2.54 **3 pôles** (J3) | 1 (min. 5) | LCSC **C474921** | 5 × 0.36 USD |
-| Bornier KF128-2.54 **7 pôles** (J4) | 1 | LCSC **C474925** | 0.80 USD |
+| Bornier KF128-2.54 **4 pôles** (J1, J2, J4, J6) | 4 | LCSC **C474922** | 4 × 0.52 USD (0.42 dès 10) |
+| Bornier KF128-2.54 **5 pôles** (J3) | 1 | LCSC **C474923** | 0.58 USD |
 | Convertisseur 24→5 V SIP-3 K7805-500R3 (U1) | 1 | LCSC **C19188491** (EVISUN) ; ou TRACO TSR 1-2450 (Conrad, ≈ 8–10, de marque) | 0.92 USD |
 | Diode 1N5819 (D1) | 1 (min. 20) | LCSC **C2474** | 20 × 0.037 USD |
 | Diode BAT43 (D2, D3) ; BAT85 convient aussi | 2 (min. 5) | LCSC **C2969830** (ST) | 5 × 0.13 USD |
-| Résistances 1/4 W : 4k7 ×2, 330 Ω ×6, 220 Ω ×2 | 10 | assortiment AliExpress / tiroir | ≈ 2–3 (assortiment) |
+| Résistances 1/4 W : 4k7 ×2, 330 Ω ×1, 220 Ω ×2 | 5 | assortiment AliExpress / tiroir | ≈ 2–3 (assortiment) |
 | Condensateurs 10 µF 50 V + 22 µF 25 V (Ø 5, pas 2 mm) | 2 | assortiment / tiroir | ≈ 1 |
 | Condensateurs céramique 1 nF pas 2,5 mm (option) | 2 | assortiment / tiroir | < 1 |
-| Barrettes femelles 1 × 19 (ou 1 × 20 coupées) + 1 barrette mâle 1 × 6 | 2 + 1 | lot AliExpress | ≈ 1–2 |
+| Barrettes femelles 1 × 19 (ou 1 × 20 coupées) + 1 barrette mâle 1 × 5 | 2 + 1 | lot AliExpress | ≈ 1–2 |
 | **Sous-total LCSC** | | ≈ 6 USD de pièces **+ port LCSC (non lu)** | ≈ 5 + port |
 
 Moins cher si on évite une commande LCSC juste pour ça : borniers 2,54 mm, 1N5819 et BAT43/BAT85 existent en lots
@@ -118,8 +126,10 @@ AliExpress (même empreinte) ; seul le régulateur mérite d'être pris chez LCS
 | Pièce | Qté | Où / référence | Prix |
 |---|---|---|---|
 | Volant GTRIC 60 mm 5 V 100 PPR 4 bornes | 1 | [AliExpress 1005006353440150](https://de.aliexpress.com/item/1005006353440150.html) (déjà choisi) | 10.29 + port ? |
-| Poussoir métal Ø 12 mm momentané (AXE, PAS) | 2 | [AliExpress 1005004500892963](https://de.aliexpress.com/item/1005004500892963.html) VaneAims HS12 (+4 000 ventes, 4,6★) | ≈ 1–2 / pièce (0.95 affiché) |
-| LED 5 mm (3 couleurs axe + 3 pas) + clips de façade | 6 | lot AliExpress / tiroir | ≈ 2 |
+| **Sélecteur rotatif métal 1P12T** (canon M9 × 0,75, cosses à souder, butée réglable) : AXE réglé sur 5 positions (ARRÊT, X, Y, Z, A), PAS sur 3 | 2 | [AliExpress 1005012177042570](https://de.aliexpress.com/item/1005012177042570.html) « 2PCS 20MM Metall Drehschalter », lot de 2 (+1 000 ventes, 4,9★) ; prendre la variante **1P12T** | ≈ 1.56 le lot (affiché, peut-être prix nouvel acheteur) |
+| Bouton à index alu Ø 20 × 15,5, trou 6 mm | 2 | [AliExpress 32862043138](https://de.aliexpress.com/item/32862043138.html) (119 ventes, 5★) | ≈ 1–2 / pièce (0.95 affiché) |
+| Poussoir métal Ø 12 mm momentané (ZÉRO ; PAUSE facultatif) | 1–2 | [AliExpress 1005004500892963](https://de.aliexpress.com/item/1005004500892963.html) VaneAims HS12 (+4 000 ventes, 4,6★) | ≈ 1–2 / pièce (0.95 affiché) |
+| LED 5 mm + clip de façade (état) | 1 | lot AliExpress / tiroir | < 1 |
 | Câble 4 fils : reste du **LiYCY 4 × 0,25** de l'armoire | 2–3 m | déjà acheté | 0 |
 | Presse-étoupe M16 | 1 | lot de l'armoire | 0 |
 
@@ -136,7 +146,7 @@ AliExpress (même empreinte) ; seul le régulateur mérite d'être pris chez LCS
 
 | | CHF |
 |---|---|
-| Version plaque à pastilles (`../README.md`) | ≈ 35–45 livré |
-| **Version PCB, passifs en lots AliExpress** | **≈ 45–55 livré** (PCB ≈ 11 de plus) |
-| Version PCB + commande LCSC séparée | ≈ 50–65 (le port LCSC fait la différence) |
+| Version plaque à pastilles, 2 boutons + 6 LED (rév. A) | ≈ 35–45 livré |
+| **Version PCB + sélecteurs rotatifs, passifs en lots AliExpress** | **≈ 50–60 livré** (PCB ≈ 11, sélecteurs + boutons à index ≈ 5) |
+| Version PCB + commande LCSC séparée | ≈ 55–70 (le port LCSC fait la différence) |
 | + options (spiralé, RJ12 à vis, GX16) | + ≈ 6–10 |

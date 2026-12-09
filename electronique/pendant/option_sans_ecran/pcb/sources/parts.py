@@ -21,20 +21,16 @@ PARTS = [
  ("R2","Device:R","4k7","%s"%FP_R,{"1":"+3V3","2":"ENC_B"},(88.9,124.46),"","Pull-up B"),
  ("C3","Device:C","1nF","Capacitor_THT:C_Disc_D3.0mm_W1.6mm_P2.50mm",{"1":"ENC_A","2":"GND"},(76.2,160.02),"","Filtre A (option, anti-parasites)"),
  ("C4","Device:C","1nF","Capacitor_THT:C_Disc_D3.0mm_W1.6mm_P2.50mm",{"1":"ENC_B","2":"GND"},(88.9,160.02),"","Filtre B (option, anti-parasites)"),
- # Boutons
- ("J3","Connector:Screw_Terminal_01x03","BOUTONS","pendant:TerminalBlock_2.54_1x03_Horizontal",{"1":"BTN_AXE","2":"BTN_PAS","3":"GND"},(38.1,182.88),"C474921","Bornier boutons AXE, PAS, 0V"),
+ # Sélecteurs et boutons
+ ("J3","Connector:Screw_Terminal_01x05","SEL_AXE",FP_TB%(5,5),{"1":"SEL_X","2":"SEL_Y","3":"SEL_Z","4":"SEL_A","5":"GND"},(38.1,182.88),"C474923","Bornier sélecteur d'axe : X, Y, Z, A, commun 0V"),
+ ("J6","Connector:Screw_Terminal_01x04","BOUTONS",FP_TB%(4,4),{"1":"BTN_ZERO","2":"BTN_PAUSE","3":"LED_ETAT","4":"GND"},(88.9,182.88),"C474922","Bornier bouton ZÉRO, bouton PAUSE, LED d'état (+), 0V"),
  # ESP32
  ("U2","pendant:ESP32_DevKitC_V4","ESP32-DevKitC V4 (38 broches)","pendant:ESP32_DevKitC_V4_socket",{},(160.02,96.52),"","Module ESP32 38 broches sur 2 barrettes femelles 1×19"),
- # LED
- ("R3","Device:R","330","%s"%FP_R,{"1":"IO18_LX","2":"LED_X"},(220.98,60.96),"","LED X"),
- ("R4","Device:R","330","%s"%FP_R,{"1":"IO19_LY","2":"LED_Y"},(233.68,60.96),"","LED Y"),
- ("R5","Device:R","330","%s"%FP_R,{"1":"IO21_LZ","2":"LED_Z"},(246.38,60.96),"","LED Z"),
- ("R6","Device:R","330","%s"%FP_R,{"1":"IO22_L001","2":"LED_001"},(220.98,88.9),"","LED 0,01"),
- ("R7","Device:R","330","%s"%FP_R,{"1":"IO23_L01","2":"LED_01"},(233.68,88.9),"","LED 0,1"),
- ("R8","Device:R","330","%s"%FP_R,{"1":"IO27_L1","2":"LED_1"},(246.38,88.9),"","LED 1"),
- ("J4","Connector:Screw_Terminal_01x07","LED",FP_TB%(7,7),{"1":"LED_X","2":"LED_Y","3":"LED_Z","4":"LED_001","5":"LED_01","6":"LED_1","7":"GND"},(271.78,73.66),"C474925","Bornier 6 LED (anodes) + 0V commun"),
+ # Sélecteur de pas + LED
+ ("R3","Device:R","330","%s"%FP_R,{"1":"IO33_LED","2":"LED_ETAT"},(220.98,60.96),"","LED d'état"),
+ ("J4","Connector:Screw_Terminal_01x04","SEL_PAS",FP_TB%(4,4),{"1":"PAS_001","2":"PAS_01","3":"PAS_1","4":"GND"},(271.78,73.66),"C474922","Bornier sélecteur de pas : 0,01, 0,1, 1, commun 0V"),
  # Réserve
- ("J5","Connector_Generic:Conn_01x06","RESERVE","Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical",{"1":"+3V3","2":"IO32","3":"IO33","4":"IO4","5":"IO13","6":"GND"},(266.7,147.32),"","Barrette réserve (bouton/arrêt en plus, 4e axe…)"),
+ ("J5","Connector_Generic:Conn_01x05","RESERVE","Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical",{"1":"+3V3","2":"IO4","3":"IO13","4":"IO14","5":"GND"},(266.7,147.32),"","Barrette réserve (bouton en plus, 4e position…)"),
  # Trous
  ("H1","Mechanical:MountingHole","M2.5","MountingHole:MountingHole_2.7mm_M2.5",{},(200.66,160.02),"",""),
  ("H2","Mechanical:MountingHole","M2.5","MountingHole:MountingHole_2.7mm_M2.5",{},(213.36,160.02),"",""),
@@ -44,9 +40,9 @@ PARTS = [
 # ESP32-DevKitC V4 (doc Espressif) : J2 = broches 1-19, J3 = broches 20-38 (J3-k -> 19+k)
 J2 = ["3V3","EN","VP","VN","IO34","IO35","IO32","IO33","IO25","IO26","IO27","IO14","IO12","GND","IO13","D2","D3","CMD","5V"]
 J3 = ["GND","IO23","IO22","TX","RX","IO21","GND","IO19","IO18","IO5","IO17","IO16","IO4","IO0","IO2","IO15","D1","D0","CLK"]
-ESP_NETS = {"3V3":"+3V3","5V":"+5V","GND":"GND","IO34":"ENC_A","IO35":"ENC_B","IO25":"BTN_AXE","IO26":"BTN_PAS",
-  "IO17":"IO17_TX","IO16":"IO16_RX","IO18":"IO18_LX","IO19":"IO19_LY","IO21":"IO21_LZ","IO22":"IO22_L001",
-  "IO23":"IO23_L01","IO27":"IO27_L1","IO32":"IO32","IO33":"IO33","IO4":"IO4","IO13":"IO13"}
+ESP_NETS = {"3V3":"+3V3","5V":"+5V","GND":"GND","IO34":"ENC_A","IO35":"ENC_B",
+  "IO17":"IO17_TX","IO16":"IO16_RX","IO18":"SEL_X","IO19":"SEL_Y","IO21":"SEL_Z","IO22":"SEL_A",
+  "IO23":"PAS_001","IO27":"PAS_01","IO32":"PAS_1","IO25":"BTN_ZERO","IO26":"BTN_PAUSE","IO33":"IO33_LED","IO4":"IO4","IO13":"IO13","IO14":"IO14"}
 def esp_pins():
     d={}
     for i,n in enumerate(J2): d[str(i+1)]=(n,ESP_NETS.get(n))

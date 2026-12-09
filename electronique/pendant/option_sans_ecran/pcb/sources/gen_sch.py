@@ -114,14 +114,14 @@ text("JP1 : ponter SEULEMENT si le câble amène déjà 5 V (ne pas monter D1, U
 text("LIAISON SÉRIE vers PiBot (uart1, 115200 8N1) : TX_CABLE -> RX PiBot, RX_CABLE <- TX PiBot", 15.24, 81.28, 1.5)
 text("VOLANT MPG 60 mm 100 PPR, alim 5 V", 15.24, 116.84, 1.8)
 text("BAT43 (ou BAT85) cathode côté volant + pull-up 4k7 vers 3,3 V : le GPIO ne voit jamais 5 V", 101.6, 147.32)
-text("BOUTONS (vers 0 V, pull-up interne)", 15.24, 175.26, 1.8)
+text("SÉLECTEUR AXE (arrêt = aucune position)  +  BOUTONS ZÉRO / PAUSE, LED d'état", 15.24, 175.26, 1.8)
 text("ESP32-DevKitC V4 38 broches sur barrettes femelles", 132.08, 66.04, 1.8)
-text("6 LED (anode -> bornier, cathodes reliées -> 0 V)", 208.28, 48.26, 1.8)
-text("RÉSERVE : GPIO32, 33, 4, 13", 241.3, 132.08, 1.8)
+text("SÉLECTEUR PAS (commun -> 0 V) ; entrées avec pull-up interne", 190.5, 48.26, 1.8)
+text("RÉSERVE : GPIO4, 13, 14", 241.3, 132.08, 1.8)
 text("Trous M2,5 aux coins (entraxe 64 x 44, plots du boîtier)", 190.5, 152.4)
 
 sch = ('(kicad_sch (version 20230121) (generator eeschema) (uuid %s) (paper "A4")\n'
-  '(title_block (title "Pendant FluidNC sans écran - carte ESP32") (date "2026-12-09") (rev "A") (company "open-source-cnc (jeremysugnaux)") (comment 1 "Volant 60 mm + 2 boutons + 6 LED, liaison UART vers PiBot V5.88") (comment 2 "Généré par electronique/pendant/pcb/sources/gen_sch.py"))\n'
+  '(title_block (title "Pendant FluidNC sans écran - carte ESP32") (date "2026-12-09") (rev "B") (company "open-source-cnc (jeremysugnaux)") (comment 1 "Volant 60 mm + sélecteurs axe/pas + bouton zéro, liaison UART vers PiBot V5.88") (comment 2 "Généré par electronique/pendant/pcb/sources/gen_sch.py"))\n'
   '(lib_symbols\n%s\n)\n%s\n(sheet_instances (path "/" (page "1")))\n)\n') % (ROOT, "\n".join(libsyms.values()), "\n".join(body))
 open(os.path.join(OUT, "pendant_pcb.kicad_sch"), "w").write(sch)
 print("schéma écrit", len(body))
