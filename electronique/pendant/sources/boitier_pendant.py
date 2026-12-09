@@ -40,6 +40,9 @@ MPG_DECOUPE = 62.0
 MPG_PCD = 72.0
 MPG_TROU = 4.3                      # passage M4
 MPG_BRIDE = 80.0
+# version économique : encodeur EC11 (axe 6 mm, canon M7) + gros bouton alu Ø 40, perçage 7,2
+VOLANT = "MPG"                      # "MPG" ou "EC11" (changé plus bas pour la pièce _eco)
+EC11_TROU = 7.2
 
 # pas d'arrêt d'urgence en rév. B
 AU = False
@@ -85,6 +88,8 @@ def percer_face(solide, z_face, ep, avec_ecran_chanfrein=True):
     # boutons
     for x in BTN_X:
         solide = solide.cut(cq.Workplane("XY").workplane(offset=z_face - ep - 1).center(x, BTN_Y).circle(BTN_D / 2).extrude(ep + 2))
+    if VOLANT == "EC11":
+        return solide.cut(cq.Workplane("XY").workplane(offset=z_face - ep - 1).center(0, MPG_Y).circle(EC11_TROU / 2).extrude(ep + 2))
     # MPG
     solide = solide.cut(cq.Workplane("XY").workplane(offset=z_face - ep - 1).center(0, MPG_Y).circle(MPG_DECOUPE / 2).extrude(ep + 2))
     for k in range(3):
@@ -225,6 +230,9 @@ pieces = {
     "alu_plaque_arriere_4mm": alu_plaque_arriere(),
     "alu_insert_antenne_PETG_ou_PC": alu_insert_antenne(),
 }
+VOLANT = "EC11"
+pieces["impression3d_face_avant_eco_EC11"] = impression_face_avant()
+VOLANT = "MPG"
 for nom, p in pieces.items():
     cq.exporters.export(p, os.path.join(OUT, nom + ".step"))
     cq.exporters.export(p, os.path.join(OUT, nom + ".stl"), tolerance=0.05, angularTolerance=0.2)

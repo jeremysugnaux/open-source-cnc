@@ -41,6 +41,25 @@ Alu 6082, bruts 140 × 220 :
 
 **≈ 65–95 CHF.** Variante hybride (face et dos alu, cadre imprimé) ≈ 25–35 CHF.
 
+## Détail du chiffrage rév. B (≈ 115–160 CHF) et version économique
+
+Le volant s'appelle en anglais **« MPG handwheel »** (*manual pulse generator*), ou « CNC electronic handwheel ».
+
+| Poste | Rév. B complète | Version éco (≈ 45–60 CHF) | Ce qu'on sacrifie |
+|---|---|---|---|
+| Écran | ESP32-8048S043C 4,3" : 30–40 | **même écran : 30–40** (ou 3,5" ESP32-3248S035C : ≈ 20) | rien (ou écran plus petit) |
+| Volant | MPG 60 mm 100 PPR : 12–18 | **encodeur EC11 + gros bouton alu Ø 40 : 2–4** | 20 crans/tour au lieu de 100, toucher moins « machine » |
+| Câble | PUR 8 × 0,14, 5 m : ≈ 22 | **reste du LiYCY 4 × 0,25 de l'armoire : 0** (+24 V, 0 V/GND, TX, RX) | moins souple, pas de fil de réserve |
+| Fiche RJ12 | 5–15 | **câble RJ12 coupé : ≈ 3** | — |
+| 24 → 5 V | Traco TSR 1-2450 : 8–12 | **module buck mini (MP1584 / Mini-360), lot de 5 : ≈ 3** | qualité / bruit, à régler à 5,0 V avant de brancher |
+| Composants + PCB | 23–37 (PND-B JLCPCB) | **plaque à pastilles + bornier : ≈ 3** (pas de mise à niveau : l'EC11 est passif, pull-up 3,3 V) | pas de protection ESD, câblage moins propre |
+| Presse-étoupe | ≈ 1 | ≈ 1 | — |
+| Boîtier imprimé | ≈ 16 (inserts, aimants) | **≈ 7** (PETG + vis autotaraudeuses, sans aimants) | pas de fixation aimantée |
+| **Total** | **≈ 117–161** | **≈ 49–64** (≈ 39–44 avec l'écran 3,5") | |
+
+Pièce imprimée pour la version éco : `boitier/impression3d_face_avant_eco_EC11` (perçage Ø 7,2 pour l'EC11
+au lieu de la découpe Ø 62 du MPG), même coque arrière. On peut toujours passer au vrai volant plus tard.
+
 ## Pour comparer
 
 Le **PiBot CNC Pendant V4.0** tout fait : 79.99 USD (ESP32 classique, écran 3,2" 320×240 capacitif,

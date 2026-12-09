@@ -90,4 +90,4 @@ du bas, 4 aimants au dos pour le poser sur le portique.
 | 5 | Interface maison LVGL : DRO → jog au volant → fichiers / macros | moyen à difficile |
 | 6 | Boîtier alu quand la CNC est réglée | moyen |
 
-**Coût :** ≈ 115–160 CHF en version imprimée (voir `nomenclature.md`).
+**Coût :** ≈ 115–160 CHF en version imprimée, ou **≈ 50–65 CHF en version économique** (même écran, encodeur EC11 + gros bouton au lieu du volant MPG, câble LiYCY de l'armoire, module buck, plaque à pastilles) : détail ligne par ligne dans `nomenclature.md`.
