@@ -1,0 +1,3 @@
+imprime : aucune collision
+alu : aucune collision
+bois : aucune collision

@@ -6,7 +6,7 @@ Le plus simple : un **volant MPG 60 mm** (« MPG handwheel ») sur la face, un *
 jog à la PiBot par son port RJ12. Positions, zéros fins, fichiers : interface web FluidNC (téléphone / PC).
 La rév. A (2 poussoirs AXE / PAS + 6 LED, plaque à pastilles) est dans l'historique git.
 
-![boîtier](boitier/vue_iso.png)
+![boîtier](assemblage/vue_imprime.png)
 
 ## Article proposé
 
@@ -45,14 +45,66 @@ borniers à vis pour le câble, le volant, les 2 sélecteurs et les boutons, ESP
 du volant protégées, barrette de réserve. Gerber prêts pour JLCPCB (≈ 11 CHF les 5, port compris) et projet KiCad
 à importer dans EasyEDA Pro. Liste d'achat détaillée avec liens dans `pcb/README.md`.
 
-## Boîtier imprimé (`boitier/`, généré par `boitier_sans_ecran.py`)
+## Boîtier : impression 3D d'abord, puis usiné en alu ou en bois
 
-**95 × 180 × 55 mm** (rév. B : +15 mm de long, +5 mm d'épaisseur pour les sélecteurs), PETG ≈ 180 cm³.
-Face avant : découpe Ø 62 + 3 trous M4 pour le volant (?), 2 sélecteurs (trou Ø 9,6 + trou borgne d'ergot à 7 mm,
-repères gravés 0 X Y Z A et .01 .1 1), 2 boutons Ø 12 (ZERO, PAUSE gravés), 1 LED Ø 5. Coque arrière : 4 plots
-pour le PCB 70 × 50, 4 aimants Ø 10 facultatifs, trou de suspension, presse-étoupe M16 en bas. 4 vis M3 × 40 dans
-inserts à chaud. Vue de la face : `boitier/face_avant_dessus.png`. Cotes (?) à mesurer sur les pièces reçues
-(en tête de `boitier_sans_ecran.py`).
+| Imprimé (assemblé) | Imprimé, intérieur | Usiné bois | Usiné alu, éclaté |
+|---|---|---|---|
+| ![](assemblage/vue_imprime.png) | ![](assemblage/vue_interieur_imprime.png) | ![](assemblage/vue_bois.png) | ![](assemblage/vue_eclatee_alu.png) |
+
+Toutes les versions ont la même face (95 × 180, coins R8) et les mêmes perçages : volant 60 mm en haut,
+sélecteur d'AXE à gauche (repères gravés 0 X Y Z A), sélecteur de PAS à droite (.01 .1 1), boutons ZERO et PAUSE
+en bas avec la LED d'état entre eux. Le PCB 70 × 50 est au fond, câble J1 côté bas.
+`assemblage_sans_ecran.py` monte tout (PCB, ESP32, borniers, régulateur, volant, sélecteurs, boutons à index,
+poussoirs, LED, presse-étoupe) et **contrôle les collisions : aucune dans les 3 versions**
+(`assemblage/collisions.txt`, composants achetés simplifiés à des cotes typiques).
+STEP d'assemblage en couleurs dans `assemblage/` (s'ouvrent dans Fusion, FreeCAD, EasyEDA 3D…).
+
+### 1. Impression 3D (`boitier/`, `boitier_sans_ecran.py`)
+
+**95 × 180 × 55 mm**, 2 pièces PETG (face ≈ 66 cm³, coque ≈ 115 cm³). Face : découpe Ø 62 + 3 trous M4 pour le
+volant (?), 2 sélecteurs (Ø 9,6 + trou borgne d'ergot à 7 mm (?) côté intérieur), 2 boutons Ø 12,2, LED Ø 5,1,
+gravures 0,6 mm. Coque : 4 plots pour le PCB, 4 aimants Ø 10 × 3 facultatifs, trou de suspension, presse-étoupe
+M16 en bas. Assemblage : 4 vis M3 × 40 dans des inserts à chaud. Imprimer la face à plat, côté gravures sur le
+plateau (lisse) ; la coque fond sur le plateau ; 4 périmètres, 25 % de remplissage.
+Variante : **face alu 4 mm plate** sur la coque imprimée (`boitier/face_alu_sur_coque_imprimee/`, une seule
+plaque à usiner, coque pleine hauteur).
+
+### 2. Usiné sur la CNC (`usine/`, `usinable_sans_ecran.py`) : alu ou bois massif huilé
+
+Empilage de plaques **usinées à plat, en 3 axes, sans aucun perçage sur les côtés** (le presse-étoupe passe par le
+dos, entre le PCB et le volant) : **face + 2 cadres identiques + dos**, serrés par 4 vis M3 tête fraisée depuis le dos.
+
+| | Alu (6061 / 5083) | Bois (chêne, noyer, frêne…) |
+|---|---|---|
+| Face | 5 mm, lamée à 3 mm au dos autour des sélecteurs et boutons, 4 taraudages M3 | 8 mm, lamée à 3,5 mm, 4 inserts à visser M3 |
+| Cadres (×2) | 20 mm, paroi 5 mm | 22 mm, paroi 7 mm (fil du bois dans la longueur) |
+| Dos | 4 mm (ou polycarbonate / bois si on veut le Wi-Fi) | 6 mm |
+| Épaisseur totale | 49 mm | 58 mm |
+| Fichiers | `usine_alu_face`, `usine_alu_cadre_x2`, `usine_alu_dos` (.step/.stl) | `usine_bois_face`, `usine_bois_cadre_x2`, `usine_bois_dos` |
+
+Contraintes de la machine respectées : pièces de 95 × 180 mm et 22 mm d'épaisseur au plus (course 700 × 520 × 100) ;
+**tous les angles intérieurs R ≥ 4 mm** (fraise Ø 6, ou Ø 4 pour la poche d'ergot Ø 3,2 au foret) ; profondeur
+d'un cadre traversée par une fraise Ø 6 à 25 mm de coupe utile.
+
+Gamme conseillée :
+1. **Cadres** : brut 100 × 185 × 20/22 vissé sur martyr ; poche intérieure traversante, contour extérieur avec
+   attaches, 4 trous Ø 3,4. Bois : coller les 2 cadres entre eux si on veut (colle à bois), ou les laisser vissés.
+2. **Face, côté dos** (1er serrage) : lamages, poches d'ergot, avant-trous M3 (2,5 alu / 4,0 bois), et 2 trous de
+   pions dans les chutes pour retourner la pièce juste.
+3. **Face, côté avant** (retournée sur les pions) : découpe Ø 62, trous M4, Ø 9,6, Ø 12,2, Ø 5,1, gravures à la
+   fraise à graver 60 ou 90° (0,3 mm alu, 0,8 mm bois), contour.
+4. **Dos** : trous de vis + fraisures, presse-étoupe Ø 16,3, 4 trous M2,5 pour les entretoises du PCB (6 mm),
+   4 logements d'aimants, boutonnière de suspension, contour.
+5. Finition : alu brossé ou microbillé (anodisation possible) ; bois poncé 240, **huile dure** (type Osmo ou huile
+   danoise) 2–3 couches, à faire avant de monter les composants.
+
+**Wi-Fi / antenne** : le pendant parle à la PiBot **par le câble (UART)**, le Wi-Fi n'est pas nécessaire. Dans le
+boîtier alu, l'antenne de l'ESP32 est enfermée : si on veut le Wi-Fi (mise à jour sans câble), prendre le dos en
+polycarbonate ou en bois, ou l'ESP32 **32U** avec une antenne externe. Le bois laisse passer le Wi-Fi.
+
+Cotes marquées (?) à mesurer sur les pièces reçues (volant, sélecteurs, boutons), puis relancer les scripts :
+`python3 boitier_sans_ecran.py boitier/`, `python3 usinable_sans_ecran.py usine/`,
+`xvfb-run -a python3 assemblage_sans_ecran.py assemblage/` (pip install cadquery pyvista).
 
 ## Prix
 
