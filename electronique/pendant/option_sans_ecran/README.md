@@ -38,8 +38,10 @@ LED X, Y, Z → GPIO 18, 19, 21     LED 0,01 / 0,1 / 1 → GPIO 22, 23, 27   (33
 Dans l'armoire : TX/RX/GND sur une fiche RJ12 (câble RJ12 coupé + bornier) vers la PiBot, +24 V / 0 V sur X3.
 FluidNC : `../firmware/config_fluidnc_pendant.yaml` (broches du RJ12 à reprendre de la doc PiBot).
 
-**PCB custom ?** Pas nécessaire : une dizaine de fils et 10 résistances. Un PCB JLCPCB coûterait ≈ 15–20 CHF
-avec le port pour un gain surtout esthétique.
+**PCB sur mesure (ajouté le 9 déc.) : `pcb/`.** Carte 70 × 50 aux mêmes trous que la plaque, même brochage :
+borniers à vis pour le câble, le volant, les boutons et les LED, ESP32 sur barrettes, régulateur 24→5 V, entrées
+du volant protégées, barrette de réserve. Gerber prêts pour JLCPCB (≈ 11 CHF les 5, port compris) et projet KiCad
+à importer dans EasyEDA Pro. Liste d'achat détaillée avec liens dans `pcb/README.md`.
 
 ## Boîtier imprimé (`boitier/`, généré par `boitier_sans_ecran.py`)
 
