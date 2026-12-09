@@ -1,0 +1,74 @@
+"""Boîtier imprimé 3D du pendant sans écran (volant 60 mm + 2 boutons + 6 LED), rév. 0, 9 déc. 2026.
+usage : python3 boitier_sans_ecran.py <dossier_sortie>   (pip install cadquery)
+Repère : X largeur centrée, Y longueur (0 = bas, côté câble), Z épaisseur (0 = dos, D = face).
+Cotes du volant et des boutons marquées (?) : mesurer les pièces reçues puis relancer.
+"""
+import os, sys, math
+import cadquery as cq
+
+OUT = sys.argv[1] if len(sys.argv) > 1 else "."
+os.makedirs(OUT, exist_ok=True)
+W, L, D, R, PAROI, H_FACE = 95.0, 165.0, 50.0, 8.0, 3.0, 16.0
+MPG_Y, MPG_DECOUPE, MPG_PCD, MPG_TROU = 110.0, 62.0, 72.0, 4.3      # (?)
+BTN_Y, BTN_X, BTN_D = 28.0, (-25.0, 25.0), 12.2                      # boutons Ø12 (?)
+LED_Y, LED_X, LED_D = 50.0, (-37, -25, -13, 13, 25, 37), 5.1         # LED 5 mm avec clip, ou 3,1 pour LED 3 mm
+PE_Z, PE_D = 25.0, 16.3
+VIS = [(-W / 2 + 8, 8), (W / 2 - 8, 8), (-W / 2 + 8, L - 8), (W / 2 - 8, L - 8)]
+CARTE = (70.0, 50.0, 35.0)   # plaque à pastilles l × h, centre Y ; trous à 3 mm des bords
+CARTE_TROUS = [(-32, -22), (32, -22), (-32, 22), (32, 22)]
+AIMANTS = [(-30, 15), (30, 15), (-30, 150), (30, 150)]
+
+
+def bloc(w, l, h, r, z0=0.0):
+    return cq.Workplane("XY").workplane(offset=z0).center(0, l / 2).rect(w, l).extrude(h).edges("|Z").fillet(r)
+
+
+def trou(x, y, d, z0, h):
+    return cq.Workplane("XY").workplane(offset=z0).center(x, y).circle(d / 2).extrude(h)
+
+
+def face():
+    z0 = D - H_FACE
+    f = bloc(W, L, H_FACE, R, z0).cut(bloc(W - 2 * PAROI, L - 2 * PAROI, H_FACE - PAROI, R - PAROI, z0).translate((0, PAROI, 0)))
+    for x, y in VIS:
+        f = f.union(trou(x, y, 9, z0, H_FACE - PAROI)).cut(trou(x, y, 4.2, z0 - 0.1, 6))
+    zf = D - PAROI - 1
+    f = f.cut(trou(0, MPG_Y, MPG_DECOUPE, zf, PAROI + 2))
+    for k in range(3):
+        a = math.radians(-90 + 120 * k)
+        f = f.cut(trou(MPG_PCD / 2 * math.cos(a), MPG_Y + MPG_PCD / 2 * math.sin(a), MPG_TROU, zf, PAROI + 2))
+    for x in BTN_X:
+        f = f.cut(trou(x, BTN_Y, BTN_D, zf, PAROI + 2))
+    for x in LED_X:
+        f = f.cut(trou(x, LED_Y, LED_D, zf, PAROI + 2))
+    levre = (bloc(W - 2 * PAROI, L - 2 * PAROI, 2, R - PAROI, z0 - 2).translate((0, PAROI, 0))
+             .cut(bloc(W - 2 * PAROI - 2.4, L - 2 * PAROI - 2.4, 2, R - PAROI - 1.2, z0 - 2).translate((0, PAROI + 1.2, 0))))
+    return percer_bas(f.union(levre))
+
+
+def percer_bas(s):
+    return s.cut(cq.Workplane("XZ", origin=(0, PAROI + 1, 0)).center(0, PE_Z).circle(PE_D / 2).extrude(PAROI + 2))
+
+
+def coque():
+    h = D - H_FACE
+    c = bloc(W, L, h, R).cut(bloc(W - 2 * PAROI, L - 2 * PAROI, h, R - PAROI, PAROI).translate((0, PAROI, 0)))
+    for x, y in VIS:
+        c = c.union(trou(x, y, 9, 0, h)).cut(trou(x, y, 3.4, -0.1, h + 1)).cut(trou(x, y, 6.2, -0.1, 3.1))
+    cy = CARTE[2]
+    for dx, dy in CARTE_TROUS:
+        c = c.union(trou(dx, cy + dy, 7, PAROI, 5)).cut(trou(dx, cy + dy, 2.5, PAROI + 0.1, 5))
+    for x, y in AIMANTS:
+        c = c.cut(trou(x, y, 10.2, PAROI - 0.2, 3.2))
+    c = c.cut(cq.Workplane("XY").workplane(offset=-0.1).center(0, L - 18).slot2D(14, 6, 90).extrude(PAROI + 0.2))
+    return percer_bas(c)
+
+
+pieces = {"sans_ecran_face_avant": face(), "sans_ecran_coque_arriere": coque()}
+for nom, p in pieces.items():
+    cq.exporters.export(p, os.path.join(OUT, nom + ".step"))
+    cq.exporters.export(p, os.path.join(OUT, nom + ".stl"), tolerance=0.05, angularTolerance=0.2)
+    print(nom, round(p.val().Volume() / 1000, 1), "cm3")
+opts = dict(width=600, height=520, marginLeft=40, marginTop=40, showAxes=False,
+            projectionDir=(-1.0, -1.4, 1.6), strokeWidth=0.4, showHidden=False)
+cq.exporters.export(pieces["sans_ecran_face_avant"].union(pieces["sans_ecran_coque_arriere"]), os.path.join(OUT, "vue_iso.svg"), opt=opts)
