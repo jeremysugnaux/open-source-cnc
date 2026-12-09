@@ -1,13 +1,13 @@
-"""Boîtier du pendant FluidNC maison, rév. A (9 déc. 2026).
+"""Boîtier du pendant FluidNC maison, rév. B (9 déc. 2026) : écran 4,3" + volant, sans boutons ni AU.
 
 Génère avec CadQuery (pip install cadquery) :
   - version impression 3D : face avant + coque arrière (PETG/ASA), STEP + STL
-  - version alu usinée sur la CNC : face avant 5 mm, 2 cadres 20 mm, plaque arrière 4 mm
+  - version alu usinée sur la CNC : face avant 5 mm, 2 cadres 15 mm, plaque arrière 4 mm
     (+ insert PC/PETG pour la fenêtre d'antenne), STEP + STL
 
 usage : python3 boitier_pendant.py <dossier_sortie>
 
-Repère : X = largeur (centrée), Y = longueur (0 = bout câble, en bas ; L = bout AU, en haut),
+Repère : X = largeur (centrée), Y = longueur (0 = bout câble, en bas ; L = haut, côté écran),
 Z = épaisseur (0 = dos, D = face avant). Toutes les cotes en mm.
 Cotes des composants marquées (?) : à mesurer sur les pièces reçues avant impression/usinage.
 """
@@ -18,51 +18,53 @@ OUT = sys.argv[1] if len(sys.argv) > 1 else "."
 os.makedirs(OUT, exist_ok=True)
 
 # ---------------- paramètres généraux
-W, L, D = 120.0, 250.0, 50.0      # encombrement extérieur
+W, L, D = 130.0, 210.0, 40.0      # encombrement extérieur
 R_ANGLE = 8.0                      # rayon des angles (vue de face)
 PAROI = 3.0                        # paroi version imprimée
-H_FACE = 18.0                      # hauteur de la face avant imprimée (Z de D-18 à D)
+H_FACE = 16.0                      # hauteur de la face avant imprimée (Z de D-18 à D)
 
-# écran CYD JC2432W328C en portrait (?)
-ECR_W, ECR_H = 46.0, 61.0          # fenêtre visible (zone active 43,2 × 57,6)
-ECR_Y = 155.5                      # centre de la fenêtre
-CYD_W, CYD_H = 50.0, 86.0          # circuit du CYD
-CYD_TROUS = [(-21.0, -39.0), (21.0, -39.0), (-21.0, 39.0), (21.0, 39.0)]  # (?) M3 relatifs au centre écran
+# écran ESP32-8048S043C 4,3" en paysage (?)
+ECR_W, ECR_H = 97.0, 56.0          # fenêtre visible (zone active 95,0 × 53,9)
+ECR_Y = 150.0                      # centre de la fenêtre
+CYD_W, CYD_H = 106.0, 68.0         # circuit de l'écran (?)
+CYD_TROUS = [(-49.0, -30.0), (49.0, -30.0), (-49.0, 30.0), (49.0, 30.0)]  # (?) M3 relatifs au centre écran
 
-# boutons Ø16 (perçage 16,2), rouge / jaune / vert
-BTN_Y = 98.0
-BTN_X = [-35.0, 0.0, 35.0]
+# pas de boutons physiques en rév. B (tout est sur l'écran tactile)
+BTN_Y = 0.0
+BTN_X = []
 BTN_D = 16.2
 
 # volant MPG 60 mm (?)
-MPG_Y = 46.0
+MPG_Y = 56.0
 MPG_DECOUPE = 62.0
 MPG_PCD = 72.0
 MPG_TROU = 4.3                      # passage M4
 MPG_BRIDE = 80.0
 
-# arrêt d'urgence sur la face supérieure (Y = L), Ø22,3 + encoche anti-rotation 3,2 × 1,7
-AU_Z = 28.0                         # hauteur du centre depuis le dos
+# pas d'arrêt d'urgence en rév. B
+AU = False
+AU_Z = 22.0
 AU_D = 22.3
 
 # presse-étoupe M16 sur la face inférieure (Y = 0)
 PE_D = 16.3
-PE_Z = 25.0
+PE_Z = 20.0
 
 # vis d'assemblage : 4 × M3, inserts à chaud M3 (Ø4,2 × 5,7) dans la face avant
 VIS = [(-W / 2 + 9, 9), (W / 2 - 9, 9), (-W / 2 + 9, L - 9), (W / 2 - 9, L - 9)]
 BOSSAGE_D = 9.0
 
 # carte porteuse 90 × 80 sur 4 entretoises M3 dans la coque arrière
-PCB_W, PCB_H = 90.0, 80.0
-PCB_Y = 155.0                       # centre
-PCB_TROUS = [(-41, -36), (41, -36), (-41, 36), (41, 36)]
+# petite carte PND-B 60 × 45 sur 4 entretoises M3 dans la coque arrière, derrière l'écran
+PCB_W, PCB_H = 60.0, 45.0
+PCB_Y = 150.0                       # centre
+PCB_TROUS = [(-26, -18.5), (26, -18.5), (-26, 18.5), (26, 18.5)]
 
 # aimants Ø10 × 3 au dos (optionnel)
-AIMANTS = [(-35, 60), (35, 60), (-35, 190), (35, 190)]
+AIMANTS = [(-40, 30), (40, 30), (-40, 185), (40, 185)]
 
 # fenêtre d'antenne (version alu) : au-dessus du module ESP32 du CYD (?)
-ANT_Y = ECR_Y + 30.0
+ANT_Y = ECR_Y + 10.0   # module ESP32-S3 derrière l'écran (?)
 ANT_W, ANT_H = 40.0, 22.0
 
 
@@ -93,11 +95,14 @@ def percer_face(solide, z_face, ep, avec_ecran_chanfrein=True):
 
 
 def percer_bouts(solide, ep):
-    """AU sur le haut (Y=L), presse-étoupe en bas (Y=0)."""
-    au = cq.Workplane("XZ", origin=(0, L + 1, 0)).center(0, AU_Z).circle(AU_D / 2).extrude(ep + 2)
-    enc = cq.Workplane("XZ", origin=(0, L + 1, 0)).center(0, AU_Z + AU_D / 2).rect(3.2, 3.4).extrude(ep + 2)
+    """Presse-étoupe en bas (Y=0) ; AU sur le haut (Y=L) seulement si AU = True."""
     pe = cq.Workplane("XZ", origin=(0, ep + 1, 0)).center(0, PE_Z).circle(PE_D / 2).extrude(ep + 2)
-    return solide.cut(au).cut(enc).cut(pe)
+    solide = solide.cut(pe)
+    if AU:
+        au = cq.Workplane("XZ", origin=(0, L + 1, 0)).center(0, AU_Z).circle(AU_D / 2).extrude(ep + 2)
+        enc = cq.Workplane("XZ", origin=(0, L + 1, 0)).center(0, AU_Z + AU_D / 2).rect(3.2, 3.4).extrude(ep + 2)
+        solide = solide.cut(au).cut(enc)
+    return solide
 
 
 def plaque_cyd(z_dessous_face):
@@ -153,10 +158,9 @@ def impression_coque_arriere():
 
 
 # ======================= VERSION ALU (usinée sur la CNC) =======================
-EP_FACE_ALU, EP_CADRE, EP_DOS_ALU, PAROI_ALU = 5.0, 20.0, 4.0, 5.0
-assert abs(EP_FACE_ALU + 2 * EP_CADRE + EP_DOS_ALU - 49.0) < 1e-6
+EP_FACE_ALU, EP_CADRE, EP_DOS_ALU, PAROI_ALU = 5.0, 15.0, 4.0, 5.0
 D_ALU = EP_FACE_ALU + 2 * EP_CADRE + EP_DOS_ALU
-# 6 × M3 traversantes (vis M3 × 45 depuis le dos, taraudées dans la face avant)
+# 6 × M3 traversantes (vis M3 × 35 depuis le dos, taraudées dans la face avant)
 VIS_ALU = [(-W / 2 + 6, 6), (W / 2 - 6, 6), (-W / 2 + 6, L - 6), (W / 2 - 6, L - 6),
            (-W / 2 + 6, L / 2), (W / 2 - 6, L / 2)]
 
@@ -177,7 +181,7 @@ def alu_face_avant():
 
 
 def alu_cadre(n):
-    """Cadre 20 mm (2 pièces identiques sauf perçages des bouts : n=1 côté face, n=2 côté dos)."""
+    """Cadre 15 mm (2 pièces identiques sauf perçages des bouts : n=1 côté face, n=2 côté dos)."""
     z0 = EP_DOS_ALU + (EP_CADRE if n == 1 else 0.0)
     ext = bloc(W, L, EP_CADRE, R_ANGLE, z0)
     inn = bloc(W - 2 * PAROI_ALU, L - 2 * PAROI_ALU, EP_CADRE + 0.2, 3.0, z0 - 0.1).translate((0, PAROI_ALU, 0))
@@ -187,11 +191,8 @@ def alu_cadre(n):
         pav = cq.Workplane("XY").workplane(offset=z0).center(x, y).rect(12, 12).extrude(EP_CADRE)
         c = c.union(pav.intersect(ext))
         c = c.cut(cq.Workplane("XY").workplane(offset=z0 - 0.1).center(x, y).circle(3.4 / 2).extrude(EP_CADRE + 0.2))
-    # AU / presse-étoupe : perçages sur les bouts, au bon Z (AU_Z et PE_Z mesurés depuis le dos)
-    au = cq.Workplane("XZ", origin=(0, L + 1, 0)).center(0, AU_Z).circle(AU_D / 2).extrude(PAROI_ALU + 2)
-    enc = cq.Workplane("XZ", origin=(0, L + 1, 0)).center(0, AU_Z + AU_D / 2).rect(3.2, 3.4).extrude(PAROI_ALU + 2)
-    pe = cq.Workplane("XZ", origin=(0, PAROI_ALU + 1, 0)).center(0, PE_Z).circle(PE_D / 2).extrude(PAROI_ALU + 2)
-    return c.cut(au).cut(enc).cut(pe)
+    # presse-étoupe : perçage sur le bout, au bon Z (PE_Z mesuré depuis le dos)
+    return percer_bouts(c, PAROI_ALU)
 
 
 def alu_plaque_arriere():
@@ -219,8 +220,8 @@ pieces = {
     "impression3d_face_avant": impression_face_avant(),
     "impression3d_coque_arriere": impression_coque_arriere(),
     "alu_face_avant_5mm": alu_face_avant(),
-    "alu_cadre_20mm_cote_face": alu_cadre(1),
-    "alu_cadre_20mm_cote_dos": alu_cadre(2),
+    "alu_cadre_15mm_cote_face": alu_cadre(1),
+    "alu_cadre_15mm_cote_dos": alu_cadre(2),
     "alu_plaque_arriere_4mm": alu_plaque_arriere(),
     "alu_insert_antenne_PETG_ou_PC": alu_insert_antenne(),
 }
@@ -236,7 +237,7 @@ opts = dict(width=700, height=600, marginLeft=40, marginTop=40, showAxes=False,
 imp = pieces["impression3d_face_avant"].union(pieces["impression3d_coque_arriere"])
 cq.exporters.export(imp, os.path.join(OUT, "vue_iso_impression3d.svg"), opt=opts)
 alu = pieces["alu_face_avant_5mm"]
-for k in ("alu_cadre_20mm_cote_face", "alu_cadre_20mm_cote_dos", "alu_plaque_arriere_4mm"):
+for k in ("alu_cadre_15mm_cote_face", "alu_cadre_15mm_cote_dos", "alu_plaque_arriere_4mm"):
     alu = alu.union(pieces[k])
 cq.exporters.export(alu, os.path.join(OUT, "vue_iso_alu.svg"), opt=opts)
 dos = dict(opts, projectionDir=(0.8, -1.2, -1.6))
