@@ -55,7 +55,7 @@ Toutes les versions ont la même face (95 × 180, coins R8) et les mêmes perça
 sélecteur d'AXE à gauche (repères gravés 0 X Y Z A), sélecteur de PAS à droite (.01 .1 1), boutons ZERO et PAUSE
 en bas avec la LED d'état entre eux. Le PCB 70 × 50 est au fond, câble J1 côté bas.
 `assemblage_sans_ecran.py` monte tout (PCB, ESP32, borniers, régulateur, volant, sélecteurs, boutons à index,
-poussoirs, LED, presse-étoupe) et **contrôle les collisions : aucune dans les 3 versions**
+poussoirs, LED, presse-étoupe) et **contrôle les collisions : aucune dans les 4 versions**
 (`assemblage/collisions.txt`, composants achetés simplifiés à des cotes typiques).
 STEP d'assemblage en couleurs dans `assemblage/` (s'ouvrent dans Fusion, FreeCAD, EasyEDA 3D…).
 
@@ -102,9 +102,47 @@ Gamme conseillée :
 boîtier alu, l'antenne de l'ESP32 est enfermée : si on veut le Wi-Fi (mise à jour sans câble), prendre le dos en
 polycarbonate ou en bois, ou l'ESP32 **32U** avec une antenne externe. Le bois laisse passer le Wi-Fi.
 
+### 3. Alu en 2 pièces, plus fin (`usine_alu_2pieces/`, `alu_2pieces_sans_ecran.py`) : la plus belle
+
+| Vue | Poche vue de l'arrière | Dessous (couvercle transparent) |
+|---|---|---|
+| ![](assemblage/vue_alu_2pieces.png) | ![](assemblage/vue_poche_alu_2pieces.png) | ![](assemblage/vue_dessous_alu_2pieces.png) |
+
+**95 × 180 × 43 mm** (contre 49 en empilage et 55 imprimé). **Coque** creusée dans un bloc : face + parois d'un seul
+tenant, aucun joint visible sur le dessus (≈ 470 g). **Couvercle** plat de 3 mm encastré à fleur dans une feuillure
+de 2,5 mm, 4 vis M3 tête fraisée dans des bossages taraudés (≈ 120 g). Face 5 mm, lamée à 3 mm au dos autour des
+sélecteurs et boutons ; parois 5 mm ; chanfrein 1 mm sur l'arête du dessus.
+
+Pour descendre à 43 mm (contrôlé par `assemblage_sans_ecran.py` : aucune collision avec 1 mm de marge ; 42 touche) :
+- **ESP32 soudé directement** sur le PCB par ses broches (sans barrettes femelles, −6 mm). Couper les broches à ras
+  sous le PCB. On ne peut plus l'enlever sans dessouder.
+- **PCB monté tourné de 180°** : régulateur et borniers du bas passent sous ZÉRO/PAUSE (moins profonds que les
+  sélecteurs), et le bornier du câble se retrouve à côté du presse-étoupe. Aucune modification du PCB.
+- Entretoises M2,5 × 5, presse-étoupe M16 dans le couvercle.
+Avec les vraies cotes des sélecteurs (?) on gagnera peut-être encore 1 à 3 mm : relancer les scripts.
+
+Compromis : poche de **36 à 38 mm** de profondeur, angles intérieurs **R 6** → fraise Ø 10 carbure alu 3 dents à
+coupe longue (≥ 40 mm utiles, ≈ 25–40 CHF), ≈ 520 cm³ de copeaux (compter 3 à 5 h d'ébauche en adaptatif sur une
+machine de ce type, passes de 8–12 mm, engagement 0,5–1 mm). L'empilage enlève la même matière mais en contour
+traversant (le centre tombe d'un bloc) : plus rapide, mais joints visibles et plus épais. **Vérifier la hauteur
+libre sous la broche** : bloc 45 mm dans l'étau + fraise sortie de 45 mm.
+
+Gamme :
+1. **Brut** : bloc 6082 (ou 5083) 100 × 190 × 45 mm (ou plat 100 × 50 resurfacé).
+2. **1er serrage, dos vers le haut**, pris sur 6 mm dans l'étau : surfaçage, feuillure (3 mm), ébauche puis finition
+   de la poche (Ø 10, R 6), lamages sous la face, trous d'ergot Ø 3,2 au foret long, avant-trous M3 Ø 2,5 × 10 et
+   taraudage, contour extérieur jusqu'à ~ 37 mm de profondeur.
+3. **2e serrage, face vers le haut** : la coque posée sur un tasseau martyr qui remplit la feuillure, tenue par
+   4 vis M3 dans les bossages (par-dessous). Surfaçage à 43, perçages traversants (Ø 62, M4, Ø 9,6, Ø 12,2, Ø 5,1),
+   gravures (fraise à graver 60–90°, 0,3 mm), fin du contour, chanfrein 1 mm.
+4. **Couvercle** : tôle 3 mm sur martyr (vis ou scotch double face) : trous fraisés M3 et M2,5, presse-étoupe Ø 16,3,
+   4 logements d'aimants Ø 10,2 × 2,2 (aimants Ø 10 × 2), boutonnière de suspension, contour (jeu 0,1 mm).
+5. **Finition** : microbillage ou brossage, puis anodisation (naturelle ou noire, ≈ 30–60 CHF la pièce chez un
+   anodiseur, prix non vérifié) ; ou simple vernis/cire.
+
 Cotes marquées (?) à mesurer sur les pièces reçues (volant, sélecteurs, boutons), puis relancer les scripts :
 `python3 boitier_sans_ecran.py boitier/`, `python3 usinable_sans_ecran.py usine/`,
-`xvfb-run -a python3 assemblage_sans_ecran.py assemblage/` (pip install cadquery pyvista).
+`python3 alu_2pieces_sans_ecran.py usine_alu_2pieces/`, `xvfb-run -a python3 assemblage_sans_ecran.py assemblage/` (pip install cadquery pyvista).
 
 ## Prix
 

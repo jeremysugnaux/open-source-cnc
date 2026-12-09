@@ -1,3 +1,4 @@
 imprime : aucune collision
 alu : aucune collision
 bois : aucune collision
+alu_2pieces : aucune collision (D = 43 mm, 1 mm de marge entre PCB et commandes)

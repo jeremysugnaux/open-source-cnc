@@ -11,22 +11,31 @@ import cadquery as cq
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import boitier_sans_ecran as BI
 import usinable_sans_ecran as US
+import alu_2pieces_sans_ecran as A2
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "."
 os.makedirs(OUT, exist_ok=True)
 
 # ---------- composants simplifiés ----------
 def boite(x0, x1, y0, y1, z0, z1):
+    x0, x1 = min(x0, x1), max(x0, x1); y0, y1 = min(y0, y1), max(y0, y1)
     return cq.Workplane("XY").box(x1 - x0, y1 - y0, z1 - z0, centered=False).translate((x0, y0, z0))
 
 def cyl(x, y, d, z0, h):
     return cq.Workplane("XY").workplane(offset=z0).center(x, y).circle(d / 2).extrude(h)
 
-def kx(x): return 135.0 - x          # repère KiCad -> boîtier (PCB tourné de 180°, câble J1 côté bas)
-def ky(y): return y - 125.0 + BI.CARTE[2]
+def kx0(x): return 135.0 - x          # repère KiCad -> boîtier (PCB tourné de 180°, câble J1 côté bas)
+def ky0(y): return y - 125.0 + BI.CARTE[2]
 
-def composants(z_pcb, z_face, ep_local):
-    """z_pcb : dessous du PCB ; z_face : surface avant ; ep_local : épaisseur de face autour des sélecteurs/boutons."""
+def composants(z_pcb, z_face, ep_local, tourne=False, h_bar=8.5):
+    """z_pcb : dessous du PCB ; z_face : surface avant ; ep_local : épaisseur de face autour des sélecteurs/boutons.
+    tourne : PCB monté tourné de 180° (version alu 2 pièces) ; h_bar : hauteur des barrettes sous l'ESP32
+    (8,5 = barrettes femelles, 2,5 = ESP32 soudé directement, entretoise plastique de ses broches)."""
+    if tourne:
+        kx = lambda x: x - 135.0
+        ky = lambda y: 125.0 - y + BI.CARTE[2]
+    else:
+        kx, ky = kx0, ky0
     c = {}
     zt = z_pcb + 1.6
     c["PCB"] = (boite(-35, 35, BI.CARTE[2] - 25, BI.CARTE[2] + 25, z_pcb, zt).edges("|Z").fillet(2), "#2e7d32")
@@ -34,9 +43,9 @@ def composants(z_pcb, z_face, ep_local):
     xe, ye = kx(142.5), ky(125.0)
     hdr = []
     for yy in (ky(112.3), ky(137.7)):
-        hdr.append(boite(xe - 24.2, xe + 24.2, yy - 1.27, yy + 1.27, zt, zt + 8.5))
+        hdr.append(boite(xe - 24.2, xe + 24.2, yy - 1.27, yy + 1.27, zt, zt + h_bar))
     c["barrettes"] = (hdr[0].union(hdr[1]), "#222222")
-    zb = zt + 8.5
+    zb = zt + h_bar
     c["ESP32"] = (boite(xe - 27.2, xe + 27.2, ye - 13.95, ye + 13.95, zb, zb + 1.6)
                   .union(boite(xe - 27.2, xe - 9.2, ye - 9, ye + 9, zb + 1.6, zb + 4.8)), "#1565c0")
     # borniers KF128-2.54 (hauteur ≈ 8,5 (?))
@@ -93,6 +102,16 @@ def version_usinee(nom):
     comp["presse-étoupe"] = (cyl(x, y, 22, m["dos"], 8), "#212121")
     return boit, comp, D - m["face"]
 
+def version_alu2p(d=A2.D):
+    p = A2.pieces(d)
+    boit = {"coque alu": (p["coque"], "#b0b7bd"), "couvercle": (p["couvercle"], "#8f989f")}
+    comp = composants(A2.COUV + A2.ENTRETOISE, d, A2.LAMAGE, tourne=True, h_bar=2.5)
+    comp["entretoises"] = (cq.Workplane("XY").pushPoints([(dx, BI.CARTE[2] + dy) for dx, dy in BI.CARTE_TROUS])
+                           .polygon(6, 5.8).extrude(A2.ENTRETOISE).translate((0, 0, A2.COUV)), "#c0a000")
+    x, y, _ = A2.PE
+    comp["presse-étoupe"] = (cyl(x, y, 22, A2.COUV, 8), "#212121")
+    return boit, comp, A2.COUV
+
 # ---------- collisions ----------
 def collisions(boit, comp):
     res = []
@@ -141,7 +160,10 @@ def assemblage_step(objets, fichier, eclate=None):
 
 if __name__ == "__main__":
     rapport = []
-    for nom, fn in [("imprime", version_imprimee), ("alu", lambda: version_usinee("alu")), ("bois", lambda: version_usinee("bois"))]:
+    versions = [("imprime", version_imprimee), ("alu", lambda: version_usinee("alu")), ("bois", lambda: version_usinee("bois")),
+                ("alu_2pieces", version_alu2p)]
+    if len(sys.argv) > 2: versions = [v for v in versions if v[0] in sys.argv[2:]]
+    for nom, fn in versions:
         boit, comp, z_joint = fn()
         col = collisions(boit, comp)
         rapport.append("%s : %s" % (nom, "aucune collision" if not col else "; ".join("%s / %s : %s mm3" % c for c in col)))
@@ -149,14 +171,22 @@ if __name__ == "__main__":
         assemblage_step(objets, os.path.join(OUT, "assemblage_%s.step" % nom))
         # vue éclatée : face + commandes montées dessus soulevées de 45 mm
         haut = [k for k in objets if k.startswith("face") or k in ("volant", "selecteurs", "boutons_alu", "poussoirs", "LED")]
-        if nom != "imprime": haut += ["cadre 2"]
+        if nom in ("alu", "bois"): haut += ["cadre 2"]
         ecl = {k: 45 for k in haut}
-        if nom != "imprime": ecl["cadre 2"] = 22
-        titre = {"imprime": "impression 3D", "alu": "usiné alu", "bois": "usiné bois"}[nom]
+        if nom in ("alu", "bois"): ecl["cadre 2"] = 22
+        if nom == "alu_2pieces":   # vue éclatée : couvercle et PCB descendus, coque + commandes en place
+            ecl = {k: -45 for k in ("couvercle", "entretoises", "presse-étoupe", "PCB", "barrettes", "ESP32", "borniers", "regulateur")}
+        titre = {"imprime": "impression 3D", "alu": "usiné alu", "bois": "usiné bois", "alu_2pieces": "alu 2 pièces"}[nom]
         rendu(objets, os.path.join(OUT, "vue_eclatee_%s.png" % nom), "Pendant sans écran - %s, vue éclatée" % titre, eclate=ecl)
         rendu(objets, os.path.join(OUT, "vue_%s.png" % nom), "Pendant sans écran - %s" % titre)
+        if nom == "alu_2pieces":
+            rendu(objets, os.path.join(OUT, "vue_dessous_alu_2pieces.png"), "Alu 2 pièces, vue de dessous (couvercle transparent)",
+                  transparents=("couvercle",), vue=(-0.8, -1.1, -1.4))
+            rendu(boit, os.path.join(OUT, "vue_poche_alu_2pieces.png"), "Coque alu, poche vue de l'arrière",
+                  vue=(-0.6, -0.9, -1.6), transparents=("couvercle",))
         if nom == "imprime":
             rendu(objets, os.path.join(OUT, "vue_interieur_imprime.png"), "Intérieur (face transparente)",
                   transparents=("face imprimée",))
-    open(os.path.join(OUT, "collisions.txt"), "w").write("\n".join(rapport) + "\n")
+    if len(sys.argv) <= 2:
+        open(os.path.join(OUT, "collisions.txt"), "w").write("\n".join(rapport) + "\n")
     print("\n".join(rapport))
