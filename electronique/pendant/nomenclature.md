@@ -60,6 +60,9 @@ Le volant s'appelle en anglais **« MPG handwheel »** (*manual pulse generator*
 Pièce imprimée pour la version éco : `boitier/impression3d_face_avant_eco_EC11` (perçage Ø 7,2 pour l'EC11
 au lieu de la découpe Ø 62 du MPG), même coque arrière. On peut toujours passer au vrai volant plus tard.
 
+**Encore moins cher, sans écran :** volant MPG à main AliExpress + ESP32 DevKit ≈ 45–50 CHF port compris,
+voir `option_mpg_aliexpress/README.md`.
+
 ## Pour comparer
 
 Le **PiBot CNC Pendant V4.0** tout fait : 79.99 USD (ESP32 classique, écran 3,2" 320×240 capacitif,
