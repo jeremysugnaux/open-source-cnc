@@ -2,6 +2,8 @@
 
 Rév. A, 8 déc. 2026. Plans : [`plan_plateau.png`](plan_plateau.png) / [`.svg`](plan_plateau.svg) et [`plan_capot.png`](plan_capot.png) / [`.svg`](plan_capot.svg). Générateur : [`sources/plateau_capot.py`](sources/plateau_capot.py) (changer `PX`, `PY`, `HC`, `MOT_Y`, `LOOP_Y`… puis `python3 plateau_capot.py`).
 
+> **Rév. B du capot (9 déc.)** : variante en profilés **20×20 + plexi (PMMA)**, sans le plateau, chiffrée dans [`capot_20x20_pmma.md`](capot_20x20_pmma.md) (plan [`plan_capot_20.png`](plan_capot_20.png)). Résultat : ≈ 790–900 CHF livré, presque le même prix que le capot 30×30 ci-dessous (≈ 810 CHF sans le plateau).
+
 Les pieds ne sont pas dessinés : jéjé a déjà des pieds en bois et les adapte au plateau. Le plan indique seulement où il faut des appuis.
 
 ![plateau](plan_plateau.png)
