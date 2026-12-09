@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1300" viewBox="0 0 2400 1300" font-family="DejaVu Sans, Helvetica, Arial, sans-serif">
+<defs><marker id="arr" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#333"/></marker></defs>
+<rect x="0" y="0" width="2400" height="1300" fill="#fff"/>
+<text x="1200.0" y="46.0" font-size="30" text-anchor="middle" font-weight="bold" fill="#222">CNC Teys Cocset – capot de protection 1200 × 1350 × 650 (profilés 20×20 B rainure 6 + panneaux PMMA 3–4 mm)</text>
+<text x="1200.0" y="80.0" font-size="16" text-anchor="middle" font-weight="normal" fill="#555" font-style="italic">Cotes en mm. Panneaux vissés en applique à l'extérieur du cadre (pas dans les rainures). Rév. B (20×20 + PMMA) – 9 déc. 2026</text>
+<text x="420.0" y="150.0" font-size="20" text-anchor="middle" font-weight="bold" fill="#222">Vue de face (portes fermées)</text>
+<rect x="120.0" y="555.0" width="600.0" height="18.0" rx="0" fill="#e3c38e" stroke="#8a6a35" stroke-width="1.5"/>
+<rect x="120.0" y="545.0" width="600.0" height="10.0" rx="0" fill="#9aa6b2" stroke="#333" stroke-width="1.5"/>
+<rect x="120.0" y="230.0" width="600.0" height="10.0" rx="0" fill="#9aa6b2" stroke="#333" stroke-width="1.5"/>
+<rect x="120.0" y="240.0" width="10.0" height="305.0" rx="0" fill="#9aa6b2" stroke="#333" stroke-width="1.5"/>
+<rect x="710.0" y="240.0" width="10.0" height="305.0" rx="0" fill="#9aa6b2" stroke="#333" stroke-width="1.5"/>
+<rect x="184.5" y="305.0" width="471.2" height="250.0" rx="0" fill="none" stroke="#2c6fbb" stroke-width="1.2" stroke-dasharray="6,5"/>
+<text x="420.0" y="320.0" font-size="13" text-anchor="middle" fill="#2c6fbb" font-weight="normal" stroke="#fff" stroke-width="3" paint-order="stroke">CNC ≈ 500 de haut</text>
+<rect x="120.0" y="231.0" width="299.0" height="322.5" rx="0" fill="#cfe8f7" stroke="#3d7ea6" stroke-width="2" fill-opacity="0.55"/>
+<rect x="120.0" y="231.0" width="10.0" height="322.5" rx="0" fill="#9aa6b2" stroke="#333" stroke-width="1.5" fill-opacity="0.6"/>
+<rect x="409.0" y="231.0" width="10.0" height="322.5" rx="0" fill="#9aa6b2" stroke="#333" stroke-width="1.5" fill-opacity="0.6"/>
+<rect x="130.0" y="543.5" width="279.0" height="10.0" rx="0" fill="#9aa6b2" stroke="#333" stroke-width="1.5" fill-opacity="0.6"/>
+<rect x="130.0" y="231.0" width="279.0" height="10.0" rx="0" fill="#9aa6b2" stroke="#333" stroke-width="1.5" fill-opacity="0.6"/>
+<rect x="116.0" y="497.5" width="8.0" height="25.0" rx="0" fill="#444" stroke="#333" stroke-width="1.5"/>
+<rect x="116.0" y="265.0" width="8.0" height="25.0" rx="0" fill="#444" stroke="#333" stroke-width="1.5"/>
+<rect x="385.0" y="355.0" width="8.0" height="75.0" rx="0" fill="#222" stroke="#333" stroke-width="1.5"/>
+<rect x="421.0" y="231.0" width="299.0" height="322.5" rx="0" fill="#cfe8f7" stroke="#3d7ea6" stroke-width="2" fill-opacity="0.55"/>
+<rect x="421.0" y="231.0" width="10.0" height="322.5" rx="0" fill="#9aa6b2" stroke="#333" stroke-width="1.5" fill-opacity="0.6"/>
+<rect x="710.0" y="231.0" width="10.0" height="322.5" rx="0" fill="#9aa6b2" stroke="#333" stroke-width="1.5" fill-opacity="0.6"/>
+<rect x="431.0" y="543.5" width="279.0" height="10.0" rx="0" fill="#9aa6b2" stroke="#333" stroke-width="1.5" fill-opacity="0.6"/>
+<rect x="431.0" y="231.0" width="279.0" height="10.0" rx="0" fill="#9aa6b2" stroke="#333" stroke-width="1.5" fill-opacity="0.6"/>
+<rect x="716.0" y="497.5" width="8.0" height="25.0" rx="0" fill="#444" stroke="#333" stroke-width="1.5"/>
+<rect x="716.0" y="265.0" width="8.0" height="25.0" rx="0" fill="#444" stroke="#333" stroke-width="1.5"/>
+<rect x="447.0" y="355.0" width="8.0" height="75.0" rx="0" fill="#222" stroke="#333" stroke-width="1.5"/>
+<text x="269.5" y="255.0" font-size="13" text-anchor="middle" fill="#1d5577" font-weight="bold" stroke="#fff" stroke-width="3" paint-order="stroke">V1 porte gauche</text>
+<text x="570.5" y="255.0" font-size="13" text-anchor="middle" fill="#1d5577" font-weight="bold" stroke="#fff" stroke-width="3" paint-order="stroke">V1 porte droite</text>
+<text x="135.0" y="220.0" font-size="12" text-anchor="start" fill="#333" font-weight="normal" stroke="#fff" stroke-width="3" paint-order="stroke">charnières</text>
+<text x="420.0" y="455.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" stroke="#fff" stroke-width="3" paint-order="stroke">aimants haut + bas</text>
+<circle cx="745.0" cy="330.0" r="16.0" fill="#e74c3c" stroke="#7b1e14" stroke-width="2"/>
+<text x="757.5" y="332.5" font-size="12" text-anchor="start" fill="#222" font-weight="normal" stroke="#fff" stroke-width="3" paint-order="stroke">AU (sur un</text>
+<text x="757.5" y="350.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" stroke="#fff" stroke-width="3" paint-order="stroke">montant)</text>
+<polyline points="120.0,608.0 720.0,608.0" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="120.0,602.0 120.0,614.0" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="720.0,602.0 720.0,614.0" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<text x="420.0" y="603.0" font-size="14" text-anchor="middle" fill="#222" stroke="#fff" stroke-width="4" paint-order="stroke">1200</text>
+<polyline points="120.0,638.0 419.0,638.0" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="120.0,632.0 120.0,644.0" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="419.0,632.0 419.0,644.0" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<text x="269.5" y="633.0" font-size="12" text-anchor="middle" fill="#222" stroke="#fff" stroke-width="4" paint-order="stroke">598</text>
+<polyline points="90.0,555.0 90.0,230.0" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="84.0,555.0 96.0,555.0" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="84.0,230.0 96.0,230.0" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<text x="84.0" y="392.5" font-size="14" text-anchor="middle" fill="#222" stroke="#fff" stroke-width="4" paint-order="stroke" transform="rotate(-90 84.0 392.5)">650</text>
+<polyline points="55.0,573.0 55.0,555.0" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="49.0,573.0 61.0,573.0" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="49.0,555.0 61.0,555.0" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<text x="49.0" y="564.0" font-size="11" text-anchor="middle" fill="#222" stroke="#fff" stroke-width="4" paint-order="stroke" transform="rotate(-90 49.0 564.0)">36</text>
+<text x="1207.5" y="150.0" font-size="20" text-anchor="middle" font-weight="bold" fill="#222">Vue du côté droit (panneau V2 retiré)</text>
+<rect x="870.0" y="555.0" width="675.0" height="18.0" rx="0" fill="#e3c38e" stroke="#8a6a35" stroke-width="1.5"/>
+<rect x="870.0" y="545.0" width="675.0" height="10.0" rx="0" fill="#9aa6b2" stroke="#333" stroke-width="1.5"/>
+<rect x="870.0" y="230.0" width="675.0" height="10.0" rx="0" fill="#9aa6b2" stroke="#333" stroke-width="1.5"/>
+<rect x="870.0" y="240.0" width="10.0" height="305.0" rx="0" fill="#9aa6b2" stroke="#333" stroke-width="1.5"/>
+<rect x="1202.5" y="240.0" width="10.0" height="305.0" rx="0" fill="#9aa6b2" stroke="#333" stroke-width="1.5"/>
+<rect x="1535.0" y="240.0" width="10.0" height="305.0" rx="0" fill="#9aa6b2" stroke="#333" stroke-width="1.5"/>
+<rect x="858.0" y="231.0" width="10.0" height="322.5" rx="0" fill="#9aa6b2" stroke="#333" stroke-width="1.5" fill-opacity="0.6"/>
+<rect x="856.0" y="231.0" width="2.0" height="322.5" rx="0" fill="#cfe8f7" stroke="#3d7ea6" stroke-width="1.5"/>
+<rect x="908.0" y="305.0" width="599.0" height="250.0" rx="0" fill="none" stroke="#2c6fbb" stroke-width="1.2" stroke-dasharray="6,5"/>
+<rect x="978.0" y="515.0" width="459.0" height="40.0" rx="0" fill="#c9d0d8" stroke="#2c6fbb" stroke-width="1"/>
+<text x="1207.5" y="405.0" font-size="13" text-anchor="middle" fill="#2c6fbb" font-weight="normal" stroke="#fff" stroke-width="3" paint-order="stroke">CNC (profil)</text>
+<circle cx="1272.5" cy="215.0" r="8.0" fill="none" stroke="#555" stroke-width="1.5"/>
+<text x="1282.5" y="210.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" stroke="#fff" stroke-width="3" paint-order="stroke">tuyau d'aspiration par le toit</text>
+<text x="885.0" y="205.0" font-size="13" text-anchor="start" fill="#222" font-weight="bold" stroke="#fff" stroke-width="3" paint-order="stroke">AVANT</text>
+<text x="1485.0" y="205.0" font-size="13" text-anchor="start" fill="#222" font-weight="bold" stroke="#fff" stroke-width="3" paint-order="stroke">ARRIÈRE</text>
+<polyline points="870.0,608.0 1545.0,608.0" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="870.0,602.0 870.0,614.0" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="1545.0,602.0 1545.0,614.0" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<text x="1207.5" y="603.0" font-size="14" text-anchor="middle" fill="#222" stroke="#fff" stroke-width="4" paint-order="stroke">1350</text>
+<polyline points="1202.5,638.0 1545.0,638.0" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="1202.5,632.0 1202.5,644.0" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="1545.0,632.0 1545.0,644.0" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<text x="1373.8" y="633.0" font-size="11" text-anchor="middle" fill="#222" stroke="#fff" stroke-width="4" paint-order="stroke">685</text>
+<polyline points="1595.0,545.0 1595.0,240.0" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="1589.0,545.0 1601.0,545.0" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="1589.0,240.0 1601.0,240.0" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<text x="1589.0" y="392.5" font-size="12" text-anchor="middle" fill="#222" stroke="#fff" stroke-width="4" paint-order="stroke" transform="rotate(-90 1589.0 392.5)">610 (K3)</text>
+<text x="300.0" y="770.0" font-size="18" text-anchor="middle" font-weight="bold" fill="#222">Vue de dessus (toit)</text>
+<rect x="120.0" y="785.0" width="360.0" height="405.0" rx="0" fill="#cfe8f7" stroke="#3d7ea6" stroke-width="1.5" fill-opacity="0.5"/>
+<rect x="120.0" y="1184.0" width="360.0" height="6.0" rx="0" fill="#9aa6b2" stroke="#333" stroke-width="1.5"/>
+<rect x="120.0" y="785.0" width="360.0" height="6.0" rx="0" fill="#9aa6b2" stroke="#333" stroke-width="1.5"/>
+<rect x="120.0" y="791.0" width="6.0" height="393.0" rx="0" fill="#9aa6b2" stroke="#333" stroke-width="1.5"/>
+<rect x="474.0" y="791.0" width="6.0" height="393.0" rx="0" fill="#9aa6b2" stroke="#333" stroke-width="1.5"/>
+<rect x="126.0" y="984.5" width="348.0" height="6.0" rx="0" fill="#9aa6b2" stroke="#333" stroke-width="1.5"/>
+<circle cx="300.0" cy="948.5" r="16.5" fill="#fff" stroke="#333" stroke-width="1.5"/>
+<text x="321.0" y="951.5" font-size="11" text-anchor="start" fill="#222" font-weight="normal" stroke="#fff" stroke-width="3" paint-order="stroke">Ø110</text>
+<text x="300.0" y="1088.8" font-size="11" text-anchor="middle" fill="#1d5577" font-weight="normal" stroke="#fff" stroke-width="3" paint-order="stroke">V4 toit avant</text>
+<text x="300.0" y="845.8" font-size="11" text-anchor="middle" fill="#1d5577" font-weight="normal" stroke="#fff" stroke-width="3" paint-order="stroke">V4 toit arrière</text>
+<text x="300.0" y="980.0" font-size="11" text-anchor="middle" fill="#222" font-weight="bold" stroke="#fff" stroke-width="3" paint-order="stroke">K4</text>
+<text x="120.0" y="1210.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Ø110 à X 600, Y 805 (centre)</text>
+<text x="560.0" y="805.0" font-size="18" text-anchor="start" font-weight="bold" fill="#222">Détail : panneau en applique</text>
+<rect x="560.0" y="860.0" width="60.0" height="60.0" rx="2" fill="#9aa6b2" stroke="#333" stroke-width="1.5"/>
+<rect x="595.0" y="859.0" width="20.0" height="14.0" rx="0" fill="#fff" stroke="#333" stroke-width="1"/>
+<rect x="550.0" y="848.0" width="110.0" height="8.0" rx="0" fill="#cfe8f7" stroke="#3d7ea6" stroke-width="1.5"/>
+<rect x="596.0" y="830.0" width="18.0" height="18.0" rx="3" fill="#666" stroke="#333" stroke-width="1.5"/>
+<rect x="590.0" y="846.0" width="30.0" height="3.0" rx="0" fill="#999" stroke="#333" stroke-width="0.8"/>
+<rect x="598.0" y="862.0" width="14.0" height="8.0" rx="0" fill="#555" stroke="#333" stroke-width="0.8"/>
+<text x="680.0" y="845.0" font-size="13" text-anchor="start" font-weight="normal" fill="#222">vis M5×12 tête bombée (ISO 7380)</text>
+<text x="680.0" y="862.5" font-size="13" text-anchor="start" font-weight="normal" fill="#222">+ grande rondelle M5 (DIN 9021)</text>
+<text x="680.0" y="880.1" font-size="13" text-anchor="start" font-weight="normal" fill="#222">+ écrou marteau M5 rainure 6 B</text>
+<text x="680.0" y="897.6" font-size="13" text-anchor="start" font-weight="normal" fill="#222">trous Ø 8 dans le panneau (dilatation)</text>
+<text x="680.0" y="915.2" font-size="13" text-anchor="start" font-weight="normal" fill="#222">1 vis tous les 200 mm</text>
+<text x="680.0" y="932.8" font-size="13" text-anchor="start" font-weight="normal" fill="#222">ne pas serrer à bloc (PMMA casse)</text>
+<text x="1050.0" y="770.0" font-size="18" text-anchor="start" font-weight="bold" fill="#222">Liste de coupe – profilé 20×20 B rainure 6</text>
+<text x="1050.0" y="798.0" font-size="14" text-anchor="start" font-weight="bold" fill="#222">K1</text>
+<text x="1090.0" y="798.0" font-size="14" text-anchor="start" font-weight="normal" fill="#222">1200 × 4</text>
+<text x="1200.0" y="798.0" font-size="13" text-anchor="start" font-weight="normal" fill="#444">longerons avant/arrière, cadre bas et cadre haut</text>
+<text x="1050.0" y="820.0" font-size="14" text-anchor="start" font-weight="bold" fill="#222">K2</text>
+<text x="1090.0" y="820.0" font-size="14" text-anchor="start" font-weight="normal" fill="#222">1310 × 4</text>
+<text x="1200.0" y="820.0" font-size="13" text-anchor="start" font-weight="normal" fill="#444">côtés, cadre bas et cadre haut (entre K1)</text>
+<text x="1050.0" y="842.0" font-size="14" text-anchor="start" font-weight="bold" fill="#222">K3</text>
+<text x="1090.0" y="842.0" font-size="14" text-anchor="start" font-weight="normal" fill="#222">610 × 6</text>
+<text x="1200.0" y="842.0" font-size="13" text-anchor="start" font-weight="normal" fill="#444">montants (4 d'angle + 2 au milieu des côtés)</text>
+<text x="1050.0" y="864.0" font-size="14" text-anchor="start" font-weight="bold" fill="#222">K4</text>
+<text x="1090.0" y="864.0" font-size="14" text-anchor="start" font-weight="normal" fill="#222">1160 × 1</text>
+<text x="1200.0" y="864.0" font-size="13" text-anchor="start" font-weight="normal" fill="#444">barre de toit au milieu (porte le joint des 2 toits)</text>
+<text x="1050.0" y="886.0" font-size="14" text-anchor="start" font-weight="bold" fill="#222">P1</text>
+<text x="1090.0" y="886.0" font-size="14" text-anchor="start" font-weight="normal" fill="#222">645 × 4</text>
+<text x="1200.0" y="886.0" font-size="13" text-anchor="start" font-weight="normal" fill="#444">portes : montants</text>
+<text x="1050.0" y="908.0" font-size="14" text-anchor="start" font-weight="bold" fill="#222">P2</text>
+<text x="1090.0" y="908.0" font-size="14" text-anchor="start" font-weight="normal" fill="#222">558 × 4</text>
+<text x="1200.0" y="908.0" font-size="13" text-anchor="start" font-weight="normal" fill="#444">portes : traverses (entre P1)</text>
+<text x="1050.0" y="936.0" font-size="14" text-anchor="start" font-weight="bold" fill="#222">Total ≈ 19.7 m (23 pièces)</text>
+<text x="1050.0" y="980.0" font-size="18" text-anchor="start" font-weight="bold" fill="#222">Panneaux (à commander APRÈS montage du cadre, sur cotes mesurées)</text>
+<text x="1050.0" y="1008.0" font-size="14" text-anchor="start" font-weight="bold" fill="#222">V1</text>
+<text x="1090.0" y="1008.0" font-size="14" text-anchor="start" font-weight="normal" fill="#222">598 × 645 × 2</text>
+<text x="1260.0" y="1008.0" font-size="13" text-anchor="start" font-weight="normal" fill="#444">porte (PC 4 massif conseillé)</text>
+<text x="1050.0" y="1030.0" font-size="14" text-anchor="start" font-weight="bold" fill="#222">V2</text>
+<text x="1090.0" y="1030.0" font-size="14" text-anchor="start" font-weight="normal" fill="#222">1350 × 650 × 2</text>
+<text x="1260.0" y="1030.0" font-size="13" text-anchor="start" font-weight="normal" fill="#444">côté gauche / droit</text>
+<text x="1050.0" y="1052.0" font-size="14" text-anchor="start" font-weight="bold" fill="#222">V3</text>
+<text x="1090.0" y="1052.0" font-size="14" text-anchor="start" font-weight="normal" fill="#222">1200 × 650 × 1</text>
+<text x="1260.0" y="1052.0" font-size="13" text-anchor="start" font-weight="normal" fill="#444">arrière (trou Ø100 grille d'air)</text>
+<text x="1050.0" y="1074.0" font-size="14" text-anchor="start" font-weight="bold" fill="#222">V4</text>
+<text x="1090.0" y="1074.0" font-size="14" text-anchor="start" font-weight="normal" fill="#222">1200 × 675 × 2</text>
+<text x="1260.0" y="1074.0" font-size="13" text-anchor="start" font-weight="normal" fill="#444">toit avant / arrière (trou Ø110 tuyau dans l'arrière)</text>
+<text x="1050.0" y="1102.0" font-size="14" text-anchor="start" font-weight="bold" fill="#222">Surface ≈ 4.9 m²</text>
+<text x="1880.0" y="770.0" font-size="18" text-anchor="start" font-weight="bold" fill="#222">Points clés</text>
+<text x="1880.0" y="798.0" font-size="13" text-anchor="start" font-weight="normal" fill="#222">• Côtés, arrière, toit : PMMA</text>
+<text x="1880.0" y="815.5" font-size="13" text-anchor="start" font-weight="normal" fill="#222">  (plexi) 3 ou 4 mm, trous Ø 8,</text>
+<text x="1880.0" y="833.1" font-size="13" text-anchor="start" font-weight="normal" fill="#222">  percés lentement, à 10 du bord.</text>
+<text x="1880.0" y="850.6" font-size="13" text-anchor="start" font-weight="normal" fill="#222">• Portes : PC massif 4 mm conseillé</text>
+<text x="1880.0" y="868.2" font-size="13" text-anchor="start" font-weight="normal" fill="#222">  (le PMMA casse net si une fraise</text>
+<text x="1880.0" y="885.8" font-size="13" text-anchor="start" font-weight="normal" fill="#222">  se brise devant l'opérateur).</text>
+<text x="1880.0" y="903.3" font-size="13" text-anchor="start" font-weight="normal" fill="#222">• Cornières 20 sur les faces</text>
+<text x="1880.0" y="920.9" font-size="13" text-anchor="start" font-weight="normal" fill="#222">  intérieures uniquement.</text>
+<text x="1880.0" y="938.4" font-size="13" text-anchor="start" font-weight="normal" fill="#222">• Ne rien poser ni s'appuyer sur</text>
+<text x="1880.0" y="956.0" font-size="13" text-anchor="start" font-weight="normal" fill="#222">  le toit ; tuyau suspendu à part.</text>
+<text x="1880.0" y="973.5" font-size="13" text-anchor="start" font-weight="normal" fill="#222">• Cadre bas vissé au plateau par</text>
+<text x="1880.0" y="991.0" font-size="13" text-anchor="start" font-weight="normal" fill="#222">  8 cornières + inserts :</text>
+<text x="1880.0" y="1008.6" font-size="13" text-anchor="start" font-weight="normal" fill="#222">  le capot se dépose en entier.</text>
+<text x="1880.0" y="1026.2" font-size="13" text-anchor="start" font-weight="normal" fill="#222">• Option : contact de porte</text>
+<text x="1880.0" y="1043.7" font-size="13" text-anchor="start" font-weight="normal" fill="#222">  → entrée « feed hold » PiBot.</text>
+</svg>

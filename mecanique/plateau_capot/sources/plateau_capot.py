@@ -42,24 +42,35 @@ HOSE = (PX / 2, PY / 2 + 130)
 AIR_D = 100              # entrée d'air (grille) dans le panneau arrière, en bas à droite
 
 # ---------------- capot : liste de coupe ----------------
-POST = HC - 2 * PR
-SIDE = PY - 2 * PR
-DOOR_W = (PX - GAP) / 2
-DOOR_H = HC - 5
-cut = [  # rep, longueur, qté, rôle
-    ("K1", PX, 4, "longerons avant/arrière, cadre bas et cadre haut"),
-    ("K2", SIDE, 4, "côtés, cadre bas et cadre haut (entre K1)"),
-    ("K3", POST, 6, "montants (4 d'angle + 2 au milieu des côtés)"),
-    ("K4", PX - 2 * PR, 1, "barre de toit au milieu (porte le joint des 2 toits)"),
-    ("P1", DOOR_H, 4, "portes : montants"),
-    ("P2", DOOR_W - 2 * PR, 4, "portes : traverses (entre P1)"),
-]
-panels = [  # rep, l, h, qté, matière conseillée
-    ("V1", DOOR_W, DOOR_H, 2, "porte (PC 4 massif clair)"),
-    ("V2", PY, HC, 2, "côté gauche / droit"),
-    ("V3", PX, HC, 1, "arrière (trou Ø100 grille d'air)"),
-    ("V4", PX, PY / 2, 2, "toit avant / arrière (trou Ø110 tuyau dans l'arrière)"),
-]
+# Deux variantes : rév. A en 30×30 rainure 8 (PR=30) et rév. B en 20×20 rainure 6 (PR=20).
+SERIE = {30: dict(nom="30×30 B rainure 8", vis="M6", ecrou="M6 rainure 8 B", corn="cornières 30", trou="8", rev="Rév. A – 8 déc. 2026"),
+         20: dict(nom="20×20 B rainure 6", vis="M5", ecrou="M5 rainure 6 B", corn="cornières 20", trou="8", rev="Rév. B (20×20 + PMMA) – 9 déc. 2026")}
+def set_serie(pr):
+    global PR
+    PR = pr
+    _lists()
+def _lists():
+    global POST, SIDE, DOOR_W, DOOR_H, cut, panels
+    POST = HC - 2 * PR
+    SIDE = PY - 2 * PR
+    DOOR_W = (PX - GAP) / 2
+    DOOR_H = HC - 5
+    cut = [  # rep, longueur, qté, rôle
+        ("K1", PX, 4, "longerons avant/arrière, cadre bas et cadre haut"),
+        ("K2", SIDE, 4, "côtés, cadre bas et cadre haut (entre K1)"),
+        ("K3", POST, 6, "montants (4 d'angle + 2 au milieu des côtés)"),
+        ("K4", PX - 2 * PR, 1, "barre de toit au milieu (porte le joint des 2 toits)"),
+        ("P1", DOOR_H, 4, "portes : montants"),
+        ("P2", DOOR_W - 2 * PR, 4, "portes : traverses (entre P1)"),
+    ]
+    panels = [  # rep, l, h, qté, matière conseillée
+        ("V1", DOOR_W, DOOR_H, 2, "porte (PC 4 massif conseillé)" if PR == 20 else "porte (PC 4 massif clair)"),
+        ("V2", PY, HC, 2, "côté gauche / droit"),
+        ("V3", PX, HC, 1, "arrière (trou Ø100 grille d'air)"),
+        ("V4", PX, PY / 2, 2, "toit avant / arrière (trou Ø110 tuyau dans l'arrière)"),
+    ]
+
+_lists()
 
 AL = "#9aa6b2"; AL2 = "#c9d0d8"; MDF = "#e3c38e"; BLUE = "#2c6fbb"; RED = "#c0392b"; GRN = "#1e8449"; PC = "#cfe8f7"
 
@@ -199,10 +210,11 @@ def plan_plateau(path):
 # PLAN 2 : CAPOT
 # =====================================================================
 def plan_capot(path):
+    sr = SERIE[PR]
     s = S(2400, 1300)
     dim_h, dim_v, label = helpers(s)
-    s.text(1200, 46, f"CNC Teys Cocset – capot de protection {PX} × {PY} × {HC} (profilés 30×30 rainure 8 + panneaux 4 mm)", 30, "middle", True)
-    s.text(1200, 80, "Cotes en mm. Panneaux vissés en applique à l'extérieur du cadre (pas dans les rainures). Rév. A – 8 déc. 2026", 16, "middle", italic=True, fill="#555")
+    s.text(1200, 46, f"CNC Teys Cocset – capot de protection {PX} × {PY} × {HC} (profilés {sr['nom']} + panneaux {'PMMA 3–4' if PR == 20 else '4'} mm)", 30, "middle", True)
+    s.text(1200, 80, f"Cotes en mm. Panneaux vissés en applique à l'extérieur du cadre (pas dans les rainures). {sr['rev']}", 16, "middle", italic=True, fill="#555")
     K = 0.5
     # ---------- vue de face ----------
     fx, fy = 120, 230 + HC * K
@@ -284,30 +296,30 @@ def plan_capot(path):
     # ---------- détail fixation panneau ----------
     dx, dy = 560, 860
     s.text(dx, dy - 55, "Détail : panneau en applique", 18, bold=True)
-    s.rect(dx, dy, 90, 90, fill=AL, stroke="#333", rx=2)
+    s.rect(dx, dy, 3 * PR, 3 * PR, fill=AL, stroke="#333", rx=2)
     s.rect(dx + 35, dy - 1, 20, 14, fill="#fff", stroke="#333", rx=0, sw=1)
     s.rect(dx - 10, dy - 12, 110, 8, fill=PC, stroke="#3d7ea6", rx=0)
     s.rect(dx + 36, dy - 30, 18, 18, fill="#666", stroke="#333", rx=3)
     s.rect(dx + 30, dy - 14, 30, 3, fill="#999", stroke="#333", rx=0, sw=0.8)
     s.rect(dx + 38, dy + 2, 14, 8, fill="#555", stroke="#333", rx=0, sw=0.8)
     s.lines(dx + 120, dy - 15, [
-        "vis M6×12 tête bombée (ISO 7380)",
-        "+ grande rondelle M6 (DIN 9021)",
-        "+ écrou marteau M6 rainure 8 B",
-        "trous Ø 8 dans le PC (dilatation)",
-        "1 vis tous les 200–250 mm",
-        "ne pas serrer à bloc (PC fissure)"], 13)
+        f"vis {sr['vis']}×12 tête bombée (ISO 7380)",
+        f"+ grande rondelle {sr['vis']} (DIN 9021)",
+        f"+ écrou marteau {sr['ecrou']}",
+        f"trous Ø {sr['trou']} dans le panneau (dilatation)",
+        "1 vis tous les 200 mm" if PR == 20 else "1 vis tous les 200–250 mm",
+        "ne pas serrer à bloc (PMMA casse)" if PR == 20 else "ne pas serrer à bloc (PC fissure)"], 13)
 
     # ---------- listes ----------
     lx, ly = 1050, 770
-    s.text(lx, ly, "Liste de coupe – profilé 30×30 B rainure 8", 18, bold=True)
+    s.text(lx, ly, f"Liste de coupe – profilé {sr['nom']}", 18, bold=True)
     tot = 0
     for i, (r, l, q, role) in enumerate(cut):
         tot += l * q
         s.text(lx, ly + 28 + i * 22, f"{r}", 14, bold=True)
         s.text(lx + 40, ly + 28 + i * 22, f"{fmt(l)} × {q}", 14)
         s.text(lx + 150, ly + 28 + i * 22, role, 13, fill="#444")
-    s.text(lx, ly + 28 + len(cut) * 22 + 6, f"Total ≈ {tot/1000:.1f} m (23 pièces)", 14, bold=True)
+    s.text(lx, ly + 28 + len(cut) * 22 + 6, f"Total ≈ {tot/1000:.1f} m ({sum(q for _, _, q, _ in cut)} pièces)", 14, bold=True)
     py0 = ly + 28 + len(cut) * 22 + 50
     s.text(lx, py0, "Panneaux (à commander APRÈS montage du cadre, sur cotes mesurées)", 18, bold=True)
     area = 0
@@ -320,7 +332,7 @@ def plan_capot(path):
 
     rx_, ry_ = 1880, 770
     s.text(rx_, ry_, "Points clés", 18, bold=True)
-    s.lines(rx_, ry_ + 28, [
+    pts30 = [
         "• Portes en polycarbonate massif",
         "  (PAS de plexi/PMMA : il casse",
         "  si une fraise se brise).",
@@ -328,19 +340,31 @@ def plan_capot(path):
         "  Toit/arrière : PC alvéolaire",
         "  4,5 mm possible (moins cher).",
         "• Équerres (cornières 30) sur les",
-        "  faces intérieures uniquement.",
+        "  faces intérieures uniquement."]
+    pts20 = [
+        "• Côtés, arrière, toit : PMMA",
+        "  (plexi) 3 ou 4 mm, trous Ø 8,",
+        "  percés lentement, à 10 du bord.",
+        "• Portes : PC massif 4 mm conseillé",
+        "  (le PMMA casse net si une fraise",
+        "  se brise devant l'opérateur).",
+        "• Cornières 20 sur les faces",
+        "  intérieures uniquement.",
+        "• Ne rien poser ni s'appuyer sur",
+        "  le toit ; tuyau suspendu à part."]
+    s.lines(rx_, ry_ + 28, (pts20 if PR == 20 else pts30) + [
         "• Cadre bas vissé au plateau par",
-        "  8 cornières + inserts M6 :",
+        "  8 cornières + inserts :",
         "  le capot se dépose en entier.",
         "• Option : contact de porte",
-        "  → entrée « feed hold » PiBot.",
-        "• Option : ruban LED 24 V dans",
-        "  la rainure du cadre haut."], 13)
+        "  → entrée « feed hold » PiBot."], 13)
     s.save(path)
 
 if __name__ == "__main__":
     d = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
     plan_plateau(os.path.join(d, "plan_plateau.svg"))
-    plan_capot(os.path.join(d, "plan_capot.svg"))
+    plan_capot(os.path.join(d, "plan_capot.svg"))          # rév. A, 30×30
+    set_serie(20)
+    plan_capot(os.path.join(d, "plan_capot_20.svg"))       # rév. B, 20×20 + PMMA
     print("env", ex0, ey0, "base", bx0, by0, bx1, by1, "FIX_M", FIX_M, "GR", GR)
     print("profilé total", sum(l * q for _, l, q, _ in cut), "panneaux m2", sum(w * h * q for _, w, h, q, _ in panels) / 1e6)
