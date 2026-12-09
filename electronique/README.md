@@ -8,6 +8,7 @@ Ajouts à la CNC Teys Cocset (le dépôt d'origine ne couvre que la mécanique).
 | `implantation_armoire_CNC.svg/.png` | Plan d'implantation à l'échelle : plaque de montage 450 × 675 (rails, goulottes, appareils), flancs (Q0, Marche, Arrêt, ventilateur, grille), plaque passe-câbles (16 × M16 + 2 × M20) |
 | `../achats/` | Liste d’achat (v2 : `liste_achat_v2.md` / `.html`), borniers et câbles |
 | `fiches_techniques/` | Liens vers les fiches des composants |
+| `pendant/` | Pendant (télécommande) FluidNC maison rév. A : étude, schéma, carte porteuse, nomenclature CHF, boîtier imprimé + alu (STEP/STL), config FluidNC/FluidDial |
 | `sources/` | Générateurs Python des deux plans (`python3 schema.py sortie.svg`) |
 
 **Sécurité :** l'arrêt d'urgence coupe toujours la bobine de K1 en direct. Tout le câblage 230 V doit être contrôlé par un électricien avant la première mise sous tension. Les brochages PiBot, bornes du VFD et type NPN/PNP des capteurs sont à vérifier (voir les notes sur le schéma).

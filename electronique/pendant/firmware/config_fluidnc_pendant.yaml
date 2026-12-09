@@ -1,0 +1,19 @@
+# Extrait à AJOUTER au config.yaml FluidNC de la PiBot V5.88 Ultra (pendant FluidDial filaire).
+# Partir du config.yaml fourni par PiBot : s'il contient déjà une section uart1 / uart_channel1
+# pour le « Pendant V4 » (port RJ12), la garder et changer seulement baud.
+#
+# !! Les GPIO ci-dessous sont des PLACEHOLDERS : reprendre ceux du port RJ12 dans la doc /
+#    le config PiBot (ne pas deviner : une broche d'ESP32-S3 mal choisie peut bloquer le démarrage).
+
+uart1:
+  txd_pin: gpio.XX      # TX PiBot -> RX pendant (conducteur 4)
+  rxd_pin: gpio.YY      # RX PiBot <- TX pendant (conducteur 3)
+  rts_pin: NO_PIN
+  cts_pin: NO_PIN
+  baud: 115200          # = FNC_BAUD du firmware du pendant (1000000 possible si câble court < 1,5 m)
+  mode: 8N1
+
+uart_channel1:
+  uart_num: 1
+  report_interval_ms: 75  # le pendant reçoit l'état/les positions toutes les 75 ms
+  message_level: Info

@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="1180" viewBox="0 0 1900 1180" font-family="DejaVu Sans, Helvetica, Arial, sans-serif">
+<defs><marker id="arr" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#333"/></marker></defs>
+<rect x="0" y="0" width="1900" height="1180" fill="#fff"/>
+<text x="20.0" y="36.0" font-size="24" text-anchor="start" font-weight="bold" fill="#222">Pendant FluidNC maison — schéma de principe rév. A</text>
+<text x="20.0" y="60.0" font-size="14" text-anchor="start" font-weight="normal" fill="#555">9 déc. 2026 · CYD capacitif Guition JC2432W328C + firmware FluidDial (GPL-3) · liaison UART filaire vers PiBot V5.88 Ultra · AU câblé en dur dans la chaîne K1</text>
+<rect x="15.0" y="80.0" width="1240.0" height="1000.0" rx="10" fill="#f6fbff" stroke="#1565c0" stroke-width="2" stroke-dasharray="10,6"/>
+<text x="30.0" y="104.0" font-size="15" text-anchor="start" font-weight="bold" fill="#1565c0">BOÎTIER DU PENDANT (tenu à la main)</text>
+<rect x="1290.0" y="80.0" width="595.0" height="1000.0" rx="10" fill="#fff8f0" stroke="#ef6c00" stroke-width="2" stroke-dasharray="10,6"/>
+<text x="1305.0" y="104.0" font-size="15" text-anchor="start" font-weight="bold" fill="#ef6c00">ARMOIRE (Rittal) — côté machine</text>
+<rect x="40.0" y="130.0" width="380.0" height="330.0" rx="4" fill="#e3f2fd" stroke="#333" stroke-width="1.5"/>
+<text x="230.0" y="150.0" font-size="14" text-anchor="middle" font-weight="bold" fill="#222">U1 — CYD Guition JC2432W328C</text>
+<text x="50.0" y="170.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">ESP32-WROOM-32 · écran 2,8" 240×320 ST7789</text>
+<text x="50.0" y="186.2" font-size="12" text-anchor="start" font-weight="normal" fill="#222">tactile capacitif CST816 · USB-C (flash / debug)</text>
+<text x="50.0" y="202.4" font-size="12" text-anchor="start" font-weight="normal" fill="#222"></text>
+<text x="50.0" y="218.6" font-size="12" text-anchor="start" font-weight="normal" fill="#222">P1 (MX1.25 4P) : VIN 5 V · TX=IO1 · RX=IO3 · GND</text>
+<text x="50.0" y="234.8" font-size="12" text-anchor="start" font-weight="normal" fill="#222">   → UART0 vers FluidNC (build FluidDial « cyddial »)</text>
+<text x="50.0" y="251.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">CN1 (MX1.25 4P) : GND · IO22 · IO21 · 3V3</text>
+<text x="50.0" y="267.2" font-size="12" text-anchor="start" font-weight="normal" fill="#222">   → ENC_A = IO22, ENC_B = IO21 (option CYD_BUTTONS)</text>
+<text x="50.0" y="283.4" font-size="12" text-anchor="start" font-weight="normal" fill="#222">P6 / LED RVB : IO4 · IO17 · IO16</text>
+<text x="50.0" y="299.6" font-size="12" text-anchor="start" font-weight="normal" fill="#222">   → bouton rouge IO4, jaune (dial) IO17, vert IO16</text>
+<text x="50.0" y="315.8" font-size="12" text-anchor="start" font-weight="normal" fill="#222">   entrées INPUT_PULLUP, bouton vers GND</text>
+<text x="50.0" y="332.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222"></text>
+<text x="50.0" y="348.2" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Brochage tiré de FluidDial src/Hardware2432.cpp/.hpp</text>
+<text x="50.0" y="364.4" font-size="12" text-anchor="start" font-weight="normal" fill="#222">(déc. 2026) : à recontrôler sur la carte reçue.</text>
+<rect x="470.0" y="130.0" width="760.0" height="640.0" rx="8" fill="#fff" stroke="#6a1b9a" stroke-width="2.5"/>
+<text x="850.0" y="152.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#6a1b9a">Carte porteuse « PND-A » (PCB 2 couches JLCPCB, 90 × 80 mm)</text>
+<rect x="490.0" y="175.0" width="330.0" height="165.0" rx="4" fill="#e8f5e9" stroke="#333" stroke-width="1.5"/>
+<text x="655.0" y="195.0" font-size="14" text-anchor="middle" font-weight="bold" fill="#222">Alimentation 24 V → 5 V</text>
+<text x="500.0" y="215.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">J1 bornier 3,5 mm : +24 V · 0 V (depuis X3)</text>
+<text x="500.0" y="229.8" font-size="11" text-anchor="start" font-weight="normal" fill="#222">F1 PTC 1206 200 mA · D1 SS34 (inversion)</text>
+<text x="500.0" y="244.7" font-size="11" text-anchor="start" font-weight="normal" fill="#222">D2 TVS SMBJ33A · C1 10 µF/50 V</text>
+<text x="500.0" y="259.6" font-size="11" text-anchor="start" font-weight="normal" fill="#222">U2 Traco TSR 1-2450 (24→5 V, 1 A, SIP-3)</text>
+<text x="500.0" y="274.4" font-size="11" text-anchor="start" font-weight="normal" fill="#222">C2 22 µF/10 V · LED1 verte « 5 V » + 2,2 kΩ</text>
+<text x="500.0" y="289.2" font-size="11" text-anchor="start" font-weight="normal" fill="#222">conso. estimée : 5 V ≈ 200 mA → 24 V ≈ 50 mA</text>
+<rect x="490.0" y="360.0" width="330.0" height="190.0" rx="4" fill="#ede7f6" stroke="#333" stroke-width="1.5"/>
+<text x="655.0" y="380.0" font-size="14" text-anchor="middle" font-weight="bold" fill="#222">Volant MPG : 5 V → 3,3 V</text>
+<text x="500.0" y="400.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">J3 bornier 4 pts : +5 V · 0 V · A · B</text>
+<text x="500.0" y="414.9" font-size="11" text-anchor="start" font-weight="normal" fill="#222">R1/R2 4,7 kΩ pull-up vers +5 V</text>
+<text x="500.0" y="429.7" font-size="11" text-anchor="start" font-weight="normal" fill="#222">   (marche avec sorties NPN ou push-pull)</text>
+<text x="500.0" y="444.6" font-size="11" text-anchor="start" font-weight="normal" fill="#222">R3/R4 100 Ω + C3/C4 1 nF (filtre)</text>
+<text x="500.0" y="459.4" font-size="11" text-anchor="start" font-weight="normal" fill="#222">U3 74LVC2G17 (Schmitt, entrées 5 V tol.)</text>
+<text x="500.0" y="474.2" font-size="11" text-anchor="start" font-weight="normal" fill="#222">   alim 3V3 du CYD (CN1 pin 4) + C5 100 nF</text>
+<text x="500.0" y="489.1" font-size="11" text-anchor="start" font-weight="normal" fill="#222">sorties → J4 (vers CN1 : IO22, IO21)</text>
+<rect x="490.0" y="570.0" width="330.0" height="180.0" rx="4" fill="#fffde7" stroke="#333" stroke-width="1.5"/>
+<text x="655.0" y="590.0" font-size="14" text-anchor="middle" font-weight="bold" fill="#222">Boutons (vers P6 du CYD)</text>
+<text x="500.0" y="610.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">J5 bornier 4 pts : rouge · jaune · vert · GND</text>
+<text x="500.0" y="624.9" font-size="11" text-anchor="start" font-weight="normal" fill="#222">R5–R7 220 Ω série + D3 ESD (PESD5V0S)</text>
+<text x="500.0" y="639.7" font-size="11" text-anchor="start" font-weight="normal" fill="#222">C6–C8 10 nF vers GND (anti-rebond doux)</text>
+<text x="500.0" y="654.5" font-size="11" text-anchor="start" font-weight="normal" fill="#222">pull-up interne ESP32 (INPUT_PULLUP)</text>
+<text x="500.0" y="669.4" font-size="11" text-anchor="start" font-weight="normal" fill="#222">J6 → P6 du CYD (IO4, IO17, IO16)</text>
+<text x="500.0" y="684.2" font-size="11" text-anchor="start" font-weight="normal" fill="#222">Rouge = pause / reset · Vert = cycle start</text>
+<text x="500.0" y="699.1" font-size="11" text-anchor="start" font-weight="normal" fill="#222">Jaune = sélection (comme le clic du dial)</text>
+<rect x="850.0" y="175.0" width="360.0" height="210.0" rx="4" fill="#e1f5fe" stroke="#333" stroke-width="1.5"/>
+<text x="1030.0" y="195.0" font-size="14" text-anchor="middle" font-weight="bold" fill="#222">Liaison série vers la PiBot</text>
+<text x="860.0" y="215.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">J2 bornier 3 pts : TX · RX · GND (vers câble)</text>
+<text x="860.0" y="229.8" font-size="11" text-anchor="start" font-weight="normal" fill="#222">R8/R9 100 Ω série + U4 ESD USBLC6-2SC6</text>
+<text x="860.0" y="244.7" font-size="11" text-anchor="start" font-weight="normal" fill="#222">J7 → P1 du CYD : 5V · IO1(TX) · IO3(RX) · GND</text>
+<text x="860.0" y="259.6" font-size="11" text-anchor="start" font-weight="normal" fill="#222">Niveau 3,3 V TTL (comme le RJ12 de la PiBot)</text>
+<text x="860.0" y="274.4" font-size="11" text-anchor="start" font-weight="normal" fill="#222">115 200 bauds conseillé pour câble 3–5 m</text>
+<text x="860.0" y="289.2" font-size="11" text-anchor="start" font-weight="normal" fill="#222">(FluidDial : 1 000 000 par défaut → -DFNC_BAUD)</text>
+<text x="860.0" y="304.1" font-size="11" text-anchor="start" font-weight="normal" fill="#222">Croisement : TX pendant → RX PiBot</text>
+<rect x="850.0" y="410.0" width="360.0" height="165.0" rx="4" fill="#ffebee" stroke="#333" stroke-width="1.5"/>
+<text x="1030.0" y="430.0" font-size="14" text-anchor="middle" font-weight="bold" fill="#c62828">Arrêt d'urgence (passage seulement)</text>
+<text x="860.0" y="450.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">J8 bornier 2 pts : AU-1 · AU-2</text>
+<text x="860.0" y="464.9" font-size="11" text-anchor="start" font-weight="normal" fill="#222">S4 Schneider XB5AS8442 Ø 40, 1 NF</text>
+<text x="860.0" y="479.7" font-size="11" text-anchor="start" font-weight="normal" fill="#222">Les 2 fils NE touchent PAS l'électronique :</text>
+<text x="860.0" y="494.6" font-size="11" text-anchor="start" font-weight="normal" fill="#222">ils vont en série dans la chaîne AU → K1</text>
+<text x="860.0" y="509.4" font-size="11" text-anchor="start" font-weight="normal" fill="#222">(boucle 24 V de l'armoire, schéma rév. B).</text>
+<text x="860.0" y="524.2" font-size="11" text-anchor="start" font-weight="normal" fill="#222">Pendant débranché ⇒ chaîne ouverte ⇒ K1 tombe</text>
+<text x="860.0" y="539.1" font-size="11" text-anchor="start" font-weight="normal" fill="#222">(→ shunt prévu dans l'armoire, voir README)</text>
+<rect x="850.0" y="600.0" width="360.0" height="150.0" rx="4" fill="#fafafa" stroke="#333" stroke-width="1.5"/>
+<text x="1030.0" y="620.0" font-size="14" text-anchor="middle" font-weight="bold" fill="#222">Divers</text>
+<text x="860.0" y="640.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">H1–H4 trous M3 (fixation sur coque arrière)</text>
+<text x="860.0" y="654.9" font-size="11" text-anchor="start" font-weight="normal" fill="#222">TP1–TP4 points de test : 24 V, 5 V, 3V3, GND</text>
+<text x="860.0" y="669.7" font-size="11" text-anchor="start" font-weight="normal" fill="#222">J9 réserve 3 pts (IO35 entrée / batterie, rév. B)</text>
+<text x="860.0" y="684.5" font-size="11" text-anchor="start" font-weight="normal" fill="#222">Composants SMD 0805/SOT-23 : montage JLC PCBA</text>
+<text x="860.0" y="699.4" font-size="11" text-anchor="start" font-weight="normal" fill="#222">ou à la main (pas fin, faisable au fer)</text>
+<text x="860.0" y="714.2" font-size="11" text-anchor="start" font-weight="normal" fill="#222">Plan : pcb_carte_porteuse.svg</text>
+<rect x="40.0" y="800.0" width="270.0" height="150.0" rx="4" fill="#fffde7" stroke="#333" stroke-width="1.5"/>
+<text x="175.0" y="820.0" font-size="14" text-anchor="middle" font-weight="bold" fill="#222">S1–S3 boutons Ø 16 mm</text>
+<text x="50.0" y="840.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">poussoirs métal momentanés, 1 NO</text>
+<text x="50.0" y="856.2" font-size="12" text-anchor="start" font-weight="normal" fill="#222">rouge · jaune · vert</text>
+<text x="50.0" y="872.4" font-size="12" text-anchor="start" font-weight="normal" fill="#222">→ J5 (fils 0,25 mm², cosses)</text>
+<rect x="330.0" y="800.0" width="270.0" height="150.0" rx="4" fill="#ede7f6" stroke="#333" stroke-width="1.5"/>
+<text x="465.0" y="820.0" font-size="14" text-anchor="middle" font-weight="bold" fill="#222">Volant MPG 60 mm</text>
+<text x="340.0" y="840.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">100 impulsions/tour, 5 V, 4 bornes</text>
+<text x="340.0" y="856.2" font-size="12" text-anchor="start" font-weight="normal" fill="#222">(+5V, 0V, A, B) · bride Ø 80</text>
+<text x="340.0" y="872.4" font-size="12" text-anchor="start" font-weight="normal" fill="#222">découpe Ø 62 · 3 × M4 sur Ø 72</text>
+<text x="340.0" y="888.6" font-size="12" text-anchor="start" font-weight="normal" fill="#222">(cotes à vérifier à réception)</text>
+<rect x="620.0" y="800.0" width="270.0" height="150.0" rx="4" fill="#ffebee" stroke="#333" stroke-width="1.5"/>
+<text x="755.0" y="820.0" font-size="14" text-anchor="middle" font-weight="bold" fill="#c62828">S4 arrêt d'urgence</text>
+<text x="630.0" y="840.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">XB5AS8442 (ou équivalent Ø 22)</text>
+<text x="630.0" y="856.2" font-size="12" text-anchor="start" font-weight="normal" fill="#222">champignon Ø 40, 1 NF, rotation</text>
+<text x="630.0" y="872.4" font-size="12" text-anchor="start" font-weight="normal" fill="#222">monté sur la face SUPÉRIEURE</text>
+<text x="630.0" y="888.6" font-size="12" text-anchor="start" font-weight="normal" fill="#222">→ J8 (fils 0,25 mm²)</text>
+<rect x="910.0" y="800.0" width="320.0" height="150.0" rx="4" fill="#fff3e0" stroke="#333" stroke-width="1.5"/>
+<text x="1070.0" y="820.0" font-size="14" text-anchor="middle" font-weight="bold" fill="#222">Câble pendant (fixe)</text>
+<text x="920.0" y="840.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">PUR highflex 8 × 0,14 mm², Ø 4,1 mm</text>
+<text x="920.0" y="856.2" font-size="12" text-anchor="start" font-weight="normal" fill="#222">(Conrad 486525, au mètre) · 3 à 5 m</text>
+<text x="920.0" y="872.4" font-size="12" text-anchor="start" font-weight="normal" fill="#222">presse-étoupe M16 côté pendant</text>
+<text x="920.0" y="888.6" font-size="12" text-anchor="start" font-weight="normal" fill="#222">et côté armoire (réduction si besoin)</text>
+<rect x="40.0" y="970.0" width="1190.0" height="95.0" rx="6" fill="#fff" stroke="#999" stroke-width="1.5"/>
+<text x="55.0" y="992.0" font-size="13" text-anchor="start" font-weight="bold" fill="#222">Affectation des 8 conducteurs (couleurs à noter au montage)</text>
+<rect x="55.0" y="1002.0" width="138.0" height="50.0" rx="3" fill="#fff" stroke="#c62828" stroke-width="2"/>
+<text x="124.0" y="1022.0" font-size="13" text-anchor="middle" font-weight="bold" fill="#c62828">1</text>
+<text x="124.0" y="1042.0" font-size="10" text-anchor="middle" font-weight="normal" fill="#c62828">+24 V</text>
+<rect x="201.0" y="1002.0" width="138.0" height="50.0" rx="3" fill="#fff" stroke="#1565c0" stroke-width="2"/>
+<text x="270.0" y="1022.0" font-size="13" text-anchor="middle" font-weight="bold" fill="#1565c0">2</text>
+<text x="270.0" y="1042.0" font-size="10" text-anchor="middle" font-weight="normal" fill="#1565c0">0 V</text>
+<rect x="347.0" y="1002.0" width="138.0" height="50.0" rx="3" fill="#fff" stroke="#6a1b9a" stroke-width="2"/>
+<text x="416.0" y="1022.0" font-size="13" text-anchor="middle" font-weight="bold" fill="#6a1b9a">3</text>
+<text x="416.0" y="1042.0" font-size="10" text-anchor="middle" font-weight="normal" fill="#6a1b9a">TX pendant → RX PiBot</text>
+<rect x="493.0" y="1002.0" width="138.0" height="50.0" rx="3" fill="#fff" stroke="#6a1b9a" stroke-width="2"/>
+<text x="562.0" y="1022.0" font-size="13" text-anchor="middle" font-weight="bold" fill="#6a1b9a">4</text>
+<text x="562.0" y="1042.0" font-size="10" text-anchor="middle" font-weight="normal" fill="#6a1b9a">RX pendant ← TX PiBot</text>
+<rect x="639.0" y="1002.0" width="138.0" height="50.0" rx="3" fill="#fff" stroke="#222" stroke-width="2"/>
+<text x="708.0" y="1022.0" font-size="13" text-anchor="middle" font-weight="bold" fill="#222">5</text>
+<text x="708.0" y="1042.0" font-size="10" text-anchor="middle" font-weight="normal" fill="#222">GND signal</text>
+<rect x="785.0" y="1002.0" width="138.0" height="50.0" rx="3" fill="#fff" stroke="#c62828" stroke-width="2"/>
+<text x="854.0" y="1022.0" font-size="13" text-anchor="middle" font-weight="bold" fill="#c62828">6</text>
+<text x="854.0" y="1042.0" font-size="10" text-anchor="middle" font-weight="normal" fill="#c62828">AU-1</text>
+<rect x="931.0" y="1002.0" width="138.0" height="50.0" rx="3" fill="#fff" stroke="#c62828" stroke-width="2"/>
+<text x="1000.0" y="1022.0" font-size="13" text-anchor="middle" font-weight="bold" fill="#c62828">7</text>
+<text x="1000.0" y="1042.0" font-size="10" text-anchor="middle" font-weight="normal" fill="#c62828">AU-2</text>
+<rect x="1077.0" y="1002.0" width="138.0" height="50.0" rx="3" fill="#fff" stroke="#555" stroke-width="2"/>
+<text x="1146.0" y="1022.0" font-size="13" text-anchor="middle" font-weight="bold" fill="#555">8</text>
+<text x="1146.0" y="1042.0" font-size="10" text-anchor="middle" font-weight="normal" fill="#555">réserve</text>
+<polyline points="420.0,210.0 470.0,210.0" fill="none" stroke="#6a1b9a" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="424.0" y="204.0" font-size="11" text-anchor="start" font-weight="bold" fill="#6a1b9a">P1</text>
+<polyline points="420.0,330.0 470.0,330.0" fill="none" stroke="#6a1b9a" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="424.0" y="324.0" font-size="11" text-anchor="start" font-weight="bold" fill="#6a1b9a">CN1</text>
+<polyline points="420.0,400.0 470.0,400.0" fill="none" stroke="#6a1b9a" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="424.0" y="394.0" font-size="11" text-anchor="start" font-weight="bold" fill="#6a1b9a">P6</text>
+<polyline points="175.0,800.0 175.0,760.0 480.0,760.0 480.0,680.0 490.0,680.0" fill="none" stroke="#8d6e00" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="465.0,800.0 465.0,520.0 490.0,520.0" fill="none" stroke="#6a1b9a" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="755.0,800.0 755.0,785.0 1245.0,785.0 1245.0,490.0 1210.0,490.0" fill="none" stroke="#c62828" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="1320.0" y="140.0" width="540.0" height="250.0" rx="4" fill="#e3f2fd" stroke="#333" stroke-width="1.5"/>
+<text x="1590.0" y="160.0" font-size="14" text-anchor="middle" font-weight="bold" fill="#222">PiBot V5.88 Ultra (ESP32-S3, FluidNC)</text>
+<text x="1330.0" y="180.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Port RJ12 « pendant / UART » (3,3 V TTL)</text>
+<text x="1330.0" y="196.2" font-size="12" text-anchor="start" font-weight="normal" fill="#222">→ fiche RJ12 6P6C sertie sur les conducteurs 3, 4, 5</text>
+<text x="1330.0" y="212.4" font-size="12" text-anchor="start" font-weight="normal" fill="#222">BROCHAGE RJ12 À VÉRIFIER (wiki / sérigraphie PiBot)</text>
+<text x="1330.0" y="228.6" font-size="12" text-anchor="start" font-weight="normal" fill="#222">avant de sertir : ne pas utiliser le 5 V du RJ12</text>
+<text x="1330.0" y="244.8" font-size="12" text-anchor="start" font-weight="normal" fill="#222"></text>
+<text x="1330.0" y="261.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">config.yaml (extrait) :</text>
+<text x="1330.0" y="277.2" font-size="12" text-anchor="start" font-weight="normal" fill="#222">  uart1: txd_pin/rxd_pin = ceux du RJ12, baud: 115200</text>
+<text x="1330.0" y="293.4" font-size="12" text-anchor="start" font-weight="normal" fill="#222">  uart_channel1: uart_num: 1, report_interval_ms: 75</text>
+<text x="1330.0" y="309.6" font-size="12" text-anchor="start" font-weight="normal" fill="#222">→ firmware/config_fluidnc_pendant.yaml</text>
+<rect x="1320.0" y="420.0" width="540.0" height="150.0" rx="4" fill="#e8f5e9" stroke="#333" stroke-width="1.5"/>
+<text x="1590.0" y="440.0" font-size="14" text-anchor="middle" font-weight="bold" fill="#222">Alim G2 24 V (HDR-60-24) / bornier X3</text>
+<text x="1330.0" y="460.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">+24 V et 0 V pris sur X3 (avant K1 : le pendant</text>
+<text x="1330.0" y="476.2" font-size="12" text-anchor="start" font-weight="normal" fill="#222">reste allumé pendant un AU et affiche l'alarme)</text>
+<text x="1330.0" y="492.4" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Conso ≈ 1,2 W, négligeable pour 60 W</text>
+<text x="1330.0" y="508.6" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Bornier X3 : 1 borne + et 1 borne 0 V libres</text>
+<rect x="1320.0" y="600.0" width="540.0" height="220.0" rx="4" fill="#ffebee" stroke="#333" stroke-width="1.5"/>
+<text x="1590.0" y="620.0" font-size="14" text-anchor="middle" font-weight="bold" fill="#c62828">Chaîne AU 24 V (schéma armoire rév. B)</text>
+<text x="1330.0" y="640.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">AU boîtier poste (XALK178F) — AU pendant (S4)</text>
+<text x="1330.0" y="656.2" font-size="12" text-anchor="start" font-weight="normal" fill="#222">— Arrêt XB5AA42 — bobine K1 / auto-maintien KA1</text>
+<text x="1330.0" y="672.4" font-size="12" text-anchor="start" font-weight="normal" fill="#222">S4 se câble EN SÉRIE avec les NF existants.</text>
+<text x="1330.0" y="688.6" font-size="12" text-anchor="start" font-weight="normal" fill="#222"></text>
+<text x="1330.0" y="704.8" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Si le pendant doit pouvoir être retiré :</text>
+<text x="1330.0" y="721.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">prévoir un shunt (pont sur bornier) à poser</text>
+<text x="1330.0" y="737.2" font-size="12" text-anchor="start" font-weight="normal" fill="#222">SEULEMENT quand le câble est déconnecté.</text>
+<text x="1330.0" y="753.4" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Ne jamais faire passer l'AU par l'ESP32.</text>
+<text x="1320.0" y="860.0" font-size="13" text-anchor="start" font-weight="bold" fill="#c62828">Le pendant ne remplace PAS l'AU fixe près du poste.</text>
+<text x="1320.0" y="880.0" font-size="12" text-anchor="start" font-weight="normal" fill="#555">Contrôle de la chaîne AU par un électricien avant mise en service.</text>
+<polyline points="1230.0,1027.0 1270.0,1027.0 1270.0,260.0 1320.0,260.0" fill="none" stroke="#6a1b9a" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1270.0,495.0 1320.0,495.0" fill="none" stroke="#2e7d32" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1270.0,700.0 1320.0,700.0" fill="none" stroke="#c62828" stroke-width="3" stroke-linejoin="round"/>
+<text x="1276.0" y="252.0" font-size="11" text-anchor="start" font-weight="bold" fill="#6a1b9a">3·4·5</text>
+<text x="1276.0" y="488.0" font-size="11" text-anchor="start" font-weight="bold" fill="#2e7d32">1·2</text>
+<text x="1276.0" y="693.0" font-size="11" text-anchor="start" font-weight="bold" fill="#c62828">6·7</text>
+<text x="20.0" y="1110.0" font-size="12" text-anchor="start" font-weight="normal" fill="#555">Références : FluidDial github.com/bdring/FluidDial (GPL-3) · wiki.fluidnc.com CYD_Dial_Pendant · PiBot V5.88 Ultra pibot.com. Valeurs de composants indicatives : rév. A non testée.</text>
+<text x="20.0" y="1130.0" font-size="12" text-anchor="start" font-weight="normal" fill="#555">Source : electronique/pendant/sources/schema_pendant.py</text>
+</svg>
