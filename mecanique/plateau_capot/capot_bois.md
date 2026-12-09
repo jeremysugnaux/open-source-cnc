@@ -13,11 +13,11 @@ Plan : [`plan_capot_bois.png`](plan_capot_bois.png) / [`.svg`](plan_capot_bois.s
 | Rév. A alu 30×30 + PC massif / alvéolaire | ≈ 810 |
 | Rév. B alu 20×20, conseillée (portes PC, reste PMMA 3) | ≈ 835 |
 | Rév. B budget (cornières AliExpress + PC alvéolaire) | ≈ 550–600 |
-| **Rév. C bois, conseillée : PMMA 4 + portes PC 4** | **≈ 670** |
-| Rév. C bois, PMMA 3 partout sauf portes PC 4 (rainure 4) | ≈ 610 |
-| Rév. C bois budget : toit + arrière en PC alvéolaire 4,5 Hornbach | ≈ 550 |
+| **Rév. C bois, conseillée : PMMA 4 + portes PC 4** | **≈ 620** |
+| Rév. C bois, PMMA 3 partout sauf portes PC 4 (rainure 4) | ≈ 560 |
+| Rév. C bois budget : toit + arrière en PC alvéolaire 4,5 Hornbach | ≈ 510 |
 
-**Le bois lui-même ne coûte presque rien (≈ 140 CHF).** Comme pour l'alu, c'est le plexi qui fait la moitié du prix. Le bois revient ≈ 165 CHF moins cher que le capot alu conseillé, sans port ni dédouanement (Motedis livre depuis l'Allemagne), et il fait un bon premier projet pour la machine. En contrepartie : plus de travail (2 à 3 week-ends), un capot plus lourd (≈ 40 kg, il se démonte en 5 cadres), et un bois qui doit être verni pour ne pas prendre l'humidité et la poussière.
+**Le bois lui-même ne coûte presque rien (≈ 90 CHF, prix réels Fournier Bois).** Comme pour l'alu, c'est le plexi qui fait la moitié du prix. Le bois revient ≈ 215 CHF moins cher que le capot alu conseillé, sans port ni dédouanement (Motedis livre depuis l'Allemagne), et il fait un bon premier projet pour la machine. En contrepartie : plus de travail (2 à 3 week-ends), un capot plus lourd (≈ 40 kg, il se démonte en 5 cadres), et un bois qui doit être verni pour ne pas prendre l'humidité et la poussière.
 
 ## 2. Faut-il vraiment un capot ?
 
@@ -68,9 +68,9 @@ Avec du **PMMA 3 mm**, faire une rainure de 4. Avec du **PC alvéolaire 4,5**, u
 | | traverses (dont 1 au milieu, rainurée des 2 côtés) | 1100 | 3 |
 | Portes (×2) | montants | 618 | 4 |
 | | traverses | 498 | 4 |
-| Battement | latte 15/35 | 618 | 1 |
+| Battement | latte 15/35 ou 20/44 | 618 | 1 |
 
-Total **22,2 m** de 27/60. Rangement dans des barres de 4 m : **6 barres** (chutes ≤ 0,3 m sauf une), **en commander 7** pour écarter les nœuds et faire les essais de rainure. Codourey coupe à longueur sur commande : on peut leur donner ce tableau, c'est plus facile à transporter.
+Total **22,2 m** de 27/60. Rangement dans des barres de 5 m : **5 barres**, **en commander 6** (30 m) pour écarter les nœuds et faire les essais de rainure. Codourey coupe à longueur sur commande : on peut leur donner ce tableau, c'est plus facile à transporter.
 
 **Vitrages** (cotes de coupe, 4 mm) :
 
@@ -96,12 +96,25 @@ Surface 3,56 m² (dont 0,50 m² de PC), au lieu de 4,93 m² pour les capots alu 
 
 ## 7. Prix (relevés le 9 déc. 2026)
 
-**Codourey n'affiche aucun prix en ligne.** Leur [page produits](https://www.scierie-codourey.ch/web/guest/produits) liste seulement les lattes : brutes 18/40 à 27/70, **rabotées 4 faces épicéa qualité I/II : 15/35, 15/55, 25/35, 25/45, 25/55, 27/60 (n° 1164)**, 11/45, en 4 ou 5 m, autres sections et **coupe à longueur sur commande**. Téléphone 026 652 22 33, lu–ve 7 h–12 h / 13 h–17 h 15. Les prix du bois ci-dessous sont donc **estimés** d'après Hornbach.ch : [cadre épicéa raboté 28 × 60 × 2500](https://www.hornbach.ch/de/p/hobelrahmen-fichte-gefast-28x60x2500-mm/6082480/) à 10.90 (**4.36 CHF/m**, 3.92 dès 36 pièces) et [Rahmenholz 27 × 58 × 2400 2e choix](https://www.hornbach.ch/de/p/rahmenholz-gehobelt-fichte-kiefer-27x58x2400-mm/6274880/) à 19.70 (8.21 CHF/m). Une scierie est en général au prix bas de cette fourchette.
+**Codourey n'affiche aucun prix en ligne.** Leur [page produits](https://www.scierie-codourey.ch/web/guest/produits) liste seulement les lattes : brutes 18/40 à 27/70, **rabotées 4 faces épicéa qualité I/II : 15/35, 15/55, 25/35, 25/45, 25/55, 27/60 (n° 1164)**, 11/45, en 4 ou 5 m, autres sections et **coupe à longueur sur commande**. Téléphone 026 652 22 33, lu–ve 7 h–12 h / 13 h–17 h 15.
+
+Prix de référence du bois, relevés le 9 déc. 2026 dans les deux listes données par jéjé :
+
+| Source | Article | Prix |
+|---|---|---|
+| [Fournier Bois](https://fournierbois.ch/prix/page/19/) (Ardon VS), liste en ligne, **HT** (+ TVA 8,1 % + RPLP) | **Lambourde épicéa-sapin aboutée, rabotée 4 faces, 30 × 60 × 5 m** (lsar.30.60) | **2.50 CHF/m** |
+| idem | Lambourde aboutée rabotée 25 × 55 / 20 × 60 / 40 × 60 | 1.95 / 1.95 / 3.20 CHF/m |
+| idem | Lambourde épicéa calibrée 27 × 60 × 5 m (lsr.27.60, rabotage non précisé) | 1.60 CHF/m |
+| idem | Menuiserie épicéa aboutée rabotée 24 × 85 × 5,35 m | 4.70 CHF/m |
+| [Artibois](https://www.artibois.ch/files/375/Produits%20de%20construction/Listes%20de%20prix%20Artibois/Liste%20de%20prix%20-%20Bois%20de%20construction.pdf) (liste « Bois de construction », V. 10.03.2025) | seulement des carrelets à partir de 60 × 80 (ossature aboutés 720 CHF/m³ brut, duo NVI 805–835 CHF/m³) | **rien en latte 27/60** |
+| Hornbach.ch (pour comparer, TTC) | cadre épicéa raboté 28 × 60 × 2,5 m | 4.36 CHF/m |
+
+La lambourde **30 × 60 aboutée rabotée de Fournier** est l'équivalent le plus proche de la latte 27/60 de Codourey. Le plan reste en 27/60 (Codourey est à Romont) ; si tu prends du 30 × 60, mets `T = 30` dans le script : seules les longueurs des traverses et des côtés changent de quelques mm, la rainure reste 5 × 10 (12,5 de bois de chaque côté). Une scierie comme Codourey devrait être dans le même ordre de prix (≈ 2,5–3 CHF/m) : le chiffrage ci-dessous prend le prix Fournier.
 
 | Article | Où | Qté | Total (≈ CHF) |
 |---|---|---|---|
-| Latte épicéa rabotée 27/60, 4 m | Codourey (**estimé** 4–5 CHF/m) | 7 × 4 m | ≈ 125 (jusqu'à ≈ 230 au prix Hornbach 2e choix) |
-| Latte rabotée 15/35, 4 m (battement, butées) | Codourey (estimé) | 1 | ≈ 10 |
+| Latte épicéa rabotée 27/60 (ou lambourde aboutée rabotée 30/60), 5 m | Codourey, ou Fournier à 2.50 HT/m (2.70 TTC) | 6 × 5 m | ≈ 85 (avec RPLP 4 %) |
+| Latte rabotée 20/44, 5 m (battement, butées) | Fournier 1.70 HT/m | 1 | ≈ 10 |
 | PMMA XT clair 4 mm coupé, 3,06 m² | [material-shop.ch](https://material-shop.ch/plexiglas-acrylglas/platten-plexiglas/farblos-plexiglas/plexiglas-xt-allround-farblos-0a000/) à 78.30/m² + port encombrant 39.50 (≈ 15 kg) | | ≈ 280 |
 | PC massif clair 4 mm coupé, 0,50 m² | [faserplast.ch](https://faserplast.ch/platten/pc-platte) dès 119/m² (port offert dès 50) | | ≈ 60 |
 | 2 charnières piano 32 mm (1 m, recoupées à 618) | quincaillerie | | ≈ 20 |
@@ -111,10 +124,10 @@ Surface 3,56 m² (dont 0,50 m² de PC), au lieu de 4,93 m² pour les capots alu 
 | Cordon mousse Ø 3 (≈ 25 m), mousse adhésive, brosse adhésive | | | ≈ 40 |
 | Passe-câble à brosse Ø 110, grille Ø 100 | | | ≈ 25 |
 | 2 fraises carbure Ø 4 droites | | | ≈ 20 |
-| **Total conseillé (PMMA 4 + portes PC 4)** | | | **≈ 670** |
+| **Total conseillé (PMMA 4 + portes PC 4)** | | | **≈ 620** |
 
-- **PMMA 3 mm** au lieu de 4 (rainure 4) : 3,06 m² × 58.80 + port ≈ 220, soit **≈ 610 CHF**. Le toit en 3 mm fléchit davantage (portée ≈ 600 entre traverses, ça reste acceptable).
-- **Budget** : toit + arrière en [PC alvéolaire 1500 × 700 × 4,5 Hornbach](https://www.hornbach.ch/de/p/precit-polycarbonat-hohlkammerplatte-stegplatte-klar-1500-x-700-x-4-5mm/7413747/) à 10.90 (3 plaques, rainure 5,5) et PMMA 4 seulement sur les côtés : **≈ 550 CHF**. Le toit et l'arrière sont alors translucides, pas transparents.
+- **PMMA 3 mm** au lieu de 4 (rainure 4) : 3,06 m² × 58.80 + port ≈ 220, soit **≈ 560 CHF**. Le toit en 3 mm fléchit davantage (portée ≈ 600 entre traverses, ça reste acceptable).
+- **Budget** : toit + arrière en [PC alvéolaire 1500 × 700 × 4,5 Hornbach](https://www.hornbach.ch/de/p/precit-polycarbonat-hohlkammerplatte-stegplatte-klar-1500-x-700-x-4-5mm/7413747/) à 10.90 (3 plaques, rainure 5,5) et PMMA 4 seulement sur les côtés : **≈ 510 CHF**. Le toit et l'arrière sont alors translucides, pas transparents.
 - Les **portes en PC** ne sont pas négociables : c'est la vitre devant l'opérateur.
 
 ## 8. Ordre de travail

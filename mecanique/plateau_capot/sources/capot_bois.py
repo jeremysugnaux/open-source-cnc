@@ -14,7 +14,7 @@ G_W, G_D = 5, 10               # rainure : largeur (épaisseur plexi 4 + 1), pro
 TEN = G_D                      # tenon court = profondeur de rainure
 ENG = 7                        # le plexi entre de 7 dans la rainure (3 de jeu au fond)
 GAP_C, GAP_B, GAP_T = 3, 3, 2  # jeux portes : entre elles, au plateau, sous le toit
-BAR = 4000                     # longueur des barres Codourey (4 ou 5 m)
+BAR = 5000                     # longueur des barres Codourey (4 ou 5 m)
 
 H_SIDE = CH - T                # côtés et arrière sous le toit
 Y_SIDE = CY - T                # côtés derrière les portes

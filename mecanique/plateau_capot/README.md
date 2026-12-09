@@ -4,7 +4,7 @@ Rév. A, 8 déc. 2026. Plans : [`plan_plateau.png`](plan_plateau.png) / [`.svg`]
 
 > **Rév. B du capot (9 déc.)** : variante en profilés **20×20 + plexi (PMMA)**, sans le plateau, chiffrée dans [`capot_20x20_pmma.md`](capot_20x20_pmma.md) (plan [`plan_capot_20.png`](plan_capot_20.png)). Résultat : ≈ 790–900 CHF livré, presque le même prix que le capot 30×30 ci-dessous (≈ 810 CHF sans le plateau).
 
-> **Rév. C du capot (9 déc.)** : variante en **bois** (lattes épicéa rabotées 27/60 de la scierie Codourey à Romont) avec les vitres dans des **rainures fraisées par la CNC**, dans [`capot_bois.md`](capot_bois.md) (plan [`plan_capot_bois.png`](plan_capot_bois.png)). ≈ 670 CHF (≈ 550 en version budget), et la réponse à « faut-il un capot ? ».
+> **Rév. C du capot (9 déc.)** : variante en **bois** (lattes épicéa rabotées 27/60 de la scierie Codourey à Romont) avec les vitres dans des **rainures fraisées par la CNC**, dans [`capot_bois.md`](capot_bois.md) (plan [`plan_capot_bois.png`](plan_capot_bois.png)). ≈ 620 CHF (≈ 510 en version budget, bois aux prix Fournier Bois), et la réponse à « faut-il un capot ? ».
 
 Les pieds ne sont pas dessinés : jéjé a déjà des pieds en bois et les adapte au plateau. Le plan indique seulement où il faut des appuis.
 
