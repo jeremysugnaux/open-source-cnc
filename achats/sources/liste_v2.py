@@ -82,6 +82,13 @@ DATA = [
  ("Grille de sortie avec filtre Elmeko GV 80, 80 × 80 mm", CONRAD,
   "https://www.conrad.ch/de/p/elmeko-gv-80-austrittsfilter-b-x-h-x-t-80-x-80-x-16-mm-piece-1-st-2267215.html",
   "1", 16.95, "CHF", "La sortie d'air assortie au ventilateur, en haut du flanc opposé. Sans sortie, pas de débit. Conrad n° 2267215."),
+ ("Convertisseur rail DIN Mean Well DDR-15G-5 (9–36 V → 5 V, 3 A, isolé) : alim du Raspberry Pi", CONRAD,
+  "https://www.conrad.ch/fr/p/2113497.html", "1", 25.95, "CHF",
+  "G3 au plan rév. C, au bout du rail 1. Pris sur le 24 V de G2 (≈ 0,3 A en usage, 0,8 A max) : pas de 230 V en plus. 17,5 mm de large. "
+  "3 A suffisent pour un Pi 3 ou 4 ; pour un Pi 5, prendre plus gros (5 A). Conrad n° 2113497 (25.95 au lieu de 27.95, 10 déc). Voir electronique/raspberry_pi.md."),
+ ("Support rail DIN universel Joy-it RB-DIN-Rail pour Raspberry Pi (le Pi de jéjé)", CONRAD,
+  "https://www.conrad.ch/fr/p/1380372.html", "1", 4.60, "CHF",
+  "A2 au plan rév. C, rail 4. Universel (Pi 2 à 5). Si c'est un Pi 4 : boîtier fermé Joy-it RB-CaseP4+07, n° 2159179, 7.80. Le Pi se branche en USB sur le port CP2102 de la PiBot et en Ethernet vers l'extérieur."),
  ("Rail DIN Delock 35 × 7,5 mm acier, 1 m", GALAXUS,
   "https://www.galaxus.ch/fr/s1/product/delock-profile-chapeau-35-x-75-mm-100cm-en-acier-avec-trous-pour-fentes-armoire-serveur-accessoires-12720155",
   "2", 13.20, "CHF", "Rév. C (600 × 500) : 4 rails, 256 + 256 + 256 + 420 = 1188 mm, donc 2 rails de 1 m. Dans la même commande Galaxus que la goulotte."),

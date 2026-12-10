@@ -59,6 +59,6 @@ Implantation rév. C (500 × 600) : rails 1 et 2 inchangés, G3 ajouté au bout 
 ## 5. Suite
 
 - ✅ Liste d'achat v2 (10 déc.) : coffret 2972338 → 2972386 (+10.00), 2 rails DIN (+6.60). Total ferme 922.94 → 939.54 CHF + 102.25 USD.
-- Lignes du Pi (§ 3) pas encore ajoutées à la liste : à faire quand jéjé confirme le matériel (Pi 4 ou un Pi qu'il a déjà).
+- ✅ jéjé a déjà un Raspberry Pi : ajoutés à la liste seulement G3 DDR-15G-5 (25.95) et le support DIN universel Joy-it RB-DIN-Rail (4.60). Total ferme 970.09 CHF + 102.25 USD. Modèle du Pi à confirmer (un Pi 5 demande une alim 5 A).
 - Schéma : A2 Pi, G3 DDR-15G-5 sur X3 (+24 / 0 V), liaison USB A2 → A1 (port CP2102), X4.
 - FluidNC : rien à changer pour l'USB (console UART0 à 115 200 bauds). CNCjs : choisir le port `/dev/ttyUSB0` (CP2102), contrôleur Grbl.
