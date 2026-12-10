@@ -45,7 +45,7 @@ Une alim 230 V → 5 V (HDR-30-5) marcherait aussi, mais ajoute du 230 V et 36 m
 
 Le Schneider **500 × 500** (plaque ≈ 450 × 450) n'avait déjà que ≈ 20 % de surface libre, et la seule réserve utilisable (≈ 84 × 90 à droite de la PiBot) est prévue pour la carte relais PiBot. Le Pi dans son boîtier DIN (≈ 105 × 90, plus ≈ 30 mm pour les câbles USB/RJ45) **ne rentre nulle part sans supprimer cette réserve**, et il ne resterait rien pour le 4e axe, le laser ou le palpeur.
 
-**Recommandation : passer au Schneider NSYS3D6525P, H 600 × L 500 × P 250, Conrad [2972386](https://www.conrad.ch/fr/p/2972386.html), 135.95 CHF** (+10 CHF par rapport au 5525P, livr. 12 janv.). Même largeur, même plaque passe-câbles et même profondeur : seule la hauteur gagne 100 mm. Aucune majoration « encombrant » affichée sur la page produit (contrairement au 600 × 600). Plaque fournie ≈ 450 × 550 🟡 (même série que la NSYMM55 450 × 450, à mesurer à réception).
+**✅ Choisi par jéjé le 10 déc. : Schneider NSYS3D6525P, H 600 × L 500 × P 250, Conrad [2972386](https://www.conrad.ch/fr/p/2972386.html), 135.95 CHF** (+10 CHF par rapport au 5525P, livr. 12 janv.). Même largeur, même plaque passe-câbles et même profondeur : seule la hauteur gagne 100 mm. Aucune majoration « encombrant » affichée sur la page produit (contrairement au 600 × 600). Plaque fournie ≈ 450 × 550 🟡 (même série que la NSYMM55 450 × 450, à mesurer à réception).
 
 | Coffret (H × L × P) | Conrad n° | Prix | Plaque | Verdict avec le Pi |
 |---|---|---|---|---|
@@ -56,8 +56,9 @@ Le Schneider **500 × 500** (plaque ≈ 450 × 450) n'avait déjà que ≈ 20 % 
 
 Implantation rév. C (500 × 600) : rails 1 et 2 inchangés, G3 ajouté au bout du rail 1, **nouveau rail 4 (y 405) pour le Pi**, borniers descendus à y 485, goulotte verticale GV prolongée jusqu'à y 455, ventilateur du flanc gauche à y 400, traversée RJ45 X4 en bas du flanc droit (y 525). Il faut **2 rails DIN 1 m** au lieu d'un (≈ 1,19 m en tout) et ≈ 0,1 m de goulotte en plus.
 
-## 5. À mettre à jour si jéjé valide
+## 5. Suite
 
-- Liste d'achat v2 : coffret 2972338 → 2972386 (+10.00), ajouter les lignes du § 3, 2e rail DIN.
+- ✅ Liste d'achat v2 (10 déc.) : coffret 2972338 → 2972386 (+10.00), 2 rails DIN (+6.60). Total ferme 922.94 → 939.54 CHF + 102.25 USD.
+- Lignes du Pi (§ 3) pas encore ajoutées à la liste : à faire quand jéjé confirme le matériel (Pi 4 ou un Pi qu'il a déjà).
 - Schéma : A2 Pi, G3 DDR-15G-5 sur X3 (+24 / 0 V), liaison USB A2 → A1 (port CP2102), X4.
 - FluidNC : rien à changer pour l'USB (console UART0 à 115 200 bauds). CNCjs : choisir le port `/dev/ttyUSB0` (CP2102), contrôleur Grbl.
