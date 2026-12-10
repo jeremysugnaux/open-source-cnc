@@ -1,0 +1,57 @@
+# Commande de l'armoire : Marche, Arrêt, AU et sélecteur broche (rév. F, 10 déc. 2026)
+
+Schéma complet : `schema_armoire_CNC.svg/.png` (rév. F) et `qet/armoire_CNC.qet` (folios 5, 6 et 8).
+Comparaison des variantes étudiées : `circuit_marche_arret_variantes.png`.
+
+## Ce que fait chaque organe
+
+| Organe | Où | Ce qu'il fait |
+|---|---|---|
+| **Q0** interrupteur général | flanc droit | Coupe tout. Sur ON : l'alim 24 V (G2) démarre tout de suite → PiBot, Raspberry Pi, capteurs, ventilateur. |
+| **S1** Marche (vert) | flanc droit | Fait coller K1 → alim 36 V des moteurs (G1) et variateur (U1) sous tension. |
+| **K1** contacteur Finder 22.32 + bloc **022.33** | rail 1 | Pôles de puissance : L/N vers G1 et U1. Contact 13-14 : auto-maintien (K1 reste collé quand on lâche le vert). Contact 23-24 : dit à la PiBot si la puissance est là. |
+| **S2** Arrêt (rouge) | flanc droit | **Fin de séance.** Fait retomber K1 : moteurs sans couple, variateur coupé. La PiBot le voit (K1 23-24 ouvert = entrée AU ouverte) et arrête le programme. |
+| **S0** arrêt d'urgence | boîtier sur la machine | Comme le rouge, mais pour l'urgence : 1er NF dans la bobine de K1 (en dur), 2e NF vers la PiBot. |
+| **S3** sélecteur « Broche » | flanc droit | **Changement de fraise.** OUTIL : le fil FOR du variateur est coupé en dur (la broche ne peut pas démarrer) et FluidNC passe en pause « porte ». USINAGE : tout est autorisé. |
+
+Après une coupure de courant, rien ne redémarre seul : il faut rappuyer sur Marche.
+
+## Changement de fraise (mode d'emploi)
+
+1. Le programme est en pause sur un M0/M6 (ou appuyer sur pause).
+2. Tourner **S3 sur OUTIL** : la broche s'arrête (en dur et dans FluidNC). Attendre qu'elle soit à l'arrêt complet.
+3. Changer la fraise. Les moteurs sont sous tension : le Z est tenu, X/Y ne bougent pas, le zéro pièce est gardé.
+4. Mesurer la longueur d'outil si besoin (palpeur), puis **S3 sur USINAGE** et « reprise » (cycle start) : la broche redémarre, le programme continue.
+
+Le rouge ne sert pas à changer de fraise : il coupe les moteurs (axes libres, zéro à refaire) et remettre le variateur sous tension des dizaines de fois par heure l'use (courant d'appel des condensateurs).
+
+## Pourquoi pas seulement la PiBot (M5) ?
+
+La PiBot arrête déjà la broche par logiciel (M5 ouvre son relais, donc FOR). C'est fiable en usage normal, mais ce n'est pas une sécurité quand la main est sur la fraise : un M3 dans le G-code, un clic dans CNCjs, un reset ou un bug de l'ESP32, ou un relais collé peuvent relancer la broche. S3 est en série avec le relais de la PiBot : la PiBot commande, S3 autorise. Les deux doivent être d'accord pour que la broche tourne.
+
+## Câblage (rappel)
+
+- FOR : relais PiBot NO → **S3-1** (XB5AD21, 13-14) → FOR du variateur. DCM, VI, ACM inchangés.
+- Entrée « porte » de la PiBot : **S3-2** (ZBE101, 23-24) entre IN9 et COM.
+- Entrée AU de la PiBot : **S0 21-22** en série avec **K1 23-24** entre IN8 et COM.
+- Numéros d'entrée PiBot = noms logiques, à vérifier sur le wiki PiBot.
+
+## Config FluidNC (exemple, broches à adapter)
+
+```yaml
+control:
+  safety_door_pin: gpio.XX:low   # S3-2 : contact fermé = porte fermée (USINAGE). Inverser (:high / sans :low) si besoin.
+  reset_pin: gpio.YY:low         # S0 21-22 + K1 23-24 : ouvert = AU ou puissance coupée.
+```
+
+Polarités à régler à l'essai, moteurs débranchés. Tester : S3 sur OUTIL pendant un M3 → la broche s'arrête et l'état passe à « Door ». Rouge pendant un programme → alarme dans FluidNC.
+
+## Coût
+
+Sélecteur XB5AD21 18.95 + bloc ZBE101 5.25 + bloc 022.33 19.95 − relais 38.51 17.95 = **+26.20 CHF** (Conrad, prix du 10 déc. 2026).
+
+## Variantes étudiées (non retenues)
+
+- **A, sans S3** : changer de fraise avec le rouge. Moteurs sans couple, zéro à risque, variateur coupé à chaque fraise.
+- **B, rouge ne coupe que le VFD** (G1 avant K1) : l'AU ne coupe plus les moteurs, FluidNC pas prévenu.
+- **C, K1 moteurs + K2 broche** (≈ 50 CHF) : plus de matériel, plus compliqué, FluidNC toujours pas prévenu.

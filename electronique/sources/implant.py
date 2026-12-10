@@ -1,4 +1,4 @@
-"""Plan d'implantation de l'armoire CNC (rév. C, coffret Schneider Spacial S3D NSYS3D6525P 500 × 600 × 250, H 600 × L 500).
+"""Plan d'implantation de l'armoire CNC (rév. D, coffret Schneider Spacial S3D NSYS3D6525P 500 × 600 × 250, H 600 × L 500).
 
 Usage : python3 electronique/sources/implant.py electronique/implantation_armoire_CNC.svg
 """
@@ -12,8 +12,8 @@ RD = "#c62828"; BL = "#1565c0"; GY = "#2e7d32"; OR = "#ef6c00"; PU = "#6a1b9a"; 
 k = 1.25  # px par mm (vues de face et flancs)
 
 s.text(20, 36, "Armoire électrique CNC : plan d'implantation (plaque de montage, flancs, fond)", 24, bold=True)
-s.text(20, 60, "Rév. C du 10 déc. 2026 · coffret Schneider Spacial S3D NSYS3D6525P H 600 × L 500 × P 250 (Conrad 2972386) · "
-       "plaque ≈ 550 × 450 fournie · ajout Raspberry Pi 4 (CNCjs) + alim 5 V · à l'échelle (1 mm = 1,25 px), cotes en mm · remplace la rév. B (500 × 500)",
+s.text(20, 60, "Rév. D du 10 déc. 2026 · coffret Schneider Spacial S3D NSYS3D6525P H 600 × L 500 × P 250 (Conrad 2972386) · "
+       "plaque ≈ 550 × 450 fournie · Raspberry Pi 4 (CNCjs) + alim 5 V · sélecteur broche S3, bloc aux. 022.33 au lieu de KA1 · 1 mm = 1,25 px, cotes en mm · remplace la rév. C",
        14, fill="#555")
 
 # ------------------------------------------------------------------ VUE DE FACE
@@ -65,15 +65,15 @@ def terms(x, yc, cols, lab):
     a, b = P((x + xx) / 2, yc + 36); s.text(a, b, lab, 10, anchor="middle", bold=True)
     return xx
 
-# Rail 1 (y axe 132) : butée, G1, G2, F1, K1, KA1, butée
+# Rail 1 (y axe 132) : butée, G1, G2, F1, K1 + bloc aux. 022.33, G3, butée
 Y1 = 132
 rail(192, Y1, 256)
 x = stop(195, Y1)
 comp(x, Y1, 40, 124.2, "G1 XDR-240E-36", "#bbdefb", 11); x += 40 + 5
 comp(x, Y1, 52.5, 90, "G2 HDR-60-24", "#c8e6c9", 11); x += 52.5 + 5
 comp(x, Y1, 36, 85, "F1 C10 1P+N", "#fff9c4"); x += 36 + 9
-comp(x, Y1, 17.5, 84, "K1 22.32", "#ffe0b2"); x += 17.5 + 9
-comp(x, Y1, 6.2, 88, "", "#ffe0b2"); T(x + 3, Y1 + 56, "KA1", 9, anchor="middle", bold=True); x += 6.2 + 5
+comp(x, Y1, 17.5, 84, "K1 22.32", "#ffe0b2"); x += 17.5
+comp(x, Y1, 9, 84, "", "#ffcc80"); T(x + 4.5, Y1 + 56, "022.33", 8, anchor="middle", bold=True); x += 9 + 9
 comp(x, Y1, 17.5, 93, "G3 DDR-15G-5", "#b2ebf2", 9); x += 17.5
 x = stop(x, Y1)
 R(x + 3, 95, 446 - x - 3, 75, fill="none", stroke="#999", dash="4,3"); T(x + 6, 135, "libre", 9, fill="#777"); T(x + 6, 147, f"≈ {446 - x:.0f}", 9, fill="#777")
@@ -138,7 +138,7 @@ T(470, 539, "← GT3 : y 520–550", 11, fill="#455a64"); T(470, 112, "← VFD :
 s.lines(OX, OY + 600 * k, [
     "Cotes depuis le coin haut gauche de la plaque (450 × 550, cote à confirmer à réception), fixée par 4 vis M8 sur les goujons.",
     "Rails : 256 + 256 + 256 + 420 = 1188 mm : 2 rails Delock 1 m. Goulottes 30 mm : 450 + 260 + 425 + 450 ≈ 1,6 m.",
-    "Rail 1 : G1, G2, F1, K1 (+ 9 mm de chaque côté), KA1, G3 (24 V → 5 V du Pi). Rail 4 : Raspberry Pi.",
+    "Rail 1 : G1, G2, F1, K1 + bloc aux. 022.33 clipsé à droite (+ 9 mm de chaque côté), G3 (24 V → 5 V du Pi). Rail 4 : Raspberry Pi.",
     "Rail 3 : X1 (L, N, 9 PE), X3 (10 × +24, 10 × 0 V, PE), X2 (5 × +36, 5 × 0 V), une butée entre chaque groupe.",
     "Borniers gris = + (L, +24, +36), bleus = N et 0 V, vert-jaune = PE : repérer chaque groupe avec les étiquettes."], 11, lh=15)
 
@@ -175,15 +175,19 @@ s.text(a + 46 * k, b - 4, "E2 grille GV 80", 12, bold=True); s.text(a + 46 * k, 
 a, b = F(150, 200); s.rect(a - 32.5 * k, b - 32.5 * k, 65 * k, 65 * k, fill="#ffeb3b", stroke=DK, sw=1.8, rx=3)
 s.circle(a, b, 18 * k, fill=RD, stroke=DK); s.pl([(a - 16 * k, b), (a + 16 * k, b)], "#fff", 4)
 s.text(a + 40 * k, b - 4, "Q0", 13, bold=True); s.text(a + 40 * k, b + 11, "Ø 10 + 4 × Ø 4,2", 10, fill="#555"); s.text(a + 40 * k, b + 24, "carré 48 × 48, y 200", 10, fill="#555")
-for (yy, c, lab) in ((290, "#e53935", "S2 Arrêt"), (345, "#43a047", "S1 Marche")):
+for (yy, c, lab) in ((280, "#e53935", "S2 Arrêt"), (330, "#43a047", "S1 Marche"), (380, "#212121", "S3 Broche")):
     a, b = F(150, yy); s.circle(a, b, 15 * k, fill=c, stroke=DK, sw=1.8)
+    if lab.startswith("S3"):
+        s.rect(a - 3 * k, b - 12 * k, 6 * k, 24 * k, fill="#bdbdbd", stroke="#111", sw=1, rx=2)
     s.text(a + 24 * k, b - 2, lab, 12, bold=True); s.text(a + 24 * k, b + 13, f"Ø 22,5 · y {yy}", 10, fill="#555")
-a, b = F(150, 430); s.rect(a - 15.5 * k, b - 12 * k, 31 * k, 24 * k, fill="#424242", stroke=DK, sw=1.5, rx=2)
+    if lab.startswith("S3"):
+        s.text(a + 24 * k, b + 26, "sélecteur usinage / outil", 10, fill="#555")
+a, b = F(150, 440); s.rect(a - 15.5 * k, b - 12 * k, 31 * k, 24 * k, fill="#424242", stroke=DK, sw=1.5, rx=2)
 s.rect(a - 9 * k, b - 6 * k, 18 * k, 12 * k, fill="#9e9e9e", stroke="#222", sw=1, rx=1)
-s.text(a + 24 * k, b - 2, "X0 embase C14", 12, bold=True, fill=RD); s.text(a + 24 * k, b + 13, "découpe 27,5 × 19,9", 10, fill="#555"); s.text(a + 24 * k, b + 26, "à encliqueter, y 430", 10, fill="#555")
+s.text(a + 24 * k, b - 2, "X0 embase C14", 12, bold=True, fill=RD); s.text(a + 24 * k, b + 13, "découpe 27,5 × 19,9", 10, fill="#555"); s.text(a + 24 * k, b + 26, "à encliqueter, y 440", 10, fill="#555")
 a, b = F(150, 525); s.circle(a, b, 13 * k, fill="#cfd8dc", stroke=DK, sw=1.5); s.rect(a - 6 * k, b - 5 * k, 12 * k, 10 * k, fill="#555", stroke="#222", sw=1, rx=1)
 s.text(a + 24 * k, b - 2, "X4 RJ45 IP67", 12, bold=True, fill=GY); s.text(a + 24 * k, b + 13, "traversée Ethernet du Pi, y 525", 10, fill="#555"); s.text(a + 24 * k, b + 26, "perçage selon modèle (≈ Ø 22)", 10, fill="#555")
-s.lines(RX, RY + FH * k + 25, ["Tous à 150 du fond (100 de l'avant) : les corps", "(Q0 44, boutons ≈ 50, C14 27 + cosses) dépassent",
+s.lines(RX, RY + FH * k + 25, ["Tous à 150 du fond (100 de l'avant) : les corps", "(Q0 44, boutons/sélecteur ≈ 50, C14 27) dépassent",
                                "de ≈ 20–30 mm sur le bord droit de la plaque,", "là où il n'y a que les goulottes (devant elles).",
                                "Monter à blanc avant de percer.", "Air : entre en bas à gauche, sort en haut à droite."], 11, lh=15)
 
@@ -224,7 +228,7 @@ rows = [("Coffret NSYS3D6525P", "L 500 × H 600 × P 250", "Conrad / Schneider �
         ("G1 XDR-240E-36", "40 × 124,2 × 116", "fiche Mean Well ✓"),
         ("G2 HDR-60-24", "52,5 × 90 × 54,5", "Conrad + manuel ✓"),
         ("K1 Finder 22.32", "17,5 × 84 × 60,8", "Conrad + notice ✓"),
-        ("KA1 Finder 38.51", "6,2 × 87,9 × 75,6", "Conrad ✓"),
+        ("Bloc aux. Finder 022.33", "≈ 9 × 84, clipsé sur K1", "largeur à vérifier"),
         ("F1 C10 1P+N", "18 ou 36 × ≈ 85", "modèle pas choisi (36 réservés)"),
         ("Borniers PT2.5", "5,2 × 48,5 (43 + butées)", "estimé, clones"),
         ("A1 PiBot boîtier DIN", "≈ 160 × 100 × 45", "estimé, à mesurer"),
@@ -254,5 +258,5 @@ s.lines(NX, NY + 22, [
     "• PE : bornes PE de X1 + goujon de terre du coffret + tresse de porte.",
     "  Blindages : barrette de terre dans la place libre du rail 3.",
     "• Tout le 230 V à faire contrôler par un électricien avant la mise sous tension."], 12, lh=17)
-s.text(20, H - 15, "Plan de principe à l'échelle, non certifié. Repères identiques au schéma électrique (schema_armoire_CNC rév. E) ; A2, G3, X4 ajoutés en rév. C (voir raspberry_pi.md).", 11, fill="#777", italic=True)
+s.text(20, H - 15, "Plan de principe à l'échelle, non certifié. Repères identiques au schéma électrique (schema_armoire_CNC rév. F) ; A2, G3, X4 ajoutés en rév. C (voir raspberry_pi.md) ; S3 et 022.33 en rév. D.", 11, fill="#777", italic=True)
 s.save(sys.argv[1])

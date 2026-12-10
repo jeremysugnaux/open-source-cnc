@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="2300" height="1620" viewBox="0 0 2300 1620" font-family="DejaVu Sans, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="2300" height="1660" viewBox="0 0 2300 1660" font-family="DejaVu Sans, Helvetica, Arial, sans-serif">
 <defs><marker id="arr" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#333"/></marker></defs>
-<rect x="0" y="0" width="2300" height="1620" fill="#fff"/>
+<rect x="0" y="0" width="2300" height="1660" fill="#fff"/>
 <text x="20.0" y="36.0" font-size="24" text-anchor="start" font-weight="bold" fill="#222">Armoire électrique CNC (Teys Cocset modifiée) — schéma électrique</text>
-<text x="20.0" y="60.0" font-size="14" text-anchor="start" font-weight="normal" fill="#555">Rév. E du 6 déc. 2026 · coffret Schneider Spacial S3D 500×500×250 · PiBot V5.88 Ultra · 4× iCL57-23 · VFD Huanyang 2,2 kW · 6 capteurs 24 V · remplace la rév. D</text>
+<text x="20.0" y="60.0" font-size="14" text-anchor="start" font-weight="normal" fill="#555">Rév. F du 10 déc. 2026 · coffret Schneider Spacial S3D 600×500×250 · PiBot V5.88 Ultra · 4× iCL57-23 · VFD Huanyang 2,2 kW · 6 capteurs 24 V · sélecteur broche S3 · remplace la rév. E</text>
 <rect x="15.0" y="80.0" width="935.0" height="1100.0" rx="10" fill="#fff4f2" stroke="#c62828" stroke-width="2" stroke-dasharray="10,6"/>
 <text x="30.0" y="104.0" font-size="15" text-anchor="start" font-weight="bold" fill="#c62828">ZONE 230 V AC — danger · fil H07V-K 1,5 mm² : brun L, bleu N, vert-jaune PE</text>
 <rect x="965.0" y="80.0" width="1320.0" height="1100.0" rx="10" fill="#f1f6ff" stroke="#1565c0" stroke-width="2" stroke-dasharray="10,6"/>
@@ -68,13 +68,13 @@
 <polyline points="108.0,548.0 108.0,610.0 110.0,610.0 110.0,640.0" fill="none" stroke="#6d4c41" stroke-width="2.5" stroke-linejoin="round"/>
 <polyline points="192.0,548.0 192.0,620.0 160.0,620.0 160.0,640.0" fill="none" stroke="#1565c0" stroke-width="2.5" stroke-linejoin="round"/>
 <polyline points="276.0,548.0 276.0,630.0 230.0,630.0 230.0,640.0" fill="none" stroke="#2e7d32" stroke-width="2.5" stroke-linejoin="round"/>
-<rect x="330.0" y="640.0" width="250.0" height="120.0" rx="4" fill="#fff3e0" stroke="#333" stroke-width="1.5"/>
-<text x="455.0" y="658.0" font-size="14" text-anchor="middle" font-weight="bold" fill="#222">K1 contacteur Finder 22.32</text>
+<rect x="330.0" y="640.0" width="270.0" height="120.0" rx="4" fill="#fff3e0" stroke="#333" stroke-width="1.5"/>
+<text x="465.0" y="658.0" font-size="14" text-anchor="middle" font-weight="bold" fill="#222">K1 contacteur Finder 22.32</text>
 <text x="338.0" y="676.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">22.32.0.024.4320 : 2 NO 25 A</text>
 <text x="338.0" y="692.2" font-size="12" text-anchor="start" font-weight="normal" fill="#222">bobine A1/A2 24 V (AC/DC)</text>
 <text x="338.0" y="708.4" font-size="12" text-anchor="start" font-weight="normal" fill="#222">pôle 1 : L → L'   pôle 2 : N → N'</text>
-<text x="338.0" y="724.6" font-size="12" text-anchor="start" font-weight="normal" fill="#222">PAS de contact auxiliaire intégré</text>
-<text x="338.0" y="740.8" font-size="12" text-anchor="start" font-weight="normal" fill="#222">(auto-maintien par KA1, voir 24 V)</text>
+<text x="338.0" y="724.6" font-size="12" text-anchor="start" font-weight="normal" fill="#222">+ bloc auxiliaire Finder 022.33 (2 NO) :</text>
+<text x="338.0" y="740.8" font-size="12" text-anchor="start" font-weight="normal" fill="#222">13-14 auto-maintien · 23-24 → PiBot</text>
 <polyline points="66.0,548.0 66.0,600.0 400.0,600.0 400.0,640.0" fill="none" stroke="#6d4c41" stroke-width="2.5" stroke-linejoin="round"/>
 <polyline points="150.0,548.0 150.0,592.0 500.0,592.0 500.0,640.0" fill="none" stroke="#1565c0" stroke-width="2.5" stroke-linejoin="round"/>
 <text x="405.0" y="632.0" font-size="11" text-anchor="start" font-weight="bold" fill="#6d4c41">L</text>
@@ -101,7 +101,7 @@
 <text x="338.0" y="944.6" font-size="12" text-anchor="start" font-weight="normal" fill="#222">PD001 = 1 (marche par bornier)</text>
 <text x="338.0" y="960.8" font-size="12" text-anchor="start" font-weight="normal" fill="#222">PD002 = 1 (vitesse par 0–10 V)</text>
 <text x="338.0" y="977.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">commande (en haut à droite) ← PiBot :</text>
-<text x="338.0" y="993.2" font-size="12" text-anchor="start" font-weight="normal" fill="#222">FOR · DCM (relais) · VI · ACM (0–10 V)</text>
+<text x="338.0" y="993.2" font-size="12" text-anchor="start" font-weight="normal" fill="#222">FOR (via S3) · DCM · VI · ACM (0–10 V)</text>
 <polyline points="400.0,800.0 400.0,860.0" fill="none" stroke="#6d4c41" stroke-width="2.5" stroke-linejoin="round"/>
 <polyline points="500.0,812.0 500.0,860.0" fill="none" stroke="#1565c0" stroke-width="2.5" stroke-linejoin="round"/>
 <circle cx="400.0" cy="800.0" r="3.5" fill="#6d4c41"/>
@@ -134,7 +134,7 @@
 <text x="668.0" y="1041.8" font-size="12" text-anchor="start" font-weight="normal" fill="#222">moteurs, commande VFD, AU)</text>
 <text x="30.0" y="1172.0" font-size="12" text-anchor="start" font-weight="normal" fill="#c62828">Fil PE : vert-jaune 1,5 mm² dans l'armoire, 2,5 mm² vers le châssis. Tout le 230 V passe dans sa propre goulotte.</text>
 <rect x="980.0" y="530.0" width="575.0" height="620.0" rx="8" fill="#fffef5" stroke="#ef6c00" stroke-width="2"/>
-<text x="990.0" y="552.0" font-size="15" text-anchor="start" font-weight="bold" fill="#ef6c00">Circuit de commande 24 V : Marche / Arrêt / AU → K1</text>
+<text x="990.0" y="552.0" font-size="15" text-anchor="start" font-weight="bold" fill="#ef6c00">Commande 24 V : Marche / Arrêt / AU → K1, verrou broche S3</text>
 <text x="1010.0" y="585.0" font-size="13" text-anchor="start" font-weight="bold" fill="#c62828">+24 V</text>
 <text x="1060.0" y="585.0" font-size="11" text-anchor="start" font-weight="normal" fill="#555">(X3 : +24)</text>
 <polyline points="1050.0,592.0 1050.0,602.0" fill="none" stroke="#c62828" stroke-width="2.5" stroke-linejoin="round"/>
@@ -142,14 +142,14 @@
 <polyline points="1050.0,637.0 1050.0,652.0" fill="none" stroke="#333" stroke-width="2" stroke-linejoin="round"/>
 <polyline points="1038.0,617.0 1056.0,639.0" fill="none" stroke="#333" stroke-width="2" stroke-linejoin="round"/>
 <polyline points="1036.0,617.0 1052.0,617.0" fill="none" stroke="#333" stroke-width="2" stroke-linejoin="round"/>
-<text x="1070.0" y="626.0" font-size="12" text-anchor="start" font-weight="bold" fill="#222">S0 arrêt d'urgence, 1er contact NF</text>
-<text x="1070.0" y="642.0" font-size="11" text-anchor="start" font-weight="normal" fill="#555">Pizzato ES AC31003, boîtier déporté sur la machine, UNITRONIC 4×0,25</text>
+<text x="1070.0" y="626.0" font-size="12" text-anchor="start" font-weight="bold" fill="#222">S0 arrêt d'urgence, 1er contact NF (11-12)</text>
+<text x="1070.0" y="642.0" font-size="11" text-anchor="start" font-weight="normal" fill="#555">Pizzato ES AC31003, boîtier déporté sur la machine</text>
 <polyline points="1050.0,652.0 1050.0,667.0" fill="none" stroke="#333" stroke-width="2" stroke-linejoin="round"/>
 <polyline points="1050.0,687.0 1050.0,702.0" fill="none" stroke="#333" stroke-width="2" stroke-linejoin="round"/>
 <polyline points="1038.0,667.0 1056.0,689.0" fill="none" stroke="#333" stroke-width="2" stroke-linejoin="round"/>
 <polyline points="1036.0,667.0 1052.0,667.0" fill="none" stroke="#333" stroke-width="2" stroke-linejoin="round"/>
-<text x="1070.0" y="676.0" font-size="12" text-anchor="start" font-weight="bold" fill="#222">S2 bouton Arrêt (NF 11-12)</text>
-<text x="1070.0" y="692.0" font-size="11" text-anchor="start" font-weight="normal" fill="#555">XB5AA42 rouge, flanc de l'armoire (changement d'outil)</text>
+<text x="1070.0" y="676.0" font-size="12" text-anchor="start" font-weight="bold" fill="#222">S2 bouton Arrêt rouge (NF 11-12)</text>
+<text x="1070.0" y="692.0" font-size="11" text-anchor="start" font-weight="normal" fill="#555">XB5AA42, flanc : fin de séance (coupe moteurs + VFD)</text>
 <polyline points="1050.0,702.0 1050.0,717.0" fill="none" stroke="#333" stroke-width="2" stroke-linejoin="round"/>
 <circle cx="1050.0" cy="717.0" r="3.5" fill="#333"/>
 <polyline points="1050.0,717.0 1300.0,717.0" fill="none" stroke="#333" stroke-width="2" stroke-linejoin="round"/>
@@ -163,46 +163,56 @@
 <polyline points="1288.0,734.0 1300.0,752.0" fill="none" stroke="#333" stroke-width="2" stroke-linejoin="round"/>
 <text x="1320.0" y="741.0" font-size="12" text-anchor="start" font-weight="bold" fill="#222"></text>
 <text x="1320.0" y="757.0" font-size="11" text-anchor="start" font-weight="normal" fill="#555"></text>
-<text x="1320.0" y="741.0" font-size="12" text-anchor="start" font-weight="bold" fill="#222">KA1 contact 11-14 (NO)</text>
-<text x="1320.0" y="757.0" font-size="11" text-anchor="start" font-weight="normal" fill="#555">auto-maintien</text>
+<text x="1320.0" y="741.0" font-size="12" text-anchor="start" font-weight="bold" fill="#222">K1 aux. 13-14 (NO)</text>
+<text x="1320.0" y="757.0" font-size="11" text-anchor="start" font-weight="normal" fill="#555">Finder 022.33 : auto-maintien</text>
 <polyline points="1050.0,767.0 1300.0,767.0" fill="none" stroke="#333" stroke-width="2" stroke-linejoin="round"/>
 <circle cx="1050.0" cy="767.0" r="3.5" fill="#333"/>
-<polyline points="1050.0,767.0 1050.0,792.0" fill="none" stroke="#333" stroke-width="2" stroke-linejoin="round"/>
-<circle cx="1050.0" cy="792.0" r="3.5" fill="#333"/>
-<polyline points="1050.0,792.0 1300.0,792.0 1300.0,802.0" fill="none" stroke="#333" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="1050.0,792.0 1050.0,792.0" fill="none" stroke="#333" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="1050.0,792.0 1050.0,802.0" fill="none" stroke="#333" stroke-width="2" stroke-linejoin="round"/>
-<rect x="1034.0" y="802.0" width="32.0" height="30.0" rx="1" fill="#fff" stroke="#333" stroke-width="2"/>
-<polyline points="1050.0,832.0 1050.0,847.0" fill="none" stroke="#333" stroke-width="2" stroke-linejoin="round"/>
-<text x="1030.0" y="814.0" font-size="10" text-anchor="end" font-weight="normal" fill="#222">A1</text>
-<text x="1030.0" y="832.0" font-size="10" text-anchor="end" font-weight="normal" fill="#222">A2</text>
-<text x="1074.0" y="816.0" font-size="12" text-anchor="start" font-weight="bold" fill="#222">K1</text>
-<text x="1074.0" y="832.0" font-size="11" text-anchor="start" font-weight="normal" fill="#555"></text>
-<polyline points="1300.0,792.0 1300.0,802.0" fill="none" stroke="#333" stroke-width="2" stroke-linejoin="round"/>
-<rect x="1284.0" y="802.0" width="32.0" height="30.0" rx="1" fill="#fff" stroke="#333" stroke-width="2"/>
-<polyline points="1300.0,832.0 1300.0,847.0" fill="none" stroke="#333" stroke-width="2" stroke-linejoin="round"/>
-<text x="1280.0" y="814.0" font-size="10" text-anchor="end" font-weight="normal" fill="#222">A1</text>
-<text x="1280.0" y="832.0" font-size="10" text-anchor="end" font-weight="normal" fill="#222">A2</text>
-<text x="1324.0" y="816.0" font-size="12" text-anchor="start" font-weight="bold" fill="#222">KA1 Finder 38.51</text>
-<text x="1324.0" y="832.0" font-size="11" text-anchor="start" font-weight="normal" fill="#555">24 V, 1 RT</text>
-<text x="1074.0" y="832.0" font-size="11" text-anchor="start" font-weight="normal" fill="#555">bobine</text>
-<polyline points="1050.0,847.0 1300.0,847.0" fill="none" stroke="#333" stroke-width="2" stroke-linejoin="round"/>
-<circle cx="1050.0" cy="847.0" r="3.5" fill="#333"/>
-<polyline points="1050.0,847.0 1050.0,862.0" fill="none" stroke="#333" stroke-width="2.5" stroke-linejoin="round"/>
-<text x="1010.0" y="877.0" font-size="13" text-anchor="start" font-weight="bold" fill="#333">0 V</text>
-<text x="1060.0" y="877.0" font-size="11" text-anchor="start" font-weight="normal" fill="#555">(X3 : 0 V)</text>
-<text x="990.0" y="940.0" font-size="12" text-anchor="start" font-weight="bold" fill="#222">S0 2e contact NF (bloc Pizzato E2 CF01G2V1) → PiBot (entrée AU FluidNC)</text>
-<text x="990.0" y="957.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">Entrée isolée de la PiBot, câblée en contact sec (borne IN + COM). Le n° d'entrée et</text>
-<text x="990.0" y="972.0" font-size="11" text-anchor="start" font-weight="normal" fill="#c62828">le cavalier NPN/PNP sont à vérifier sur le wiki PiBot V5.88 (non trouvé en ligne).</text>
-<text x="990.0" y="1000.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Fonctionnement :</text>
-<text x="990.0" y="1017.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">• Marche : K1 et KA1 collent ; le contact 11-14 de KA1 maintient</text>
-<text x="990.0" y="1034.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">  le circuit quand on lâche le bouton.</text>
-<text x="990.0" y="1051.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">• Arrêt ou AU : K1 et KA1 retombent, le VFD et l'alim 36 V sont coupés.</text>
-<text x="990.0" y="1068.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">  Il faut rappuyer sur Marche (pas de redémarrage seul au retour secteur).</text>
-<text x="990.0" y="1085.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">• La PiBot et les capteurs restent alimentés : la PiBot garde ses positions,</text>
-<text x="990.0" y="1102.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">  mais refaire un homing après un AU (les moteurs ont perdu le couple).</text>
-<text x="990.0" y="1119.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">• Option : module auxiliaire Finder 022.33 (2 NO) clipsé sur K1, pour</text>
-<text x="990.0" y="1136.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">  dire à la PiBot « puissance OK » (et remplacer KA1).</text>
+<polyline points="1050.0,767.0 1050.0,787.0" fill="none" stroke="#333" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1050.0,787.0 1050.0,797.0" fill="none" stroke="#333" stroke-width="2" stroke-linejoin="round"/>
+<rect x="1034.0" y="797.0" width="32.0" height="30.0" rx="1" fill="#fff" stroke="#333" stroke-width="2"/>
+<polyline points="1050.0,827.0 1050.0,842.0" fill="none" stroke="#333" stroke-width="2" stroke-linejoin="round"/>
+<text x="1030.0" y="809.0" font-size="10" text-anchor="end" font-weight="normal" fill="#222">A1</text>
+<text x="1030.0" y="827.0" font-size="10" text-anchor="end" font-weight="normal" fill="#222">A2</text>
+<text x="1074.0" y="811.0" font-size="12" text-anchor="start" font-weight="bold" fill="#222">K1 bobine 24 V</text>
+<text x="1074.0" y="827.0" font-size="11" text-anchor="start" font-weight="normal" fill="#555">(plus de relais KA1 : remplacé par le bloc 022.33)</text>
+<polyline points="1050.0,842.0 1050.0,852.0" fill="none" stroke="#333" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="1010.0" y="867.0" font-size="13" text-anchor="start" font-weight="bold" fill="#333">0 V</text>
+<text x="1060.0" y="867.0" font-size="11" text-anchor="start" font-weight="normal" fill="#555">(X3 : 0 V)</text>
+<text x="990.0" y="905.0" font-size="12" text-anchor="start" font-weight="bold" fill="#222">Entrée AU de la PiBot (contact sec IN + COM) : S0 21-22 en série avec K1 23-24</text>
+<polyline points="1000.0,935.0 1050.0,935.0" fill="none" stroke="#6a1b9a" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1050.0,935.0 1065.0,935.0" fill="none" stroke="#6a1b9a" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1085.0,935.0 1100.0,935.0" fill="none" stroke="#6a1b9a" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1065.0,923.0 1087.0,941.0" fill="none" stroke="#6a1b9a" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1065.0,921.0 1065.0,937.0" fill="none" stroke="#6a1b9a" stroke-width="2" stroke-linejoin="round"/>
+<text x="1075.0" y="917.0" font-size="11" text-anchor="middle" font-weight="bold" fill="#6a1b9a">S0 21-22 (NF)</text>
+<polyline points="1100.0,935.0 1190.0,935.0" fill="none" stroke="#6a1b9a" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1190.0,935.0 1205.0,935.0" fill="none" stroke="#6a1b9a" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1225.0,935.0 1240.0,935.0" fill="none" stroke="#6a1b9a" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1207.0,923.0 1225.0,935.0" fill="none" stroke="#6a1b9a" stroke-width="2" stroke-linejoin="round"/>
+<text x="1215.0" y="917.0" font-size="11" text-anchor="middle" font-weight="bold" fill="#6a1b9a">K1 23-24 (NO)</text>
+<polyline points="1240.0,935.0 1290.0,935.0" fill="none" stroke="#6a1b9a" stroke-width="2" stroke-linejoin="round"/>
+<text x="1300.0" y="939.0" font-size="12" text-anchor="start" font-weight="bold" fill="#6a1b9a">→ PiBot IN « AU »</text>
+<text x="1000.0" y="957.0" font-size="11" text-anchor="start" font-weight="normal" fill="#555">Ouvert si AU enfoncé OU si K1 est retombé (rouge, coupure) : FluidNC le sait toujours.</text>
+<text x="990.0" y="990.0" font-size="12" text-anchor="start" font-weight="bold" fill="#c62828">S3 sélecteur BROCHE, 2 positions fixes : XB5AD21 + ZBE101 (2 NO)</text>
+<text x="1000.0" y="1007.0" font-size="11" text-anchor="start" font-weight="normal" fill="#555">position USINAGE = contacts fermés · position OUTIL (changement de fraise) = contacts ouverts</text>
+<polyline points="1000.0,1038.0 1050.0,1038.0" fill="none" stroke="#6a1b9a" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1050.0,1038.0 1065.0,1038.0" fill="none" stroke="#6a1b9a" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1085.0,1038.0 1100.0,1038.0" fill="none" stroke="#6a1b9a" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1067.0,1026.0 1085.0,1038.0" fill="none" stroke="#6a1b9a" stroke-width="2" stroke-linejoin="round"/>
+<text x="1075.0" y="1020.0" font-size="11" text-anchor="middle" font-weight="bold" fill="#6a1b9a">S3-1 13-14</text>
+<polyline points="1100.0,1038.0 1140.0,1038.0" fill="none" stroke="#6a1b9a" stroke-width="2" stroke-linejoin="round"/>
+<text x="1148.0" y="1042.0" font-size="11" text-anchor="start" font-weight="bold" fill="#6a1b9a">en série dans FOR : relais PiBot NO → S3-1 → FOR du VFD</text>
+<polyline points="1000.0,1072.0 1050.0,1072.0" fill="none" stroke="#6a1b9a" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1050.0,1072.0 1065.0,1072.0" fill="none" stroke="#6a1b9a" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1085.0,1072.0 1100.0,1072.0" fill="none" stroke="#6a1b9a" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1067.0,1060.0 1085.0,1072.0" fill="none" stroke="#6a1b9a" stroke-width="2" stroke-linejoin="round"/>
+<text x="1075.0" y="1054.0" font-size="11" text-anchor="middle" font-weight="bold" fill="#6a1b9a">S3-2 23-24</text>
+<polyline points="1100.0,1072.0 1140.0,1072.0" fill="none" stroke="#6a1b9a" stroke-width="2" stroke-linejoin="round"/>
+<text x="1148.0" y="1076.0" font-size="11" text-anchor="start" font-weight="bold" fill="#6a1b9a">→ PiBot IN « porte » (FluidNC safety_door_pin)</text>
+<text x="990.0" y="1102.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">• OUTIL : la broche ne peut PAS démarrer (FOR coupé en dur), FluidNC se met en pause</text>
+<text x="990.0" y="1117.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">  « porte ouverte ». Moteurs sous tension = axes tenus, zéro gardé, VFD reste allumé.</text>
+<text x="990.0" y="1132.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">• Retour sur USINAGE puis « reprise » (cycle start) : la broche redémarre, le programme continue.</text>
+<text x="990.0" y="1147.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">• Rouge S2 = fin de séance (coupe moteurs + VFD, homing ensuite). AU = urgence.</text>
 <rect x="990.0" y="125.0" width="540.0" height="95.0" rx="4" fill="#fff" stroke="#333" stroke-width="1.5"/>
 <text x="998.0" y="143.0" font-size="13" text-anchor="start" font-weight="bold" fill="#222">X3 — bornier 24 V (+24 ×10 gris, 0 V ×10 bleus, PE)</text>
 <rect x="998.0" y="152.0" width="22.0" height="28.0" rx="2" fill="#fff" stroke="#c62828" stroke-width="2"/>
@@ -299,19 +309,20 @@
 <text x="1590.0" y="465.5" font-size="12" text-anchor="start" font-weight="normal" fill="#222">  IN fin de course Z     ← B4</text>
 <text x="1590.0" y="484.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">  IN B5 / B6 (selon config)</text>
 <text x="1590.0" y="502.5" font-size="12" text-anchor="start" font-weight="normal" fill="#222">  IN palpeur d'outil</text>
-<text x="1590.0" y="521.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">  IN arrêt d'urgence     ← S0 21-22</text>
-<text x="1590.0" y="539.5" font-size="12" text-anchor="start" font-weight="normal" fill="#222"></text>
-<text x="1590.0" y="558.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Sorties drivers (5 V) :</text>
-<text x="1590.0" y="576.5" font-size="12" text-anchor="start" font-weight="normal" fill="#222">  X · Y1 · Y2 · Z : STEP · DIR · EN · GND</text>
-<text x="1590.0" y="595.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222"></text>
-<text x="1590.0" y="613.5" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Broche :</text>
-<text x="1590.0" y="632.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">  0–10 V + GND  → VFD VI / ACM  (W1, ←)</text>
-<text x="1590.0" y="650.5" font-size="12" text-anchor="start" font-weight="normal" fill="#222">  relais NO/COM → VFD FOR / DCM (W1, ←)</text>
-<text x="1590.0" y="669.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">  (option : Modbus RS485 → VFD RS+/RS−)</text>
-<text x="1590.0" y="687.5" font-size="12" text-anchor="start" font-weight="normal" fill="#222"></text>
-<text x="1590.0" y="706.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Connecteurs JST XH 2,54 (kit de câbles)</text>
-<text x="1590.0" y="724.5" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Antenne Wi-Fi hors du coffret (traversée SMA)</text>
-<text x="1590.0" y="743.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Brochage exact : wiki PiBot à vérifier</text>
+<text x="1590.0" y="521.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">  IN arrêt d'urgence     ← S0 21-22 + K1 23-24</text>
+<text x="1590.0" y="539.5" font-size="12" text-anchor="start" font-weight="normal" fill="#222">  IN porte (safety_door) ← S3-2</text>
+<text x="1590.0" y="558.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222"></text>
+<text x="1590.0" y="576.5" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Sorties drivers (5 V) :</text>
+<text x="1590.0" y="595.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">  X · Y1 · Y2 · Z : STEP · DIR · EN · GND</text>
+<text x="1590.0" y="613.5" font-size="12" text-anchor="start" font-weight="normal" fill="#222"></text>
+<text x="1590.0" y="632.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Broche :</text>
+<text x="1590.0" y="650.5" font-size="12" text-anchor="start" font-weight="normal" fill="#222">  0–10 V + GND  → VFD VI / ACM  (W1, ←)</text>
+<text x="1590.0" y="669.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">  relais NO/COM → VFD FOR / DCM (W1, ←)</text>
+<text x="1590.0" y="687.5" font-size="12" text-anchor="start" font-weight="normal" fill="#222">  (option : Modbus RS485 → VFD RS+/RS−)</text>
+<text x="1590.0" y="706.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222"></text>
+<text x="1590.0" y="724.5" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Connecteurs JST XH 2,54 (kit de câbles)</text>
+<text x="1590.0" y="743.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Antenne Wi-Fi hors du coffret (traversée SMA)</text>
+<text x="1590.0" y="761.5" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Brochage exact : wiki PiBot à vérifier</text>
 <text x="1590.0" y="760.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222"></text>
 <rect x="1940.0" y="290.0" width="320.0" height="105.0" rx="6" fill="#fff" stroke="#333" stroke-width="1.5"/>
 <text x="1950.0" y="310.0" font-size="13" text-anchor="start" font-weight="bold" fill="#222">M2 Leadshine iCL57-23 — axe X</text>
@@ -369,11 +380,14 @@
 <rect x="990.0" y="400.0" width="500.0" height="120.0" rx="4" fill="#fff3e0" stroke="#333" stroke-width="1.5"/>
 <text x="1240.0" y="418.0" font-size="14" text-anchor="middle" font-weight="bold" fill="#222">W1 commande du VFD : PiBot A1 → U1 (TBT)</text>
 <text x="998.0" y="436.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">4 fils, UNITRONIC FD CY 4×0,25 blindé ≤ 1 m :</text>
-<text x="998.0" y="450.9" font-size="11" text-anchor="start" font-weight="normal" fill="#222">FOR ← relais NO · DCM ← relais COM (marche M3)</text>
+<text x="998.0" y="450.9" font-size="11" text-anchor="start" font-weight="normal" fill="#222">FOR ← S3-1 ← relais NO · DCM ← relais COM (M3)</text>
 <text x="998.0" y="465.7" font-size="11" text-anchor="start" font-weight="normal" fill="#222">VI ← 0–10 V · ACM ← GND 0–10 V (vitesse S)</text>
 <text x="998.0" y="480.6" font-size="11" text-anchor="start" font-weight="normal" fill="#222">blindage au PE d'un seul côté (VFD) · noms à confirmer</text>
-<polyline points="1580.0,440.0 1490.0,440.0" fill="none" stroke="#6a1b9a" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="6,4"/>
-<text x="1500.0" y="437.0" font-size="9" text-anchor="start" font-weight="normal" fill="#6a1b9a">relais NO</text>
+<polyline points="1580.0,440.0 1555.0,440.0" fill="none" stroke="#6a1b9a" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="6,4"/>
+<polyline points="1515.0,440.0 1490.0,440.0" fill="none" stroke="#6a1b9a" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="6,4"/>
+<polyline points="1555.0,440.0 1545.0,440.0 1528.0,432.0" fill="none" stroke="#c62828" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1520.0,440.0 1515.0,440.0" fill="none" stroke="#c62828" stroke-width="2" stroke-linejoin="round"/>
+<text x="1535.0" y="430.0" font-size="9" text-anchor="middle" font-weight="bold" fill="#c62828">S3-1</text>
 <polyline points="990.0,440.0 956.0,440.0 956.0,844.0 592.0,844.0 592.0,860.0" fill="none" stroke="#6a1b9a" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="6,4"/>
 <circle cx="592.0" cy="860.0" r="2.5" fill="#6a1b9a"/>
 <text x="595.0" y="856.0" font-size="9" text-anchor="start" font-weight="bold" fill="#6a1b9a">FOR</text>
@@ -393,7 +407,7 @@
 <circle cx="508.0" cy="860.0" r="2.5" fill="#6a1b9a"/>
 <text x="511.0" y="856.0" font-size="9" text-anchor="start" font-weight="bold" fill="#6a1b9a">ACM</text>
 <text x="625.0" y="816.0" font-size="10.5" text-anchor="start" font-weight="bold" fill="#6a1b9a">W1 : commande broche PiBot → U1 (FOR, DCM, VI, ACM)</text>
-<rect x="15.0" y="1195.0" width="2270.0" height="410.0" rx="8" fill="#fafafa" stroke="#999" stroke-width="1"/>
+<rect x="15.0" y="1195.0" width="2270.0" height="440.0" rx="8" fill="#fafafa" stroke="#999" stroke-width="1"/>
 <text x="30.0" y="1219.0" font-size="14" text-anchor="start" font-weight="bold" fill="#222">Légende</text>
 <polyline points="30.0,1240.0 70.0,1240.0" fill="none" stroke="#6d4c41" stroke-width="3" stroke-linejoin="round"/>
 <text x="78.0" y="1244.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">L phase 230 V (brun)</text>
@@ -414,15 +428,16 @@
 <text x="30.0" y="1317.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">2. Bornes de commande du VFD Huanyang : les noms (VI/AVI, ACM, FOR, DCM) et les paramètres PD001/PD002 dépendent de la version ; lire la notice livrée.</text>
 <text x="30.0" y="1335.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">3. Capteurs IWF12-04NO-L22 : NPN ou PNP à confirmer ; niveau d'entrée des iCL57-23 (5 V ou 24 V) à confirmer.</text>
 <text x="30.0" y="1353.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">4. Marquage des bornes de puissance du Finder 22.32 (pôles 1 et 2) : suivre l'étiquette du contacteur.</text>
-<text x="30.0" y="1371.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">5. Couper le VFD par K1 est normal ici (AU), mais il ne faut pas le faire des dizaines de fois par heure : pour arrêter la broche en usinage, passer par la PiBot (M5).</text>
-<text x="30.0" y="1389.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">6. Après Arrêt/AU, le Z n'a plus de couple : vérifier qu'il ne descend pas tout seul (vis à billes). Sinon, poser l'outil avant de couper.</text>
+<text x="30.0" y="1371.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">5. Changement de fraise : S3 sur OUTIL (broche verrouillée en dur + pause FluidNC), PAS le rouge : le VFD ne doit pas être coupé/remis des dizaines de fois par heure. Polarité de safety_door_pin et de l'entrée AU à régler à l'essai.</text>
+<text x="30.0" y="1389.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">6. Après Arrêt/AU, le Z n'a plus de couple : vérifier à la mise en service qu'il ne descend pas tout seul (vis 16×5). Sinon, poser l'outil avant de couper. Refaire le homing après Arrêt/AU.</text>
 <text x="30.0" y="1427.0" font-size="14" text-anchor="start" font-weight="bold" fill="#c62828">Sécurité</text>
-<text x="30.0" y="1449.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">• L'arrêt d'urgence coupe toujours la bobine de K1 en direct (câblage en dur), jamais seulement par logiciel ou par le pendant.</text>
+<text x="30.0" y="1449.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">• L'arrêt d'urgence coupe toujours la bobine de K1 en direct (câblage en dur), jamais seulement par logiciel ou par le pendant. S3 verrouille la broche en dur, en plus du M5 logiciel.</text>
 <text x="30.0" y="1467.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">• Tout le câblage 230 V (Q0, F1, K1, VFD, alims, PE) doit être contrôlé par un électricien avant la première mise sous tension (en Suisse : OIBT, contrôle et mesure d'isolement/continuité PE).</text>
 <text x="30.0" y="1485.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">• Pas de FI dans l'armoire : la prise doit être protégée par le FI 30 mA de la maison. Si le VFD le fait déclencher, prévoir un FI de type F ou B, pas le retirer.</text>
 <text x="30.0" y="1503.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">• Couper Q0 et attendre 5 min (condensateurs du VFD) avant d'ouvrir et de toucher aux borniers.</text>
 <text x="30.0" y="1535.0" font-size="12" text-anchor="start" font-weight="normal" fill="#555">Changements depuis la rév. A : Q0 sur le flanc (TC-LW26-20) au lieu du rail · F1 en 1P+N · bouton Arrêt ajouté · auto-maintien par relais KA1 (K1 sans contact aux.) · AU déporté en boîtier ·</text>
 <text x="30.0" y="1553.0" font-size="12" text-anchor="start" font-weight="normal" fill="#555">alim 36 V XDR-240E-36 sur rail · ventilateur 24 V · repères (Q0, F1, K1, KA1, G1, G2, U1, A1, S0–S2, X1–X3) identiques au plan d'implantation.</text>
 <text x="30.0" y="1571.0" font-size="12" text-anchor="start" font-weight="normal" fill="#555">Rév. C : coffret Schneider S3D 500×500 · arrivée par cordon T12 + embase C14 · AU Pizzato + 2e NF · fils 0,75 rouge/noir · UNITRONIC FD CY · broche 5 m · barrette PE des blindages · antenne hors coffret. Rév. D : liaisons G2 → X3 et G1 → X2 dessinées. Rév. E : liaisons PiBot → U1 (W1 : FOR, DCM, VI, ACM) dessinées.</text>
-<text x="30.0" y="1593.0" font-size="11" text-anchor="start" font-weight="normal" fill="#777" font-style="italic">Schéma de principe, non certifié. Les repères correspondent au plan d'implantation (implantation_armoire_CNC).</text>
+<text x="30.0" y="1589.0" font-size="12" text-anchor="start" font-weight="normal" fill="#555">Rév. F (10 déc.) : coffret 600×500 · sélecteur broche S3 (XB5AD21 + ZBE101) dans FOR + entrée porte FluidNC · relais KA1 remplacé par le bloc auxiliaire Finder 022.33 sur K1 (13-14 auto-maintien, 23-24 en série avec l'AU vers la PiBot).</text>
+<text x="30.0" y="1613.0" font-size="11" text-anchor="start" font-weight="normal" fill="#777" font-style="italic">Schéma de principe, non certifié. Les repères correspondent au plan d'implantation (implantation_armoire_CNC).</text>
 </svg>
