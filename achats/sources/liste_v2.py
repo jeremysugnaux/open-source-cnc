@@ -38,12 +38,12 @@ DATA = [
   "« CHAIN » = prévu pour plier des millions de fois dans une chaîne. 5 m × 4.60 CHF (longueur choisie par jéjé), Conrad n° 609489 (revérifié 6 déc : 110 m en stock, rayon de courbure en mouvement 10 × Ø). Connecteur GX16 pour débrancher la broche : déconseillé, les GX16-5 Conrad (TRU TC-13895608, n° 3473902, 3.35 CHF) sont donnés pour 5 A / 125 V et fils de 0,82 mm² max, trop peu pour une broche 2,2 kW en 230 V."),
 ]),
 ("Armoire électrique", "", [
- ("Coffret Schneider Spacial S3D NSYS3D5525P 500 × 500 × 250 mm, acier, IP66, porte pleine, plaque de montage et plaque passe-câbles fournies", CONRAD,
-  "https://www.conrad.ch/fr/p/2972338.html", "1", 125.95, "CHF",
-  "Choisi par jéjé le 6 déc (porte pleine, pas la version vitrée). Conrad n° 2972338, livr. 8 janv., pas de majoration encombrant affichée. "
-  "Plaque NSYMM55 450 × 450 × 1,8 mm (fiche Schneider), fixée par 4 vis M8 sur les goujons : rien à percer pour la fixer. "
+ ("Coffret Schneider Spacial S3D NSYS3D6525P H 600 × L 500 × P 250 mm, acier, IP66, porte pleine, plaque de montage et plaque passe-câbles fournies", CONRAD,
+  "https://www.conrad.ch/fr/p/2972386.html", "1", 135.95, "CHF",
+  "Choisi par jéjé le 10 déc pour loger le Raspberry Pi (remplace le 500 × 500 NSYS3D5525P, n° 2972338, 125.95, choisi le 6 déc). Porte pleine. Conrad n° 2972386, livr. 12 janv., pas de majoration encombrant dans le bloc d'achat. "
+  "Plaque ≈ 450 × 550 (série S3D, à mesurer), fixée par 4 vis M8 sur les goujons : rien à percer pour la fixer. "
   "Plaque passe-câbles en bas (≈ 445 × 130, à mesurer) : on y perce les 14 M16 + 1 M20. "
-  "Remplace la Tibox 500 × 400 + plaque Rittal (trop justes : 43 borniers). Plan : electronique/implantation_armoire_CNC (rév. B)."),
+  "Remplace la Tibox 500 × 400 + plaque Rittal (trop justes : 43 borniers). Plan : electronique/implantation_armoire_CNC (rév. C) et electronique/raspberry_pi.md."),
  ("Arrêt d'urgence en boîtier Pizzato ES AC31003 (1 NF, déverrouillage par rotation, IP67)", CONRAD,
   "https://www.conrad.ch/fr/p/pizzato-elettrica-es-ac31003-arret-d-urgence-en-boitier-250-v-ac-6-a-1-nf-r-ip67-1-set-701404.html",
   "1", 26.95, "CHF",
@@ -82,9 +82,16 @@ DATA = [
  ("Grille de sortie avec filtre Elmeko GV 80, 80 × 80 mm", CONRAD,
   "https://www.conrad.ch/de/p/elmeko-gv-80-austrittsfilter-b-x-h-x-t-80-x-80-x-16-mm-piece-1-st-2267215.html",
   "1", 16.95, "CHF", "La sortie d'air assortie au ventilateur, en haut du flanc opposé. Sans sortie, pas de débit. Conrad n° 2267215."),
+ ("Convertisseur rail DIN Mean Well DDR-15G-5 (9–36 V → 5 V, 3 A, isolé) : alim du Raspberry Pi", CONRAD,
+  "https://www.conrad.ch/fr/p/2113497.html", "1", 25.95, "CHF",
+  "G3 au plan rév. C, au bout du rail 1. Pris sur le 24 V de G2 (≈ 0,3 A en usage, 0,8 A max) : pas de 230 V en plus. 17,5 mm de large. "
+  "3 A suffisent pour un Pi 3 ou 4 ; pour un Pi 5, prendre plus gros (5 A). Conrad n° 2113497 (25.95 au lieu de 27.95, 10 déc). Voir electronique/raspberry_pi.md."),
+ ("Support rail DIN universel Joy-it RB-DIN-Rail pour Raspberry Pi (le Pi de jéjé)", CONRAD,
+  "https://www.conrad.ch/fr/p/1380372.html", "1", 4.60, "CHF",
+  "A2 au plan rév. C, rail 4. Universel (Pi 2 à 5). Si c'est un Pi 4 : boîtier fermé Joy-it RB-CaseP4+07, n° 2159179, 7.80. Le Pi se branche en USB sur le port CP2102 de la PiBot et en Ethernet vers l'extérieur."),
  ("Rail DIN Delock 35 × 7,5 mm acier, 1 m", GALAXUS,
   "https://www.galaxus.ch/fr/s1/product/delock-profile-chapeau-35-x-75-mm-100cm-en-acier-avec-trous-pour-fentes-armoire-serveur-accessoires-12720155",
-  "1", 6.60, "CHF", "3 rails sur la plaque 450 × 450 : 256 + 256 + 420 = 932 mm, ça tient dans 1 m (couper juste). Dans la même commande Galaxus que la goulotte."),
+  "2", 13.20, "CHF", "Rév. C (600 × 500) : 4 rails, 256 + 256 + 256 + 420 = 1188 mm, donc 2 rails de 1 m. Dans la même commande Galaxus que la goulotte."),
  ("Port Conrad", CONRAD, "-", "1", 9.95, "CHF", "Une seule commande Conrad pour tout (coffret, alims, câble broche, câbles signaux et moteurs, cosses, embase C14, cordon, fils 24 V rouge et noir, boutons, K1, relais, Q0, ventilateur, grille, AU)."),
 ]),
 ("Borniers, presse-étoupes, goulotte, sertissage", "", [
@@ -105,7 +112,7 @@ DATA = [
  ("Pince à sertir auto-réglable + 1200 embouts", ALI, "https://de.aliexpress.com/item/1005009515219923.html", "1", 16.15, "CHF",
   "Les embouts se sertissent au bout des fils souples avant de les visser dans un bornier : les brins ne s'écrasent pas et le contact ne se desserre pas."),
  ("Goulotte de câblage à fentes Delock 30 × 40 mm, 1 m", GALAXUS, "https://www.galaxus.ch/fr/s4/product/delock-goulotte-de-cablage-30-x-40-mm-conduite-de-cable-100-cm-goulotte-passe-cables-76473718", "2", 33.80, "CHF",
-  "16.90 CHF le mètre (Galaxus, 6 déc), livraison 11–19 déc. La Delock 30 × 30 (12.30) n'avait plus qu'1 pièce en stock. Plan rév. B : ≈ 1,5 m (450 + 260 + 325 + 450). 40 mm de haut : OK pour la profondeur."),
+  "16.90 CHF le mètre (Galaxus, 6 déc), livraison 11–19 déc. La Delock 30 × 30 (12.30) n'avait plus qu'1 pièce en stock. Plan rév. C : ≈ 1,6 m (450 + 260 + 425 + 450), 2 m achetés. 40 mm de haut : OK pour la profondeur."),
 ]),
 ("Petit matériel d'armoire", "Les petits oublis. Prix estimés, liens = recherches AliExpress / magasin.", [
  ("Fil HELU H07V-K 2,5 mm² vert-jaune (29146), au mètre", CONRAD, "https://www.conrad.ch/fr/p/1524361.html", "3 m", 4.05, "CHF",

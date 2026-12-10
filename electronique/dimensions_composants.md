@@ -121,3 +121,7 @@ Tous Schneider Spacial S3D (série PanelSeT S3DB), acier 1,5 mm, IP66, IK10, por
 Port : la page produit Conrad indique « frais de port CHF 9.95 » et aucune majoration encombrant pour les trois premiers (sauf le 600 × 600). Commandé avec le reste du matériel Conrad, le coffret ne coûte donc pas de port en plus. Non vérifié dans un panier.
 
 **Choix conseillé : NSYS3D5525P 500 × 500 × 250 (125.95 CHF).** Il élargit la plaque là où l'implantation coince (la largeur), plaque et passe-câbles inclus, sans majoration. Le 600 × 400 est 8 CHF moins cher mais reste juste en largeur.
+
+## 7. Ajout du Raspberry Pi (10 déc. 2026)
+
+Pi 4 dans un boîtier rail DIN (≈ 105 × 90 × 60 🔴) + convertisseur Mean Well DDR-15G-5 (17,5 × 93 × 56 ✅). Dans le 500 × 500 il ne rentre qu'à la place de la carte relais PiBot. Proposé : Schneider **NSYS3D6525P H 600 × L 500 × P 250** (Conrad 2972386, 135.95 CHF), plaque ≈ 450 × 550, implantation rév. C. Détails : [`raspberry_pi.md`](raspberry_pi.md).
