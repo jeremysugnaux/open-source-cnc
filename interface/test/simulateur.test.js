@@ -175,9 +175,16 @@ try {
     envoyer({ type: 'override', quoi: 'rapide', valeur: 100 });
     envoyer({ type: 'demarrer' });
     await attendre(300);
-    await attendreQue(() => !etat.travail.enCours && etat.machine.etat === 'Idle', 240000);
+    // On note jusqu'où l'outil va en X (pièce) : les arcs doivent vraiment tourner
+    let xMin = Infinity;
+    await attendreQue(() => { xMin = Math.min(xMin, etat.machine.wpos.x); return !etat.travail.enCours && etat.machine.etat === 'Idle'; }, 240000);
     const t = etat.travail;
-    const ok = !t.erreur && t.faites === t.total;
+    let ok = !t.erreur && t.faites === t.total;
+    if (cle === 'filetage') {
+      // taraudage M10, fraise Ø6 : rayon 2 autour de X50 -> l'outil doit passer en X48
+      const tourne = xMin < p.cx - 1.9;
+      if (!tourne) { ok = false; console.log(`ÉCHEC filetage : l'outil ne tourne pas (X mini ${xMin.toFixed(2)})`); }
+    }
     if (!ok) echecs++;
     console.log(`${ok ? 'OK ' : 'ÉCHEC'} opération ${op.nom} : ${t.faites}/${t.total} lignes${t.erreur ? ` (${t.erreur})` : ''}`);
   }

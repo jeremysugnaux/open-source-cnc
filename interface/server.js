@@ -219,10 +219,11 @@ const ERREURS = {
   15: 'déplacement refusé : il sortirait de la course de la machine. Après « Origine », la machine est dans le coin X+ Y+ Z+ (0, 0, 0) : on ne peut aller qu\'en X−, Y− et Z−. Près d\'un bord, prends un pas plus petit',
   20: 'commande G-code non prise en charge',
   22: 'avance (F) manquante',
+  33: 'arc G2/G3 impossible : le centre (I/J) ou le rayon (R) ne correspond pas aux points de départ et d\'arrivée',
 };
 const ALARMES = {
   1: 'fin de course touché : la position est perdue, refaire « Origine »',
-  2: 'mouvement hors de la course de la machine (limite logicielle) : refaire « Origine »',
+  2: 'mouvement hors de la course de la machine (limite logicielle). Vérifie le zéro pièce : les cotes du programme partent du zéro pièce, et s\'il est resté à l\'origine machine (coin X+ Y+), tout X ou Y positif sort de la course. Fais le zéro sur la pièce, puis « Origine » ou « $X » pour débloquer',
   3: 'reset pendant un mouvement : la position est peut-être perdue, refaire « Origine »',
   4: 'palpeur déjà en contact avant le palpage',
   5: 'palpage sans contact sur toute la course de recherche',

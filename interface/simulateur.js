@@ -4,7 +4,7 @@
 //
 // Ce qu'il sait faire :
 //  - démarrage en Alarme (comme une machine avec prise d'origine), $H et $X
-//  - G0 / G1 (G2/G3 traités comme des lignes droites), G90 / G91, G20 / G21
+//  - G0 / G1 / G2 / G3 (arcs et hélices en plan XY, découpés en segments), G90 / G91, G20 / G21
 //  - G92, G10 L20 P0/P1 (zéro pièce), G53 (coordonnées machine)
 //  - jog $J=..., annulation du jog (0x85)
 //  - broche M3 / M4 / M5 avec S
@@ -55,6 +55,39 @@ function distanceScene(p) {
 }
 // La bille touche si son centre (pointe + rayon en Z) est à moins d'un rayon du solide
 // decalage = longueur de l'outil monté - longueur de référence (la pointe est plus bas)
+// Arc G2 (horaire) / G3 dans le plan XY, avec I/J (centre relatif) ou R, Z interpolé (hélice).
+// Renvoie la liste des points (~0,5 mm d'écart), ou null si l'arc est incohérent.
+function pointsArc(de, a, arc, horaire) {
+  let cx, cy;
+  if (arc.R !== undefined) {
+    const dx = a.x - de.x, dy = a.y - de.y, d = Math.hypot(dx, dy);
+    const r = Math.abs(arc.R);
+    if (d < 1e-9 || r < d / 2 - 1e-3) return null; // R ne permet pas le cercle complet
+    const h = Math.sqrt(Math.max(r * r - (d * d) / 4, 0));
+    let sens = horaire ? 1 : -1;
+    if (arc.R < 0) sens = -sens; // R négatif = grand arc
+    cx = de.x + dx / 2 + (sens * h * dy) / d;
+    cy = de.y + dy / 2 - (sens * h * dx) / d;
+  } else {
+    if (arc.I === undefined && arc.J === undefined) return null;
+    cx = de.x + (arc.I || 0);
+    cy = de.y + (arc.J || 0);
+  }
+  const r = Math.hypot(de.x - cx, de.y - cy);
+  if (r < 1e-6 || Math.abs(Math.hypot(a.x - cx, a.y - cy) - r) > 0.005 + r * 0.001) return null;
+  const a0 = Math.atan2(de.y - cy, de.x - cx);
+  let balayage = Math.atan2(a.y - cy, a.x - cx) - a0;
+  if (horaire && balayage >= -1e-9) balayage -= 2 * Math.PI; // départ = arrivée : cercle complet
+  if (!horaire && balayage <= 1e-9) balayage += 2 * Math.PI;
+  const n = Math.max(4, Math.ceil((Math.abs(balayage) * r) / 0.5));
+  const pts = [];
+  for (let i = 1; i <= n; i++) {
+    const t = i / n, ang = a0 + balayage * t;
+    pts.push(i === n ? { ...a } : { x: cx + r * Math.cos(ang), y: cy + r * Math.sin(ang), z: de.z + (a.z - de.z) * t });
+  }
+  return pts;
+}
+
 function enContact(pointe, decalage = 0) {
   const r = SCENE.rayonBille;
   return distanceScene({ x: pointe.x, y: pointe.y, z: pointe.z - decalage + r }) <= r;
@@ -69,7 +102,7 @@ export class Simulateur extends EventEmitter {
     this.absolu = true;
     this.pouces = false;
     this.avance = 500;                   // F courant, mm/min
-    this.modeMvt = 0;                    // 0 = G0, 1 = G1
+    this.modeMvt = 0;                    // 0 = G0, 1 = G1, 2 = G2, 3 = G3
     this.broche = { s: 0, on: false, sens: 'M3' };
     this.etat = 'Alarm';
     this.enPause = false;
@@ -243,7 +276,7 @@ export class Simulateur extends EventEmitter {
     }
     if (l === '$I') { this.#dire('[VER:3.9 FluidNC simulateur:]'); return 'ok'; }
     if (l === '$G') {
-      this.#dire(`[GC:${this.modeMvt ? 'G1' : 'G0'} G54 G17 ${this.pouces ? 'G20' : 'G21'} ${this.absolu ? 'G90' : 'G91'} G94 ${this.broche.on ? this.broche.sens : 'M5'} M9 T0 F${this.avance} S${this.broche.s}]`);
+      this.#dire(`[GC:G${this.modeMvt} G54 G17 ${this.pouces ? 'G20' : 'G21'} ${this.absolu ? 'G90' : 'G91'} G94 ${this.broche.on ? this.broche.sens : 'M5'} M9 T0 F${this.avance} S${this.broche.s}]`);
       return 'ok';
     }
     if (l === '$$' || l.startsWith('$')) return 'ok';
@@ -260,13 +293,14 @@ export class Simulateur extends EventEmitter {
     let modeMvt = this.modeMvt;
     let pouces = this.pouces;
     const cible = {};
+    const arc = {};
     let f = null;
 
     for (const [lettre, v] of mots) {
       switch (lettre) {
         case 'G':
           if (v === 0 || v === 1) modeMvt = v;
-          else if (v === 2 || v === 3) modeMvt = 1; // arcs : simulés en ligne droite
+          else if (v === 2 || v === 3) modeMvt = v; // arcs (plan XY), découpés en petits segments
           else if (v === 90) absolu = true;
           else if (v === 91) absolu = false;
           else if (v === 20) pouces = true;
@@ -284,6 +318,7 @@ export class Simulateur extends EventEmitter {
         case 'S': this.broche.s = v; break;
         case 'P': p = v; break;
         case 'L': l = v; break;
+        case 'I': case 'J': case 'R': arc[lettre] = v * (pouces ? 25.4 : 1); break;
         case 'M':
           if (v === 3 || v === 4) { this.broche.on = true; this.broche.sens = v === 3 ? 'M3' : 'M4'; }
           else if (v === 5) this.broche.on = false;
@@ -323,8 +358,17 @@ export class Simulateur extends EventEmitter {
       else fin[a] = depart[a] + cible[a];
     }
 
+    // Arc G2/G3 : on le découpe en petits segments (et on vérifie la course sur tout l'arc)
+    const arcEnCours = !jog && !palpage && (modeMvt === 2 || modeMvt === 3);
+    let points = [fin];
+    if (arcEnCours) {
+      points = pointsArc(depart, fin, arc, modeMvt === 2);
+      if (!points) return 'error:33'; // arc invalide (rayon ou centre incohérent)
+    }
+
     for (const a of ['x', 'y', 'z']) {
-      if (fin[a] < COURSE[a][0] - 1e-6 || fin[a] > COURSE[a][1] + 1e-6) {
+      const sort = points.some((q) => q[a] < COURSE[a][0] - 1e-6 || q[a] > COURSE[a][1] + 1e-6);
+      if (sort) {
         if (jog) return 'error:15'; // jog hors course : refusé
         this.etat = 'Alarm';
         this.file = []; this.mvt = null;
@@ -349,7 +393,7 @@ export class Simulateur extends EventEmitter {
       if (this.etat === 'Idle') this.etat = 'Run';
       return null;
     }
-    this.file.push({ fin, f: vitesse, jog, rapide: !jog && modeMvt === 0 });
+    for (const q of points) this.file.push({ fin: q, f: vitesse, jog, rapide: !jog && modeMvt === 0 });
     if (this.etat === 'Idle') this.etat = jog ? 'Jog' : 'Run';
     return 'ok';
   }
