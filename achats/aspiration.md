@@ -57,6 +57,30 @@ Variante pro : Bosch GAS 35 L SFC+ si un aspirateur d'atelier durable est voulu 
 
 À vérifier avant d'acheter l'Einhell chez Digitec : que la version « EX » à 211.– a bien la prise automatique (Fust la donne pour la version CH à 240.95).
 
+## Option compacte sous la table (demande du 12 déc., 19 h 30)
+
+### Place disponible sous le plateau
+
+D'après la base alu proposée (PR #17, `mecanique/base_alu/sources/base_alu.py`) : dessus de l'étagère basse à 140 + 19 = **159 mm**, dessous des longerons hauts à **795 mm** → **≈ 636 mm de hauteur libre**. L'étagère va de X 40 à ≈ 840 (elle s'arrête avant le coffret, à droite) sur ≈ 1120 en Y → **≈ 800 × 1120 mm au sol**, moins la place du lest (dalles ou sacs). Avec un établi bois, refaire la mesure.
+
+### Modèles compacts classe L à prise automatique
+
+| Modèle | Prix CHF | L × l × H (mm) | Dépression | Débit | Tuyau | Bruit | Prise auto | Poids |
+|---|---|---|---|---|---|---|---|---|
+| **Makita VC2512L** (25 l) | **191.–** (Galaxus) | 390 × 390 × 530 | 210 mbar | 60 l/s | **Ø 32**, 3,5 m | **64 dB(A)** | oui, 2600 W | 7,0 kg |
+| Kärcher NT 22/1 Ap Te L (22 l) | 259.– (Galaxus) | 380 × 370 × 480 | 249 mbar | 72 l/s | Ø 35, 1,9 m | 72 dB(A) | oui | 6,1 kg |
+| Einhell TE-VC 2025 SACL EX CH (25 l) | 161.– (Galaxus) | non publié | non publié | — | 3 m | non publié | oui | — |
+
+Tous tiennent sous la table (≈ 100 à 150 mm de marge en hauteur), tuyau sortant à l'avant. Laisser l'air de refroidissement circuler : ne pas les enfermer dans un caisson fermé.
+
+### Cyclone
+
+Le DeWalt DXVCS003 (fût 38 l + couvercle cyclone) dépasse probablement les 636 mm (hauteur non publiée, estimation ≈ 650–700 mm) : à poser à côté de la table, ou le remplacer par un **petit cyclone sur seau de 20 l** (≈ 450–500 mm de haut, ≈ 30–60 CHF, à choisir) qui tient sous la table à côté de l'aspirateur. Ces aspirateurs ont un décolmatage (Kärcher Ap = semi-auto) et peuvent tourner sans cyclone pour du bois ; le cyclone reste conseillé pour l'alu et le MDF.
+
+### Recommandation « sous la table »
+
+**Makita VC2512L** : le plus silencieux (64 dB(A), contre 72 pour les autres), classe L, tuyau Ø 32 qui va directement au patin, 191 CHF. Kärcher NT 22/1 Ap Te L si on veut plus de dépression (249 mbar) pour 68 CHF de plus. Elle remplace l'Einhell TE-VC 2230 SACL dans la recommandation si l'aspirateur doit aller sous la table.
+
 ## Pilotage depuis l'armoire (M7/M8)
 
 La prise automatique de l'aspirateur ne convient pas pour la CNC : la broche est alimentée par le variateur dans l'armoire, pas par une prise de l'aspirateur, et on ne branche pas un VFD derrière une prise à détection de courant.
@@ -73,6 +97,9 @@ Consommation : 1400 W aspirateur + 2,2 kW broche ≈ 16 A sur une seule prise 10
 
 ## Sources
 
+- Makita VC2512L : https://www.galaxus.ch/en/s4/product/makita-vc2512l-wet-dry-vacuum-cleaner-industrial-vacuum-cleaners-11650685 ; fiche https://static.toom.de/produkte/bilder/1490640/technisches_datenblatt_1490640.pdf
+- Kärcher NT 22/1 Ap Te L : https://www.galaxus.ch/en/s4/product/kaercher-professional-nt-221-ap-te-l-wet-dry-vacuum-cleaner-industrial-vacuum-cleaners-17255742 ; https://www.kaercher.com/at/de/professional/produkte/nt-22-1-ap-te-l-p13786100
+- Einhell TE-VC 2025 SACL EX CH : https://www.galaxus.ch/en/s4/product/einhell-nass-trockensauger-te-vc-2025-sacl-ex-ch-wet-dry-vacuum-cleaner-industrial-vacuum-cleaners-54634537
 - Scheppach DC500 : https://www.galaxus.ch/fr/s4/product/scheppach-systeme-daspiration-dc500-systeme-daspiration-aspirateur-industriel-23238309 ; https://shop.scheppach.com/en-GB/dust-collector-DC500-scheppach-DIY/59063079969-50
 - Scheppach DC100 : https://www.galaxus.ch/fr/s4/product/scheppach-systeme-daspiration-dc100-aspirateur-sec-aspirateur-industriel-23238308 ; https://shop.scheppach.com/en-GB/Dust-collector-DC100-scheppach/5906306901-500
 - DeWalt DXVCS003 : https://www.galaxus.ch/fr/s4/product/dewalt-dxvcs003-im-voraus-38l-aspirateur-eau-et-poussiere-aspirateur-industriel-46920872
