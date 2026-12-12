@@ -59,6 +59,7 @@ if (!outils.lire(etat.outilActif) && outils.liste().length) etat.outilActif = ou
 let wco = { x: 0, y: 0, z: 0 };
 let lien = null;           // simulateur ou port série
 let lignesTravail = [];    // G-code chargé
+let programmeCharge = null; // { nom, gcode } tel que reçu, renvoyé à chaque onglet
 let fileManuelle = [];     // commandes à envoyer : { texte, ok, ko, discret }
 let ligneEnAttente = null; // ligne envoyée, on attend ok / error
 let dernierPRB = null;     // dernier résultat de palpage [PRB:...]
@@ -79,6 +80,7 @@ const envoyerEtat = () => diffuser({ type: 'etat', ...etat });
 wss.on('connection', (ws) => {
   ws.send(JSON.stringify({ type: 'etat', ...etat }));
   ws.send(JSON.stringify(messageOutils()));
+  if (programmeCharge) ws.send(JSON.stringify({ type: 'programme', ...programmeCharge }));
   ws.on('message', async (brut) => {
     let m;
     try { m = JSON.parse(brut); } catch { return; }
@@ -509,9 +511,13 @@ function nettoyerGcode(texte) {
 
 function charger(nom, gcode) {
   if (etat.travail.enCours) return console_('err', 'Impossible de charger pendant un travail');
+  const ancien = programmeCharge;
   lignesTravail = nettoyerGcode(gcode);
   etat.travail = { nom, total: lignesTravail.length, envoyees: 0, faites: 0, enCours: false, enPause: false, erreur: null };
-  console_('info', `Fichier « ${nom} » chargé : ${lignesTravail.length} lignes`);
+  programmeCharge = { nom, gcode: String(gcode) };
+  console_('info', `Fichier « ${nom} » chargé : ${lignesTravail.length} lignes${ancien ? ` (remplace « ${ancien.nom} »)` : ''}`);
+  // Tous les onglets ouverts affichent le programme vraiment chargé (vue 3D comprise)
+  diffuser({ type: 'programme', ...programmeCharge });
   envoyerEtat();
 }
 

@@ -181,8 +181,9 @@ try {
     const t = etat.travail;
     let ok = !t.erreur && t.faites === t.total;
     if (cle === 'filetage') {
-      // taraudage M10, fraise Ø6 : rayon 2 autour de X50 -> l'outil doit passer en X48
-      const tourne = xMin < p.cx - 1.9;
+      // taraudage M10, fraise Ø6 : rayon 2 autour de X50 -> l'outil passe en X48 (sans arcs, il resterait en X52).
+      // Les positions sont échantillonnées toutes les 200 ms : marge large.
+      const tourne = xMin < p.cx - 1;
       if (!tourne) { ok = false; console.log(`ÉCHEC filetage : l'outil ne tourne pas (X mini ${xMin.toFixed(2)})`); }
     }
     if (!ok) echecs++;

@@ -27,6 +27,11 @@ function ouvrirWebSocket() {
     else if (m.type === 'ports') afficherPorts(m.liste);
     else if (m.type === 'reglagesPalpage') remplirReglages(m.reglages);
     else if (m.type === 'outils') majOutils(m);
+    else if (m.type === 'programme') {
+      // Programme chargé sur le serveur (par cet onglet ou un autre) : on affiche toujours celui-là
+      $('#nomFichier').textContent = m.nom;
+      vue.majProgramme(analyser(m.gcode));
+    }
     else if (m.type === 'palpageResultat') {
       const r = $('#resultatPalpage');
       r.textContent = m.texte;
