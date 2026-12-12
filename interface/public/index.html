@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CNC – interface</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>CNC</h1>
+    <select id="port" title="Port de la machine"></select>
+    <button id="rafraichir" title="Rechercher les ports USB">↻</button>
+    <button id="connecter">Connecter</button>
+    <span id="badge" class="badge">Déconnecté</span>
+    <span id="avertissement" class="avertissement" hidden>⚠ Machine réelle</span>
+    <span class="espace"></span>
+    <button id="deverrouiller" title="$X : sortir de l'alarme sans prise d'origine">Déverrouiller</button>
+    <button id="origine" title="$H : prise d'origine">Origine</button>
+    <button id="reset" class="danger" title="Reset logiciel (Ctrl-X)">Reset</button>
+  </header>
+
+  <main>
+    <!-- Positions -->
+    <section class="carte" id="dro">
+      <h2>Position</h2>
+      <table>
+        <thead><tr><th></th><th>Pièce</th><th>Machine</th><th></th></tr></thead>
+        <tbody>
+          <tr><th>X</th><td id="wx">0.000</td><td id="mx">0.000</td><td><button data-zero="X">X = 0</button></td></tr>
+          <tr><th>Y</th><td id="wy">0.000</td><td id="my">0.000</td><td><button data-zero="Y">Y = 0</button></td></tr>
+          <tr><th>Z</th><td id="wz">0.000</td><td id="mz">0.000</td><td><button data-zero="Z">Z = 0</button></td></tr>
+        </tbody>
+      </table>
+      <div class="ligne">
+        <button data-zero="XY">XY = 0</button>
+        <button data-zero="XYZ">Tout = 0</button>
+        <button id="leverZ" title="Monter Z en haut (machine Z -5)">Lever Z</button>
+        <button id="allerZero" title="Aller à X0 Y0 pièce">Aller à X0 Y0</button>
+      </div>
+      <p class="petit">Avance <span id="avance">0</span> mm/min · Broche <span id="vitesseBroche">0</span> tr/min</p>
+    </section>
+
+    <!-- Jog -->
+    <section class="carte" id="jog">
+      <h2>Déplacement</h2>
+      <div class="pave">
+        <span></span><button data-jog="Y+">Y+</button><span></span><button data-jog="Z+">Z+</button>
+        <button data-jog="X-">X−</button><button id="stopJog" title="Arrêter le déplacement">■</button><button data-jog="X+">X+</button><span></span>
+        <span></span><button data-jog="Y-">Y−</button><span></span><button data-jog="Z-">Z−</button>
+      </div>
+      <div class="ligne">
+        <label>Pas
+          <select id="pas">
+            <option>0.01</option><option>0.1</option><option selected>1</option><option>10</option><option>50</option>
+          </select> mm
+        </label>
+        <label>Avance <input id="avanceJog" type="number" value="1000" min="1" step="100"> mm/min</label>
+      </div>
+      <p class="petit">Clavier : flèches = X/Y, Page↑/Page↓ = Z (quand le curseur n'est pas dans un champ).</p>
+    </section>
+
+    <!-- Broche -->
+    <section class="carte" id="broche">
+      <h2>Broche</h2>
+      <div class="ligne">
+        <label>Vitesse <input id="consigneBroche" type="number" value="12000" min="0" max="24000" step="500"> tr/min</label>
+        <button id="brocheMarche">Marche (M3)</button>
+        <button id="brocheArret">Arrêt (M5)</button>
+      </div>
+    </section>
+
+    <!-- Palpage -->
+    <section class="carte large" id="palpage">
+      <h2>Palpage guidé</h2>
+      <div class="onglets">
+        <button data-onglet="zeroZPlaque" class="actif">Z (plaque)</button>
+        <button data-onglet="coin">Coin</button>
+        <button data-onglet="centreTrou">Centre de trou</button>
+        <button data-onglet="centreBossage">Centre de bossage</button>
+      </div>
+
+      <div class="panneau" data-panneau="zeroZPlaque">
+        <p>Pose la plaque sur la pièce, branche la pince sur la fraise, place l'outil <b>3 à 10 mm au-dessus</b> de la plaque.</p>
+        <label>Épaisseur de la plaque <input data-reglage="epaisseurPlaque" type="number" step="0.01"> mm</label>
+      </div>
+      <div class="panneau" data-panneau="coin" hidden>
+        <p>Place la bille <b>au-dessus de la pièce</b>, à environ <i>distance au bord</i> à l'intérieur des deux bords du coin. La routine fait Z, puis X, puis Y.</p>
+        <div class="coins">
+          <button data-coin="RG">↖ arrière-gauche</button><button data-coin="RD">arrière-droit ↗</button>
+          <button data-coin="AG" class="actif">↙ avant-gauche</button><button data-coin="AD">avant-droit ↘</button>
+        </div>
+        <label>Distance au bord <input data-reglage="distanceBord" type="number" step="1"> mm</label>
+        <label>Profondeur de touche <input data-reglage="profondeur" type="number" step="0.5"> mm</label>
+      </div>
+      <div class="panneau" data-panneau="centreTrou" hidden>
+        <p>Descends la bille <b>dans le trou</b>, à peu près au centre, sous le bord. La routine touche X+, X−, Y+, Y−, puis refait X.</p>
+      </div>
+      <div class="panneau" data-panneau="centreBossage" hidden>
+        <p>Place la bille <b>au-dessus du centre</b> du bossage, assez haut pour passer par-dessus.</p>
+        <label>Diamètre approximatif <input data-reglage="diametre" type="number" step="1"> mm</label>
+        <label>Descente pour toucher <input data-reglage="descente" type="number" step="0.5"> mm</label>
+      </div>
+
+      <details>
+        <summary>Réglages communs</summary>
+        <label>Ø bille du palpeur <input data-reglage="diametreBille" type="number" step="0.1"> mm</label>
+        <label>Course de recherche <input data-reglage="course" type="number" step="1"> mm</label>
+        <label>Avance d'approche <input data-reglage="avanceRapide" type="number" step="10"> mm/min</label>
+        <label>Avance fine <input data-reglage="avanceFine" type="number" step="5"> mm/min</label>
+        <label>Recul <input data-reglage="recul" type="number" step="0.5"> mm</label>
+        <label>Hauteur de passage <input data-reglage="hauteur" type="number" step="1"> mm</label>
+      </details>
+
+      <div class="ligne">
+        <span id="voyantPalpeur" class="voyant" title="S'allume quand le palpeur est touché (test : touche la bille avec le doigt)">Palpeur</span>
+        <button id="lancerPalpage" class="principal">Lancer le palpage</button>
+        <button id="arreterPalpage" class="danger">Arrêter</button>
+      </div>
+      <p id="resultatPalpage" class="resultat"></p>
+    </section>
+
+    <!-- G-code -->
+    <section class="carte large" id="travail">
+      <h2>Programme G-code</h2>
+      <div class="ligne">
+        <input id="fichier" type="file" accept=".nc,.gcode,.ngc,.tap,.txt">
+        <span id="nomFichier" class="petit">Aucun fichier</span>
+      </div>
+      <canvas id="apercu" width="700" height="520"></canvas>
+      <progress id="progression" value="0" max="1"></progress>
+      <p class="petit" id="texteProgression"></p>
+      <div class="ligne">
+        <button id="demarrer" class="principal">Démarrer</button>
+        <button id="pause">Pause</button>
+        <button id="reprendre">Reprendre</button>
+        <button id="arreter" class="danger">Arrêter</button>
+      </div>
+    </section>
+
+    <!-- Console -->
+    <section class="carte large" id="zoneConsole">
+      <h2>Console</h2>
+      <div id="console"></div>
+      <form id="formCommande" class="ligne">
+        <input id="commande" placeholder="G-code ou commande $ (ex. $I, G0 X10)" autocomplete="off">
+        <button>Envoyer</button>
+      </form>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

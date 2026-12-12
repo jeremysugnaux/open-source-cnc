@@ -1,0 +1,383 @@
+// Serveur de l'interface CNC.
+// - sert la page web (dossier public/)
+// - fait le pont WebSocket <-> FluidNC (port série USB) ou <-> simulateur intégré
+// - envoie le G-code ligne par ligne (attend "ok" avant la ligne suivante)
+//
+// Lancement : npm start, puis ouvrir http://localhost:8000
+
+import http from 'node:http';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { WebSocketServer } from 'ws';
+import { Simulateur } from './simulateur.js';
+import { ROUTINES, REGLAGES } from './palpage.js';
+
+const ICI = path.dirname(fileURLToPath(import.meta.url));
+const PORT_WEB = Number(process.env.PORT) || 8000;
+// Par défaut, la page n'est visible que sur ce PC. Sur le Pi : HOST=0.0.0.0 npm start
+const HOTE = process.env.HOST || '127.0.0.1';
+const SIMULATEUR = 'simulateur';
+
+// ---------------------------------------------------------------- page web
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.ico': 'image/x-icon' };
+
+const serveurHttp = http.createServer((req, res) => {
+  const url = decodeURIComponent(req.url.split('?')[0]);
+  const fichier = path.normalize(path.join(ICI, 'public', url === '/' ? 'index.html' : url));
+  if (!fichier.startsWith(path.join(ICI, 'public'))) { res.writeHead(403); return res.end(); }
+  fs.readFile(fichier, (err, data) => {
+    if (err) { res.writeHead(404); return res.end('Introuvable'); }
+    res.writeHead(200, { 'Content-Type': TYPES[path.extname(fichier)] || 'application/octet-stream' });
+    res.end(data);
+  });
+});
+
+// ---------------------------------------------------------------- état
+const etat = {
+  connecte: false,
+  port: null,
+  machine: { etat: 'Déconnecté', mpos: { x: 0, y: 0, z: 0 }, wpos: { x: 0, y: 0, z: 0 }, avance: 0, broche: 0, entrees: '' },
+  travail: { nom: null, total: 0, envoyees: 0, faites: 0, enCours: false, enPause: false, erreur: null },
+  routine: null,           // nom de la routine de palpage en cours
+};
+let wco = { x: 0, y: 0, z: 0 };
+let lien = null;           // simulateur ou port série
+let lignesTravail = [];    // G-code chargé
+let fileManuelle = [];     // commandes à envoyer : { texte, ok, ko, discret }
+let ligneEnAttente = null; // ligne envoyée, on attend ok / error
+let dernierPRB = null;     // dernier résultat de palpage [PRB:...]
+let attenteRapport = [];   // fonctions à appeler au prochain rapport d'état
+let minuterieEtat = null;
+let arretDemande = null;
+
+// ---------------------------------------------------------------- WebSocket
+const wss = new WebSocketServer({ server: serveurHttp });
+
+function diffuser(msg) {
+  const texte = JSON.stringify(msg);
+  for (const c of wss.clients) if (c.readyState === 1) c.send(texte);
+}
+const console_ = (sens, texte) => diffuser({ type: 'console', sens, texte });
+const envoyerEtat = () => diffuser({ type: 'etat', ...etat });
+
+wss.on('connection', (ws) => {
+  ws.send(JSON.stringify({ type: 'etat', ...etat }));
+  ws.on('message', async (brut) => {
+    let m;
+    try { m = JSON.parse(brut); } catch { return; }
+    try { await traiter(m, ws); } catch (e) { console_('err', `Erreur : ${e.message}`); }
+  });
+});
+
+async function traiter(m, ws) {
+  switch (m.type) {
+    case 'ports': return ws.send(JSON.stringify({ type: 'ports', liste: await listerPorts() }));
+    case 'connecter': return connecter(m.port, m.vitesse);
+    case 'deconnecter': return deconnecter();
+    case 'commande': return commandeManuelle(m.ligne);
+    case 'tempsReel': return tempsReel(m.cmd);
+    case 'jog': {
+      const axe = String(m.axe).toUpperCase();
+      if (!'XYZ'.includes(axe) || !Number.isFinite(m.distance) || !(m.avance > 0)) return;
+      return commandeManuelle(`$J=G91 G21 ${axe}${m.distance} F${m.avance}`);
+    }
+    case 'zero': {
+      const axes = String(m.axes || 'XYZ').toUpperCase().split('').filter((a) => 'XYZ'.includes(a));
+      if (axes.length) return commandeManuelle(`G10 L20 P1 ${axes.map((a) => `${a}0`).join(' ')}`);
+      return;
+    }
+    case 'broche':
+      if (m.marche) return commandeManuelle(`M3 S${Math.max(0, Math.round(m.vitesse || 0))}`);
+      return commandeManuelle('M5');
+    case 'charger': return charger(m.nom, m.gcode);
+    case 'demarrer': return demarrer();
+    case 'pause': return tempsReel('pause');
+    case 'reprendre': return tempsReel('reprise');
+    case 'arreter': return arreter();
+    case 'palpage': return lancerRoutine(m.routine, m.reglages);
+    case 'reglagesPalpage': return ws.send(JSON.stringify({ type: 'reglagesPalpage', reglages: REGLAGES }));
+  }
+}
+
+// ---------------------------------------------------------------- connexion
+async function chargerSerialPort() {
+  try { return await import('serialport'); } catch { return null; }
+}
+
+async function listerPorts() {
+  const liste = [{ chemin: SIMULATEUR, nom: 'Simulateur (sans machine)' }];
+  const sp = await chargerSerialPort();
+  if (sp) {
+    try {
+      for (const p of await sp.SerialPort.list()) {
+        liste.push({ chemin: p.path, nom: `${p.path}${p.manufacturer ? ` (${p.manufacturer})` : ''}` });
+      }
+    } catch (e) {
+      console_('err', `Impossible de lister les ports USB : ${e.message}`);
+    }
+  }
+  return liste;
+}
+
+async function connecter(port, vitesse = 115200) {
+  if (etat.connecte) await deconnecter();
+  if (port === SIMULATEUR) {
+    const sim = new Simulateur();
+    sim.on('line', recevoir);
+    sim.ouvrir();
+    lien = { ecrire: (t) => sim.write(t), fermer: () => sim.fermer() };
+  } else {
+    const sp = await chargerSerialPort();
+    if (!sp) throw new Error('module serialport absent : relancer "npm install"');
+    const serie = new sp.SerialPort({ path: port, baudRate: Number(vitesse) || 115200, autoOpen: false });
+    await new Promise((ok, ko) => serie.open((e) => (e ? ko(e) : ok())));
+    const lecteur = serie.pipe(new sp.ReadlineParser({ delimiter: '\n' }));
+    lecteur.on('data', (l) => recevoir(l.replace(/\r$/, '')));
+    serie.on('close', () => { if (lien?.serie === serie) nettoyer('Port fermé'); });
+    serie.on('error', (e) => console_('err', `Port série : ${e.message}`));
+    lien = { serie, ecrire: (t) => serie.write(t), fermer: () => serie.close() };
+  }
+  etat.connecte = true;
+  etat.port = port;
+  etat.machine.etat = 'Connexion…';
+  viderFile('Reconnexion');
+  minuterieEtat = setInterval(() => lien?.ecrire('?'), 200);
+  console_('info', `Connecté ${port === SIMULATEUR ? 'au simulateur' : `à ${port}`}`);
+  envoyerEtat();
+}
+
+async function deconnecter() {
+  if (!lien) return;
+  try { lien.fermer(); } catch { /* déjà fermé */ }
+  nettoyer('Déconnecté');
+}
+
+function nettoyer(raison) {
+  clearInterval(minuterieEtat);
+  lien = null;
+  etat.connecte = false;
+  etat.port = null;
+  etat.machine.etat = 'Déconnecté';
+  etat.travail.enCours = false;
+  etat.travail.enPause = false;
+  viderFile('Déconnecté');
+  console_('info', raison);
+  envoyerEtat();
+}
+
+// ---------------------------------------------------------------- réception
+function recevoir(ligne) {
+  if (ligne.startsWith('<')) return lireRapport(ligne);
+  if (ligne === 'ok' || ligne.startsWith('error')) return reponse(ligne);
+  if (ligne.startsWith('[PRB:')) {
+    const [xyz, touche] = ligne.slice(5, -1).split(':');
+    const [x, y, z] = xyz.split(',').map(Number);
+    dernierPRB = { x, y, z, touche: touche === '1' };
+  }
+  if (ligne.trim()) console_('in', ligne);
+  if (ligne.startsWith('ALARM')) {
+    etat.travail.enCours = false;
+    viderFile(`Alarme (${ligne})`);
+    envoyerEtat();
+  }
+}
+
+// Annule tout ce qui attend une réponse (alarme, reset, déconnexion)
+function viderFile(raison) {
+  const enAttente = [ligneEnAttente, ...fileManuelle].filter(Boolean);
+  ligneEnAttente = null;
+  fileManuelle = [];
+  for (const l of enAttente) l.ko?.(new Error(raison));
+}
+
+function lireRapport(ligne) {
+  const champs = ligne.slice(1, -1).split('|');
+  const m = etat.machine;
+  m.etat = champs[0];
+  const xyz = (t) => { const [x, y, z] = t.split(',').map(Number); return { x, y, z: z ?? 0 }; };
+  let wpos = null;
+  m.entrees = '';
+  for (const c of champs.slice(1)) {
+    const [cle, val] = c.split(':');
+    if (cle === 'MPos') m.mpos = xyz(val);
+    else if (cle === 'WPos') wpos = xyz(val);
+    else if (cle === 'WCO') wco = xyz(val);
+    else if (cle === 'Pn') m.entrees = val; // P = palpeur, X/Y/Z = fins de course
+    else if (cle === 'FS') { const [f, s] = val.split(',').map(Number); m.avance = f; m.broche = s; }
+  }
+  // FluidNC envoie soit MPos soit WPos : on calcule l'autre avec le décalage WCO.
+  if (wpos) m.mpos = { x: wpos.x + wco.x, y: wpos.y + wco.y, z: wpos.z + wco.z };
+  m.wpos = { x: m.mpos.x - wco.x, y: m.mpos.y - wco.y, z: m.mpos.z - wco.z };
+
+  etat.travail.enPause = m.etat.startsWith('Hold');
+  if (arretDemande && (m.etat === 'Hold:0' || m.etat === 'Idle')) finirArret();
+  const a = attenteRapport; attenteRapport = [];
+  for (const fn of a) fn();
+  envoyerEtat();
+}
+
+function reponse(ligne) {
+  const envoyee = ligneEnAttente;
+  ligneEnAttente = null;
+  const t = etat.travail;
+  if (envoyee?.travail) {
+    t.faites++;
+    if (ligne.startsWith('error')) {
+      t.erreur = `Ligne ${envoyee.numero} « ${envoyee.texte} » : ${ligne}`;
+      t.enCours = false;
+      console_('err', `Travail arrêté. ${t.erreur}`);
+    } else if (t.faites >= t.total) {
+      t.enCours = false;
+      console_('info', `Travail « ${t.nom} » terminé`);
+    }
+  } else if (envoyee) {
+    if (!envoyee.discret || ligne !== 'ok') console_(ligne === 'ok' ? 'ok' : 'err', ligne);
+    if (ligne === 'ok') envoyee.ok?.({ prb: dernierPRB });
+    else envoyee.ko?.(new Error(`« ${envoyee.texte} » : ${ligne}`));
+  }
+  envoyerEtat();
+  envoyerSuivante();
+}
+
+// ---------------------------------------------------------------- envoi
+function envoyerSuivante() {
+  if (!lien || ligneEnAttente) return;
+  if (fileManuelle.length) {
+    ligneEnAttente = fileManuelle.shift();
+    const texte = ligneEnAttente.texte;
+    if (/^G38/i.test(texte)) dernierPRB = null;
+    console_('out', texte);
+    return lien.ecrire(texte + '\n');
+  }
+  const t = etat.travail;
+  if (t.enCours && t.envoyees < t.total) {
+    const texte = lignesTravail[t.envoyees];
+    ligneEnAttente = { texte, travail: true, numero: t.envoyees + 1 };
+    t.envoyees++;
+    lien.ecrire(texte + '\n');
+  }
+}
+
+// Envoie une ligne et renvoie une promesse résolue au "ok" (rejetée sur error / alarme)
+function envoyer(texte, discret = false) {
+  return new Promise((ok, ko) => {
+    if (!lien) return ko(new Error('Pas connecté'));
+    fileManuelle.push({ texte, ok, ko, discret });
+    envoyerSuivante();
+  });
+}
+
+function commandeManuelle(ligne) {
+  if (!etat.connecte) return console_('err', 'Pas connecté');
+  const texte = String(ligne ?? '').trim();
+  if (!texte) return;
+  if (etat.travail.enCours) return console_('err', 'Un travail est en cours : commande refusée');
+  if (etat.routine) return console_('err', 'Un palpage est en cours : commande refusée');
+  envoyer(texte).catch(() => { /* l'erreur est déjà affichée dans la console */ });
+}
+
+// ---------------------------------------------------------------- palpage guidé
+const machinePourRoutines = {
+  envoyer: (texte) => envoyer(texte, true),
+  info: (texte) => console_('info', texte),
+  // Attend la fin des mouvements (G4 P0) puis un rapport d'état frais
+  async position() {
+    await envoyer('G4 P0', true);
+    await new Promise((ok) => attenteRapport.push(ok));
+    await new Promise((ok) => attenteRapport.push(ok));
+    return { ...etat.machine.mpos };
+  },
+};
+
+async function lancerRoutine(nom, reglages) {
+  const routine = ROUTINES[nom];
+  if (!routine) return console_('err', `Routine inconnue : ${nom}`);
+  if (!etat.connecte) return console_('err', 'Pas connecté');
+  if (etat.travail.enCours || etat.routine) return console_('err', 'La machine est occupée');
+  if (etat.machine.etat !== 'Idle') return console_('err', `La machine doit être en Idle (état actuel : ${etat.machine.etat})`);
+
+  // On garde seulement des nombres positifs pour les réglages numériques
+  const p = { ...REGLAGES };
+  for (const [cle, v] of Object.entries(reglages || {})) {
+    if (cle === 'coin') p.coin = String(v);
+    else if (cle in REGLAGES && Number.isFinite(Number(v)) && Number(v) >= 0) p[cle] = Number(v);
+  }
+
+  etat.routine = nom;
+  envoyerEtat();
+  console_('info', `Palpage « ${nom} » : début`);
+  try {
+    await envoyer('G21 G90', true);
+    const resultat = await routine(machinePourRoutines, p);
+    console_('info', resultat);
+    diffuser({ type: 'palpageResultat', ok: true, texte: resultat });
+  } catch (e) {
+    console_('err', `Palpage interrompu : ${e.message}`);
+    diffuser({ type: 'palpageResultat', ok: false, texte: e.message });
+  } finally {
+    etat.routine = null;
+    envoyerEtat();
+  }
+}
+
+function tempsReel(cmd) {
+  if (!lien) return;
+  const codes = { pause: '!', reprise: '~', reset: '\x18', annulerJog: '\x85' };
+  if (!codes[cmd]) return;
+  lien.ecrire(codes[cmd]);
+  if (cmd === 'reset') { viderFile('Reset'); etat.travail.enCours = false; envoyerEtat(); }
+}
+
+// ---------------------------------------------------------------- travail G-code
+function nettoyerGcode(texte) {
+  return String(texte)
+    .split(/\r?\n/)
+    .map((l) => l.replace(/\(.*?\)/g, '').replace(/;.*$/, '').trim())
+    .filter((l) => l && l !== '%');
+}
+
+function charger(nom, gcode) {
+  if (etat.travail.enCours) return console_('err', 'Impossible de charger pendant un travail');
+  lignesTravail = nettoyerGcode(gcode);
+  etat.travail = { nom, total: lignesTravail.length, envoyees: 0, faites: 0, enCours: false, enPause: false, erreur: null };
+  console_('info', `Fichier « ${nom} » chargé : ${lignesTravail.length} lignes`);
+  envoyerEtat();
+}
+
+function demarrer() {
+  const t = etat.travail;
+  if (!etat.connecte) return console_('err', 'Pas connecté');
+  if (!t.total) return console_('err', 'Aucun fichier chargé');
+  if (t.enCours) return;
+  if (etat.routine) return console_('err', 'Un palpage est en cours');
+  if (etat.machine.etat !== 'Idle') return console_('err', `La machine doit être en Idle (état actuel : ${etat.machine.etat})`);
+  Object.assign(t, { envoyees: 0, faites: 0, enCours: true, enPause: false, erreur: null });
+  console_('info', `Démarrage de « ${t.nom} »`);
+  envoyerEtat();
+  envoyerSuivante();
+}
+
+// Arrêt propre : pause d'abord (la machine ralentit sans perdre ses pas), puis reset.
+function arreter() {
+  if (!lien) return;
+  lien.ecrire('!');
+  arretDemande = setTimeout(finirArret, 2000);
+}
+
+function finirArret() {
+  clearTimeout(arretDemande);
+  arretDemande = null;
+  if (!lien) return;
+  lien.ecrire('\x18');
+  viderFile('Arrêt demandé');
+  etat.travail.enCours = false;
+  etat.travail.enPause = false;
+  console_('info', 'Travail arrêté');
+  envoyerEtat();
+}
+
+serveurHttp.listen(PORT_WEB, HOTE, () => {
+  console.log(`Interface CNC prête : http://${HOTE === '0.0.0.0' ? 'localhost' : HOTE}:${PORT_WEB}`);
+  console.log('Ctrl+C pour arrêter.');
+});

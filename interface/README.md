@@ -1,0 +1,92 @@
+# Interface web CNC (maison)
+
+Petite interface de contrôle pour la CNC sous **FluidNC** (PiBot V5.88 Ultra), écrite en **JavaScript** :
+
+- `public/` : la page (HTML + CSS + JavaScript), ouverte dans un navigateur ;
+- `server.js` : un petit serveur **Node.js** qui parle à FluidNC par le port USB et relaie vers la page (WebSocket) ;
+- `simulateur.js` : un **simulateur FluidNC intégré** avec une pièce virtuelle, pour tout essayer sur le PC sans machine ;
+- `palpage.js` : les routines de palpage guidé (c'est le fichier le plus facile à modifier).
+
+Tant que tu choisis « Simulateur » dans la liste, **rien ne part vers une machine réelle**. Pour la machine, il faut choisir son port USB et confirmer.
+
+## Lancer sur Windows
+
+1. Installer **Node.js LTS** (version 18 ou plus) depuis <https://nodejs.org> (bouton « LTS », installation par défaut).
+2. Récupérer le dépôt (bouton vert *Code → Download ZIP* sur GitHub, ou `git clone`).
+3. Ouvrir le dossier `interface` et **double-cliquer sur `demarrer.bat`**.
+   La première fois, il installe les modules (une minute), puis ouvre <http://localhost:8000>. Si la page est vide, recharge-la (F5).
+4. Dans la page : laisser « Simulateur (sans machine) », cliquer **Connecter**, puis **Origine** (la machine démarre en alarme, comme la vraie).
+
+Pour arrêter : fermer la fenêtre noire (ou Ctrl+C dedans).
+
+En ligne de commande, c'est la même chose :
+
+```bat
+cd interface
+npm install
+npm start
+```
+
+## Ce qui marche (v0.1)
+
+| Fonction | Détail |
+|---|---|
+| Connexion | Simulateur ou port USB (115 200 bauds), liste des ports, avertissement « machine réelle » |
+| Position | Coordonnées pièce et machine, état (Idle, Run, Hold, Alarm…), avance et vitesse broche |
+| Zéro pièce | X, Y, Z, XY ou tout (`G10 L20 P1`) |
+| Déplacements | Boutons X/Y/Z ± avec pas 0,01 à 50 mm, flèches du clavier et Page↑/↓, arrêt du jog |
+| Broche | Marche M3 avec vitesse, arrêt M5 |
+| Programme | Chargement d'un fichier G-code, aperçu vue de dessus, démarrer, pause, reprendre, arrêter (pause puis reset, sans perdre la position) |
+| Palpage guidé | Zéro Z avec plaque, coin (4 coins, X+Y+Z), centre de trou, centre de bossage, voyant du palpeur |
+| Console | Toutes les lignes échangées, champ pour taper du G-code ou des commandes `$` |
+
+### Palpage guidé
+
+Chaque routine touche deux fois (approche rapide, recul, touche lente) et écrit le zéro pièce G54 avec `G10 L2 P1`.
+Les déplacements à vide autour de la pièce sont faits en `G38.3` : si le palpeur touche quelque chose en chemin, la routine s'arrête.
+
+| Routine | Position de départ | Résultat |
+|---|---|---|
+| Z (plaque) | Fraise 3 à 10 mm au-dessus de la plaque | Z0 = dessus de la pièce (épaisseur de plaque déduite) |
+| Coin | Bille au-dessus de la pièce, ~10 mm à l'intérieur des deux bords | X0, Y0 sur les bords, Z0 sur le dessus |
+| Centre de trou | Bille dans le trou, sous le bord | X0 Y0 au centre, diamètre mesuré |
+| Centre de bossage | Bille au-dessus du centre | X0 Y0 au centre, diamètre mesuré |
+
+Les réglages (Ø de bille, épaisseur de plaque, avances, distances) sont retenus par le navigateur.
+
+### Pièce virtuelle du simulateur
+
+En coordonnées **machine** (après « Origine », la machine est en 0, 0, 0 et la course va vers les négatifs : X −700, Y −520, Z −100) :
+
+- bloc 200 × 150 × 30 mm : X −450 à −250, Y −350 à −200, dessus à Z −70 ;
+- trou débouchant Ø 30 au centre du bloc : X −350, Y −275 ;
+- bossage Ø 40 : X −150, Y −100, dessus à Z −80 ;
+- bille simulée Ø 2 mm, **pas de plaque** : pour tester le zéro Z, mettre l'épaisseur à 0.
+
+Pour essayer le centre de trou, par exemple, taper dans la console `G53 G0 X-347 Y-272` puis `G53 G0 Z-80`, et lancer la routine.
+
+## Test automatique
+
+```bat
+npm test
+```
+
+Il lance le serveur avec le simulateur, fait jog, zéro, les 4 palpages, un palpage dans le vide (alarme attendue) et un petit programme, et vérifie les zéros obtenus (≈ 3 min, le simulateur tourne en temps réel).
+
+## Plus tard, sur le Raspberry Pi de l'armoire
+
+Même code. Lancer avec `HOST=0.0.0.0 npm start` pour que la page soit accessible depuis le réseau (par défaut elle n'est visible que sur le PC qui la lance), puis ouvrir `http://<adresse-du-pi>:8000` depuis le PC ou une tablette.
+
+## Limites connues
+
+- Les arcs G2/G3 sont simulés et dessinés en ligne droite (la vraie machine les fait bien, c'est FluidNC qui les calcule).
+- Envoi du G-code ligne par ligne (on attend le « ok ») : simple et sûr, un peu moins fluide que le remplissage du tampon pour les programmes à très petits segments.
+- Pas encore testé sur la vraie PiBot : à valider au premier branchement, broche débranchée.
+- L'arrêt d'urgence reste le bouton câblé dans l'armoire : cette interface ne le remplace pas.
+
+## Idées pour la suite
+
+- Panneau d'état de l'armoire (entrées, fins de course, VFD, alarmes FluidNC expliquées en français).
+- Calculateur d'avances et de vitesses pour la broche 2,2 kW (24 000 tr/min).
+- Overrides avance / broche (curseurs), jog continu au maintien du bouton.
+- Aperçu 3D du programme et estimation du temps.
