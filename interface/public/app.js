@@ -1,6 +1,7 @@
 // Script de la page. Il parle au serveur Node par WebSocket :
 //   on envoie des messages { type: 'jog', ... }, le serveur renvoie { type: 'etat' | 'console' | ... }
 
+import { montrer } from './disposition.js'; // en premier : range les panneaux
 import { Vue3D } from './vue3d.js';
 import { analyser } from './gcode.js';
 import { initAtelier, majOutils, majEtatAtelier } from './atelier.js';
@@ -84,6 +85,7 @@ function afficherEtat(e) {
   vue.majAvancement(t.enCours || t.faites ? t.faites : 0);
   vue.majSimulateur(e.scene);
   majEtatAtelier(e);
+  majBandeau(e);
 
   // Overrides : on n'écrase pas le curseur pendant que l'utilisateur le tient
   for (const [cle, id] of [['avance', 'ovAvance'], ['broche', 'ovBroche']]) {
@@ -96,6 +98,35 @@ function afficherEtat(e) {
   for (const b of $$('[data-rapide]')) b.classList.toggle('actif', Number(b.dataset.rapide) === (m.ov?.rapide ?? 100));
   for (const b of $$('#overrides input, #overrides button')) b.disabled = !e.connecte;
 }
+
+// Bandeau du haut et barre du bas
+function majBandeau(e) {
+  const m = e.machine, t = e.travail;
+  $('#bandeauProgramme').textContent = t.nom || '—';
+  $('#bandeauLigne').textContent = t.total ? `${t.faites} / ${t.total}` : '—';
+  $('#bandeauBroche').textContent = Math.round(m.broche);
+  const enPause = m.etat.startsWith('Hold');
+  $('#bandeauPause').textContent = enPause ? '▶ Reprendre' : '❚❚ Pause';
+  $('#bandeauPause').disabled = !e.connecte;
+  $('#bandeauArret').disabled = !e.connecte;
+
+  const sim = e.port === 'simulateur';
+  $('#voyantConnexion').className = `voyant ${e.connecte ? (sim ? 'orange' : 'vert') : 'rouge'}`;
+  $('#texteConnexion').textContent = e.connecte ? (sim ? 'Simulateur (aucune machine)' : `Machine sur ${e.port}`) : 'Déconnecté';
+  const pins = m.entrees || '';
+  $('#voyantPalpeurPied').className = `voyant ${pins.includes('P') ? 'orange' : e.connecte ? 'vert' : ''}`;
+  const fdc = [...'XYZ'].filter((a) => pins.includes(a)).join(' ');
+  $('#voyantFdc').className = `voyant ${fdc ? 'rouge' : e.connecte ? 'vert' : ''}`;
+  $('#texteFdc').textContent = fdc;
+  $('#voyantPorte').className = `voyant ${/[DHRS]/.test(pins) ? 'orange' : e.connecte ? 'vert' : ''}`;
+  $('#piedOv').textContent = `Avance ${m.ov?.avance ?? 100} % · Broche ${m.ov?.broche ?? 100} % · Rapides ${m.ov?.rapide ?? 100} %`;
+}
+
+$('#bandeauPause').onclick = () => {
+  const enPause = etat?.machine.etat.startsWith('Hold');
+  envoyer({ type: 'tempsReel', cmd: enPause ? 'reprise' : 'pause' });
+};
+$('#bandeauArret').onclick = () => envoyer({ type: 'arreter' });
 
 function ajouterConsole(sens, texte) {
   const c = $('#console');
@@ -194,6 +225,7 @@ $('#fichier').onchange = async (e) => {
 function chargerProgramme(nom, texte) {
   $('#nomFichier').textContent = nom;
   vue.majProgramme(analyser(texte));
+  montrer('carte3d');
   vue.vue('programme');
   envoyer({ type: 'charger', nom, gcode: texte });
 }

@@ -1,6 +1,6 @@
 {
   "name": "cnc-interface",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Interface web maison pour piloter la CNC (FluidNC), avec simulateur intégré",
   "type": "module",
   "main": "server.js",
@@ -12,6 +12,7 @@
     "node": ">=22.13"
   },
   "dependencies": {
+    "dockview-core": "^8.11.1",
     "three": "^0.187.0",
     "ws": "^8.18.0"
   },

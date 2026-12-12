@@ -2,7 +2,7 @@
 
 Petite interface de contrôle pour la CNC sous **FluidNC** (PiBot V5.88 Ultra), écrite en **JavaScript** :
 
-- `public/` : la page (HTML + CSS + JavaScript), ouverte dans un navigateur ;
+- `public/` : la page (HTML + CSS + JavaScript), ouverte dans un navigateur ; `public/disposition.js` range les panneaux avec **Dockview** (onglets déplaçables, disposition retenue, bouton ⊞ pour revenir à la disposition d'origine) ;
 - `server.js` : un petit serveur **Node.js** qui parle à FluidNC par le port USB et relaie vers la page (WebSocket) ;
 - `simulateur.js` : un **simulateur FluidNC intégré** avec une pièce virtuelle, pour tout essayer sur le PC sans machine ;
 - `palpage.js` : les routines de palpage guidé (c'est le fichier le plus facile à modifier) ;
@@ -13,7 +13,7 @@ Petite interface de contrôle pour la CNC sous **FluidNC** (PiBot V5.88 Ultra), 
 
 Tant que tu choisis « Simulateur » dans la liste, **rien ne part vers une machine réelle**. Pour la machine, il faut choisir son port USB et confirmer.
 
-![Vue 3D](apercu_vue3d.png)
+![Interface style atelier sombre](apercu_interface.png)
 
 ## Lancer sur Windows
 
@@ -33,10 +33,11 @@ npm install
 npm start
 ```
 
-## Ce qui marche (v0.3)
+## Ce qui marche (v0.4)
 
 | Fonction | Détail |
 |---|---|
+| Écran | Style « atelier sombre » : bandeau d'état (état, programme, ligne, outil, broche, Pause, ARRÊT logiciel), gros affichage de position vert, panneaux en onglets déplaçables, barre du bas (connexion, palpeur, fins de course, overrides) |
 | Connexion | Simulateur ou port USB (115 200 bauds), liste des ports, avertissement « machine réelle » |
 | Position | Coordonnées pièce et machine, état (Idle, Run, Hold, Alarm…), avance et vitesse broche |
 | Zéro pièce | X, Y, Z, XY ou tout (`G10 L20 P1`) |
@@ -100,6 +101,5 @@ Même code. Lancer avec `HOST=0.0.0.0 npm start` pour que la page soit accessibl
 ## Idées pour la suite
 
 - Panneau d'état de l'armoire (entrées, fins de course, VFD, alarmes FluidNC expliquées en français).
-- Mise en page « logiciel pro » (panneaux déplaçables, gros DRO).
 - Jog continu au maintien du bouton.
 - Estimation du temps d'usinage, enlèvement de matière simulé dans la vue 3D.

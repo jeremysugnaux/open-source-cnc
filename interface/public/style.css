@@ -1,8 +1,10 @@
 [hidden] { display: none !important; }
 :root {
-  --fond: #15181d;
-  --carte: #1f242b;
-  --bord: #2f3640;
+  --fond: #0b0d10;
+  --carte: #14181d;
+  --titre: #1b2027;
+  --bord: #262d36;
+  --dro: #3dff8a;
   --texte: #e6e9ee;
   --doux: #8b95a3;
   --accent: #3d8bfd;
@@ -12,24 +14,13 @@
 }
 
 * { box-sizing: border-box; }
-body { margin: 0; font-family: system-ui, sans-serif; background: var(--fond); color: var(--texte); font-size: 15px; }
+body { margin: 0; font-family: system-ui, sans-serif; background: var(--fond); color: var(--texte); font-size: 14px;
+  height: 100vh; display: grid; grid-template-rows: auto 1fr 28px; overflow: hidden; }
 
-header {
-  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
-  padding: 10px 16px; background: var(--carte); border-bottom: 1px solid var(--bord);
-  position: sticky; top: 0; z-index: 1;
-}
-header h1 { font-size: 18px; margin: 0 8px 0 0; }
 .espace { flex: 1; }
 
-main {
-  display: grid; gap: 12px; padding: 12px;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-}
-.carte { background: var(--carte); border: 1px solid var(--bord); border-radius: 10px; padding: 12px 14px; }
-.carte.large { grid-column: 1 / -1; }
-@media (min-width: 1100px) { .carte.large { grid-column: span 2; } }
-h2 { font-size: 14px; text-transform: uppercase; letter-spacing: .06em; color: var(--doux); margin: 0 0 10px; }
+.carte { background: var(--carte); padding: 10px 12px; height: 100%; overflow: auto; box-sizing: border-box; }
+.carte > h2 { display: none; } /* le titre est dans l'onglet */
 
 button, select, input {
   font: inherit; color: var(--texte); background: #2a313a; border: 1px solid var(--bord);
@@ -57,8 +48,10 @@ label { display: inline-flex; align-items: center; gap: 6px; margin: 4px 12px 4p
 #dro table { width: 100%; border-collapse: collapse; }
 #dro th, #dro td { padding: 4px 6px; text-align: right; }
 #dro thead th { color: var(--doux); font-weight: 500; font-size: 13px; }
-#dro tbody th { font-size: 22px; text-align: left; }
-#dro tbody td:nth-child(2) { font: 600 28px ui-monospace, monospace; }
+#dro tbody th { font-size: 26px; text-align: left; color: var(--doux); }
+#dro tbody td { padding: 4px 8px; }
+#dro table { border-collapse: separate; border-spacing: 0 6px; }
+#dro tbody td:nth-child(2) { font: 700 38px "DejaVu Sans Mono", ui-monospace, monospace; color: var(--dro); background: #07090b; border: 1px solid var(--bord); border-radius: 4px; }
 #dro tbody td:nth-child(3) { font: 16px ui-monospace, monospace; color: var(--doux); }
 
 .pave { display: grid; grid-template-columns: repeat(4, 64px); grid-auto-rows: 56px; gap: 6px; }
@@ -75,17 +68,19 @@ summary { cursor: pointer; color: var(--doux); }
 .resultat.ok { color: var(--ok); }
 .resultat.ko { color: var(--danger); }
 
-#vue3d { width: 100%; height: 520px; border-radius: 6px; overflow: hidden; margin-top: 8px; background: #0e1014; }
-#carte3d { grid-column: 1 / -1; }
-#carte3d input[type=number] { width: 70px; }
+#carte3d { display: flex; flex-direction: column; }
+#vue3d { width: 100%; flex: 1; min-height: 200px; border-radius: 6px; overflow: hidden; margin-top: 8px; background: #0e1014; }
+#carte3d input[type=number] { width: 60px; }
+#carte3d .ligne { flex-wrap: nowrap; overflow-x: auto; }
 progress { width: 100%; height: 10px; margin-top: 8px; }
 .curseur { display: flex; width: 100%; }
 .curseur input[type=range] { flex: 1; }
 .curseur b { width: 60px; text-align: right; white-space: nowrap; }
 button { white-space: nowrap; }
 
+#zoneConsole { display: flex; flex-direction: column; }
 #console {
-  height: 260px; overflow-y: auto; background: #0e1014; border-radius: 6px; padding: 6px 8px;
+  flex: 1; min-height: 80px; overflow-y: auto; background: #0e1014; border-radius: 6px; padding: 6px 8px;
   font: 13px ui-monospace, monospace; white-space: pre-wrap;
 }
 #console .out { color: #9cc4ff; }
@@ -107,3 +102,36 @@ h3 { font-size: 13px; color: var(--doux); margin: 16px 0 4px; text-transform: up
 .resultats td:last-child { font-weight: 600; font-family: ui-monospace, monospace; }
 #carteCalcul label { display: flex; }
 pre { background: #0e1014; padding: 8px; border-radius: 6px; max-height: 260px; overflow: auto; font-size: 12px; }
+
+/* ---------------- style « atelier sombre » ---------------- */
+.bandeau { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; overflow: hidden; padding: 6px 10px; background: var(--titre); border-bottom: 1px solid var(--bord); }
+.bandeau .logo { font-weight: 800; letter-spacing: .12em; margin-right: 4px; white-space: nowrap; flex-shrink: 0; }
+.bandeau .badge { font-size: 14px; letter-spacing: .08em; text-transform: uppercase; border-radius: 4px; padding: 5px 14px; }
+.puce { color: var(--doux); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex-shrink: 1; }
+.bandeau > button, .bandeau > select, .bandeau > .badge { flex-shrink: 0; }
+.bandeau select { max-width: 190px; }
+.puce b { color: var(--texte); font-weight: 600; }
+.espace { flex: 1; }
+button.arret { background: var(--danger); border-color: #ff8a8d; color: #fff; font-weight: 800; letter-spacing: .1em; padding: 7px 22px; }
+button.orange { background: #4d3a14; border-color: var(--alerte); }
+#dock { min-height: 0; height: 100%;
+  --dv-group-view-background-color: var(--carte);
+  --dv-tabs-and-actions-container-background-color: var(--titre);
+  --dv-activegroup-visiblepanel-tab-background-color: var(--carte);
+  --dv-inactivegroup-visiblepanel-tab-background-color: var(--carte);
+  --dv-activegroup-hiddenpanel-tab-background-color: var(--titre);
+  --dv-inactivegroup-hiddenpanel-tab-background-color: var(--titre);
+  --dv-tab-divider-color: var(--bord);
+  --dv-separator-border: var(--fond);
+  --dv-paneview-header-border-color: var(--bord);
+  --dv-tabs-and-actions-container-font-size: 13px;
+  --dv-tabs-and-actions-container-height: 32px;
+}
+#dock .dv-tab.dv-active-tab { box-shadow: inset 0 2px 0 var(--accent); }
+#panneaux { display: none; }
+.pied { display: flex; align-items: center; gap: 16px; padding: 0 12px; font-size: 12px; color: var(--doux); background: var(--titre); border-top: 1px solid var(--bord); white-space: nowrap; overflow: hidden; }
+.pied .voyant { display: inline-block; width: 8px; height: 8px; padding: 0; border: none; border-radius: 50%; background: #444; margin-right: 5px; }
+.pied .voyant.vert { background: var(--ok); }
+.pied .voyant.orange { background: var(--alerte); }
+.pied .voyant.rouge { background: var(--danger); }
+#dock .dv-default-tab-action { display: none; } /* pas de fermeture des panneaux */

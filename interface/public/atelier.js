@@ -32,6 +32,7 @@ export function majOutils(m) {
   $('#erreurOutils').textContent = m.erreur || '';
   $('#outilMonte').textContent = nomOutil(outilActif());
   $('#opOutil').textContent = nomOutil(outilActif());
+  $('#bandeauOutil').textContent = nomOutil(outilActif());
   $('#positionCapteur').textContent = m.capteur
     ? `X ${m.capteur.capteurX.toFixed(3)} Y ${m.capteur.capteurY.toFixed(3)} (machine)`
     : 'non enregistré';

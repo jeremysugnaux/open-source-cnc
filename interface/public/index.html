@@ -4,26 +4,46 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CNC – interface</title>
+  <script src="/vendor/dockview-core/dist/dockview-core.min.js"></script>
   <link rel="stylesheet" href="style.css">
   <script type="importmap">
     { "imports": { "three": "/vendor/three/build/three.module.js", "three/addons/": "/vendor/three/examples/jsm/" } }
   </script>
 </head>
 <body>
-  <header>
-    <h1>CNC</h1>
+  <header class="bandeau">
+    <span class="logo">CNC · TEYS</span>
+    <span id="badge" class="badge">Déconnecté</span>
     <select id="port" title="Port de la machine"></select>
     <button id="rafraichir" title="Rechercher les ports USB">↻</button>
     <button id="connecter">Connecter</button>
-    <span id="badge" class="badge">Déconnecté</span>
     <span id="avertissement" class="avertissement" hidden>⚠ Machine réelle</span>
+    <span class="puce">Programme <b id="bandeauProgramme">—</b></span>
+    <span class="puce">Ligne <b id="bandeauLigne">—</b></span>
+    <span class="puce">Outil <b id="bandeauOutil">—</b></span>
+    <span class="puce">Broche <b id="bandeauBroche">0</b> tr/min</span>
     <span class="espace"></span>
     <button id="deverrouiller" title="$X : sortir de l'alarme sans prise d'origine">Déverrouiller</button>
     <button id="origine" title="$H : prise d'origine">Origine</button>
-    <button id="reset" class="danger" title="Reset logiciel (Ctrl-X)">Reset</button>
+    <button id="reset" title="Reset logiciel (Ctrl-X)">Reset</button>
+    <button id="dispositionDefaut" title="Remettre les panneaux à leur place d'origine">⊞</button>
+    <button id="bandeauPause" class="orange" title="Pause (feed hold)">❚❚ Pause</button>
+    <button id="bandeauArret" class="arret" title="Arrêt logiciel : pause puis reset. L'arrêt d'urgence reste le bouton câblé.">ARRÊT</button>
   </header>
 
-  <main>
+  <div id="dock" class="dockview-theme-dark"></div>
+
+  <footer class="pied">
+    <span><i id="voyantConnexion" class="voyant"></i><span id="texteConnexion">Déconnecté</span></span>
+    <span><i id="voyantPalpeurPied" class="voyant"></i>Palpeur</span>
+    <span><i id="voyantFdc" class="voyant"></i>Fins de course <b id="texteFdc"></b></span>
+    <span><i id="voyantPorte" class="voyant"></i>Porte / entrées</span>
+    <span class="espace"></span>
+    <span>Zéro G54 · mm · <span id="piedOv">Avance 100 % · Broche 100 %</span></span>
+  </footer>
+
+  <!-- Les panneaux ci-dessous sont rangés dans la disposition par disposition.js -->
+  <main id="panneaux">
     <!-- Positions -->
     <section class="carte" id="dro">
       <h2>Position</h2>

@@ -28,9 +28,10 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; ch
 
 const serveurHttp = http.createServer((req, res) => {
   const url = decodeURIComponent(req.url.split('?')[0]);
-  // /vendor/three/... = bibliothèque 3D installée par npm (pas besoin d'Internet)
-  const [base, relatif] = url.startsWith('/vendor/three/')
-    ? [path.join(ICI, 'node_modules', 'three'), url.slice('/vendor/three/'.length)]
+  // /vendor/<module>/... = bibliothèques installées par npm (pas besoin d'Internet)
+  const vendor = url.match(/^\/vendor\/(three|dockview-core)\/(.*)$/);
+  const [base, relatif] = vendor
+    ? [path.join(ICI, 'node_modules', vendor[1]), vendor[2]]
     : [path.join(ICI, 'public'), url === '/' ? 'index.html' : url];
   const fichier = path.normalize(path.join(base, relatif));
   if (!fichier.startsWith(base)) { res.writeHead(403); return res.end(); }
