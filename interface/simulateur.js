@@ -32,6 +32,10 @@ export const SCENE = {
   trou: { cx: -350, cy: -275, r: 15 },
   // Bossage cylindrique Ø 40, dessus à Z -80
   bossage: { cx: -150, cy: -100, r: 20, z: [-100, -80] },
+  // Capteur d'outil fixe (tool setter) Ø 20, dessus à Z -60
+  capteur: { cx: -650, cy: -480, r: 10, z: [-100, -60] },
+  // Longueur de l'outil de référence : un outil plus long touche plus haut
+  longueurReference: 30,
 };
 
 // Distance signée au solide (négative = dedans)
@@ -47,12 +51,13 @@ function distanceCylindre(p, c) {
 }
 function distanceScene(p) {
   const bloc = Math.max(distanceBoite(p, SCENE.bloc), -distanceCylindre(p, SCENE.trou));
-  return Math.min(bloc, distanceCylindre(p, SCENE.bossage));
+  return Math.min(bloc, distanceCylindre(p, SCENE.bossage), distanceCylindre(p, SCENE.capteur));
 }
 // La bille touche si son centre (pointe + rayon en Z) est à moins d'un rayon du solide
-function enContact(pointe) {
+// decalage = longueur de l'outil monté - longueur de référence (la pointe est plus bas)
+function enContact(pointe, decalage = 0) {
   const r = SCENE.rayonBille;
-  return distanceScene({ x: pointe.x, y: pointe.y, z: pointe.z + r }) <= r;
+  return distanceScene({ x: pointe.x, y: pointe.y, z: pointe.z - decalage + r }) <= r;
 }
 
 export class Simulateur extends EventEmitter {
@@ -74,6 +79,7 @@ export class Simulateur extends EventEmitter {
     this.reste = '';
     this.timer = null;
     this.ov = { f: 100, r: 100, s: 100 }; // overrides en %
+    this.decalageOutil = 0;               // longueur outil - longueur de référence (mm)
     this.attente = null;                 // G38 ou G4 : le "ok" est envoyé à la fin du mouvement
   }
 
@@ -83,7 +89,7 @@ export class Simulateur extends EventEmitter {
       this.#dire('');
       this.#dire("Grbl 3.9 [FluidNC v3.9 (simulateur) '$' for help]");
       this.#dire('[MSG:INFO: Simulateur prêt, aucune machine réelle connectée]');
-      this.#dire('[MSG:INFO: Pièce virtuelle : bloc X-450..-250 Y-350..-200 dessus Z-70, trou Ø30 en X-350 Y-275, bossage Ø40 en X-150 Y-100 dessus Z-80 (coordonnées machine)]');
+      this.#dire('[MSG:INFO: Pièce virtuelle : bloc X-450..-250 Y-350..-200 dessus Z-70, trou Ø30 en X-350 Y-275, bossage Ø40 en X-150 Y-100 dessus Z-80, capteur d\'outil Ø20 en X-650 Y-480 dessus Z-60 (coordonnées machine)]');
       this.#dire("[MSG:'$H'|'$X' to unlock]");
     }, 100);
   }
@@ -228,6 +234,13 @@ export class Simulateur extends EventEmitter {
       if (this.etat !== 'Idle' && this.etat !== 'Jog') return 'error:8';
       return this.#gcode(l.slice(3), true);
     }
+    // Commande propre au simulateur : monter un outil de longueur L (mm sortie de pince)
+    const outil = l.match(/^\$SIM\/OUTIL=([-+]?\d*\.?\d+)$/);
+    if (outil) {
+      this.decalageOutil = parseFloat(outil[1]) - SCENE.longueurReference;
+      this.#dire(`[MSG:INFO: Simulateur : outil de ${parseFloat(outil[1])} mm monté]`);
+      return 'ok';
+    }
     if (l === '$I') { this.#dire('[VER:3.9 FluidNC simulateur:]'); return 'ok'; }
     if (l === '$G') {
       this.#dire(`[GC:${this.modeMvt ? 'G1' : 'G0'} G54 G17 ${this.pouces ? 'G20' : 'G21'} ${this.absolu ? 'G90' : 'G91'} G94 ${this.broche.on ? this.broche.sens : 'M5'} M9 T0 F${this.avance} S${this.broche.s}]`);
@@ -325,7 +338,7 @@ export class Simulateur extends EventEmitter {
 
     if (palpage) {
       if (f === null) return 'error:22'; // G38 demande un F explicite dans ce simulateur
-      if (enContact(depart)) {
+      if (enContact(depart, this.decalageOutil)) {
         this.etat = 'Alarm';
         this.#dire('ALARM:4'); // palpeur déjà en contact au départ
         return null;
@@ -350,9 +363,9 @@ export class Simulateur extends EventEmitter {
     let avant = 0;
     for (let i = 1; i <= n; i++) {
       const t = i / n;
-      if (enContact(point(t))) {
+      if (enContact(point(t), this.decalageOutil)) {
         let a = avant, b = t; // affinage par dichotomie
-        for (let k = 0; k < 30; k++) { const m = (a + b) / 2; if (enContact(point(m))) b = m; else a = m; }
+        for (let k = 0; k < 30; k++) { const m = (a + b) / 2; if (enContact(point(m), this.decalageOutil)) b = m; else a = m; }
         return point(b);
       }
       avant = t;
@@ -384,7 +397,8 @@ export class Simulateur extends EventEmitter {
 
   #tick() {
     if (this.enPause) return;
-    let temps = PAS_MS / 60000; // minutes
+    // SIM_ACCELERATION=10 : le simulateur va 10 fois plus vite (utilisé par npm test)
+    let temps = (PAS_MS / 60000) * (Number(process.env.SIM_ACCELERATION) || 1); // minutes
     while (temps > 0) {
       if (!this.mvt) {
         this.mvt = this.file.shift() || null;

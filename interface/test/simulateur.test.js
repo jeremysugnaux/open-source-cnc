@@ -5,20 +5,25 @@ import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import WebSocket from 'ws';
+import { programme, OPERATIONS } from '../public/operations.js';
+import { calculer } from '../public/calcul.js';
 
 const ICI = path.dirname(fileURLToPath(import.meta.url));
 const PORT = 8123;
-const serveur = spawn(process.execPath, [path.join(ICI, '..', 'server.js')], { env: { ...process.env, PORT } });
+// Base d'outils en mémoire : le test ne touche pas à ta vraie bibliothèque
+const serveur = spawn(process.execPath, ['--disable-warning=ExperimentalWarning', path.join(ICI, '..', 'server.js')], { env: { ...process.env, PORT, CNC_BASE: ':memory:', SIM_ACCELERATION: 10 } });
 const attendre = (ms) => new Promise((r) => setTimeout(r, ms));
 await attendre(600);
 
 const ws = new WebSocket(`ws://127.0.0.1:${PORT}`);
 await new Promise((r) => ws.on('open', r));
 let etat = null;
+let outils = null;
 const resultats = [];
 ws.on('message', (d) => {
   const m = JSON.parse(d);
   if (m.type === 'etat') etat = m;
+  if (m.type === 'outils') outils = m;
   if (m.type === 'palpageResultat') resultats.push(m);
   if (m.type === 'console' && m.sens === 'err') console.log('  [console]', m.texte);
 });
@@ -106,9 +111,78 @@ try {
   console.log('  ', r.texte);
   if (r.ok || etat.machine.etat !== 'Alarm') { echecs++; console.log('ÉCHEC palpage dans le vide non détecté'); } else console.log('OK  palpage dans le vide -> alarme');
 
-  // Programme G-code
+  // ---------------- Bibliothèque d'outils + longueur d'outil
   envoyer({ type: 'commande', ligne: '$X' });
+  await attendre(200);
+  await attendreQue(() => outils?.liste.length >= 4);
+  verifier('bibliothèque : outils d’exemple', outils.liste.length, 4, 0);
+  envoyer({ type: 'outilEnregistrer', outil: { numero: 7, nom: 'Test longue', type: 'plate', diametre: 4, dents: 2, longueur_sortie: 40 } });
+  await attendreQue(() => outils.liste.length === 5);
+  const longue = outils.liste.find((o) => o.numero === 7);
+  const courte = outils.liste.find((o) => o.numero === 1); // sortie 30 = longueur de référence du simulateur
+  envoyer({ type: 'outilActif', id: courte.id });
+  await attendreQue(() => outils.actif === courte.id);
+  // zéro Z sur le bloc avec l'outil court
+  await aller(-300, -300, -65);
+  await palper('zeroZPlaque', { epaisseurPlaque: 0 });
+  verifier('outil court : zéro Z', wco().z, -70);
+  // capteur
+  await aller(-650, -480, -5);
+  envoyer({ type: 'capteurIci' });
+  await attendreQue(() => etat.capteur);
+  envoyer({ type: 'mesurerOutil' });
+  let n = resultats.length;
+  await attendreQue(() => resultats.length > n);
+  console.log('  ', resultats[n].texte);
+  verifier('référence : Z capteur', etat.referenceLongueur.z, -60);
+  // changement d'outil : 10 mm plus long
+  envoyer({ type: 'outilActif', id: longue.id });
+  await attendre(500);
+  n = resultats.length;
+  envoyer({ type: 'mesurerOutil' });
+  await attendreQue(() => resultats.length > n);
+  await attendre(400);
+  console.log('  ', resultats[n].texte);
+  verifier('outil long : zéro Z corrigé', wco().z, -60);
+  // contrôle : la pointe de l'outil long touche le bloc à Z pièce 0
+  await aller(-300, -300, -50);
+  n = resultats.length;
+  envoyer({ type: 'palpage', routine: 'zeroZPlaque', reglages: { epaisseurPlaque: 0 } });
+  // on ne garde pas ce zéro : on lit juste le contact
+  await attendreQue(() => resultats.length > n);
+  await attendre(400);
+  verifier('outil long : contact sur le bloc (Z machine)', wco().z, -60);
+
+  // ---------------- Calculateur
+  const c = calculer({ diametre: 6, dents: 1, matiere: 'alu', passe: 'detourage' });
+  verifier('calcul alu Ø6 1 dent : tr/min', c.rpm, 13300, 0);
+  if (!(c.avance > 200 && c.avance < 600)) { echecs++; console.log('ÉCHEC avance alu', c.avance); } else console.log(`OK  calcul alu Ø6 : ${c.avance} mm/min, ap ${c.ap}, ae ${c.ae}, ${c.puissance} kW`);
+
+  // ---------------- Opérations : chaque opération doit tourner jusqu'au bout sur le simulateur
+  envoyer({ type: 'outilActif', id: courte.id });
   await attendre(300);
+  envoyer({ type: 'commande', ligne: 'G53 G0 Z-5' });
+  envoyer({ type: 'commande', ligne: 'G10 L2 P1 X-650 Y-500 Z-30' }); // zone libre de la table
+  await attendre(400);
+  await attendreQue(() => etat.machine.etat === 'Idle');
+  for (const [cle, op] of Object.entries(OPERATIONS)) {
+    const p = Object.fromEntries(op.champs.map((ch) => [ch.cle, ch.defaut]));
+    const texte = programme(cle, p, { numero: 1, nom: 'Fraise Ø6', diametre: cle === 'filetage' ? 6 : 6 });
+    envoyer({ type: 'charger', nom: `${cle}.nc`, gcode: texte });
+    await attendre(200);
+    envoyer({ type: 'override', quoi: 'avance', valeur: 200 });
+    envoyer({ type: 'override', quoi: 'rapide', valeur: 100 });
+    envoyer({ type: 'demarrer' });
+    await attendre(300);
+    await attendreQue(() => !etat.travail.enCours && etat.machine.etat === 'Idle', 240000);
+    const t = etat.travail;
+    const ok = !t.erreur && t.faites === t.total;
+    if (!ok) echecs++;
+    console.log(`${ok ? 'OK ' : 'ÉCHEC'} opération ${op.nom} : ${t.faites}/${t.total} lignes${t.erreur ? ` (${t.erreur})` : ''}`);
+  }
+  envoyer({ type: 'override', quoi: 'avance', valeur: 100 });
+
+  // Programme G-code
   envoyer({ type: 'commande', ligne: 'G53 G0 X-100 Y-100 Z-10' });
   envoyer({ type: 'zero', axes: 'XYZ' });
   await attendre(300);

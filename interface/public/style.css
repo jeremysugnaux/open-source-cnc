@@ -1,3 +1,4 @@
+[hidden] { display: none !important; }
 :root {
   --fond: #15181d;
   --carte: #1f242b;
@@ -92,3 +93,17 @@ button { white-space: nowrap; }
 #console .err { color: var(--danger); }
 #console .info { color: var(--alerte); }
 #commande { flex: 1; min-width: 200px; }
+
+h3 { font-size: 13px; color: var(--doux); margin: 16px 0 4px; text-transform: uppercase; letter-spacing: .05em; }
+.tableau { overflow-x: auto; }
+#tableOutils { width: 100%; border-collapse: collapse; font-size: 14px; }
+#tableOutils th, #tableOutils td { padding: 5px 8px; border-bottom: 1px solid var(--bord); text-align: left; white-space: nowrap; }
+#tableOutils th { color: var(--doux); font-weight: 500; }
+#tableOutils tr.monte td { background: #1d3049; }
+#tableOutils button { padding: 3px 8px; font-size: 13px; }
+.formulaire { display: flex; flex-wrap: wrap; gap: 2px 4px; margin-top: 8px; padding: 8px; border: 1px solid var(--bord); border-radius: 8px; }
+.formulaire label { margin-right: 14px; }
+.resultats td { padding: 3px 10px 3px 0; }
+.resultats td:last-child { font-weight: 600; font-family: ui-monospace, monospace; }
+#carteCalcul label { display: flex; }
+pre { background: #0e1014; padding: 8px; border-radius: 6px; max-height: 260px; overflow: auto; font-size: 12px; }

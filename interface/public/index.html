@@ -153,6 +153,84 @@
       <p id="resultatPalpage" class="resultat"></p>
     </section>
 
+    <!-- Bibliothèque d'outils -->
+    <section class="carte large" id="carteOutils">
+      <h2>Outils</h2>
+      <p id="erreurOutils" class="resultat ko" hidden></p>
+      <div class="ligne">Outil monté : <b id="outilMonte">aucun</b></div>
+      <div class="tableau">
+        <table id="tableOutils">
+          <thead><tr><th>T</th><th>Nom</th><th>Type</th><th>Ø</th><th>Dents</th><th>Sortie</th><th>Conseillé</th><th>Usage</th><th>Z capteur</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="ligne"><button id="nouvelOutil">+ Nouvel outil</button></div>
+
+      <form id="formOutil" class="formulaire" hidden>
+        <input type="hidden" name="id">
+        <label>T <input name="numero" type="number" step="1"></label>
+        <label>Nom <input name="nom" required size="24"></label>
+        <label>Type
+          <select name="type">
+            <option value="plate">Fraise plate</option><option value="hemispherique">Fraise hémisphérique</option>
+            <option value="chanfrein">Chanfrein / V</option><option value="foret">Foret</option>
+            <option value="filetage">Fraise à fileter</option><option value="gravure">Gravure</option><option value="palpeur">Palpeur</option>
+          </select>
+        </label>
+        <label>Ø <input name="diametre" type="number" step="0.001"> mm</label>
+        <label>Dents <input name="dents" type="number" step="1"></label>
+        <label>Longueur utile <input name="longueur_coupe" type="number" step="0.1"> mm</label>
+        <label>Sortie de pince <input name="longueur_sortie" type="number" step="0.1"> mm</label>
+        <label>Matière <input name="matiere" size="10" placeholder="carbure"></label>
+        <label>Revêtement <input name="revetement" size="10"></label>
+        <label>Vitesse conseillée <input name="vitesse_conseillee" type="number" step="100"> tr/min</label>
+        <label>Avance conseillée <input name="avance_conseillee" type="number" step="10"> mm/min</label>
+        <label>Notes <input name="notes" size="40"></label>
+        <div class="ligne"><button class="principal">Enregistrer</button><button type="button" id="annulerOutil">Annuler</button></div>
+      </form>
+
+      <h3>Longueur d'outil</h3>
+      <p class="petit">Le capteur (ou la plaque) reste au même endroit sur la table. 1) Fais le zéro Z de la pièce avec le 1er outil, puis « Mesurer » : c'est la référence. 2) Après chaque changement d'outil, choisis l'outil monté et « Mesurer » : le zéro Z est corrigé tout seul.</p>
+      <div class="ligne">
+        Capteur : <b id="positionCapteur">non enregistré</b>
+        <button id="capteurIci" title="Place l'outil au-dessus du capteur avec le jog, puis clique">Capteur ici</button>
+        <button id="mesurerOutil" class="principal">Mesurer l'outil monté</button>
+      </div>
+      <p id="referenceLongueur" class="petit"></p>
+    </section>
+
+    <!-- Calculateur -->
+    <section class="carte" id="carteCalcul">
+      <h2>Calculateur avances / vitesses</h2>
+      <label>Outil <select id="calcOutil"></select></label>
+      <label>Matière <select id="calcMatiere"></select></label>
+      <label>Passe
+        <select id="calcPasse"><option value="detourage">Détourage / passe latérale</option><option value="rainure">Rainure pleine largeur</option></select>
+      </label>
+      <table id="calcResultat" class="resultats"></table>
+      <p id="calcNotes" class="petit"></p>
+      <div class="ligne">
+        <button id="calcEnregistrer">Enregistrer dans l'outil</button>
+        <button id="calcBroche">Mettre la vitesse dans « Broche »</button>
+      </div>
+      <p class="petit">Points de départ prudents (fraises carbure, broche 2,2 kW à air). Écoute la coupe et ajuste avec les réglages en direct.</p>
+    </section>
+
+    <!-- Opérations -->
+    <section class="carte large" id="carteOperations">
+      <h2>Opérations rapides (sans FAO)</h2>
+      <div class="onglets" id="ongletsOperations"></div>
+      <p id="aideOperation" class="petit"></p>
+      <form id="formOperation" class="formulaire"></form>
+      <div class="ligne">
+        <span class="petit">Outil : <b id="opOutil">aucun</b> (l'outil monté)</span>
+        <button id="genererOperation" class="principal">Générer et charger</button>
+        <button id="telechargerOperation">Télécharger le .nc</button>
+      </div>
+      <p id="resultatOperation" class="resultat"></p>
+      <details><summary>Voir le G-code</summary><pre id="codeOperation"></pre></details>
+    </section>
+
     <!-- G-code -->
     <section class="carte large" id="travail">
       <h2>Programme G-code</h2>

@@ -22,6 +22,10 @@ export const REGLAGES = {
   distanceBord: 10,      // mm, distance approximative entre le palpeur et le bord (coin)
   diametre: 30,          // mm, diamètre approximatif (bossage)
   descente: 10,          // mm, descente depuis le départ pour toucher le bossage
+  // Mesure de longueur d'outil
+  zDepart: -5,           // mm machine, hauteur de départ au-dessus du capteur
+  courseCapteur: 90,     // mm, descente max pour trouver le capteur
+  avanceCapteur: 500,    // mm/min, première approche du capteur
 };
 
 // Touche dans une direction : approche rapide, recul, touche lente. Renvoie la coordonnée du contact.
@@ -135,3 +139,14 @@ export async function centreBossage(m, p) {
 }
 
 export const ROUTINES = { zeroZPlaque, coin, centreTrou, centreBossage };
+
+// ---------------------------------------------------------------- Longueur d'outil (capteur fixe)
+// Monte Z, va au-dessus du capteur, palpe vers le bas, remonte. Renvoie le Z machine du contact.
+// La comparaison avec l'outil de référence est faite dans server.js.
+export async function mesureOutil(m, p) {
+  await allerMachine(m, { Z: p.zDepart });
+  await allerMachine(m, { X: p.capteurX, Y: p.capteurY });
+  const z = await palper(m, 'Z', -1, { ...p, avanceRapide: p.avanceCapteur }, p.courseCapteur);
+  await allerMachine(m, { Z: p.zDepart });
+  return z;
+}

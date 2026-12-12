@@ -3,6 +3,7 @@
 
 import { Vue3D } from './vue3d.js';
 import { analyser } from './gcode.js';
+import { initAtelier, majOutils, majEtatAtelier } from './atelier.js';
 
 const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => [...document.querySelectorAll(sel)];
@@ -24,6 +25,7 @@ function ouvrirWebSocket() {
     else if (m.type === 'console') ajouterConsole(m.sens, m.texte);
     else if (m.type === 'ports') afficherPorts(m.liste);
     else if (m.type === 'reglagesPalpage') remplirReglages(m.reglages);
+    else if (m.type === 'outils') majOutils(m);
     else if (m.type === 'palpageResultat') {
       const r = $('#resultatPalpage');
       r.textContent = m.texte;
@@ -81,6 +83,7 @@ function afficherEtat(e) {
   vue.majPosition(m.mpos, m.wpos);
   vue.majAvancement(t.enCours || t.faites ? t.faites : 0);
   vue.majSimulateur(e.scene);
+  majEtatAtelier(e);
 
   // Overrides : on n'écrase pas le curseur pendant que l'utilisateur le tient
   for (const [cle, id] of [['avance', 'ovAvance'], ['broche', 'ovBroche']]) {
@@ -184,12 +187,17 @@ $('#arreterPalpage').onclick = () => envoyer({ type: 'arreter' });
 $('#fichier').onchange = async (e) => {
   const fichier = e.target.files[0];
   if (!fichier) return;
-  const texte = await fichier.text();
-  $('#nomFichier').textContent = fichier.name;
+  chargerProgramme(fichier.name, await fichier.text());
+};
+
+// Charge un programme (fichier ou opération générée) : vue 3D + envoi au serveur
+function chargerProgramme(nom, texte) {
+  $('#nomFichier').textContent = nom;
   vue.majProgramme(analyser(texte));
   vue.vue('programme');
-  envoyer({ type: 'charger', nom: fichier.name, gcode: texte });
-};
+  envoyer({ type: 'charger', nom, gcode: texte });
+}
+initAtelier({ envoyer, charger: chargerProgramme });
 $('#demarrer').onclick = () => envoyer({ type: 'demarrer' });
 $('#pause').onclick = () => envoyer({ type: 'pause' });
 $('#reprendre').onclick = () => envoyer({ type: 'reprendre' });

@@ -11,7 +11,11 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { WebSocketServer } from 'ws';
 import { Simulateur, SCENE } from './simulateur.js';
-import { ROUTINES, REGLAGES } from './palpage.js';
+import { ROUTINES, REGLAGES, mesureOutil } from './palpage.js';
+import { Outils } from './outils.js';
+
+const outils = await new Outils().ouvrir();
+if (outils.erreur) console.log(outils.erreur);
 
 const ICI = path.dirname(fileURLToPath(import.meta.url));
 const PORT_WEB = Number(process.env.PORT) || 8000;
@@ -45,7 +49,12 @@ const etat = {
   travail: { nom: null, total: 0, envoyees: 0, faites: 0, enCours: false, enPause: false, erreur: null },
   routine: null,           // nom de la routine de palpage en cours
   scene: null,             // pièce virtuelle (simulateur seulement), pour la vue 3D
+  outilActif: outils.reglage('outilActif'),  // id de l'outil monté
+  capteur: outils.reglage('capteur'),        // { capteurX, capteurY } en coordonnées machine
+  referenceLongueur: null, // { z, wcoZ, outil } : mesure de l'outil qui a fait le zéro Z
 };
+// Première utilisation : on considère que le 1er outil de la bibliothèque est monté
+if (!outils.lire(etat.outilActif) && outils.liste().length) etat.outilActif = outils.liste()[0].id;
 let wco = { x: 0, y: 0, z: 0 };
 let lien = null;           // simulateur ou port série
 let lignesTravail = [];    // G-code chargé
@@ -68,6 +77,7 @@ const envoyerEtat = () => diffuser({ type: 'etat', ...etat });
 
 wss.on('connection', (ws) => {
   ws.send(JSON.stringify({ type: 'etat', ...etat }));
+  ws.send(JSON.stringify(messageOutils()));
   ws.on('message', async (brut) => {
     let m;
     try { m = JSON.parse(brut); } catch { return; }
@@ -100,6 +110,25 @@ async function traiter(m, ws) {
     case 'pause': return tempsReel('pause');
     case 'reprendre': return tempsReel('reprise');
     case 'arreter': return arreter();
+    case 'outilEnregistrer': {
+      const o = outils.enregistrer(m.outil || {});
+      diffuserOutils();
+      return ws.send(JSON.stringify({ type: 'outilEnregistre', outil: o }));
+    }
+    case 'outilSupprimer':
+      if (Number(m.id) === Number(etat.outilActif)) return console_('err', "On ne supprime pas l'outil monté");
+      outils.supprimer(m.id);
+      return diffuserOutils();
+    case 'outilActif': return changerOutil(m.id);
+    case 'capteurIci': {
+      if (!etat.connecte) return console_('err', 'Pas connecté');
+      etat.capteur = { capteurX: etat.machine.mpos.x, capteurY: etat.machine.mpos.y };
+      outils.ecrireReglage('capteur', etat.capteur);
+      console_('info', `Position du capteur enregistrée : X ${etat.capteur.capteurX.toFixed(3)} Y ${etat.capteur.capteurY.toFixed(3)} (machine)`);
+      envoyerEtat();
+      return diffuserOutils();
+    }
+    case 'mesurerOutil': return mesurerOutil();
     case 'override': return override(m.quoi, m.valeur);
     case 'palpage': return lancerRoutine(m.routine, m.reglages);
     case 'reglagesPalpage': return ws.send(JSON.stringify({ type: 'reglagesPalpage', reglages: REGLAGES }));
@@ -147,12 +176,15 @@ async function connecter(port, vitesse = 115200) {
   }
   etat.connecte = true;
   etat.port = port;
+  etat.referenceLongueur = null;
   etat.scene = port === SIMULATEUR ? SCENE : null;
   etat.machine.etat = 'Connexion…';
   viderFile('Reconnexion');
   minuterieEtat = setInterval(() => lien?.ecrire('?'), 200);
   console_('info', `Connecté ${port === SIMULATEUR ? 'au simulateur' : `à ${port}`}`);
   envoyerEtat();
+  // Dans le simulateur, on monte un outil de la longueur enregistrée dans la bibliothèque
+  if (port === SIMULATEUR) setTimeout(() => simulerOutil(), 300);
 }
 
 async function deconnecter() {
@@ -222,6 +254,7 @@ function lireRapport(ligne) {
 
   etat.travail.enPause = m.etat.startsWith('Hold');
   if (arretDemande && (m.etat === 'Hold:0' || m.etat === 'Idle')) finirArret();
+  compterUsage();
   const a = attenteRapport; attenteRapport = [];
   for (const fn of a) fn();
   envoyerEtat();
@@ -287,6 +320,45 @@ function commandeManuelle(ligne) {
   envoyer(texte).catch(() => { /* l'erreur est déjà affichée dans la console */ });
 }
 
+// ---------------------------------------------------------------- bibliothèque d'outils
+function messageOutils() {
+  return { type: 'outils', liste: outils.liste(), actif: etat.outilActif, capteur: etat.capteur, erreur: outils.erreur };
+}
+const diffuserOutils = () => diffuser(messageOutils());
+
+function changerOutil(id) {
+  const o = outils.lire(id);
+  if (!o) return console_('err', 'Outil introuvable');
+  if (etat.travail.enCours || etat.routine) return console_('err', 'La machine est occupée');
+  etat.outilActif = o.id;
+  outils.ecrireReglage('outilActif', o.id);
+  console_('info', `Outil monté : T${o.numero ?? '?'} ${o.nom}. Pense à mesurer sa longueur (ou refaire le zéro Z).`);
+  simulerOutil();
+  envoyerEtat();
+  diffuserOutils();
+}
+
+// Simulateur seulement : la longueur de l'outil change le Z de contact
+function simulerOutil() {
+  const o = outils.lire(etat.outilActif);
+  if (etat.port === SIMULATEUR && o?.longueur_sortie > 0) envoyer(`$SIM/OUTIL=${o.longueur_sortie}`, true).catch(() => {});
+}
+
+// Temps de broche : on ajoute à l'outil monté le temps passé broche allumée
+let dernierComptage = Date.now();
+let minutesAEnregistrer = 0;
+function compterUsage() {
+  const maintenant = Date.now();
+  const dt = Math.min(maintenant - dernierComptage, 2000);
+  dernierComptage = maintenant;
+  if (etat.machine.broche > 0 && etat.outilActif) minutesAEnregistrer += dt / 60000;
+  if (minutesAEnregistrer > 0.25 || (minutesAEnregistrer > 0 && etat.machine.broche === 0)) {
+    outils.ajouterUsage(etat.outilActif, minutesAEnregistrer);
+    minutesAEnregistrer = 0;
+    diffuserOutils();
+  }
+}
+
 // ---------------------------------------------------------------- palpage guidé
 const machinePourRoutines = {
   envoyer: (texte) => envoyer(texte, true),
@@ -303,6 +375,34 @@ const machinePourRoutines = {
 async function lancerRoutine(nom, reglages) {
   const routine = ROUTINES[nom];
   if (!routine) return console_('err', `Routine inconnue : ${nom}`);
+  return executerRoutine(nom, reglages, (p) => routine(machinePourRoutines, p));
+}
+
+// Mesure de longueur d'outil sur le capteur fixe.
+// 1re mesure après le zéro Z = référence. Mesures suivantes (après changement d'outil) :
+// la différence de Z au capteur corrige le zéro Z pièce, sans retoucher la pièce.
+function mesurerOutil() {
+  if (!etat.capteur) return console_('err', "Enregistre d'abord la position du capteur (va au-dessus avec le jog, puis « Capteur ici »)");
+  return executerRoutine('mesureOutil', etat.capteur, async (p) => {
+    const z = await mesureOutil(machinePourRoutines, p);
+    await machinePourRoutines.position(); // rapport frais pour avoir le WCO actuel
+    const wcoZ = wco.z;
+    outils.noterMesure(etat.outilActif, z);
+    diffuserOutils();
+    const ref = etat.referenceLongueur;
+    if (ref && Math.abs(ref.wcoZ - wcoZ) < 0.001) {
+      const delta = z - ref.z;
+      const nouveau = wcoZ + delta;
+      await envoyer(`G10 L2 P1 Z${nouveau.toFixed(3)}`, true);
+      etat.referenceLongueur = { z, wcoZ: nouveau, outil: etat.outilActif };
+      return `Outil mesuré (Z capteur ${z.toFixed(3)}) : zéro Z corrigé de ${delta >= 0 ? '+' : ''}${delta.toFixed(3)} mm. Le Z0 pièce est conservé.`;
+    }
+    etat.referenceLongueur = { z, wcoZ, outil: etat.outilActif };
+    return `Référence prise (Z capteur ${z.toFixed(3)}). Après chaque changement d'outil, remesure : le zéro Z sera corrigé tout seul.`;
+  });
+}
+
+async function executerRoutine(nom, reglages, fn) {
   if (!etat.connecte) return console_('err', 'Pas connecté');
   if (etat.travail.enCours || etat.routine) return console_('err', 'La machine est occupée');
   if (etat.machine.etat !== 'Idle') return console_('err', `La machine doit être en Idle (état actuel : ${etat.machine.etat})`);
@@ -311,7 +411,8 @@ async function lancerRoutine(nom, reglages) {
   const p = { ...REGLAGES };
   for (const [cle, v] of Object.entries(reglages || {})) {
     if (cle === 'coin') p.coin = String(v);
-    else if (cle in REGLAGES && Number.isFinite(Number(v)) && Number(v) >= 0) p[cle] = Number(v);
+    else if (cle === 'capteurX' || cle === 'capteurY') p[cle] = Number(v);
+    else if (cle in REGLAGES && Number.isFinite(Number(v)) && (Number(v) >= 0 || cle === 'zDepart')) p[cle] = Number(v);
   }
 
   etat.routine = nom;
@@ -319,7 +420,7 @@ async function lancerRoutine(nom, reglages) {
   console_('info', `Palpage « ${nom} » : début`);
   try {
     await envoyer('G21 G90', true);
-    const resultat = await routine(machinePourRoutines, p);
+    const resultat = await fn(p);
     console_('info', resultat);
     diffuser({ type: 'palpageResultat', ok: true, texte: resultat });
   } catch (e) {

@@ -204,6 +204,13 @@ export class Vue3D {
     boss.rotation.x = Math.PI / 2;
     boss.position.set(c.cx, c.cy, (c.z[0] + c.z[1]) / 2);
     this.groupeSimulateur.add(bloc, boss);
+    if (scene.capteur) {
+      const k = scene.capteur;
+      const capteur = new THREE.Mesh(new THREE.CylinderGeometry(k.r, k.r, k.z[1] - k.z[0], 32), new THREE.MeshLambertMaterial({ color: 0xd4a017 }));
+      capteur.rotation.x = Math.PI / 2;
+      capteur.position.set(k.cx, k.cy, (k.z[0] + k.z[1]) / 2);
+      this.groupeSimulateur.add(capteur);
+    }
   }
 
   // Points de vue : 'dessus', 'face', 'iso', 'programme' (cadre le programme)
