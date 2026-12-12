@@ -175,6 +175,35 @@ function nettoyer(raison) {
   envoyerEtat();
 }
 
+// ---------------------------------------------------------------- codes d'erreur
+// Explications en français des codes Grbl/FluidNC les plus courants.
+const ERREURS = {
+  1: 'commande G-code mal écrite (lettre attendue)',
+  2: 'valeur manquante ou mal écrite',
+  3: 'commande $ inconnue',
+  8: 'commande refusée : la machine doit être à l\'arrêt (Idle)',
+  9: 'G-code bloqué : la machine est en alarme. Clique d\'abord « Origine » ($H) ou « $X »',
+  15: 'déplacement refusé : il sortirait de la course de la machine. Après « Origine », la machine est dans le coin X+ Y+ Z+ (0, 0, 0) : on ne peut aller qu\'en X−, Y− et Z−. Près d\'un bord, prends un pas plus petit',
+  20: 'commande G-code non prise en charge',
+  22: 'avance (F) manquante',
+};
+const ALARMES = {
+  1: 'fin de course touché : la position est perdue, refaire « Origine »',
+  2: 'mouvement hors de la course de la machine (limite logicielle) : refaire « Origine »',
+  3: 'reset pendant un mouvement : la position est peut-être perdue, refaire « Origine »',
+  4: 'palpeur déjà en contact avant le palpage',
+  5: 'palpage sans contact sur toute la course de recherche',
+  8: 'prise d\'origine ratée : fin de course non relâché',
+  9: 'prise d\'origine ratée : fin de course non trouvé',
+};
+function expliquer(ligne) {
+  let m = /^error:(\d+)/i.exec(ligne);
+  if (m && ERREURS[m[1]]) return `${ligne} (${ERREURS[m[1]]})`;
+  m = /^ALARM:(\d+)/i.exec(ligne);
+  if (m && ALARMES[m[1]]) return `${ligne} (${ALARMES[m[1]]})`;
+  return ligne;
+}
+
 // ---------------------------------------------------------------- réception
 function recevoir(ligne) {
   if (ligne.startsWith('<')) return lireRapport(ligne);
@@ -184,7 +213,7 @@ function recevoir(ligne) {
     const [x, y, z] = xyz.split(',').map(Number);
     dernierPRB = { x, y, z, touche: touche === '1' };
   }
-  if (ligne.trim()) console_('in', ligne);
+  if (ligne.trim()) console_(ligne.startsWith('ALARM') ? 'err' : 'in', expliquer(ligne));
   if (ligne.startsWith('ALARM')) {
     etat.travail.enCours = false;
     viderFile(`Alarme (${ligne})`);
@@ -234,7 +263,7 @@ function reponse(ligne) {
   if (envoyee?.travail) {
     t.faites++;
     if (ligne.startsWith('error')) {
-      t.erreur = `Ligne ${envoyee.numero} « ${envoyee.texte} » : ${ligne}`;
+      t.erreur = `Ligne ${envoyee.numero} « ${envoyee.texte} » : ${expliquer(ligne)}`;
       t.enCours = false;
       console_('err', `Travail arrêté. ${t.erreur}`);
     } else if (t.faites >= t.total) {
@@ -242,9 +271,9 @@ function reponse(ligne) {
       console_('info', `Travail « ${t.nom} » terminé`);
     }
   } else if (envoyee) {
-    if (!envoyee.discret || ligne !== 'ok') console_(ligne === 'ok' ? 'ok' : 'err', ligne);
+    if (!envoyee.discret || ligne !== 'ok') console_(ligne === 'ok' ? 'ok' : 'err', expliquer(ligne));
     if (ligne === 'ok') envoyee.ok?.({ prb: dernierPRB });
-    else envoyee.ko?.(new Error(`« ${envoyee.texte} » : ${ligne}`));
+    else envoyee.ko?.(new Error(`« ${envoyee.texte} » : ${expliquer(ligne)}`));
   }
   envoyerEtat();
   envoyerSuivante();

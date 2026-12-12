@@ -38,7 +38,8 @@ const aller = async (x, y, z) => {
 const palper = async (routine, reglages) => {
   const n = resultats.length;
   envoyer({ type: 'palpage', routine, reglages });
-  await attendreQue(() => resultats.length > n);
+  // Les routines tournent en temps réel (touches lentes à 30 mm/min) : le centre de trou dure ~65 s.
+  await attendreQue(() => resultats.length > n, 180000);
   await attendre(400);
   return resultats[n];
 };
