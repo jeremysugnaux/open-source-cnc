@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CNC – interface</title>
   <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    { "imports": { "three": "/vendor/three/build/three.module.js", "three/addons/": "/vendor/three/examples/jsm/" } }
+  </script>
 </head>
 <body>
   <header>
@@ -70,6 +73,36 @@
       </div>
     </section>
 
+    <!-- Réglages en direct -->
+    <section class="carte" id="overrides">
+      <h2>Réglages en direct</h2>
+      <label class="curseur">Avance <input id="ovAvance" type="range" min="10" max="200" step="1" value="100"> <b id="ovAvanceVal">100 %</b>
+        <button data-raz="avance" title="Remettre à 100 %">100 %</button></label>
+      <label class="curseur">Broche <input id="ovBroche" type="range" min="10" max="200" step="1" value="100"> <b id="ovBrocheVal">100 %</b>
+        <button data-raz="broche" title="Remettre à 100 %">100 %</button></label>
+      <div class="ligne">Rapides (G0)
+        <button data-rapide="25">25 %</button><button data-rapide="50">50 %</button><button data-rapide="100">100 %</button>
+      </div>
+      <p class="petit">Agit tout de suite, même pendant l'usinage. La pause et la reprise sont dans « Programme ».</p>
+    </section>
+
+    <!-- Vue 3D -->
+    <section class="carte large" id="carte3d">
+      <h2>Vue 3D</h2>
+      <div class="ligne">
+        <button data-vue="iso">Iso</button><button data-vue="dessus">Dessus</button><button data-vue="face">Face</button>
+        <button data-vue="programme">Cadrer le programme</button>
+        <button id="effacerTrace" title="Effacer la trace rouge laissée par l'outil">Effacer la trace</button>
+        <span class="espace"></span>
+        <label><input id="brutVisible" type="checkbox"> Brut</label>
+        <label><input id="brutL" type="number" step="1" title="Longueur X"> ×</label>
+        <label><input id="brutW" type="number" step="1" title="Largeur Y"> ×</label>
+        <label><input id="brutH" type="number" step="1" title="Hauteur Z"> mm</label>
+      </div>
+      <div id="vue3d"></div>
+      <p class="petit">Clic gauche : tourner · clic droit : déplacer · molette : zoom. Bleu = coupe, gris = rapides, vert = déjà fait, rouge = trace de l'outil. Le brut est posé sous le zéro pièce (X0 Y0 = coin avant-gauche, Z0 = dessus).</p>
+    </section>
+
     <!-- Palpage -->
     <section class="carte large" id="palpage">
       <h2>Palpage guidé</h2>
@@ -127,7 +160,6 @@
         <input id="fichier" type="file" accept=".nc,.gcode,.ngc,.tap,.txt">
         <span id="nomFichier" class="petit">Aucun fichier</span>
       </div>
-      <canvas id="apercu" width="700" height="520"></canvas>
       <progress id="progression" value="0" max="1"></progress>
       <p class="petit" id="texteProgression"></p>
       <div class="ligne">

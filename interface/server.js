@@ -10,7 +10,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { WebSocketServer } from 'ws';
-import { Simulateur } from './simulateur.js';
+import { Simulateur, SCENE } from './simulateur.js';
 import { ROUTINES, REGLAGES } from './palpage.js';
 
 const ICI = path.dirname(fileURLToPath(import.meta.url));
@@ -24,8 +24,12 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; ch
 
 const serveurHttp = http.createServer((req, res) => {
   const url = decodeURIComponent(req.url.split('?')[0]);
-  const fichier = path.normalize(path.join(ICI, 'public', url === '/' ? 'index.html' : url));
-  if (!fichier.startsWith(path.join(ICI, 'public'))) { res.writeHead(403); return res.end(); }
+  // /vendor/three/... = bibliothèque 3D installée par npm (pas besoin d'Internet)
+  const [base, relatif] = url.startsWith('/vendor/three/')
+    ? [path.join(ICI, 'node_modules', 'three'), url.slice('/vendor/three/'.length)]
+    : [path.join(ICI, 'public'), url === '/' ? 'index.html' : url];
+  const fichier = path.normalize(path.join(base, relatif));
+  if (!fichier.startsWith(base)) { res.writeHead(403); return res.end(); }
   fs.readFile(fichier, (err, data) => {
     if (err) { res.writeHead(404); return res.end('Introuvable'); }
     res.writeHead(200, { 'Content-Type': TYPES[path.extname(fichier)] || 'application/octet-stream' });
@@ -37,9 +41,10 @@ const serveurHttp = http.createServer((req, res) => {
 const etat = {
   connecte: false,
   port: null,
-  machine: { etat: 'Déconnecté', mpos: { x: 0, y: 0, z: 0 }, wpos: { x: 0, y: 0, z: 0 }, avance: 0, broche: 0, entrees: '' },
+  machine: { etat: 'Déconnecté', mpos: { x: 0, y: 0, z: 0 }, wpos: { x: 0, y: 0, z: 0 }, avance: 0, broche: 0, entrees: '', ov: { avance: 100, rapide: 100, broche: 100 } },
   travail: { nom: null, total: 0, envoyees: 0, faites: 0, enCours: false, enPause: false, erreur: null },
   routine: null,           // nom de la routine de palpage en cours
+  scene: null,             // pièce virtuelle (simulateur seulement), pour la vue 3D
 };
 let wco = { x: 0, y: 0, z: 0 };
 let lien = null;           // simulateur ou port série
@@ -95,6 +100,7 @@ async function traiter(m, ws) {
     case 'pause': return tempsReel('pause');
     case 'reprendre': return tempsReel('reprise');
     case 'arreter': return arreter();
+    case 'override': return override(m.quoi, m.valeur);
     case 'palpage': return lancerRoutine(m.routine, m.reglages);
     case 'reglagesPalpage': return ws.send(JSON.stringify({ type: 'reglagesPalpage', reglages: REGLAGES }));
   }
@@ -136,10 +142,12 @@ async function connecter(port, vitesse = 115200) {
     lecteur.on('data', (l) => recevoir(l.replace(/\r$/, '')));
     serie.on('close', () => { if (lien?.serie === serie) nettoyer('Port fermé'); });
     serie.on('error', (e) => console_('err', `Port série : ${e.message}`));
-    lien = { serie, ecrire: (t) => serie.write(t), fermer: () => serie.close() };
+    // latin1 : les commandes temps réel (0x85, 0x90…) doivent partir en un seul octet, pas en UTF-8
+    lien = { serie, ecrire: (t) => serie.write(Buffer.from(t, 'latin1')), fermer: () => serie.close() };
   }
   etat.connecte = true;
   etat.port = port;
+  etat.scene = port === SIMULATEUR ? SCENE : null;
   etat.machine.etat = 'Connexion…';
   viderFile('Reconnexion');
   minuterieEtat = setInterval(() => lien?.ecrire('?'), 200);
@@ -158,6 +166,7 @@ function nettoyer(raison) {
   lien = null;
   etat.connecte = false;
   etat.port = null;
+  etat.scene = null;
   etat.machine.etat = 'Déconnecté';
   etat.travail.enCours = false;
   etat.travail.enPause = false;
@@ -203,6 +212,7 @@ function lireRapport(ligne) {
     if (cle === 'MPos') m.mpos = xyz(val);
     else if (cle === 'WPos') wpos = xyz(val);
     else if (cle === 'WCO') wco = xyz(val);
+    else if (cle === 'Ov') { const [a, r, b] = val.split(',').map(Number); m.ov = { avance: a, rapide: r, broche: b }; }
     else if (cle === 'Pn') m.entrees = val; // P = palpeur, X/Y/Z = fins de course
     else if (cle === 'FS') { const [f, s] = val.split(',').map(Number); m.avance = f; m.broche = s; }
   }
@@ -327,6 +337,34 @@ function tempsReel(cmd) {
   if (!codes[cmd]) return;
   lien.ecrire(codes[cmd]);
   if (cmd === 'reset') { viderFile('Reset'); etat.travail.enCours = false; envoyerEtat(); }
+}
+
+// ---------------------------------------------------------------- overrides (réglages en direct)
+// Grbl / FluidNC ne savent que "remettre à 100 %", "+/-10 %" et "+/-1 %" (commandes temps réel).
+// On calcule la suite de commandes pour atteindre la valeur demandée.
+const OVERRIDES = {
+  avance: { min: 10, max: 200, raz: 0x90, p10: 0x91, m10: 0x92, p1: 0x93, m1: 0x94 },
+  broche: { min: 10, max: 200, raz: 0x99, p10: 0x9a, m10: 0x9b, p1: 0x9c, m1: 0x9d },
+};
+const RAPIDES = { 100: 0x95, 50: 0x96, 25: 0x97 };
+
+function override(quoi, valeur) {
+  if (!lien) return;
+  if (quoi === 'rapide') {
+    const code = RAPIDES[Number(valeur)];
+    if (code) lien.ecrire(String.fromCharCode(code));
+    return;
+  }
+  const o = OVERRIDES[quoi];
+  if (!o) return;
+  const cible = Math.min(o.max, Math.max(o.min, Math.round(Number(valeur) || 100)));
+  const codes = [o.raz];
+  let ecart = cible - 100;
+  while (ecart >= 10) { codes.push(o.p10); ecart -= 10; }
+  while (ecart <= -10) { codes.push(o.m10); ecart += 10; }
+  while (ecart > 0) { codes.push(o.p1); ecart--; }
+  while (ecart < 0) { codes.push(o.m1); ecart++; }
+  lien.ecrire(String.fromCharCode(...codes));
 }
 
 // ---------------------------------------------------------------- travail G-code

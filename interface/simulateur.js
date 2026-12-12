@@ -9,6 +9,7 @@
 //  - jog $J=..., annulation du jog (0x85)
 //  - broche M3 / M4 / M5 avec S
 //  - temps réel : ? (état), ! (pause), ~ (reprise), Ctrl-X (reset)
+//  - overrides avance (0x90-0x94), rapides (0x95-0x97), broche (0x99-0x9D)
 //  - limites logicielles sur la course de la machine (700 x 520 x 100 mm)
 //  - palpage G38.2 / G38.3 sur une pièce virtuelle (voir SCENE plus bas)
 //  - G4 (attente de fin de mouvement), G10 L2 (décalage en coordonnées machine)
@@ -72,6 +73,7 @@ export class Simulateur extends EventEmitter {
     this.lignesEnAttente = [];           // lignes reçues mais pas encore acceptées (tampon plein)
     this.reste = '';
     this.timer = null;
+    this.ov = { f: 100, r: 100, s: 100 }; // overrides en %
     this.attente = null;                 // G38 ou G4 : le "ok" est envoyé à la fin du mouvement
   }
 
@@ -100,7 +102,7 @@ export class Simulateur extends EventEmitter {
       if (c === '~') { this.#reprise(); continue; }
       if (code === 0x18) { this.#reset(); continue; }
       if (code === 0x85) { this.#annulerJog(); continue; }
-      if (code >= 0x80) continue; // autres commandes temps réel (overrides) ignorées
+      if (code >= 0x80) { this.#override(code); continue; }
       if (c === '\n') {
         const ligne = this.reste.replace(/\r/g, '').trim();
         this.reste = '';
@@ -119,13 +121,41 @@ export class Simulateur extends EventEmitter {
     const f = (n) => n.toFixed(3);
     const m = this.mpos;
     const etat = this.enPause ? 'Hold:0' : this.etat; // dans le simulateur, l'arrêt est instantané
-    const vitesse = this.mvt && !this.enPause ? this.mvt.f : 0;
-    const s = this.broche.on ? this.broche.s : 0;
+    const vitesse = this.mvt && !this.enPause ? this.#vitesse(this.mvt) : 0;
+    const s = this.broche.on ? Math.round(this.broche.s * this.ov.s / 100) : 0;
     let r = `<${etat}|MPos:${f(m.x)},${f(m.y)},${f(m.z)}|FS:${Math.round(vitesse)},${s}`;
     r += `|WCO:${f(this.wco.x + this.g92.x)},${f(this.wco.y + this.g92.y)},${f(this.wco.z + this.g92.z)}`;
+    r += `|Ov:${this.ov.f},${this.ov.r},${this.ov.s}`;
     if (this.broche.on) r += `|A:${this.broche.sens === 'M4' ? 'C' : 'S'}`;
     r += '>';
     this.#dire(r);
+  }
+
+  #override(code) {
+    const borne = (v) => Math.min(200, Math.max(10, v));
+    const o = this.ov;
+    switch (code) {
+      case 0x90: o.f = 100; break;
+      case 0x91: o.f = borne(o.f + 10); break;
+      case 0x92: o.f = borne(o.f - 10); break;
+      case 0x93: o.f = borne(o.f + 1); break;
+      case 0x94: o.f = borne(o.f - 1); break;
+      case 0x95: o.r = 100; break;
+      case 0x96: o.r = 50; break;
+      case 0x97: o.r = 25; break;
+      case 0x99: o.s = 100; break;
+      case 0x9a: o.s = borne(o.s + 10); break;
+      case 0x9b: o.s = borne(o.s - 10); break;
+      case 0x9c: o.s = borne(o.s + 1); break;
+      case 0x9d: o.s = borne(o.s - 1); break;
+      default: break; // autres codes ignorés
+    }
+  }
+
+  // Vitesse réelle d'un mouvement, overrides compris (les jogs et palpages n'en tiennent pas compte)
+  #vitesse(m) {
+    if (m.jog || m.palpage) return m.f;
+    return m.f * (m.rapide ? this.ov.r : this.ov.f) / 100;
   }
 
   #pause() {
@@ -306,7 +336,7 @@ export class Simulateur extends EventEmitter {
       if (this.etat === 'Idle') this.etat = 'Run';
       return null;
     }
-    this.file.push({ fin, f: vitesse, jog });
+    this.file.push({ fin, f: vitesse, jog, rapide: !jog && modeMvt === 0 });
     if (this.etat === 'Idle') this.etat = jog ? 'Jog' : 'Run';
     return 'ok';
   }
@@ -367,10 +397,11 @@ export class Simulateur extends EventEmitter {
       }
       const d = { x: this.mvt.fin.x - this.mpos.x, y: this.mvt.fin.y - this.mpos.y, z: this.mvt.fin.z - this.mpos.z };
       const dist = Math.hypot(d.x, d.y, d.z);
-      const possible = this.mvt.f * temps;
+      const v = this.#vitesse(this.mvt);
+      const possible = v * temps;
       if (dist <= possible) {
         this.mpos = { ...this.mvt.fin };
-        temps -= dist / this.mvt.f;
+        temps -= dist / v;
         const fini = this.mvt;
         this.mvt = null;
         this.#finMouvement(fini);

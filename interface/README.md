@@ -5,9 +5,12 @@ Petite interface de contrôle pour la CNC sous **FluidNC** (PiBot V5.88 Ultra), 
 - `public/` : la page (HTML + CSS + JavaScript), ouverte dans un navigateur ;
 - `server.js` : un petit serveur **Node.js** qui parle à FluidNC par le port USB et relaie vers la page (WebSocket) ;
 - `simulateur.js` : un **simulateur FluidNC intégré** avec une pièce virtuelle, pour tout essayer sur le PC sans machine ;
-- `palpage.js` : les routines de palpage guidé (c'est le fichier le plus facile à modifier).
+- `palpage.js` : les routines de palpage guidé (c'est le fichier le plus facile à modifier) ;
+- `public/vue3d.js` et `public/gcode.js` : la vue 3D (Three.js, installé par npm, marche sans Internet) et la lecture du G-code.
 
 Tant que tu choisis « Simulateur » dans la liste, **rien ne part vers une machine réelle**. Pour la machine, il faut choisir son port USB et confirmer.
+
+![Vue 3D](apercu_vue3d.png)
 
 ## Lancer sur Windows
 
@@ -27,7 +30,7 @@ npm install
 npm start
 ```
 
-## Ce qui marche (v0.1)
+## Ce qui marche (v0.2)
 
 | Fonction | Détail |
 |---|---|
@@ -36,7 +39,9 @@ npm start
 | Zéro pièce | X, Y, Z, XY ou tout (`G10 L20 P1`) |
 | Déplacements | Boutons X/Y/Z ± avec pas 0,01 à 50 mm, flèches du clavier et Page↑/↓, arrêt du jog |
 | Broche | Marche M3 avec vitesse, arrêt M5 |
-| Programme | Chargement d'un fichier G-code, aperçu vue de dessus, démarrer, pause, reprendre, arrêter (pause puis reset, sans perdre la position) |
+| Programme | Chargement d'un fichier G-code, démarrer, pause, reprendre, arrêter (pause puis reset, sans perdre la position) |
+| Vue 3D | Machine (course 700 × 520 × 100, plateau), parcours du programme avec les arcs, outil en direct, trace de l'outil, brut à dimensions réglables, pièce virtuelle du simulateur, vues iso / dessus / face |
+| Réglages en direct | Avance 10–200 %, broche 10–200 %, rapides 25/50/100 %, utilisables pendant l'usinage (commandes temps réel FluidNC) |
 | Palpage guidé | Zéro Z avec plaque, coin (4 coins, X+Y+Z), centre de trou, centre de bossage, voyant du palpeur |
 | Console | Toutes les lignes échangées, champ pour taper du G-code ou des commandes `$` |
 
@@ -79,7 +84,7 @@ Même code. Lancer avec `HOST=0.0.0.0 npm start` pour que la page soit accessibl
 
 ## Limites connues
 
-- Les arcs G2/G3 sont simulés et dessinés en ligne droite (la vraie machine les fait bien, c'est FluidNC qui les calcule).
+- Les arcs G2/G3 sont dessinés correctement dans la vue 3D, mais le simulateur les parcourt en ligne droite (la vraie machine les fait bien, c'est FluidNC qui les calcule).
 - Envoi du G-code ligne par ligne (on attend le « ok ») : simple et sûr, un peu moins fluide que le remplissage du tampon pour les programmes à très petits segments.
 - Pas encore testé sur la vraie PiBot : à valider au premier branchement, broche débranchée.
 - L'arrêt d'urgence reste le bouton câblé dans l'armoire : cette interface ne le remplace pas.
@@ -88,5 +93,5 @@ Même code. Lancer avec `HOST=0.0.0.0 npm start` pour que la page soit accessibl
 
 - Panneau d'état de l'armoire (entrées, fins de course, VFD, alarmes FluidNC expliquées en français).
 - Calculateur d'avances et de vitesses pour la broche 2,2 kW (24 000 tr/min).
-- Overrides avance / broche (curseurs), jog continu au maintien du bouton.
-- Aperçu 3D du programme et estimation du temps.
+- Jog continu au maintien du bouton.
+- Estimation du temps d'usinage, enlèvement de matière simulé dans la vue 3D.

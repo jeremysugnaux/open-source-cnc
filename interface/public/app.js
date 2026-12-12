@@ -1,12 +1,15 @@
 // Script de la page. Il parle au serveur Node par WebSocket :
 //   on envoie des messages { type: 'jog', ... }, le serveur renvoie { type: 'etat' | 'console' | ... }
 
+import { Vue3D } from './vue3d.js';
+import { analyser } from './gcode.js';
+
 const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => [...document.querySelectorAll(sel)];
 
 let ws;
 let etat = null;
-let trajet = [];       // segments de l'aperçu G-code
+const vue = new Vue3D($('#vue3d'));
 let ongletPalpage = 'zeroZPlaque';
 let coin = 'AG';
 
@@ -75,7 +78,20 @@ function afficherEtat(e) {
   $('#arreter').disabled = !t.enCours;
   for (const id of ['#deverrouiller', '#origine', '#reset', '#stopJog']) $(id).disabled = !e.connecte;
 
-  dessinerApercu();
+  vue.majPosition(m.mpos, m.wpos);
+  vue.majAvancement(t.enCours || t.faites ? t.faites : 0);
+  vue.majSimulateur(e.scene);
+
+  // Overrides : on n'écrase pas le curseur pendant que l'utilisateur le tient
+  for (const [cle, id] of [['avance', 'ovAvance'], ['broche', 'ovBroche']]) {
+    const v = m.ov?.[cle] ?? 100;
+    const curseur = $(`#${id}`);
+    if (Date.now() - Number(curseur.dataset.touche || 0) < 1000) continue; // l'utilisateur vient de le bouger
+    curseur.value = v;
+    $(`#${id}Val`).textContent = `${v} %`;
+  }
+  for (const b of $$('[data-rapide]')) b.classList.toggle('actif', Number(b.dataset.rapide) === (m.ov?.rapide ?? 100));
+  for (const b of $$('#overrides input, #overrides button')) b.disabled = !e.connecte;
 }
 
 function ajouterConsole(sens, texte) {
@@ -170,9 +186,9 @@ $('#fichier').onchange = async (e) => {
   if (!fichier) return;
   const texte = await fichier.text();
   $('#nomFichier').textContent = fichier.name;
-  trajet = analyserTrajet(texte);
+  vue.majProgramme(analyser(texte));
+  vue.vue('programme');
   envoyer({ type: 'charger', nom: fichier.name, gcode: texte });
-  dessinerApercu();
 };
 $('#demarrer').onclick = () => envoyer({ type: 'demarrer' });
 $('#pause').onclick = () => envoyer({ type: 'pause' });
@@ -185,64 +201,35 @@ $('#formCommande').onsubmit = (e) => {
   $('#commande').select();
 };
 
-// ---------------------------------------------------------------- aperçu (vue de dessus)
-// Lecture simple : G0/G1 en lignes droites, G2/G3 dessinés par leur point d'arrivée.
-function analyserTrajet(texte) {
-  const segs = [];
-  let pos = { x: 0, y: 0 }, absolu = true, mode = 0;
-  for (const brut of texte.split(/\r?\n/)) {
-    const l = brut.replace(/\(.*?\)/g, '').replace(/;.*$/, '').toUpperCase();
-    const mots = [...l.matchAll(/([GXY])\s*([-+]?\d*\.?\d+)/g)];
-    let fin = { ...pos }, bouge = false;
-    for (const [, lettre, v] of mots) {
-      const n = parseFloat(v);
-      if (lettre === 'G') {
-        if ([0, 1, 2, 3].includes(n)) mode = n;
-        if (n === 90) absolu = true;
-        if (n === 91) absolu = false;
-      } else {
-        const a = lettre.toLowerCase();
-        fin[a] = absolu ? n : pos[a] + n;
-        bouge = true;
-      }
-    }
-    if (bouge) { segs.push({ de: pos, a: fin, rapide: mode === 0 }); pos = fin; }
-  }
-  return segs;
+// ---------------------------------------------------------------- réglages en direct
+for (const [id, quoi] of [['ovAvance', 'avance'], ['ovBroche', 'broche']]) {
+  const curseur = $(`#${id}`);
+  let minuterie = null;
+  curseur.oninput = () => {
+    const valeur = Number(curseur.value);
+    curseur.dataset.touche = Date.now(); // évite que l'affichage remette l'ancienne valeur
+    $(`#${id}Val`).textContent = `${valeur} %`;
+    clearTimeout(minuterie); // on envoie quand le curseur s'arrête 150 ms
+    minuterie = setTimeout(() => envoyer({ type: 'override', quoi, valeur }), 150);
+  };
 }
+for (const b of $$('[data-raz]')) b.onclick = (e) => { e.preventDefault(); envoyer({ type: 'override', quoi: b.dataset.raz, valeur: 100 }); };
+for (const b of $$('[data-rapide]')) b.onclick = () => envoyer({ type: 'override', quoi: 'rapide', valeur: Number(b.dataset.rapide) });
 
-function dessinerApercu() {
-  const cv = $('#apercu');
-  const ctx = cv.getContext('2d');
-  ctx.clearRect(0, 0, cv.width, cv.height);
-  const outil = etat?.machine.wpos || { x: 0, y: 0 };
+// ---------------------------------------------------------------- vue 3D
+for (const b of $$('[data-vue]')) b.onclick = () => vue.vue(b.dataset.vue);
+$('#effacerTrace').onclick = () => vue.effacerTrace();
 
-  const pts = trajet.flatMap((s) => [s.de, s.a]).concat([{ x: 0, y: 0 }, outil]);
-  const minX = Math.min(...pts.map((p) => p.x)), maxX = Math.max(...pts.map((p) => p.x));
-  const minY = Math.min(...pts.map((p) => p.y)), maxY = Math.max(...pts.map((p) => p.y));
-  const marge = 20;
-  const k = Math.min((cv.width - 2 * marge) / Math.max(maxX - minX, 1), (cv.height - 2 * marge) / Math.max(maxY - minY, 1));
-  const px = (p) => [marge + (p.x - minX) * k, cv.height - marge - (p.y - minY) * k];
-
-  // origine pièce
-  ctx.strokeStyle = '#555'; ctx.lineWidth = 1;
-  const [ox, oy] = px({ x: 0, y: 0 });
-  ctx.beginPath(); ctx.moveTo(ox - 10, oy); ctx.lineTo(ox + 10, oy); ctx.moveTo(ox, oy - 10); ctx.lineTo(ox, oy + 10); ctx.stroke();
-
-  const faits = etat?.travail.enCours || etat?.travail.faites ? etat.travail.faites : 0;
-  const ratio = etat?.travail.total ? faits / etat.travail.total : 0;
-  trajet.forEach((s, i) => {
-    ctx.strokeStyle = s.rapide ? '#3b4450' : (i / trajet.length < ratio ? '#2fbf71' : '#3d8bfd');
-    ctx.setLineDash(s.rapide ? [4, 4] : []);
-    ctx.beginPath(); ctx.moveTo(...px(s.de)); ctx.lineTo(...px(s.a)); ctx.stroke();
-  });
-  ctx.setLineDash([]);
-
-  // outil
-  const [tx, ty] = px(outil);
-  ctx.fillStyle = '#e5484d';
-  ctx.beginPath(); ctx.arc(tx, ty, 5, 0, Math.PI * 2); ctx.fill();
+const CLE_BRUT = 'cnc.brut';
+const brut = { visible: false, longueur: 100, largeur: 80, hauteur: 20, ...JSON.parse(localStorage.getItem(CLE_BRUT) || '{}') };
+$('#brutVisible').checked = brut.visible;
+$('#brutL').value = brut.longueur; $('#brutW').value = brut.largeur; $('#brutH').value = brut.hauteur;
+function majBrut() {
+  Object.assign(brut, { visible: $('#brutVisible').checked, longueur: Number($('#brutL').value), largeur: Number($('#brutW').value), hauteur: Number($('#brutH').value) });
+  localStorage.setItem(CLE_BRUT, JSON.stringify(brut));
+  vue.majBrut(brut);
 }
+for (const id of ['#brutVisible', '#brutL', '#brutW', '#brutH']) $(id).onchange = majBrut;
+vue.majBrut(brut);
 
 ouvrirWebSocket();
-dessinerApercu();

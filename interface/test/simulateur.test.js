@@ -56,6 +56,16 @@ try {
   envoyer({ type: 'commande', ligne: '$H' });
   await attendreQue(() => etat.machine.etat === 'Idle');
 
+  // Overrides (réglages en direct)
+  envoyer({ type: 'override', quoi: 'avance', valeur: 137 });
+  envoyer({ type: 'override', quoi: 'broche', valeur: 64 });
+  envoyer({ type: 'override', quoi: 'rapide', valeur: 25 });
+  await attendre(500);
+  verifier('override avance', etat.machine.ov.avance, 137, 0);
+  verifier('override broche', etat.machine.ov.broche, 64, 0);
+  verifier('override rapides', etat.machine.ov.rapide, 25, 0);
+  for (const quoi of ['avance', 'broche', 'rapide']) envoyer({ type: 'override', quoi, valeur: 100 });
+
   // Jog et zéro manuel
   envoyer({ type: 'jog', axe: 'X', distance: -10, avance: 3000 });
   await attendre(400);
