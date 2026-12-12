@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Maquette – interface CNC style logiciel pro</title>
+<!-- Maquette statique (pas branchée à la machine) pour choisir le style.
+     ?style=a : atelier (gros chiffres verts, façon pupitre industriel)
+     ?style=b : moderne (clair-sobre, façon logiciel récent) -->
+<style>
+  :root { --fond:#0b0d10; --panneau:#14181d; --titre:#1b2027; --bord:#262d36; --texte:#dfe4ea; --doux:#7d8794; --accent:#3d8bfd; --ok:#2fbf71; --alerte:#f0a020; --danger:#e5484d; --dro:#3dff8a; --police-dro: "DejaVu Sans Mono", ui-monospace, monospace; }
+  :root { --bouton:#232a33; --fondDro:#07090b; --piste:#232a33; }
+  body.b { --fond:#e9edf2; --panneau:#ffffff; --titre:#f6f7f9; --bord:#d5dbe3; --texte:#1a1f26; --doux:#6b7480; --dro:#111827; --accent:#2563eb; --bouton:#f1f3f6; --fondDro:#ffffff; --piste:#e3e7ec; --ok:#16a34a; }
+  body.b .etat { background:#dcfce7; color:#166534; }
+  body.b .vert { background:#dcfce7; } body.b .orange { background:#fef3c7; }
+  body.b .gcode .cour { background:#dbeafe; } body.b .pas .actif { background:#dbeafe; }
+  body.b .console .out { color:#2563eb; }
+  * { box-sizing:border-box; }
+  body { margin:0; height:100vh; display:grid; grid-template-rows:44px 1fr 30px; background:var(--fond); color:var(--texte); font:14px system-ui, sans-serif; }
+  button { font:inherit; color:var(--texte); background:var(--bouton); border:1px solid var(--bord); border-radius:6px; padding:6px 10px; }
+  /* bandeau du haut */
+  .bandeau { display:flex; align-items:center; gap:10px; padding:0 12px; background:var(--titre); border-bottom:1px solid var(--bord); }
+  .bandeau .logo { font-weight:700; letter-spacing:.1em; }
+  .etat { padding:4px 14px; border-radius:4px; background:#1d4a33; color:#b6f2cf; font-weight:700; letter-spacing:.08em; }
+  .puce { color:var(--doux); } .puce b { color:var(--texte); font-weight:600; }
+  .espace { flex:1; }
+  .arret { background:var(--danger); border-color:#ff8a8d; color:#fff; font-weight:800; letter-spacing:.08em; padding:7px 22px; }
+  /* zone principale : panneaux */
+  .bureau { display:grid; gap:6px; padding:6px; grid-template-columns:330px 1fr 380px; grid-template-rows:1fr 210px; min-height:0; }
+  .panneau { background:var(--panneau); border:1px solid var(--bord); border-radius:6px; display:flex; flex-direction:column; min-height:0; overflow:hidden; }
+  .onglets { display:flex; background:var(--titre); border-bottom:1px solid var(--bord); font-size:12px; }
+  .onglets span { padding:7px 12px; color:var(--doux); border-right:1px solid var(--bord); cursor:grab; }
+  .onglets span.actif { color:var(--texte); background:var(--panneau); box-shadow: inset 0 2px 0 var(--accent); }
+  .onglets .poignee { margin-left:auto; padding:7px 10px; color:var(--doux); }
+  .contenu { padding:10px; overflow:auto; flex:1; }
+  .gauche { grid-row:1 / 3; }
+  .centre { grid-row:1; }
+  .droite { grid-row:1 / 3; }
+  .bas { grid-column:2; grid-row:2; }
+  /* DRO */
+  .dro { display:grid; grid-template-columns:34px 1fr 64px; align-items:center; gap:6px 8px; }
+  .dro .axe { font-size:26px; font-weight:800; color:var(--doux); }
+  .dro .val { font:700 40px var(--police-dro); color:var(--dro); text-align:right; background:var(--fondDro); border:1px solid var(--bord); border-radius:4px; padding:2px 10px; }
+  body.b .dro .val { border:none; font-weight:600; }
+  .dro .mach { grid-column:2; font:13px var(--police-dro); color:var(--doux); text-align:right; margin-top:-6px; }
+  .dro button { padding:10px 0; }
+  .pave { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-top:12px; }
+  .pave button { height:54px; font-size:17px; font-weight:700; }
+  .pas { display:flex; gap:4px; margin-top:8px; } .pas button { flex:1; padding:5px 0; font-size:12px; } .pas .actif { border-color:var(--accent); background:#20324b; }
+  h4 { margin:14px 0 6px; font-size:11px; letter-spacing:.1em; color:var(--doux); text-transform:uppercase; }
+  .curseur { display:grid; grid-template-columns:70px 1fr 54px; align-items:center; gap:8px; margin:6px 0; }
+  .barre { height:8px; border-radius:4px; background:var(--piste); position:relative; } .barre i { position:absolute; inset:0 auto 0 0; border-radius:4px; background:var(--accent); }
+  /* vue 3D */
+  .vue { flex:1; background:#0e1014 url(vue3d_seule.png) center/cover; position:relative; }
+  .vue .outils3d { position:absolute; top:8px; left:8px; display:flex; gap:4px; } .vue .outils3d button { padding:3px 8px; font-size:12px; background:#151a20cc; color:#dfe4ea; border-color:#333b45; }
+  .vue .infos { position:absolute; bottom:8px; left:8px; right:8px; display:flex; gap:12px; font-size:12px; color:var(--doux); background:#0b0d10cc; padding:6px 10px; border-radius:4px; }
+  .progression { height:6px; background:var(--piste); } .progression i { display:block; height:100%; width:38%; background:var(--ok); }
+  /* programme */
+  .gcode { font:12px var(--police-dro); line-height:1.6; color:var(--doux); } .gcode .cour { background:#20324b; color:var(--texte); display:block; }
+  .commandes { display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px; margin-top:10px; } .commandes button { padding:12px 0; font-weight:700; }
+  .vert { background:#1b4d33; border-color:var(--ok); } .orange { background:#4d3a14; border-color:var(--alerte); }
+  .console { font:12px var(--police-dro); color:var(--doux); line-height:1.5; }
+  .console .ok { color:var(--ok); } .console .out { color:#9cc4ff; }
+  table { width:100%; border-collapse:collapse; font-size:13px; } td { padding:4px 0; border-bottom:1px solid var(--bord); } td:last-child { text-align:right; font-family:var(--police-dro); }
+  /* bas */
+  .pied { display:flex; align-items:center; gap:16px; padding:0 12px; font-size:12px; color:var(--doux); background:var(--titre); border-top:1px solid var(--bord); }
+  .voyant { display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--ok); margin-right:4px; } .voyant.off { background:#444; }
+</style>
+</head>
+<body>
+<script>document.body.className = new URLSearchParams(location.search).get('style') === 'b' ? 'b' : 'a';</script>
+
+<header class="bandeau">
+  <span class="logo">CNC · TEYS</span>
+  <span class="etat">RUN</span>
+  <span class="puce">Programme <b>support_moteur.nc</b></span>
+  <span class="puce">Ligne <b>1 284 / 3 380</b></span>
+  <span class="puce">Reste <b>12 min 40</b></span>
+  <span class="puce">Outil <b>T1 Fraise 1 dent Ø6</b></span>
+  <span class="puce">Broche <b>13 300 tr/min</b></span>
+  <span class="espace"></span>
+  <button>Pause</button>
+  <button class="arret">ARRÊT</button>
+</header>
+
+<main class="bureau">
+  <!-- Gauche : DRO + jog + réglages en direct -->
+  <section class="panneau gauche">
+    <div class="onglets"><span class="actif">Position</span><span>Palpage</span><span class="poignee">⠿</span></div>
+    <div class="contenu">
+      <div class="dro">
+        <span class="axe">X</span><span class="val">42.318</span><button>X0</button>
+        <span></span><span class="mach">MACH −407.682</span><span></span>
+        <span class="axe">Y</span><span class="val">17.905</span><button>Y0</button>
+        <span></span><span class="mach">MACH −332.095</span><span></span>
+        <span class="axe">Z</span><span class="val">-3.000</span><button>Z0</button>
+        <span></span><span class="mach">MACH −73.000</span><span></span>
+      </div>
+      <div class="pave">
+        <span></span><button>Y+</button><span></span><button>Z+</button>
+        <button>X−</button><button>■</button><button>X+</button><span></span>
+        <span></span><button>Y−</button><span></span><button>Z−</button>
+      </div>
+      <div class="pas"><button>0.01</button><button>0.1</button><button class="actif">1</button><button>10</button><button>50</button></div>
+      <h4>Réglages en direct</h4>
+      <div class="curseur"><span>Avance</span><span class="barre"><i style="width:55%"></i></span><b>110 %</b></div>
+      <div class="curseur"><span>Broche</span><span class="barre"><i style="width:50%"></i></span><b>100 %</b></div>
+      <div class="curseur"><span>Rapides</span><span class="barre"><i style="width:25%"></i></span><b>50 %</b></div>
+      <h4>Machine</h4>
+      <table>
+        <tr><td>Avance réelle</td><td>352 mm/min</td></tr>
+        <tr><td>Charge broche (VFD)</td><td>34 %</td></tr>
+        <tr><td>Température armoire</td><td>31 °C</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- Centre : vue 3D -->
+  <section class="panneau centre">
+    <div class="onglets"><span class="actif">Vue 3D</span><span>Vue dessus</span><span>Caméra</span><span class="poignee">⠿</span></div>
+    <div class="vue">
+      <div class="outils3d"><button>Iso</button><button>Dessus</button><button>Face</button><button>Cadrer</button></div>
+      <div class="infos"><span>Zone : 120 × 80 × 6 mm</span><span>Z min −6.0</span><span>Temps total 21 min</span></div>
+    </div>
+    <div class="progression"><i></i></div>
+  </section>
+
+  <!-- Bas centre : console -->
+  <section class="panneau bas">
+    <div class="onglets"><span class="actif">Console</span><span>Alarmes</span><span>Historique</span><span class="poignee">⠿</span></div>
+    <div class="contenu console">
+      <div class="out">&gt; G10 L2 P1 X-450 Y-350 Z-70</div><div class="ok">ok</div>
+      <div>[MSG:INFO: Outil mesuré : zéro Z corrigé de +2.150 mm]</div>
+      <div>Démarrage de « support_moteur.nc »</div>
+      <div class="out">&gt; M3 S13300</div><div class="ok">ok</div>
+    </div>
+  </section>
+
+  <!-- Droite : programme / outils / opérations -->
+  <section class="panneau droite">
+    <div class="onglets"><span class="actif">Programme</span><span>Outils</span><span>Opérations</span><span>Calcul</span><span class="poignee">⠿</span></div>
+    <div class="contenu">
+      <div class="gcode">
+        1282 G1 X41.90 Y17.62 F350<br>1283 G1 X42.11 Y17.76<br><span class="cour">1284 G1 X42.32 Y17.91</span>1285 G1 X42.52 Y18.07<br>1286 G1 X42.71 Y18.24<br>1287 G1 X42.89 Y18.43<br>1288 G2 X44.10 Y20.20 I1.80 J0.05<br>1289 G1 Z-3.0<br>
+      </div>
+      <div class="commandes"><button class="vert">▶ Démarrer</button><button class="orange">❚❚ Pause</button><button>⟲ Reprendre</button></div>
+      <h4>Outils du programme</h4>
+      <table>
+        <tr><td>T1 Fraise 1 dent Ø6</td><td>monté</td></tr>
+        <tr><td>T3 Chanfrein 90°</td><td>ligne 3 012</td></tr>
+      </table>
+      <h4>Prochain changement d'outil</h4>
+      <p style="color:var(--doux);margin:0">Pause automatique, monter T3, « Mesurer », reprendre.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="pied">
+  <span><i class="voyant"></i>Connecté : PiBot (COM5)</span>
+  <span><i class="voyant"></i>Palpeur</span>
+  <span><i class="voyant off"></i>Fins de course</span>
+  <span><i class="voyant"></i>Armoire OK</span>
+  <span class="espace"></span>
+  <span>Zéro G54 · mm · G90</span>
+</footer>
+</body>
+</html>
