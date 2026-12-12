@@ -20,6 +20,12 @@ Verdict :
 - Points faibles : **aucune classe de poussière certifiée** sur la fiche constructeur (seulement « 5 µm », une annonce UK le dit classe L), donc la poussière fine de MDF ressort en partie ; **pas de prise automatique** ; gros tuyau Ø 100 rigide peu adapté à une chaîne/au portique ; sacs papier consommables.
 - Utilisable comme solution économique pour du bois et de petites séances, à condition de travailler porte de l'atelier ouverte et de porter un masque FFP2 pendant le MDF. Pas le meilleur choix pour le MDF régulier.
 
+## Le Scheppach DC500 proposé ensuite (Galaxus, CHF 133.–)
+
+Fiche constructeur (shop.scheppach.com) : moteur **à induction 550 W, 2900 tr/min** (turbine d'extracteur), **1150 m³/h**, dépression **900 Pa = 9 mbar** (légende d'image), tuyau Ø 100 × 2 m, bouche Ø 90/96, filtre textile 1 m² sans indication de finesse ni de classe, sac de récupération PE 75 l, 15 kg, **1430 × 650 × 446 mm**. Pas de valeur de bruit (moteur à induction : nettement moins aigu qu'un aspirateur).
+
+Verdict : **à éviter pour la CNC avec patin Ø 32–38.** C'est un vrai extracteur à copeaux : énorme débit mais seulement 9 mbar, contre 220 à 280 mbar pour un aspirateur. Dès qu'on réduit à Ø 35 avec quelques mètres de tuyau, le débit s'effondre et le patin n'aspire presque plus. Filtre sans classe (la poussière fine de MDF ressort), pas de prise automatique, haut et encombrant. Il serait adapté à une scie sur table ou une raboteuse avec tuyau Ø 100 tout du long, ou à une CNC avec un patin Ø 100 dédié.
+
 ## Le DeWalt DXVCS003 (Galaxus, CHF 68.90)
 
 Ce n'est **pas un aspirateur** : c'est un **séparateur cyclonique** sans moteur, cuve inox 38 l (34 l utiles selon la fiche), raccords Ø 64 mm, débit d'air 44 l/s, « 99 % des matériaux séparés avant le filtre ». Il se place entre le patin et n'importe quel aspirateur.
@@ -30,6 +36,7 @@ Verdict : **bon complément**, recommandé quel que soit l'aspirateur choisi. Il
 
 | Modèle | Prix CHF | Dépression | Débit | Tuyau | Filtre | Prise auto | Bruit | Remarque |
 |---|---|---|---|---|---|---|---|---|
+| Scheppach DC500 | 133.– (Galaxus) | **9 mbar** | 1150 m³/h (320 l/s) | Ø 100 | textile, pas de classe | non | ? | extracteur à copeaux, 1,43 m de haut, 15 kg |
 | Scheppach DC100 | 87.20 (Galaxus) | « 25 kPa » | 60 l/s | Ø 100 | 5 µm, pas de classe | non | ? (bruyant) | moteur aspi dans fût 65 l |
 | **Einhell TE-VC 2230 SACL** | 211.– (Digitec, version EX) / 240.95 (Fust) | 220 mbar | ? | Ø 36, 3 m | **L** | **oui, 2000 W** | 72 dB(A) | décolmatage auto, 8,35 kg, cuve inox 30 l |
 | Kärcher WD 6 P S V-30/8/22/T | 280.– (Galaxus) | 280 mbar | 75 l/s | Ø 35 | plissé cellulose, pas de classe | oui, 100–1000 W | 74 dB(A) | décolmatage bouton, 9,6 kg, 418 × 382 × 693 |
@@ -66,6 +73,7 @@ Consommation : 1400 W aspirateur + 2,2 kW broche ≈ 16 A sur une seule prise 10
 
 ## Sources
 
+- Scheppach DC500 : https://www.galaxus.ch/fr/s4/product/scheppach-systeme-daspiration-dc500-systeme-daspiration-aspirateur-industriel-23238309 ; https://shop.scheppach.com/en-GB/dust-collector-DC500-scheppach-DIY/59063079969-50
 - Scheppach DC100 : https://www.galaxus.ch/fr/s4/product/scheppach-systeme-daspiration-dc100-aspirateur-sec-aspirateur-industriel-23238308 ; https://shop.scheppach.com/en-GB/Dust-collector-DC100-scheppach/5906306901-500
 - DeWalt DXVCS003 : https://www.galaxus.ch/fr/s4/product/dewalt-dxvcs003-im-voraus-38l-aspirateur-eau-et-poussiere-aspirateur-industriel-46920872
 - Einhell TE-VC 2230 SACL : https://www.digitec.ch/en/s1/product/einhell-te-vc-2230-sacl-ex-wet-dry-vacuum-cleaner-industrial-vacuum-cleaners-54634536 ; https://www.fust.ch/haushalt/staubsauger-reinigungsgeraete/nass-und-trockensauger/einhell-ein-te-vc-2230-sacl-ch-/p/10786196 ; specs https://toom.de/p/nass-trockensauger-te-vc-2230-sacl-1400-w/1491583
