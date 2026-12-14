@@ -2,15 +2,15 @@
 <defs><marker id="arr" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#333"/></marker></defs>
 <rect x="0" y="0" width="2300" height="1620" fill="#fff"/>
 <text x="20.0" y="36.0" font-size="24" text-anchor="start" font-weight="bold" fill="#222">Armoire électrique CNC (Teys Cocset modifiée) — schéma électrique</text>
-<text x="20.0" y="60.0" font-size="14" text-anchor="start" font-weight="normal" fill="#555">Rév. B du 6 déc. 2026 · Rittal AX 500×700×250 · PiBot V5.88 Ultra · 4× iCL57-23 · VFD Huanyang 2,2 kW · 6 capteurs 24 V · remplace la rév. A du 5 déc.</text>
+<text x="20.0" y="60.0" font-size="14" text-anchor="start" font-weight="normal" fill="#555">Rév. D du 6 déc. 2026 · coffret Schneider Spacial S3D 500×500×250 · PiBot V5.88 Ultra · 4× iCL57-23 · VFD Huanyang 2,2 kW · 6 capteurs 24 V · remplace la rév. C</text>
 <rect x="15.0" y="80.0" width="935.0" height="1100.0" rx="10" fill="#fff4f2" stroke="#c62828" stroke-width="2" stroke-dasharray="10,6"/>
 <text x="30.0" y="104.0" font-size="15" text-anchor="start" font-weight="bold" fill="#c62828">ZONE 230 V AC — danger · fil H07V-K 1,5 mm² : brun L, bleu N, vert-jaune PE</text>
 <rect x="965.0" y="80.0" width="1320.0" height="1100.0" rx="10" fill="#f1f6ff" stroke="#1565c0" stroke-width="2" stroke-dasharray="10,6"/>
-<text x="980.0" y="104.0" font-size="15" text-anchor="start" font-weight="bold" fill="#1565c0">ZONE TRÈS BASSE TENSION 36 V / 24 V DC · fil H05V-K 0,5 mm² : rouge +24, bleu 0 V · signaux en LiYCY blindé</text>
-<rect x="40.0" y="125.0" width="210.0" height="75.0" rx="4" fill="#fde0dc" stroke="#333" stroke-width="1.5"/>
-<text x="145.0" y="143.0" font-size="14" text-anchor="middle" font-weight="bold" fill="#222">Secteur 230 V</text>
-<text x="48.0" y="161.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">câble ÖLFLEX 110 3G1,5 + fiche T12</text>
-<text x="48.0" y="177.2" font-size="12" text-anchor="start" font-weight="normal" fill="#222">presse-étoupe M20 (plaque du fond)</text>
+<text x="980.0" y="104.0" font-size="15" text-anchor="start" font-weight="bold" fill="#1565c0">ZONE TRÈS BASSE TENSION 36 V / 24 V DC · fil H05V-K 0,75 mm² : rouge +24, noir 0 V · signaux en UNITRONIC FD CY blindé</text>
+<rect x="40.0" y="125.0" width="250.0" height="75.0" rx="4" fill="#fde0dc" stroke="#333" stroke-width="1.5"/>
+<text x="165.0" y="143.0" font-size="14" text-anchor="middle" font-weight="bold" fill="#222">X0 secteur 230 V, 10 A</text>
+<text x="48.0" y="161.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">cordon T12 → C13 10 A, 1,8 m</text>
+<text x="48.0" y="177.2" font-size="12" text-anchor="start" font-weight="normal" fill="#222">embase C14 TRU, flanc droit</text>
 <rect x="40.0" y="240.0" width="210.0" height="85.0" rx="4" fill="#fffde7" stroke="#333" stroke-width="1.5"/>
 <text x="145.0" y="258.0" font-size="14" text-anchor="middle" font-weight="bold" fill="#222">Q0 interrupteur général</text>
 <text x="48.0" y="276.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">TRU TC-LW26-20, 20 A, rouge/jaune</text>
@@ -108,8 +108,8 @@
 <polyline points="360.0,548.0 360.0,578.0 615.0,578.0 615.0,860.0" fill="none" stroke="#2e7d32" stroke-width="2.5" stroke-linejoin="round"/>
 <rect x="330.0" y="1060.0" width="300.0" height="100.0" rx="4" fill="#fff" stroke="#333" stroke-width="1.5"/>
 <text x="480.0" y="1078.0" font-size="14" text-anchor="middle" font-weight="bold" fill="#222">M1 broche 2,2 kW refroidie air</text>
-<text x="338.0" y="1096.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">ÖLFLEX CHAIN 809 CY 4G1 blindé ≈ 4 m</text>
-<text x="338.0" y="1112.2" font-size="12" text-anchor="start" font-weight="normal" fill="#222">U · V · W + PE · presse-étoupe M20</text>
+<text x="338.0" y="1096.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">ÖLFLEX CHAIN 809 CY 4G1 blindé 5 m</text>
+<text x="338.0" y="1112.2" font-size="12" text-anchor="start" font-weight="normal" fill="#222">U · V · W + PE · presse-étoupe M20 laiton CEM</text>
 <text x="338.0" y="1128.4" font-size="12" text-anchor="start" font-weight="normal" fill="#222">blindage → PE côté VFD (360° si laiton)</text>
 <polyline points="380.0,1010.0 380.0,1060.0" fill="none" stroke="#6a1b9a" stroke-width="2.5" stroke-linejoin="round"/>
 <text x="384.0" y="1040.0" font-size="11" text-anchor="start" font-weight="bold" fill="#6a1b9a">U</text>
@@ -119,8 +119,8 @@
 <text x="484.0" y="1040.0" font-size="11" text-anchor="start" font-weight="bold" fill="#6a1b9a">W</text>
 <polyline points="600.0,1010.0 600.0,1060.0" fill="none" stroke="#2e7d32" stroke-width="2.5" stroke-linejoin="round"/>
 <text x="604.0" y="1040.0" font-size="11" text-anchor="start" font-weight="bold" fill="#2e7d32">PE</text>
-<rect x="660.0" y="860.0" width="270.0" height="190.0" rx="4" fill="#fff" stroke="#333" stroke-width="1.5"/>
-<text x="795.0" y="878.0" font-size="14" text-anchor="middle" font-weight="bold" fill="#222">Terre (PE) — bornes X1:PE1…8</text>
+<rect x="660.0" y="860.0" width="270.0" height="250.0" rx="4" fill="#fff" stroke="#333" stroke-width="1.5"/>
+<text x="795.0" y="878.0" font-size="14" text-anchor="middle" font-weight="bold" fill="#222">Terre (PE) — bornes X1:PE1…9</text>
 <text x="668.0" y="896.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">PE1 arrivée secteur</text>
 <text x="668.0" y="912.2" font-size="12" text-anchor="start" font-weight="normal" fill="#222">PE2 alim 24 V   PE3 alim 36 V</text>
 <text x="668.0" y="928.4" font-size="12" text-anchor="start" font-weight="normal" fill="#222">PE4 VFD + blindage broche</text>
@@ -128,6 +128,9 @@
 <text x="668.0" y="960.8" font-size="12" text-anchor="start" font-weight="normal" fill="#222">PE6 porte (tresse)</text>
 <text x="668.0" y="977.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">PE7 châssis machine ≥ 2,5 mm²</text>
 <text x="668.0" y="993.2" font-size="12" text-anchor="start" font-weight="normal" fill="#222">PE8 0 V 24 V (PELV, 1 seul point)</text>
+<text x="668.0" y="1009.4" font-size="12" text-anchor="start" font-weight="normal" fill="#222">PE9 réserve</text>
+<text x="668.0" y="1025.6" font-size="12" text-anchor="start" font-weight="normal" fill="#222">barrette PE : blindages (signaux</text>
+<text x="668.0" y="1041.8" font-size="12" text-anchor="start" font-weight="normal" fill="#222">moteurs, commande VFD, AU)</text>
 <text x="30.0" y="1172.0" font-size="12" text-anchor="start" font-weight="normal" fill="#c62828">Fil PE : vert-jaune 1,5 mm² dans l'armoire, 2,5 mm² vers le châssis. Tout le 230 V passe dans sa propre goulotte.</text>
 <rect x="980.0" y="530.0" width="575.0" height="620.0" rx="8" fill="#fffef5" stroke="#ef6c00" stroke-width="2"/>
 <text x="990.0" y="552.0" font-size="15" text-anchor="start" font-weight="bold" fill="#ef6c00">Circuit de commande 24 V : Marche / Arrêt / AU → K1</text>
@@ -138,8 +141,8 @@
 <polyline points="1050.0,637.0 1050.0,652.0" fill="none" stroke="#333" stroke-width="2" stroke-linejoin="round"/>
 <polyline points="1038.0,617.0 1056.0,639.0" fill="none" stroke="#333" stroke-width="2" stroke-linejoin="round"/>
 <polyline points="1036.0,617.0 1052.0,617.0" fill="none" stroke="#333" stroke-width="2" stroke-linejoin="round"/>
-<text x="1070.0" y="626.0" font-size="12" text-anchor="start" font-weight="bold" fill="#222">S0 arrêt d'urgence (contact NF 11-12)</text>
-<text x="1070.0" y="642.0" font-size="11" text-anchor="start" font-weight="normal" fill="#555">Schneider XALK178F, boîtier déporté près de la machine, câble 4×0,5</text>
+<text x="1070.0" y="626.0" font-size="12" text-anchor="start" font-weight="bold" fill="#222">S0 arrêt d'urgence, 1er contact NF</text>
+<text x="1070.0" y="642.0" font-size="11" text-anchor="start" font-weight="normal" fill="#555">Pizzato ES AC31003, boîtier déporté sur la machine, UNITRONIC 4×0,25</text>
 <polyline points="1050.0,652.0 1050.0,667.0" fill="none" stroke="#333" stroke-width="2" stroke-linejoin="round"/>
 <polyline points="1050.0,687.0 1050.0,702.0" fill="none" stroke="#333" stroke-width="2" stroke-linejoin="round"/>
 <polyline points="1038.0,667.0 1056.0,689.0" fill="none" stroke="#333" stroke-width="2" stroke-linejoin="round"/>
@@ -184,10 +187,10 @@
 <text x="1074.0" y="832.0" font-size="11" text-anchor="start" font-weight="normal" fill="#555">bobine</text>
 <polyline points="1050.0,847.0 1300.0,847.0" fill="none" stroke="#333" stroke-width="2" stroke-linejoin="round"/>
 <circle cx="1050.0" cy="847.0" r="3.5" fill="#333"/>
-<polyline points="1050.0,847.0 1050.0,862.0" fill="none" stroke="#1565c0" stroke-width="2.5" stroke-linejoin="round"/>
-<text x="1010.0" y="877.0" font-size="13" text-anchor="start" font-weight="bold" fill="#1565c0">0 V</text>
+<polyline points="1050.0,847.0 1050.0,862.0" fill="none" stroke="#333" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="1010.0" y="877.0" font-size="13" text-anchor="start" font-weight="bold" fill="#333">0 V</text>
 <text x="1060.0" y="877.0" font-size="11" text-anchor="start" font-weight="normal" fill="#555">(X3 : 0 V)</text>
-<text x="990.0" y="940.0" font-size="12" text-anchor="start" font-weight="bold" fill="#222">S0 2e contact NF 21-22 → PiBot (entrée arrêt d'urgence FluidNC)</text>
+<text x="990.0" y="940.0" font-size="12" text-anchor="start" font-weight="bold" fill="#222">S0 2e contact NF (bloc Pizzato E2 CF01G2V1) → PiBot (entrée AU FluidNC)</text>
 <text x="990.0" y="957.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">Entrée isolée de la PiBot, câblée en contact sec (borne IN + COM). Le n° d'entrée et</text>
 <text x="990.0" y="972.0" font-size="11" text-anchor="start" font-weight="normal" fill="#c62828">le cavalier NPN/PNP sont à vérifier sur le wiki PiBot V5.88 (non trouvé en ligne).</text>
 <text x="990.0" y="1000.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Fonctionnement :</text>
@@ -200,7 +203,7 @@
 <text x="990.0" y="1119.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">• Option : module auxiliaire Finder 022.33 (2 NO) clipsé sur K1, pour</text>
 <text x="990.0" y="1136.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">  dire à la PiBot « puissance OK » (et remplacer KA1).</text>
 <rect x="990.0" y="125.0" width="540.0" height="95.0" rx="4" fill="#fff" stroke="#333" stroke-width="1.5"/>
-<text x="998.0" y="143.0" font-size="13" text-anchor="start" font-weight="bold" fill="#222">X3 — bornier 24 V (rouge +24 ×10, bleu 0 V ×10, ponts FBS, + 1 PE)</text>
+<text x="998.0" y="143.0" font-size="13" text-anchor="start" font-weight="bold" fill="#222">X3 — bornier 24 V (+24 ×10 gris, 0 V ×10 bleus, PE)</text>
 <rect x="998.0" y="152.0" width="22.0" height="28.0" rx="2" fill="#fff" stroke="#c62828" stroke-width="2"/>
 <text x="1009.0" y="171.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#c62828">+</text>
 <rect x="998.0" y="184.0" width="22.0" height="28.0" rx="2" fill="#fff" stroke="#1565c0" stroke-width="2"/>
@@ -247,7 +250,6 @@
 <text x="1295.0" y="174.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">6 capteurs, ventilateur, réserve</text>
 <text x="1295.0" y="188.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">0 V relié au PE en 1 seul point</text>
 <text x="1295.0" y="202.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">(PELV) → X1:PE8</text>
-<text x="990.0" y="240.0" font-size="11" text-anchor="start" font-weight="normal" fill="#555" font-style="italic">← G2 (+V / −V) arrive sur X3 : 2 fils 0,75–1 mm²</text>
 <rect x="1560.0" y="125.0" width="330.0" height="95.0" rx="4" fill="#fff" stroke="#333" stroke-width="1.5"/>
 <text x="1568.0" y="143.0" font-size="13" text-anchor="start" font-weight="bold" fill="#222">X2 — bornier 36 V (+36 ×5, 0 V ×5)</text>
 <rect x="1568.0" y="152.0" width="26.0" height="28.0" rx="2" fill="#fff" stroke="#ef6c00" stroke-width="2"/>
@@ -272,8 +274,18 @@
 <text x="1701.0" y="203.0" font-size="9" text-anchor="middle" font-weight="bold" fill="#222">0V</text>
 <text x="1725.0" y="160.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">1 arrivée G1</text>
 <text x="1725.0" y="174.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">+ 4 moteurs</text>
-<text x="1725.0" y="188.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">fil 1,5 mm² depuis G1</text>
-<text x="1560.0" y="240.0" font-size="11" text-anchor="start" font-weight="normal" fill="#555" font-style="italic">← G1 (+V / −V) arrive sur X2 · 0 V 36 V séparé du PE</text>
+<text x="1725.0" y="188.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">chute FD 810 2×1 depuis G1</text>
+<polyline points="270.0,665.0 290.0,665.0 290.0,566.0 650.0,566.0 650.0,166.0 990.0,166.0" fill="none" stroke="#c62828" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="270.0,680.0 300.0,680.0 300.0,571.0 660.0,571.0 660.0,198.0 990.0,198.0" fill="none" stroke="#333" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="278.0" y="658.0" font-size="11" text-anchor="start" font-weight="bold" fill="#c62828">+V</text>
+<text x="278.0" y="695.0" font-size="11" text-anchor="start" font-weight="bold" fill="#333">−V</text>
+<text x="672.0" y="300.0" font-size="11" text-anchor="start" font-weight="bold" fill="#c62828">G2 +V → X3 +24 (rouge 0,75 mm²)</text>
+<text x="672.0" y="315.0" font-size="11" text-anchor="start" font-weight="bold" fill="#333">G2 −V → X3 0 V (noir 0,75 mm²)</text>
+<text x="672.0" y="330.0" font-size="11" text-anchor="start" font-weight="normal" fill="#555" font-style="italic">traversent vers la zone TBT</text>
+<polyline points="40.0,895.0 20.0,895.0 20.0,113.0 1580.0,113.0 1580.0,125.0" fill="none" stroke="#ef6c00" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="40.0,910.0 24.0,910.0 24.0,118.0 1600.0,118.0 1600.0,125.0" fill="none" stroke="#333" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="1560.0" y="240.0" font-size="11" text-anchor="start" font-weight="bold" fill="#ef6c00">↑ G1 +V → +36 (orange), G1 −V → 0 V (noir), arrivée par le haut</text>
+<text x="1560.0" y="254.0" font-size="11" text-anchor="start" font-weight="normal" fill="#555" font-style="italic">chute FD 810 2×1 · 0 V 36 V séparé du PE</text>
 <rect x="1580.0" y="290.0" width="330.0" height="480.0" rx="8" fill="#ede7f6" stroke="#6a1b9a" stroke-width="2"/>
 <text x="1745.0" y="312.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#6a1b9a">A1 PiBot V5.88 Ultra (FluidNC)</text>
 <text x="1590.0" y="336.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">ALIM 12–24 V : + ← X3 +24 / − ← X3 0 V</text>
@@ -297,38 +309,39 @@
 <text x="1590.0" y="669.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">  (option : Modbus RS485 → VFD RS+/RS−)</text>
 <text x="1590.0" y="687.5" font-size="12" text-anchor="start" font-weight="normal" fill="#222"></text>
 <text x="1590.0" y="706.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Connecteurs JST XH 2,54 (kit de câbles)</text>
-<text x="1590.0" y="724.5" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Brochage exact : wiki PiBot à vérifier</text>
+<text x="1590.0" y="724.5" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Antenne Wi-Fi hors du coffret (traversée SMA)</text>
+<text x="1590.0" y="743.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Brochage exact : wiki PiBot à vérifier</text>
 <text x="1590.0" y="760.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222"></text>
 <rect x="1940.0" y="290.0" width="320.0" height="105.0" rx="6" fill="#fff" stroke="#333" stroke-width="1.5"/>
 <text x="1950.0" y="310.0" font-size="13" text-anchor="start" font-weight="bold" fill="#222">M2 Leadshine iCL57-23 — axe X</text>
 <text x="1950.0" y="330.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">+V / GND ← X2 (+36 / 0 V)</text>
-<text x="1950.0" y="345.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">   câble FD 810 2×1, presse-étoupe M16</text>
-<text x="1950.0" y="360.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">PUL · DIR · ENA ← PiBot, LiYCY 4×0,25</text>
-<text x="1950.0" y="375.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">   blindage au PE côté armoire, M16</text>
+<text x="1950.0" y="345.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">   câble ÖLFLEX FD 810 2×1, presse-étoupe M16</text>
+<text x="1950.0" y="360.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">PUL · DIR · ENA ← PiBot, UNITRONIC FD CY 4×0,25</text>
+<text x="1950.0" y="375.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">   blindage à la barrette PE (armoire), M16</text>
 <polyline points="1910.0,342.0 1940.0,342.0" fill="none" stroke="#6a1b9a" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="6,4"/>
 <polyline points="1890.0,212.0 1925.0,212.0 1925.0,320.0 1940.0,320.0" fill="none" stroke="#ef6c00" stroke-width="1.8" stroke-linejoin="round"/>
 <rect x="1940.0" y="415.0" width="320.0" height="105.0" rx="6" fill="#fff" stroke="#333" stroke-width="1.5"/>
 <text x="1950.0" y="435.0" font-size="13" text-anchor="start" font-weight="bold" fill="#222">M3 Leadshine iCL57-23 — axe Y1</text>
 <text x="1950.0" y="455.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">+V / GND ← X2 (+36 / 0 V)</text>
-<text x="1950.0" y="470.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">   câble FD 810 2×1, presse-étoupe M16</text>
-<text x="1950.0" y="485.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">PUL · DIR · ENA ← PiBot, LiYCY 4×0,25</text>
-<text x="1950.0" y="500.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">   blindage au PE côté armoire, M16</text>
+<text x="1950.0" y="470.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">   câble ÖLFLEX FD 810 2×1, presse-étoupe M16</text>
+<text x="1950.0" y="485.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">PUL · DIR · ENA ← PiBot, UNITRONIC FD CY 4×0,25</text>
+<text x="1950.0" y="500.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">   blindage à la barrette PE (armoire), M16</text>
 <polyline points="1910.0,467.0 1940.0,467.0" fill="none" stroke="#6a1b9a" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="6,4"/>
 <polyline points="1890.0,212.0 1925.0,212.0 1925.0,445.0 1940.0,445.0" fill="none" stroke="#ef6c00" stroke-width="1.8" stroke-linejoin="round"/>
 <rect x="1940.0" y="540.0" width="320.0" height="105.0" rx="6" fill="#fff" stroke="#333" stroke-width="1.5"/>
 <text x="1950.0" y="560.0" font-size="13" text-anchor="start" font-weight="bold" fill="#222">M4 Leadshine iCL57-23 — axe Y2</text>
 <text x="1950.0" y="580.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">+V / GND ← X2 (+36 / 0 V)</text>
-<text x="1950.0" y="595.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">   câble FD 810 2×1, presse-étoupe M16</text>
-<text x="1950.0" y="610.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">PUL · DIR · ENA ← PiBot, LiYCY 4×0,25</text>
-<text x="1950.0" y="625.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">   blindage au PE côté armoire, M16</text>
+<text x="1950.0" y="595.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">   câble ÖLFLEX FD 810 2×1, presse-étoupe M16</text>
+<text x="1950.0" y="610.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">PUL · DIR · ENA ← PiBot, UNITRONIC FD CY 4×0,25</text>
+<text x="1950.0" y="625.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">   blindage à la barrette PE (armoire), M16</text>
 <polyline points="1910.0,592.0 1940.0,592.0" fill="none" stroke="#6a1b9a" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="6,4"/>
 <polyline points="1890.0,212.0 1925.0,212.0 1925.0,570.0 1940.0,570.0" fill="none" stroke="#ef6c00" stroke-width="1.8" stroke-linejoin="round"/>
 <rect x="1940.0" y="665.0" width="320.0" height="105.0" rx="6" fill="#fff" stroke="#333" stroke-width="1.5"/>
 <text x="1950.0" y="685.0" font-size="13" text-anchor="start" font-weight="bold" fill="#222">M5 Leadshine iCL57-23 — axe Z</text>
 <text x="1950.0" y="705.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">+V / GND ← X2 (+36 / 0 V)</text>
-<text x="1950.0" y="720.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">   câble FD 810 2×1, presse-étoupe M16</text>
-<text x="1950.0" y="735.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">PUL · DIR · ENA ← PiBot, LiYCY 4×0,25</text>
-<text x="1950.0" y="750.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">   blindage au PE côté armoire, M16</text>
+<text x="1950.0" y="720.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">   câble ÖLFLEX FD 810 2×1, presse-étoupe M16</text>
+<text x="1950.0" y="735.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">PUL · DIR · ENA ← PiBot, UNITRONIC FD CY 4×0,25</text>
+<text x="1950.0" y="750.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">   blindage à la barrette PE (armoire), M16</text>
 <polyline points="1910.0,717.0 1940.0,717.0" fill="none" stroke="#6a1b9a" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="6,4"/>
 <polyline points="1890.0,212.0 1925.0,212.0 1925.0,695.0 1940.0,695.0" fill="none" stroke="#ef6c00" stroke-width="1.8" stroke-linejoin="round"/>
 <text x="1940.0" y="800.0" font-size="11" text-anchor="start" font-weight="normal" fill="#c62828">Niveau des entrées PUL/DIR/ENA (5 V ou 24 V) : vérifier</text>
@@ -337,7 +350,7 @@
 <text x="1590.0" y="840.0" font-size="13" text-anchor="start" font-weight="bold" fill="#222">B1…B6 capteurs inductifs IWF12-04NO-L22, M12, 24 V (JLCMC)</text>
 <text x="1590.0" y="860.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">brun → X3 +24 · bleu → X3 0 V · noir (signal) → entrée PiBot en direct</text>
 <text x="1590.0" y="878.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">B1 X · B2 Y1 · B3 Y2 · B4 Z · B5/B6 : fins de course ou réserve selon le manuel</text>
-<text x="1590.0" y="896.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">câble d'origine du capteur ou LiYCY 4×0,25, un presse-étoupe M16 chacun</text>
+<text x="1590.0" y="896.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">câble d'origine (capteur fixe) ou UNITRONIC FD CY (en chaîne), un M16 chacun</text>
 <text x="1590.0" y="914.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">À VÉRIFIER : sortie NPN ou PNP (« NO » = normalement ouvert). Les entrées</text>
 <text x="1590.0" y="932.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">PiBot acceptent NPN/contact sec ; un capteur PNP demande le cavalier inverse</text>
 <text x="1590.0" y="950.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">ou un autre capteur. Tester chaque capteur au multimètre avant de câbler.</text>
@@ -345,8 +358,8 @@
 <rect x="990.0" y="280.0" width="270.0" height="95.0" rx="4" fill="#fff" stroke="#333" stroke-width="1.5"/>
 <text x="1125.0" y="298.0" font-size="14" text-anchor="middle" font-weight="bold" fill="#222">E1 ventilateur à filtre 24 V</text>
 <text x="998.0" y="316.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Elmeko LV 80, 2,6 W, + / − sur X3</text>
-<text x="998.0" y="332.2" font-size="12" text-anchor="start" font-weight="normal" fill="#222">sortie : grille Elmeko GV 80</text>
-<text x="998.0" y="348.4" font-size="12" text-anchor="start" font-weight="normal" fill="#222">en haut, flanc opposé (découpe 68×68)</text>
+<text x="998.0" y="332.2" font-size="12" text-anchor="start" font-weight="normal" fill="#222">en bas du flanc gauche, sous le VFD</text>
+<text x="998.0" y="348.4" font-size="12" text-anchor="start" font-weight="normal" fill="#222">grille GV 80 en haut du flanc droit</text>
 <rect x="1280.0" y="280.0" width="280.0" height="95.0" rx="4" fill="#fff" stroke="#333" stroke-width="1.5"/>
 <text x="1420.0" y="298.0" font-size="14" text-anchor="middle" font-weight="bold" fill="#222">Palpeur de longueur d'outil</text>
 <text x="1288.0" y="316.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">sur l'entrée palpeur de la PiBot</text>
@@ -356,23 +369,25 @@
 <text x="1275.0" y="418.0" font-size="14" text-anchor="middle" font-weight="bold" fill="#222">Commande du VFD (TBT, côté bornier de commande U1)</text>
 <text x="998.0" y="436.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">VI (0–10 V) ← PiBot 0–10 V   ·   ACM ← GND 0–10 V</text>
 <text x="998.0" y="452.2" font-size="12" text-anchor="start" font-weight="normal" fill="#222">FOR ← relais PiBot NO   ·   DCM ← relais PiBot COM</text>
-<text x="998.0" y="468.4" font-size="12" text-anchor="start" font-weight="normal" fill="#222">câble LiYCY 4×0,25 ≤ 1 m, blindage au PE d'un seul côté (VFD)</text>
+<text x="998.0" y="468.4" font-size="12" text-anchor="start" font-weight="normal" fill="#222">UNITRONIC FD CY 4×0,25 ≤ 1 m, blindage au PE d'un seul côté</text>
 <text x="998.0" y="484.6" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Noms des bornes à confirmer sur la notice du VFD reçu (VI/AVI, ACM/GND)</text>
 <polyline points="1560.0,460.0 1580.0,460.0" fill="none" stroke="#6a1b9a" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="6,4"/>
 <rect x="15.0" y="1195.0" width="2270.0" height="410.0" rx="8" fill="#fafafa" stroke="#999" stroke-width="1"/>
 <text x="30.0" y="1219.0" font-size="14" text-anchor="start" font-weight="bold" fill="#222">Légende</text>
 <polyline points="30.0,1240.0 70.0,1240.0" fill="none" stroke="#6d4c41" stroke-width="3" stroke-linejoin="round"/>
 <text x="78.0" y="1244.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">L phase 230 V (brun)</text>
-<polyline points="400.0,1240.0 440.0,1240.0" fill="none" stroke="#1565c0" stroke-width="3" stroke-linejoin="round"/>
-<text x="448.0" y="1244.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">N neutre (bleu) / 0 V 24 V</text>
-<polyline points="770.0,1240.0 810.0,1240.0" fill="none" stroke="#2e7d32" stroke-width="3" stroke-linejoin="round"/>
-<text x="818.0" y="1244.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">PE terre (vert-jaune)</text>
-<polyline points="1140.0,1240.0 1180.0,1240.0" fill="none" stroke="#6a1b9a" stroke-width="3" stroke-linejoin="round" stroke-dasharray="6,4"/>
-<text x="1188.0" y="1244.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">violet : U V W broche (plein), signaux PiBot (pointillé)</text>
-<polyline points="1510.0,1240.0 1550.0,1240.0" fill="none" stroke="#ef6c00" stroke-width="3" stroke-linejoin="round"/>
-<text x="1558.0" y="1244.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">+36 V moteurs</text>
-<polyline points="1880.0,1240.0 1920.0,1240.0" fill="none" stroke="#c62828" stroke-width="3" stroke-linejoin="round"/>
-<text x="1928.0" y="1244.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">+24 V</text>
+<polyline points="290.0,1240.0 330.0,1240.0" fill="none" stroke="#1565c0" stroke-width="3" stroke-linejoin="round"/>
+<text x="338.0" y="1244.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">N neutre (bleu)</text>
+<polyline points="550.0,1240.0 590.0,1240.0" fill="none" stroke="#2e7d32" stroke-width="3" stroke-linejoin="round"/>
+<text x="598.0" y="1244.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">PE terre (vert-jaune)</text>
+<polyline points="800.0,1240.0 840.0,1240.0" fill="none" stroke="#6a1b9a" stroke-width="3" stroke-linejoin="round" stroke-dasharray="6,4"/>
+<text x="848.0" y="1244.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">violet : U V W broche (plein), signaux PiBot (pointillé)</text>
+<polyline points="1290.0,1240.0 1330.0,1240.0" fill="none" stroke="#ef6c00" stroke-width="3" stroke-linejoin="round"/>
+<text x="1338.0" y="1244.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">+36 V moteurs</text>
+<polyline points="1500.0,1240.0 1540.0,1240.0" fill="none" stroke="#c62828" stroke-width="3" stroke-linejoin="round"/>
+<text x="1548.0" y="1244.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">+24 V</text>
+<polyline points="1700.0,1240.0 1740.0,1240.0" fill="none" stroke="#333" stroke-width="3" stroke-linejoin="round"/>
+<text x="1748.0" y="1244.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">0 V 24 V / 36 V (noir)</text>
 <text x="30.0" y="1277.0" font-size="14" text-anchor="start" font-weight="bold" fill="#c62828">Points incertains à vérifier avant de câbler</text>
 <text x="30.0" y="1299.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">1. Brochage PiBot V5.88 Ultra (n° des entrées, entrée AU, cavalier NPN/PNP, sortie 0–10 V et relais) : pas de schéma public trouvé, suivre le wiki PiBot.</text>
 <text x="30.0" y="1317.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">2. Bornes de commande du VFD Huanyang : les noms (VI/AVI, ACM, FOR, DCM) et les paramètres PD001/PD002 dépendent de la version ; lire la notice livrée.</text>
@@ -387,5 +402,6 @@
 <text x="30.0" y="1503.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">• Couper Q0 et attendre 5 min (condensateurs du VFD) avant d'ouvrir et de toucher aux borniers.</text>
 <text x="30.0" y="1535.0" font-size="12" text-anchor="start" font-weight="normal" fill="#555">Changements depuis la rév. A : Q0 sur le flanc (TC-LW26-20) au lieu du rail · F1 en 1P+N · bouton Arrêt ajouté · auto-maintien par relais KA1 (K1 sans contact aux.) · AU déporté en boîtier ·</text>
 <text x="30.0" y="1553.0" font-size="12" text-anchor="start" font-weight="normal" fill="#555">alim 36 V XDR-240E-36 sur rail · ventilateur 24 V · repères (Q0, F1, K1, KA1, G1, G2, U1, A1, S0–S2, X1–X3) identiques au plan d'implantation.</text>
-<text x="30.0" y="1585.0" font-size="11" text-anchor="start" font-weight="normal" fill="#777" font-style="italic">Schéma de principe, non certifié. Les repères correspondent au plan d'implantation (implantation_armoire_CNC).</text>
+<text x="30.0" y="1571.0" font-size="12" text-anchor="start" font-weight="normal" fill="#555">Rév. C : coffret Schneider S3D 500×500 · arrivée par cordon T12 + embase C14 · AU Pizzato + 2e NF · fils 0,75 rouge/noir · UNITRONIC FD CY · broche 5 m · barrette PE des blindages · antenne hors coffret. Rév. D : liaisons G2 → X3 et G1 → X2 dessinées.</text>
+<text x="30.0" y="1593.0" font-size="11" text-anchor="start" font-weight="normal" fill="#777" font-style="italic">Schéma de principe, non certifié. Les repères correspondent au plan d'implantation (implantation_armoire_CNC).</text>
 </svg>
