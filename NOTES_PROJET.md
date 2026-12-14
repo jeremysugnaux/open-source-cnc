@@ -12,21 +12,21 @@ Journal des choix faits pendant la préparation de la machine (déc. 2026). À r
 - Base / établi (proposition rév. A, 8 déc.) : cadre alu 40×80 rainure 8 1100 × 1200, plateau MDF 25 à 900 mm, étagère lestée, coffret sous le plateau : `mecanique/base_alu/` (≈ 900–1000 CHF livré via Motedis.ch, vs ≈ 200–300 en bois). Pas encore décidé.
 - Table (8 déc.) : plateau 1200 × 1350 en 2 × MDF 18 collés (36 mm) sous la CNC + capot 30×30 rainure 8 B (Motedis), 650 de haut, 2 portes en PC massif 4 mm : `mecanique/plateau_capot/`. Pieds en bois faits par jéjé. Chaîne principale Y sur le côté (fig. 2 du manuel), sa boucle dépasse à l'avant : à vérifier sur la machine montée.
 
-## Électronique
-- Contrôleur PiBot V5.88 Ultra (FluidNC, ESP32-S3, 10 entrées isolées, 0–10 V + RS485). 4 moteurs Leadshine iCL57-23 (driver intégré, 20–50 V).
-- Alim moteurs Mean Well XDR-240E-36 (rail DIN), alim 24 V HDR-60-24. Pas de 12 V.
-- Broche 2,2 kW air + VFD Huanyang, câble Lapp ÖLFLEX CHAIN 809 CY 4G1.
-- Armoire Rittal AX 1057.000 (500 × 700 × 250), plaque 450 × 675.
-- Commandes sur le flanc : interrupteur général Q0 (TC-LW26-20), Marche XB5AA31, Arrêt XB5AA42. AU Schneider XALK178F 2 NF en boîtier déporté près de la machine.
-- K1 Finder 22.32 (pas de contact auxiliaire) + relais Finder 38.51 pour l'auto-maintien (alternative : module 022.33 sur K1).
-- F1 = C10 1P+N, pas de FI dans l'armoire (FI 30 mA de l'installation ; type F/B si le VFD le fait déclencher).
-- Pas de connecteurs GX/C14 : presse-étoupes partout (16 × M16, 2 × M20). Borniers en 3 groupes : X1 230 V, X2 36 V, X3 24 V. Signaux capteurs et STEP/DIR/EN directement sur la PiBot.
-- Ventilation : ventilateur à filtre Elmeko LV 80 24 V en bas d'un flanc, grille de sortie Elmeko GV 80 en haut de l'autre (découpe 68 × 68).
-- Volant MPG : FluidNC n'accepte pas les volants quadrature classiques. Compatibles : pendant PiBot V4 (RJ12) ou FluidDial. L'AU reste câblé en dur sur K1.
+## Électronique (état rév. F, 14 déc.)
+- Contrôleur PiBot V5.88 Ultra (FluidNC, ESP32-S3, 10 entrées isolées, 0–10 V + RS485). 4 moteurs Leadshine iCL57-23 (driver intégré, 20–50 V). Raspberry Pi 4 + CNCjs dans l'armoire (A2, alim 5 V DDR-15G-5 = G3).
+- Alim moteurs Mean Well XDR-240E-36 (G1, après K1), alim 24 V HDR-60-24 (G2, avant K1 : PiBot, Pi, capteurs toujours sous tension).
+- Broche 2,2 kW air + VFD Huanyang (option broche ronde Ø80 à eau : `mecanique/broche_ronde/`), câble Lapp ÖLFLEX CHAIN 809 CY 4G1.
+- Coffret Schneider Spacial S3D 600 × 500 × 250 (plan d'implantation rév. D). Arrivée par embase C14.
+- Commandes sur le flanc droit : Q0 (TC-LW26-20), Marche XB5AA31, Arrêt XB5AA42 (= fin de séance), sélecteur broche S3 XB5AD21 + ZBE101 (S3-1 dans le circuit de commande, S3-2 → IN9 `safety_door_pin`). AU Pizzato 2 NF déporté.
+- K1 Finder 22.32.0.024.4320 + bloc auxiliaire Finder 022.33 (13-14 auto-maintien, 23-24 en série avec S0 21-22 → IN8). Le relais KA1 (38.51) a été retiré.
+- F1 = ABB SN201-C10 1P+N, pas de FI dans l'armoire (FI 30 mA de l'installation ; type F/B si le VFD le fait déclencher).
+- Ventilation : Elmeko LV 80 24 V en bas d'un flanc, grille GV 80 en haut de l'autre.
+- Pendant : FluidNC maison rév. B (`electronique/pendant/`), sans AU. L'AU reste câblé en dur sur K1.
+- À rediscuter au montage (notes du 13 déc.) : tester S3 / safety_door à vide ; C14 10 A juste si le VFD tire à fond (sinon C20 16 A) ; diode sur K1 seulement si bobine DC pure ; AU NC inversé dans FluidNC par `:low` sur la pin. Schéma de référence : `electronique/qet/` ; relecture externe : `electronique/dossier_revue_llm/`.
 
 ## Sécurité
 - L'arrêt d'urgence coupe toujours la bobine de K1 en direct.
 - Le câblage 230 V doit être contrôlé par un électricien avant la première mise sous tension.
 
 ## Achats
-- Commandé : panier JLCMC + JLCCNC, PiBot. Électrique : surtout Conrad.ch ; Rittal, rail DIN et LiYCY chez Galaxus ; borniers et pince AliExpress ; C10 en quincaillerie. Détail et prix : `achats/liste_achat.md` (ou `liste_achat.html` dans un navigateur).
+- Commandé : panier JLCMC + JLCCNC, PiBot. Électrique : surtout Conrad.ch ; Rittal, rail DIN et LiYCY chez Galaxus ; borniers et pince AliExpress ; C10 en quincaillerie. Détail et prix : `achats/liste_achat_v2.md` (ou `.html` dans un navigateur).
