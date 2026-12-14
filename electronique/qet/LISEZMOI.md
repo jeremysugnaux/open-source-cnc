@@ -2,6 +2,16 @@
 
 `armoire_CNC.qet` est le schéma électrique de l'armoire au format QElectroTech (projet de 10 folios, en français). Il reprend le schéma rév. F (`../schema_armoire_CNC.svg`, coffret Schneider S3D 600×500, sélecteur broche S3) et la liste d'achat v2 (`../../achats/liste_achat_v2.md`), avec les mêmes repères que le plan d'implantation.
 
+## Lisibilité de tous les folios (14 décembre 2026)
+
+Contrôle visuel des 10 folios exportés (zoom par zones) : plus de croisement entre +24 V et 0 V, plus de texte coupé ou superposé.
+
+- **Folio 6** : +24 V et 0 V de la PiBot redessinés sans croisement (0 V à gauche, +24 V à droite, GND de la PiBot repris au bout du 0 V des capteurs). Textes des capteurs sur deux lignes à côté du symbole, renvois AU/GND décalés de leur fil, numéros de pont « +24 » retirés des ponts.
+- **Folio 4** : bornier X3 réordonné (+24 : X3:10, 1, 2 ; 0 V : X3:11, 12, 20), E1 et G3 dessinés en échelle sous les renvois : aucun fil ne traverse un autre potentiel. G3 : −Vin en haut, +Vin en bas.
+- **Folios 3 et 5** : repère K1 des contacts écrit à côté de la référence croisée (5-G2), qui se superposait au repère. Textes Terre, Q0, Marche, « 0 V bobines » dégagés des fils.
+- **Folios 7, 8, 10** : numéros X.GND des ponts PUL-/DIR-/ENA- retirés, renvois de commande broche remontés au-dessus de S3, désignations raccourcies dans la nomenclature.
+- **Folio 2 (synthèse)** : 24 V réorganisé (E1, Pi, capteurs sans croisement), K1 A1-A2 ne croise plus L' N'. Restent deux croisements sans point de jonction entre la ligne violette de commande broche ou des axes et les lignes orange 36 V : normal pour un schéma-bloc, rien n'est relié.
+
 ## Relecture complète (14 décembre 2026, 3e passe)
 
 Relecture indépendante de tout le schéma et de la revue Gemini, avec le [brochage officiel de la PiBot V5.88 Ultra](https://wiki.pibot.com/doku.php?id=pibot_cnc_laser_series:v588_ultra:pinout_reference:start), maintenant publié.

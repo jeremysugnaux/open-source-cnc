@@ -160,8 +160,8 @@ class Diagram:
                     du = U()
                     dx, dy = e.lpos if e.lpos else (-45, -20)
                 o.append('<dynamic_elmt_text x="%s" y="%s" rotation="0" uuid="%s" font="Sans Serif,9,-1,5,75,0,0,0,0,0" text_from="ElementInfo" '
-                         'Halignment="AlignLeft" Valignment="AlignTop" frame="false" text_width="-1" keep_visual_rotation="true"><text></text><info_name>label</info_name></dynamic_elmt_text>'
-                         % (dx, dy, du))
+                         'Halignment="%s" Valignment="%s" frame="false" text_width="-1" keep_visual_rotation="true"><text>%s</text><info_name>label</info_name></dynamic_elmt_text>'
+                         % (dx, dy, du, getattr(e, "lalign", "AlignLeft"), getattr(e, "lvalign", "AlignTop"), escape(e.label)))
             for (tx, ty, s) in e.texts:
                 o.append('<dynamic_elmt_text x="%g" y="%g" rotation="0" uuid="%s" font="Sans Serif,7,-1,5,50,0,0,0,0,0" text_from="UserText" '
                          'Halignment="AlignLeft" Valignment="AlignTop" frame="false" text_width="-1" keep_visual_rotation="true"><text>%s</text></dynamic_elmt_text>'
