@@ -47,21 +47,10 @@ s.text(300, 282, "M7", 12, bold=True, fill=EXI)
 # Ligne M8 variante A : électrovanne
 x2 = 620
 s.pl([(x2, 190), (x2, 302)], OPT, 2, D)
-coil(x2, 320, "Y1 électrovanne air 2/2 NF 24 V DC", ["2V025-08 1/4\" (variante compresseur)", "≈ 3–5 W ≈ 0,2 A < 0,5 A MOSFET"], OPT, D)
+coil(x2, 320, "Y1 électrovanne air 2/2 NF 24 V DC", ["2V025-08 1/4\" après le détendeur 2 bar", "≈ 3–5 W ≈ 0,2 A < 0,5 A MOSFET"], OPT, D)
 s.pl([(x2, 338), (x2, 390), (290, 390)], OPT, 2, D)
 s.text(300, 382, "M8", 12, bold=True, fill=OPT)
-# variante B : relais pour pompe 230 V
-x3 = 1000
-s.pl([(x3, 190), (x3, 302)], OPT, 2, D)
-s.dot(x3, 190, OPT)
-s.pl([(x2, 390), (x3, 390), (x3, 338)], OPT, 2, D)
-s.dot(x2, 390, OPT)
-s.rect(x3 - 22, 302, 44, 36, fill="#fff", stroke=OPT, sw=2, rx=2, dash=D)
-s.pl([(x3 - 22, 338), (x3 + 22, 302)], OPT, 1.2, D)
-s.text(x3 + 30, 316, "ou KA4", 12, fill=OPT, bold=True)
-s.lines(x3 + 30, 332, ["relais 24 V", "Finder 38.51"], 11, fill=OPT)
-s.text(x3 - 30, 410, "variante B : pompe à air 230 V du kit cncfraises", 11, "end", fill=OPT)
-s.text(x3 - 30, 424, "(une seule des deux variantes est câblée)", 11, "end", fill=OPT, italic=True)
+s.text(x2 + 32, 374, "→ buse venturi maison (M8 = brouillard)", 11, fill=OPT, italic=True)
 
 # Ligne graissage option user output
 s.pl([(290, 470), (520, 470)], OPT, 1.5, "3,4")
@@ -82,10 +71,8 @@ s.circle(425, 650, 25, stroke=OPT, dash=D); s.text(425, 655, "M2", 13, "middle",
 s.pl([(425, 675), (425, ys + 70), (120, ys + 70)], OPT, 2, D)
 s.dot(120, ys + 70, "#1e88e5")
 s.lines(460, 640, ["M2 pompe de graissage électrique, minuterie intégrée", "(ou manuelle : rien à câbler). Tourne seulement quand K1 est fermé."], 11, fill=OPT)
-# KA4 contact → pompe air
-s.pl([(80, ys + 50), (760, ys + 50)], OPT, 2, D)
-s.text(770, ys + 46, "KA4 11-14 → pompe à air microlub (variante B), F4 1 A", 11, fill=OPT)
-s.text(770, ys + 60, "ou prise T13 commutée par KA3 pour l'aspirateur (déjà proposé)", 11, fill=EXI)
+s.text(700, ys + 46, "Compresseur : prise murale à part (pas l'armoire), son pressostat.", 11, fill=OPT)
+s.text(700, ys + 60, "Prise T13 commutée par KA3 pour l'aspirateur (déjà proposé)", 11, fill=EXI)
 
 # légende
 s.pl([(870, 110), (920, 110)], OPT, 2, D); s.text(930, 114, "option lubrification (hors total)", 11, fill=OPT)

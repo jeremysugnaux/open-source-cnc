@@ -33,21 +33,11 @@
 <rect x="598.0" y="302.0" width="44.0" height="36.0" rx="2" fill="#fff" stroke="#1565c0" stroke-width="2" stroke-dasharray="7,5"/>
 <polyline points="598.0,338.0 642.0,302.0" fill="none" stroke="#1565c0" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="7,5"/>
 <text x="652.0" y="318.0" font-size="13" text-anchor="start" font-weight="bold" fill="#1565c0">Y1 électrovanne air 2/2 NF 24 V DC</text>
-<text x="652.0" y="334.0" font-size="11" text-anchor="start" font-weight="normal" fill="#1565c0">2V025-08 1/4" (variante compresseur)</text>
+<text x="652.0" y="334.0" font-size="11" text-anchor="start" font-weight="normal" fill="#1565c0">2V025-08 1/4" après le détendeur 2 bar</text>
 <text x="652.0" y="348.9" font-size="11" text-anchor="start" font-weight="normal" fill="#1565c0">≈ 3–5 W ≈ 0,2 A &lt; 0,5 A MOSFET</text>
 <polyline points="620.0,338.0 620.0,390.0 290.0,390.0" fill="none" stroke="#1565c0" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7,5"/>
 <text x="300.0" y="382.0" font-size="12" text-anchor="start" font-weight="bold" fill="#1565c0">M8</text>
-<polyline points="1000.0,190.0 1000.0,302.0" fill="none" stroke="#1565c0" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7,5"/>
-<circle cx="1000.0" cy="190.0" r="3.5" fill="#1565c0"/>
-<polyline points="620.0,390.0 1000.0,390.0 1000.0,338.0" fill="none" stroke="#1565c0" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7,5"/>
-<circle cx="620.0" cy="390.0" r="3.5" fill="#1565c0"/>
-<rect x="978.0" y="302.0" width="44.0" height="36.0" rx="2" fill="#fff" stroke="#1565c0" stroke-width="2" stroke-dasharray="7,5"/>
-<polyline points="978.0,338.0 1022.0,302.0" fill="none" stroke="#1565c0" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="7,5"/>
-<text x="1030.0" y="316.0" font-size="12" text-anchor="start" font-weight="bold" fill="#1565c0">ou KA4</text>
-<text x="1030.0" y="332.0" font-size="11" text-anchor="start" font-weight="normal" fill="#1565c0">relais 24 V</text>
-<text x="1030.0" y="346.9" font-size="11" text-anchor="start" font-weight="normal" fill="#1565c0">Finder 38.51</text>
-<text x="970.0" y="410.0" font-size="11" text-anchor="end" font-weight="normal" fill="#1565c0">variante B : pompe à air 230 V du kit cncfraises</text>
-<text x="970.0" y="424.0" font-size="11" text-anchor="end" font-weight="normal" fill="#1565c0" font-style="italic">(une seule des deux variantes est câblée)</text>
+<text x="652.0" y="374.0" font-size="11" text-anchor="start" font-weight="normal" fill="#1565c0" font-style="italic">→ buse venturi maison (M8 = brouillard)</text>
 <polyline points="290.0,470.0 520.0,470.0" fill="none" stroke="#1565c0" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="3,4"/>
 <text x="530.0" y="466.0" font-size="11" text-anchor="start" font-weight="normal" fill="#1565c0">Option non nécessaire : M64 P0 → relais → pompe de graissage</text>
 <text x="530.0" y="480.0" font-size="11" text-anchor="start" font-weight="normal" fill="#1565c0" font-style="italic">(si on préfère un graissage commandé par G-code ou macro)</text>
@@ -67,9 +57,8 @@
 <circle cx="120.0" cy="710.0" r="3.5" fill="#1e88e5"/>
 <text x="460.0" y="640.0" font-size="11" text-anchor="start" font-weight="normal" fill="#1565c0">M2 pompe de graissage électrique, minuterie intégrée</text>
 <text x="460.0" y="654.9" font-size="11" text-anchor="start" font-weight="normal" fill="#1565c0">(ou manuelle : rien à câbler). Tourne seulement quand K1 est fermé.</text>
-<polyline points="80.0,690.0 760.0,690.0" fill="none" stroke="#1565c0" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7,5"/>
-<text x="770.0" y="686.0" font-size="11" text-anchor="start" font-weight="normal" fill="#1565c0">KA4 11-14 → pompe à air microlub (variante B), F4 1 A</text>
-<text x="770.0" y="700.0" font-size="11" text-anchor="start" font-weight="normal" fill="#888">ou prise T13 commutée par KA3 pour l'aspirateur (déjà proposé)</text>
+<text x="700.0" y="686.0" font-size="11" text-anchor="start" font-weight="normal" fill="#1565c0">Compresseur : prise murale à part (pas l'armoire), son pressostat.</text>
+<text x="700.0" y="700.0" font-size="11" text-anchor="start" font-weight="normal" fill="#888">Prise T13 commutée par KA3 pour l'aspirateur (déjà proposé)</text>
 <polyline points="870.0,110.0 920.0,110.0" fill="none" stroke="#1565c0" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7,5"/>
 <text x="930.0" y="114.0" font-size="11" text-anchor="start" font-weight="normal" fill="#1565c0">option lubrification (hors total)</text>
 <polyline points="870.0,132.0 920.0,132.0" fill="none" stroke="#888" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7,5"/>
