@@ -2,6 +2,25 @@
 
 `armoire_CNC.qet` est le schéma électrique de l'armoire au format QElectroTech (projet de 10 folios, en français). Il reprend le schéma rév. F (`../schema_armoire_CNC.svg`, coffret Schneider S3D 600×500, sélecteur broche S3) et la liste d'achat v2 (`../../achats/liste_achat_v2.md`), avec les mêmes repères que le plan d'implantation.
 
+## Contrôle du 14 décembre 2026 (2e passe)
+
+Contrôle du XML par script (toutes les liaisons, renvois, références croisées) et visuel dans QElectroTech 0.90.
+
+**OK** : aucun fil vers une borne inexistante, aucun renvoi de folio orphelin, bobine K1 liée à ses 3 contacts (pôles, 022.33 13-14 et 23-24). Seules bornes libres : X1:PE1 côté bas et X1:PE9 (réserve), normal. Conforme à la rév. F : S3-1 en série dans FOR, S3-2 sur IN9, S0 21-22 + K1 23-24 entre IN8 et COM, auto-maintien par 022.33 13-14, G2 avant K1, G1 et U1 après K1. Pas de court-circuit entre +24, 0 V, +36 et 0 V 36 ; 0 V 24 V relié au PE en un seul point (X3:11 → X1:PE8). Calibres cohérents entre folios (X0 C14 10 A, Q0 20 A, F1 C10, fils 1,5 mm² / 0,75 mm²) ; renvois et numéros de folio justes.
+
+**Corrigé** :
+- Raspberry Pi **A2**, convertisseur **G3** DDR-15G-5 et traversée RJ45 **X4** ajoutés au folio 4 (achetés, au plan d'implantation, mais absents du schéma). G3 sur X3:10 / X3:20 avec le ventilateur (embouts doubles), USB A2 → A1 (renvoi vers le folio 6), aussi dans la synthèse.
+- Numéros de fils par potentiel partout : plus de « pont », BN/BU/BK ni fils sans numéro (IN1…IN9, COM, X.STEP…). Potentiels séparés par un organe = numéros différents : L0/N0 avant Q0, L01/N01 entre Q0 et F1, L/N après F1, L'/N' après K1 ; FOR1 (relais PiBot → S3-1) et FOR (S3-1 → variateur).
+- Nomenclature : colonne Qté, câbles numérotés W1 (commande VFD), W2 (broche), W3 (alim moteurs), W4 (signaux) au lieu de « W » ; W1 manquait.
+- Folio 4 : bornier X3 décrit « rouge = +24 » alors que le folio 9 dit « pas de borniers rouges » ; texte qui sortait du cadre. Folios 2, 6, 8 : textes superposés déplacés.
+
+**Proposé, pas fait** (choix à valider) :
+1. **F1 → Q1** : selon la CEI 81346-2:2019 et l'usage français, un disjoncteur est repéré Q (F = fusible). Touche aussi l'implantation et les listes.
+2. **Couleurs 24 V** : l'EN 60204-1 recommande le bleu foncé pour la commande en courant continu et réserve le noir à la puissance. Le rouge (+24) / noir (0 V) est admis s'il est documenté (c'est le cas au folio 1) ; à changer seulement si le fil n'est pas encore acheté.
+3. **U1** variateur : la CEI 81346-2:2019 dirait T (convertisseur) ; U (ancienne CEI 60750) reste très courant. Garder.
+4. S0 (2 contacts) et S3 (2 contacts) sont dessinés comme deux symboles « maître » de même repère : QElectroTech n'a pas de symbole esclave pour ces boutons, donc pas de référence croisée automatique entre eux. Repères justes, rien à corriger.
+5. `../schema_armoire_CNC.svg` (rév. F) n'a pas non plus A2 / G3 / X4.
+
 ## Mise à jour du 14 décembre 2026
 
 Ajout des points à vérifier notés le 13 décembre (schéma inchangé, seulement des notes) :
@@ -27,7 +46,7 @@ Testé avec QElectroTech 0.90 (Linux) le 14 décembre 2026 : le fichier s'ouvre 
 | 1 | Page de garde, sommaire, points à vérifier, sécurité |
 | 2 | **Synthèse** : vue d'ensemble de toute l'armoire sur une page (blocs et liaisons : 230 V, alims, AU/K1, PiBot, moteurs, broche) |
 | 3 | Puissance 230 V : embase C14 (X0), Q0, F1, bornier X1, contacteur K1, terre PE1…PE9 |
-| 4 | Alimentations G2 24 V (avant K1) et G1 36 V (après K1), bornier X3, ventilateur E1 |
+| 4 | Alimentations G2 24 V (avant K1) et G1 36 V (après K1), bornier X3, ventilateur E1, convertisseur G3 24 → 5 V, Raspberry Pi A2, traversée RJ45 X4 |
 | 5 | Commande 24 V : arrêt d'urgence S0 (11-12), Arrêt S2, Marche S1, auto-maintien par le bloc 022.33 de K1 (13-14), bobine K1 ; S0 21-22 + K1 23-24 vers la PiBot |
 | 6 | PiBot A1 : alimentation et entrées, capteurs B1…B6, palpeur B7, entrée AU ; **sortie broche** (RELAIS NO/COM, 0-10V, GND) avec renvois vers U1 au folio 8 |
 | 7 | PiBot A1 : sorties drivers, moteurs M2…M5 (iCL57-23), bornier X2 |
