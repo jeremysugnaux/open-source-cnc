@@ -103,9 +103,9 @@ X4 = custom("X4_traversee_RJ45", "Traversée RJ45", 70, 40, [(-45, 0, "w", "int.
             T(-8, -4, "RJ45", 8, True) + T(-8, 8, "flanc droit", 7))
 X5 = custom("X5_traversee_USB", "Traversée USB (option)", 70, 40, [(-45, 0, "w", "int.", 1)],
             T(-8, -4, "USB-A", 8, True) + T(-8, 8, "flanc droit", 7))
-K2 = custom("K2_DRA1-MPDCD3", "Relais statique Crydom DRA1-MPDCD3", 160, 90,
+K2 = custom("K2_SSR-41FDD", "Relais statique OMCH SSR-41FDD", 160, 90,
             [(-100, -20, "w", "3 (+)", 1), (-100, 20, "w", "4 (−)", 1), (100, -20, "e", "1 (+)", 1), (100, 20, "e", "2 (−)", 1)],
-            T(-40, -30, "Crydom DRA1-MPDCD3", 7, True) + T(-40, -4, "cde 3–32 V DC", 7) + T(-40, 8, "sortie 3–60 V DC", 7) + T(-40, 20, "3 A, ≥ 20 mA", 7))
+            T(-40, -30, "OMCH SSR-41FDD", 7, True) + T(-40, -4, "cde 3–32 V DC", 7) + T(-40, 8, "sortie DC 6 A", 7) + T(-40, 20, "slim rail DIN", 7))
 LAMP = std(A + "380_signaling_operating/11_optical_signaling/lampe2.elmt")
 RES = std(A + "395_electronics_semiconductors/01_resistors/resistance.elmt")
 
@@ -453,7 +453,7 @@ rows8 = [
     ("X3", "14…19", "0V", "pont", "B1…B6 bleu", "5"),
     ("X3", "20", "0V", "pont", "E1 ventilateur − · G3 −Vin", "3"),
     ("X3", "21", "+24", "fil depuis X3:10", "OPTION : K2 1 (+), LED S4", "9"),
-    ("X3", "22", "0V", "fil depuis X3:20", "OPTION : LED S4 (H4) + R1", "9"),
+    ("X3", "22", "0V", "fil depuis X3:20", "OPTION : LED S4 (H4) (+ R1)", "9"),
 ]
 cols8 = [40, 120, 190, 280, 420, 700]
 for r, row in enumerate(rows8):
@@ -475,7 +475,7 @@ for k, s in enumerate([
 
 # =============================================================== F10 RASPBERRY PI A2 (+ options S4, K2, X5)
 fpi.text(180, 50, "Raspberry Pi A2 (CNCjs) : alimentation 5 V, liaison PiBot, Ethernet X4", 11, True)
-fpi.text(180, 66, "En pointillés : OPTION à monter plus tard (S4, H4, K2, R1, X5).", 9, color="#1565c0")
+fpi.text(180, 66, "En pointillés : OPTION à monter plus tard (S4, H4, K2, X5 ; R1 seulement si besoin).", 9, color="#1565c0")
 a2 = fpi.add(A2, 400, 300, "A2", lpos=(-120, -100))
 fpi.wire(c5.t(0), a2.t("5V"), "+5", RD, "0,75 mm²")
 fpi.wire(c05.t(0), a2.t("GND"), "0V5", DB, "0,75 mm²")
@@ -499,7 +499,7 @@ x322 = borne(fpi, 1000, 690, "X3:22", lp=(8, -14))
 fpi.text(1012, 696, "0 V : pont par fil depuis X3:20", 7)
 fpi.wire(x321.t(1), k2.t("1 (+)"), "+24", RD, dash=True)
 h4 = fpi.add(LAMP, 860, 630, "H4", lpos=(-40, -10), texts=[(-110, 40, "LED 24 V du bouton S4 (X1-X2)")])
-r1 = fpi.add(RES, 940, 630, "R1", lpos=(14, -10), texts=[(14, 4, "2,2 kΩ 1 W")])
+r1 = fpi.add(RES, 940, 630, "R1", lpos=(14, -10), texts=[(14, 4, "2,2 kΩ 1 W"), (14, 16, "si besoin")])
 fpi.wire(k2.t("2 (−)"), h4.t(0), "S4L", RD, dash=True)
 fpi.wire(h4.t(0), r1.t(0), "", RD, dash=True)
 fpi.wire(h4.t(1), x322.t(0), "0V", DB, dash=True)
@@ -509,10 +509,10 @@ for k, line in enumerate([
         "Contact NO entre GPIO3 (broche 5) et GND (broche 6) : 3,3 V, jamais de 24 V.",
         "config.txt : dtoverlay=gpio-shutdown,debounce=3000 (appui 3 s = arrêt).",
         "Pi arrêté (alimenté) : appui court sur S4 = redémarrage.",
-        "K2 : Crydom DRA1-MPDCD3, commande 3–32 V DC (3,3 V OK), sortie 3 A.",
+        "K2 : SSR-41FDD (AliExpress), cde 3–32 V DC (3,3 V OK) ; alt. Crydom DRA1-MPDCD3.",
         "GPIO17 (broche 11) : LED d'état, service pi-led (electronique/raspberry_pi/).",
         "lent = démarrage · fixe = prêt · rapide = arrêt en cours · éteint = arrêté.",
-        "R1 : K2 demande ≥ 20 mA, sinon la LED peut rester allumée faiblement.",
+        "R1 : seulement si la LED luit faiblement K2 ouvert (fuite du SSR).",
         "X3:21 / X3:22 : 2 bornes PT2.5 de plus au bout de X3 (option).",
         "X4 : traversée RJ45 Neutrik NE8FDX-P6 · X5 : USB Neutrik NAUSB-W.",
         "X4 / X5 : trou Ø 24 + 2 × M3, capot SCDX + joint SCDP-FX (IP65 fermé)."]):
@@ -547,8 +547,8 @@ rows9 = [
     ("X3", "20 (+2)", "Bornier 24 V (X3:21/22 en option)", "PT2.5", "AliExpress", "3, 5, 8, 9"),
     ("X4", "1", "Traversée RJ45 Cat6 + patch 0,5 m", "Neutrik NE8FDX-P6 · Digitus DK-1632-A-005S", "Conrad 1419447, 3409838", "9"),
     ("S4/H4", "1", "OPTION : poussoir lumineux « Arrêt Pi », LED 24 V", "Schneider XB5AW36B5 (bleu, 1 NO + 1 NF)", "Conrad 1982312", "9"),
-    ("K2", "1", "OPTION : relais statique 3,3 V → 24 V (LED de S4)", "Crydom DRA1-MPDCD3", "Conrad 505355", "9"),
-    ("R1", "1", "OPTION : résistance de charge de K2", "2,2 kΩ 1 W", "Conrad", "9"),
+    ("K2", "1", "OPTION : relais statique 3,3 V → 24 V (LED de S4)", "OMCH SSR-41FDD (alt. Crydom DRA1-MPDCD3)", "AliExpress", "9"),
+    ("R1", "1", "OPTION : résistance de fuite de K2, si besoin", "2,2 kΩ 1 W", "Conrad", "9"),
     ("X5", "1", "OPTION : traversée USB-A (vers un USB du Pi)", "Neutrik NAUSB-W", "Conrad 746647", "9"),
     ("W1", "1", "Câble commande variateur U1, ≤ 1 m", "UNITRONIC FD CY 4×0,25 blindé", "Conrad", "5, 7"),
     ("W2", "1", "Câble broche, 5 m", "Lapp ÖLFLEX CHAIN 809 CY 4G1", "Conrad", "7"),
