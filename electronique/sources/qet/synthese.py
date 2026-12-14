@@ -61,14 +61,18 @@ S.wire(bCMD.t("bobine K1"), bK1.t("bobine"), "K1 A1-A2", RD, dash=True)
 bE1 = S.add(blk("E1", "Ventilateur 24 V", ["Elmeko LV 80 + grille GV 80"], 160, 40,
                 [("e", 0, "+ -")]), 470, 520, "E1", lpos=(-80, -40))
 S.wire(bX3.t("E1"), bE1.t("+ -"), "+24 0V", RD)
+bA2 = S.add(blk("A2", "Raspberry Pi 4 (CNCjs) + G3", ["G3 DDR-15G-5 : 24 V → 5 V isolé", "Ethernet : traversée RJ45 X4"], 190, 50,
+                [("e", -12, "+24 0V"), ("e", 12, "USB")]), 180, 610, "A2 G3", lpos=(-95, -45))
+S.wire(bX3.t("E1"), bA2.t("+24 0V"), "", RD)
 
 # ------------------------------------------------------------------ PiBot et terrain (bas)
 bA1 = S.add(blk("A1", "PiBot V5.88 Ultra (FluidNC)", ["alim 12–24 V · 10 entrées isolées", "4 sorties STEP/DIR/EN 5 V",
                                                          "0–10 V + relais broche", "antenne Wi-Fi hors coffret (SMA)",
                                                          "brochage : à vérifier (wiki PiBot)"], 220, 100,
-                [("n", 0, "alim"), ("n", 90, "AU"), ("w", 0, "entrées"), ("e", 30, "broche"), ("s", 0, "axes")]), 720, 730, "A1", lpos=(-110, -65))
+                [("n", 0, "alim"), ("n", 90, "AU"), ("n", -80, "USB"), ("w", 0, "entrées"), ("e", 30, "broche"), ("s", 0, "axes")]), 720, 730, "A1", lpos=(-110, -65))
 S.wire(bX3.t("A1"), bA1.t("alim"), "+24 0V", RD)
 S.wire(bCMD.t("S0 21-22"), bA1.t("AU"), "AU 2e NF", VI, dash=True)
+S.wire(bA2.t("USB"), bA1.t("USB"), "USB", VI, dash=True)
 S.wire(bA1.t("broche"), bU1.t("commande"), "FOR DCM VI ACM · UNITRONIC 4×0,25", VI, dash=True)
 bB = S.add(blk("B", "Capteurs inductifs + palpeur", ["IWF12-04NO-L22, M12, 24 V", "fins de course X Y1 Y2 Z (+2)", "NPN/PNP : à vérifier",
                                                  "B7 palpeur d'outil (option)"], 200, 70,
@@ -86,9 +90,9 @@ for k, ax in enumerate(["X", "Y1", "Y2", "Z"]):
 
 S.text(40, 60, "Synthèse : vue d'ensemble de l'armoire (un trait = une liaison, le détail fil à fil est aux folios 3 à 8)", 12, True)
 S.text(40, 78, "Brun : 230 V · rouge : 24 V · orange : 36 V · violet pointillé : signaux et commande · noir : broche · vert : terre", 8)
-S.text(40, 440, "Ce que coupe K1 (AU ou Arrêt) :", 9, True)
+S.text(40, 380, "Ce que coupe K1 (AU ou Arrêt) :", 9, True)
 for k, l in enumerate(["• G1 → plus de 36 V : les moteurs perdent le couple", "• U1 → la broche s'arrête",
-                       "Ce qui reste alimenté : G2 → PiBot, capteurs, ventilateur",
+                       "Ce qui reste alimenté : G2 → PiBot, Pi, capteurs, ventilateur",
                        "(la PiBot voit AU et Arrêt : S0 21-22 + K1 23-24)",
                        "Changement de fraise : S3 sur OUTIL (FOR coupé, pause FluidNC), moteurs tenus"]):
-    S.text(40, 458 + 15 * k, l, 8)
+    S.text(40, 398 + 15 * k, l, 8)
