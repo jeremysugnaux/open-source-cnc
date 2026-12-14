@@ -2,7 +2,7 @@
 <defs><marker id="arr" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#333"/></marker></defs>
 <rect x="0" y="0" width="2300" height="1440" fill="#fff"/>
 <text x="20.0" y="36.0" font-size="24" text-anchor="start" font-weight="bold" fill="#222">Armoire électrique CNC : plan d'implantation (plaque de montage, flancs, fond)</text>
-<text x="20.0" y="60.0" font-size="14" text-anchor="start" font-weight="normal" fill="#555">Rév. C du 10 déc. 2026 · coffret Schneider Spacial S3D NSYS3D6525P H 600 × L 500 × P 250 (Conrad 2972386) · plaque ≈ 550 × 450 fournie · ajout Raspberry Pi 4 (CNCjs) + alim 5 V · à l'échelle (1 mm = 1,25 px), cotes en mm · remplace la rév. B (500 × 500)</text>
+<text x="20.0" y="60.0" font-size="14" text-anchor="start" font-weight="normal" fill="#555">Rév. D du 10 déc. 2026 · coffret Schneider Spacial S3D NSYS3D6525P H 600 × L 500 × P 250 (Conrad 2972386) · plaque ≈ 550 × 450 fournie · Raspberry Pi 4 (CNCjs) + alim 5 V · sélecteur broche S3, bloc aux. 022.33 au lieu de KA1 · 1 mm = 1,25 px, cotes en mm · remplace la rév. C</text>
 <text x="90.0" y="100.0" font-size="16" text-anchor="start" font-weight="bold" fill="#222">Vue de face, porte ouverte (plaque de montage 450 de large × 550 de haut)</text>
 <rect x="58.8" y="138.8" width="625.0" height="750.0" rx="2" fill="none" stroke="#999" stroke-width="1.5" stroke-dasharray="8,5"/>
 <text x="62.8" y="132.8" font-size="11" text-anchor="start" font-weight="normal" fill="#777">coffret 500 × 600 (extérieur), plaque centrée</text>
@@ -159,15 +159,15 @@
 <text x="500.2" y="335.0" font-size="10" text-anchor="middle" font-weight="bold" fill="#222" transform="rotate(-90 500.2 335.0)">F1 C10 1P+N</text>
 <rect x="530.0" y="282.5" width="21.9" height="105.0" rx="1" fill="#ffe0b2" stroke="#333" stroke-width="1.5"/>
 <text x="544.9" y="335.0" font-size="10" text-anchor="middle" font-weight="bold" fill="#222" transform="rotate(-90 544.9 335.0)">K1 22.32</text>
-<rect x="563.1" y="280.0" width="7.8" height="110.0" rx="1" fill="#ffe0b2" stroke="#333" stroke-width="1.5"/>
-<text x="571.0" y="335.0" font-size="10" text-anchor="middle" font-weight="bold" fill="#222" transform="rotate(-90 571.0 335.0)"></text>
-<text x="566.9" y="405.0" font-size="9" text-anchor="middle" font-weight="bold" fill="#222">KA1</text>
-<rect x="577.1" y="276.9" width="21.9" height="116.2" rx="1" fill="#b2ebf2" stroke="#333" stroke-width="1.5"/>
-<text x="592.1" y="335.0" font-size="9" text-anchor="middle" font-weight="bold" fill="#222" transform="rotate(-90 592.1 335.0)">G3 DDR-15G-5</text>
-<rect x="599.0" y="305.0" width="11.9" height="60.0" rx="1" fill="#546e7a" stroke="#333" stroke-width="1.3"/>
-<rect x="614.6" y="288.8" width="32.9" height="93.8" rx="1" fill="none" stroke="#999" stroke-width="1.3" stroke-dasharray="4,3"/>
-<text x="618.4" y="338.8" font-size="9" text-anchor="start" font-weight="normal" fill="#777">libre</text>
-<text x="618.4" y="353.8" font-size="9" text-anchor="start" font-weight="normal" fill="#777">≈ 29</text>
+<rect x="551.9" y="282.5" width="11.2" height="105.0" rx="1" fill="#ffcc80" stroke="#333" stroke-width="1.5"/>
+<text x="561.5" y="335.0" font-size="10" text-anchor="middle" font-weight="bold" fill="#222" transform="rotate(-90 561.5 335.0)"></text>
+<text x="557.5" y="405.0" font-size="8" text-anchor="middle" font-weight="bold" fill="#222">022.33</text>
+<rect x="574.4" y="276.9" width="21.9" height="116.2" rx="1" fill="#b2ebf2" stroke="#333" stroke-width="1.5"/>
+<text x="589.3" y="335.0" font-size="9" text-anchor="middle" font-weight="bold" fill="#222" transform="rotate(-90 589.3 335.0)">G3 DDR-15G-5</text>
+<rect x="596.2" y="305.0" width="11.9" height="60.0" rx="1" fill="#546e7a" stroke="#333" stroke-width="1.3"/>
+<rect x="611.9" y="288.8" width="35.6" height="93.8" rx="1" fill="none" stroke="#999" stroke-width="1.3" stroke-dasharray="4,3"/>
+<text x="615.6" y="338.8" font-size="9" text-anchor="start" font-weight="normal" fill="#777">libre</text>
+<text x="615.6" y="353.8" font-size="9" text-anchor="start" font-weight="normal" fill="#777">≈ 32</text>
 <text x="358.8" y="247.5" font-size="9" text-anchor="middle" font-weight="bold" fill="#ef6c00">40 libres ↑</text>
 <text x="358.8" y="430.0" font-size="9" text-anchor="middle" font-weight="bold" fill="#ef6c00">20 ↓</text>
 <rect x="330.0" y="523.1" width="320.0" height="43.8" rx="1" fill="#b0bec5" stroke="#607d8b" stroke-width="1.3"/>
@@ -309,7 +309,7 @@
 <text x="677.5" y="310.0" font-size="11" text-anchor="start" font-weight="normal" fill="#455a64">← VFD : y 105–280, x 15–145</text>
 <text x="90.0" y="920.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">Cotes depuis le coin haut gauche de la plaque (450 × 550, cote à confirmer à réception), fixée par 4 vis M8 sur les goujons.</text>
 <text x="90.0" y="935.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">Rails : 256 + 256 + 256 + 420 = 1188 mm : 2 rails Delock 1 m. Goulottes 30 mm : 450 + 260 + 425 + 450 ≈ 1,6 m.</text>
-<text x="90.0" y="950.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">Rail 1 : G1, G2, F1, K1 (+ 9 mm de chaque côté), KA1, G3 (24 V → 5 V du Pi). Rail 4 : Raspberry Pi.</text>
+<text x="90.0" y="950.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">Rail 1 : G1, G2, F1, K1 + bloc aux. 022.33 clipsé à droite (+ 9 mm de chaque côté), G3 (24 V → 5 V du Pi). Rail 4 : Raspberry Pi.</text>
 <text x="90.0" y="965.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">Rail 3 : X1 (L, N, 9 PE), X3 (10 × +24, 10 × 0 V, PE), X2 (5 × +36, 5 × 0 V), une butée entre chaque groupe.</text>
 <text x="90.0" y="980.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">Borniers gris = + (L, +24, +36), bleus = N et 0 V, vert-jaune = PE : repérer chaque groupe avec les étiquettes.</text>
 <text x="900.0" y="130.0" font-size="16" text-anchor="start" font-weight="bold" fill="#222">Flanc GAUCHE (vu de l'extérieur)</text>
@@ -346,24 +346,29 @@
 <text x="1415.0" y="416.0" font-size="13" text-anchor="start" font-weight="bold" fill="#222">Q0</text>
 <text x="1415.0" y="431.0" font-size="10" text-anchor="start" font-weight="normal" fill="#555">Ø 10 + 4 × Ø 4,2</text>
 <text x="1415.0" y="444.0" font-size="10" text-anchor="start" font-weight="normal" fill="#555">carré 48 × 48, y 200</text>
-<circle cx="1365.0" cy="532.5" r="18.8" fill="#e53935" stroke="#333" stroke-width="1.8"/>
-<text x="1395.0" y="530.5" font-size="12" text-anchor="start" font-weight="bold" fill="#222">S2 Arrêt</text>
-<text x="1395.0" y="545.5" font-size="10" text-anchor="start" font-weight="normal" fill="#555">Ø 22,5 · y 290</text>
-<circle cx="1365.0" cy="601.2" r="18.8" fill="#43a047" stroke="#333" stroke-width="1.8"/>
-<text x="1395.0" y="599.2" font-size="12" text-anchor="start" font-weight="bold" fill="#222">S1 Marche</text>
-<text x="1395.0" y="614.2" font-size="10" text-anchor="start" font-weight="normal" fill="#555">Ø 22,5 · y 345</text>
-<rect x="1345.6" y="692.5" width="38.8" height="30.0" rx="2" fill="#424242" stroke="#333" stroke-width="1.5"/>
-<rect x="1353.8" y="700.0" width="22.5" height="15.0" rx="1" fill="#9e9e9e" stroke="#222" stroke-width="1"/>
-<text x="1395.0" y="705.5" font-size="12" text-anchor="start" font-weight="bold" fill="#c62828">X0 embase C14</text>
-<text x="1395.0" y="720.5" font-size="10" text-anchor="start" font-weight="normal" fill="#555">découpe 27,5 × 19,9</text>
-<text x="1395.0" y="733.5" font-size="10" text-anchor="start" font-weight="normal" fill="#555">à encliqueter, y 430</text>
+<circle cx="1365.0" cy="520.0" r="18.8" fill="#e53935" stroke="#333" stroke-width="1.8"/>
+<text x="1395.0" y="518.0" font-size="12" text-anchor="start" font-weight="bold" fill="#222">S2 Arrêt</text>
+<text x="1395.0" y="533.0" font-size="10" text-anchor="start" font-weight="normal" fill="#555">Ø 22,5 · y 280</text>
+<circle cx="1365.0" cy="582.5" r="18.8" fill="#43a047" stroke="#333" stroke-width="1.8"/>
+<text x="1395.0" y="580.5" font-size="12" text-anchor="start" font-weight="bold" fill="#222">S1 Marche</text>
+<text x="1395.0" y="595.5" font-size="10" text-anchor="start" font-weight="normal" fill="#555">Ø 22,5 · y 330</text>
+<circle cx="1365.0" cy="645.0" r="18.8" fill="#212121" stroke="#333" stroke-width="1.8"/>
+<rect x="1361.2" y="630.0" width="7.5" height="30.0" rx="2" fill="#bdbdbd" stroke="#111" stroke-width="1"/>
+<text x="1395.0" y="643.0" font-size="12" text-anchor="start" font-weight="bold" fill="#222">S3 Broche</text>
+<text x="1395.0" y="658.0" font-size="10" text-anchor="start" font-weight="normal" fill="#555">Ø 22,5 · y 380</text>
+<text x="1395.0" y="671.0" font-size="10" text-anchor="start" font-weight="normal" fill="#555">sélecteur usinage / outil</text>
+<rect x="1345.6" y="705.0" width="38.8" height="30.0" rx="2" fill="#424242" stroke="#333" stroke-width="1.5"/>
+<rect x="1353.8" y="712.5" width="22.5" height="15.0" rx="1" fill="#9e9e9e" stroke="#222" stroke-width="1"/>
+<text x="1395.0" y="718.0" font-size="12" text-anchor="start" font-weight="bold" fill="#c62828">X0 embase C14</text>
+<text x="1395.0" y="733.0" font-size="10" text-anchor="start" font-weight="normal" fill="#555">découpe 27,5 × 19,9</text>
+<text x="1395.0" y="746.0" font-size="10" text-anchor="start" font-weight="normal" fill="#555">à encliqueter, y 440</text>
 <circle cx="1365.0" cy="826.2" r="16.2" fill="#cfd8dc" stroke="#333" stroke-width="1.5"/>
 <rect x="1357.5" y="820.0" width="15.0" height="12.5" rx="1" fill="#555" stroke="#222" stroke-width="1"/>
 <text x="1395.0" y="824.2" font-size="12" text-anchor="start" font-weight="bold" fill="#2e7d32">X4 RJ45 IP67</text>
 <text x="1395.0" y="839.2" font-size="10" text-anchor="start" font-weight="normal" fill="#555">traversée Ethernet du Pi, y 525</text>
 <text x="1395.0" y="852.2" font-size="10" text-anchor="start" font-weight="normal" fill="#555">perçage selon modèle (≈ Ø 22)</text>
 <text x="1240.0" y="945.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">Tous à 150 du fond (100 de l'avant) : les corps</text>
-<text x="1240.0" y="960.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">(Q0 44, boutons ≈ 50, C14 27 + cosses) dépassent</text>
+<text x="1240.0" y="960.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">(Q0 44, boutons/sélecteur ≈ 50, C14 27) dépassent</text>
 <text x="1240.0" y="975.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">de ≈ 20–30 mm sur le bord droit de la plaque,</text>
 <text x="1240.0" y="990.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">là où il n'y a que les goulottes (devant elles).</text>
 <text x="1240.0" y="1005.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">Monter à blanc avant de percer.</text>
@@ -436,9 +441,9 @@
 <text x="1600.0" y="820.0" font-size="11" text-anchor="start" font-weight="bold" fill="#222">K1 Finder 22.32</text>
 <text x="1770.0" y="820.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">17,5 × 84 × 60,8</text>
 <text x="1980.0" y="820.0" font-size="11" text-anchor="start" font-weight="normal" fill="#2e7d32">Conrad + notice ✓</text>
-<text x="1600.0" y="839.0" font-size="11" text-anchor="start" font-weight="bold" fill="#222">KA1 Finder 38.51</text>
-<text x="1770.0" y="839.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">6,2 × 87,9 × 75,6</text>
-<text x="1980.0" y="839.0" font-size="11" text-anchor="start" font-weight="normal" fill="#2e7d32">Conrad ✓</text>
+<text x="1600.0" y="839.0" font-size="11" text-anchor="start" font-weight="bold" fill="#222">Bloc aux. Finder 022.33</text>
+<text x="1770.0" y="839.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">≈ 9 × 84, clipsé sur K1</text>
+<text x="1980.0" y="839.0" font-size="11" text-anchor="start" font-weight="normal" fill="#c62828">largeur à vérifier</text>
 <rect x="1596.0" y="844.0" width="690.0" height="19.0" rx="0" fill="#f5f5f5" stroke="none" stroke-width="0"/>
 <text x="1600.0" y="858.0" font-size="11" text-anchor="start" font-weight="bold" fill="#222">F1 C10 1P+N</text>
 <text x="1770.0" y="858.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">18 ou 36 × ≈ 85</text>
@@ -483,5 +488,5 @@
 <text x="1600.0" y="1236.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">• PE : bornes PE de X1 + goujon de terre du coffret + tresse de porte.</text>
 <text x="1600.0" y="1253.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">  Blindages : barrette de terre dans la place libre du rail 3.</text>
 <text x="1600.0" y="1270.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">• Tout le 230 V à faire contrôler par un électricien avant la mise sous tension.</text>
-<text x="20.0" y="1425.0" font-size="11" text-anchor="start" font-weight="normal" fill="#777" font-style="italic">Plan de principe à l'échelle, non certifié. Repères identiques au schéma électrique (schema_armoire_CNC rév. E) ; A2, G3, X4 ajoutés en rév. C (voir raspberry_pi.md).</text>
+<text x="20.0" y="1425.0" font-size="11" text-anchor="start" font-weight="normal" fill="#777" font-style="italic">Plan de principe à l'échelle, non certifié. Repères identiques au schéma électrique (schema_armoire_CNC rév. F) ; A2, G3, X4 ajoutés en rév. C (voir raspberry_pi.md) ; S3 et 022.33 en rév. D.</text>
 </svg>

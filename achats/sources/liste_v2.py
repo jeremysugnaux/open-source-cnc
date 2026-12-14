@@ -58,11 +58,17 @@ DATA = [
   "1", 11.95, "CHF", "Enclenche K1. Conrad n° 449790."),
  ("Bouton Arrêt Schneider XB5AA42, rouge, 1 NF, Ø 22 mm", CONRAD,
   "https://www.conrad.ch/de/p/schneider-electric-xb5aa42-harmony-xb5aa42-drucktaster-betaetiger-flach-1-taste-rot-druckentriegelung-1-st-piece-449877.html",
-  "1", 10.95, "CHF", "En série avec l'AU : coupe le VFD et les moteurs (changement d'outil), la PiBot reste allumée et garde sa position. Conrad n° 449877."),
+  "1", 10.95, "CHF", "En série avec l'AU : coupe le VFD et les moteurs en fin de séance. Pas pour changer de fraise (voir le sélecteur S3). La PiBot reste allumée et voit l'arrêt par K1 23-24. Conrad n° 449877."),
+ ("Sélecteur S3 « Broche » Schneider XB5AD21, 2 positions fixes, 1 NO, Ø 22 mm", CONRAD, "https://www.conrad.ch/fr/p/449932.html",
+  "1", 18.95, "CHF", "Changement de fraise : position OUTIL = le fil FOR du VFD est coupé en dur (la broche ne peut pas démarrer) et FluidNC se met en pause « porte ». "
+  "Les moteurs restent sous tension : axes tenus, zéro gardé, VFD pas coupé. Conrad n° 449932 (18.95, 26 en stock, vérifié 10 déc)."),
+ ("Bloc de contact Schneider ZBE101 (1 NO) pour S3", CONRAD, "https://www.conrad.ch/fr/p/441137.html",
+  "1", 5.25, "CHF", "2e contact du sélecteur S3, vers l'entrée « porte » (safety_door_pin) de la PiBot. Se clipse derrière le XB5AD21. Conrad n° 441137 (5.25, vérifié 10 déc)."),
  ("Contacteur K1 Finder 22.32.0.024.4320 (2 NO 25 A, bobine 24 V)", CONRAD, "https://www.conrad.ch/de/p/1217470.html",
-  "1", 24.95, "CHF", "Coupe le VFD et l'alim 36 V. Pas de contact auxiliaire : l'auto-maintien passe par le relais ci-dessous. Conrad n° 1217470."),
- ("Relais d'auto-maintien Finder 38.51.0.024.0060 (24 V)", CONRAD, "https://www.conrad.ch/de/p/503116.html",
-  "1", 17.95, "CHF", "En parallèle de la bobine K1, son contact NO shunte le bouton Marche : K1 reste enclenché quand on lâche le bouton. Conrad n° 503116."),
+  "1", 24.95, "CHF", "Coupe le VFD et l'alim 36 V. Pas de contact auxiliaire intégré : on clipse le bloc 022.33 ci-dessous. Conrad n° 1217470."),
+ ("Bloc auxiliaire Finder 022.33 (2 NO, 6 A) clipsé sur K1", CONRAD, "https://www.conrad.ch/fr/p/504729.html",
+  "1", 19.95, "CHF", "Remplace le relais KA1 (Finder 38.51, 17.95, retiré). Contact 13-14 : auto-maintien (shunte le bouton Marche). Contact 23-24 : en série avec le 2e NF de l'AU vers la PiBot, "
+  "donc FluidNC sait aussi quand le bouton rouge a coupé la puissance. Conrad n° 504729 (19.95, 128 en stock, vérifié 10 déc)."),
  ("Disjoncteur ABB SN201-C10, 1P+N, 10 A courbe C (F1)", CONRAD, "https://www.conrad.ch/fr/p/2321189.html", "1", 33.95, "CHF",
   "Pris par jéjé chez Conrad le 6 déc (livraison annoncée le 20 janv.). Protège toute l'armoire contre les surintensités et les courts-circuits. Conrad n° 2321189. "
   "1P+N en 1 module : coupe la phase et le neutre. Le Hager NCN 010 a été écarté (1 seul pôle)."),

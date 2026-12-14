@@ -54,8 +54,8 @@ bX3 = S.add(blk("X3", "Bornier 24 V", ["+24 : X3:1…10", "0 V : X3:11…20"], 1
                 [("n", 0, "in"), ("e", 0, "commande"), ("s", 0, "A1"), ("s", -60, "capteurs"), ("w", 0, "E1")]), 720, 520, "X3", lpos=(-75, -50))
 S.wire(bG2.t("+24 0V"), bX3.t("in"), "+24 0V · 0,75 mm²", RD)
 bCMD = S.add(blk("CMD", "Commande Marche / Arrêt / AU", ["S0 AU Pizzato (11-12, NF)", "S2 Arrêt XB5AA42 (NF)", "S1 Marche XB5AA31 (NO)",
-                                                        "KA1 auto-maintien Finder 38.51", "→ bobine K1"], 190, 90,
-                 [("w", 0, "+24 0V"), ("n", 0, "bobine K1"), ("s", 0, "S0 21-22")]), 940, 540, "S0 S1 S2 KA1", lpos=(-95, -60))
+                                                        "K1 aux. 022.33 : auto-maintien", "S3 sélecteur broche → FOR"], 190, 90,
+                 [("w", 0, "+24 0V"), ("n", 0, "bobine K1"), ("s", 0, "S0 21-22")]), 940, 540, "S0 S1 S2 S3", lpos=(-95, -60))
 S.wire(bX3.t("commande"), bCMD.t("+24 0V"), "+24 0V", RD)
 S.wire(bCMD.t("bobine K1"), bK1.t("bobine"), "K1 A1-A2", RD, dash=True)
 bE1 = S.add(blk("E1", "Ventilateur 24 V", ["Elmeko LV 80 + grille GV 80"], 160, 40,
@@ -89,5 +89,6 @@ S.text(40, 78, "Brun : 230 V · rouge : 24 V · orange : 36 V · violet pointill
 S.text(40, 440, "Ce que coupe K1 (AU ou Arrêt) :", 9, True)
 for k, l in enumerate(["• G1 → plus de 36 V : les moteurs perdent le couple", "• U1 → la broche s'arrête",
                        "Ce qui reste alimenté : G2 → PiBot, capteurs, ventilateur",
-                       "(la PiBot voit l'AU par le 2e contact NF de S0)"]):
+                       "(la PiBot voit AU et Arrêt : S0 21-22 + K1 23-24)",
+                       "Changement de fraise : S3 sur OUTIL (FOR coupé, pause FluidNC), moteurs tenus"]):
     S.text(40, 458 + 15 * k, l, 8)
