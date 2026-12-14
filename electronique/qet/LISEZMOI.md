@@ -2,6 +2,24 @@
 
 `armoire_CNC.qet` est le schéma électrique de l'armoire au format QElectroTech (projet de 10 folios, en français). Il reprend le schéma rév. F (`../schema_armoire_CNC.svg`, coffret Schneider S3D 600×500, sélecteur broche S3) et la liste d'achat v2 (`../../achats/liste_achat_v2.md`), avec les mêmes repères que le plan d'implantation.
 
+## Lisibilité de tous les folios (14 décembre 2026)
+
+Contrôle visuel des 10 folios exportés (zoom par zones) : plus de croisement entre +24 V et 0 V, plus de texte coupé ou superposé.
+
+- **Folio 6** : +24 V et 0 V de la PiBot redessinés sans croisement (0 V à gauche, +24 V à droite, GND de la PiBot repris au bout du 0 V des capteurs). Textes des capteurs sur deux lignes à côté du symbole, renvois AU/GND décalés de leur fil, numéros de pont « +24 » retirés des ponts.
+- **Folio 4** : bornier X3 réordonné (+24 : X3:10, 1, 2 ; 0 V : X3:11, 12, 20), E1 et G3 dessinés en échelle sous les renvois : aucun fil ne traverse un autre potentiel. G3 : −Vin en haut, +Vin en bas.
+- **Folios 3 et 5** : repère K1 des contacts écrit à côté de la référence croisée (5-G2), qui se superposait au repère. Textes Terre, Q0, Marche, « 0 V bobines » dégagés des fils.
+- **Folios 7, 8, 10** : numéros X.GND des ponts PUL-/DIR-/ENA- retirés, renvois de commande broche remontés au-dessus de S3, désignations raccourcies dans la nomenclature.
+- **Folio 2 (synthèse)** : 24 V réorganisé (E1, Pi, capteurs sans croisement), K1 A1-A2 ne croise plus L' N'. Restent deux croisements sans point de jonction entre la ligne violette de commande broche ou des axes et les lignes orange 36 V : normal pour un schéma-bloc, rien n'est relié.
+
+## Relecture complète (14 décembre 2026, 3e passe)
+
+Relecture indépendante de tout le schéma et de la revue Gemini, avec le [brochage officiel de la PiBot V5.88 Ultra](https://wiki.pibot.com/doku.php?id=pibot_cnc_laser_series:v588_ultra:pinout_reference:start), maintenant publié.
+
+**Corrigé (folios 1, 5, 6, 7)** : d'après le wiki PiBot, les entrées sont optocouplées « pull-low » : un contact ou un capteur **NPN** tire l'entrée vers **GND**. Il n'y a pas de borne « COM » isolée. Le palpeur B7, l'AU (S0 21-22 + K1 23-24) et S3-2 sont donc reliés à **GND IN** (0 V) et non plus à une borne « COM » qui n'était reliée à rien d'autre. Ajoutés en notes : capteurs B1…B6 obligatoirement NPN (PNP non compatible), cavalier **SW-VCC** à droite (Vmot-Main 24 V), cavalier **VDD** des sorties drivers sur **5 V** (3,3 V par défaut), sortie relais = carte relais du kit, 0–10 V = GPIO.6 / GND.
+
+Aucun composant changé. Les autres remarques (calibre C14, filtre, dégagement VFD, etc.) sont dans le compte rendu de la relecture, à décider par jéjé.
+
 ## Lisibilité du folio 3 (14 décembre 2026)
 
 Sous K1, les départs L' et N' (vers G1 et U1) étaient tracés sur le même trait horizontal : on aurait dit un court-circuit L-N. Ce n'était qu'un défaut de dessin : le contrôle du fichier confirme que L' et N' sont deux potentiels séparés. Maintenant, L' part à gauche et N' à droite, sans aucun croisement. Même défaut et même correction pour les ponts X1:L1 → L2 (tracé par le haut) et X1:N1 → N2 (tracé par le bas). Synthèse : le PE va de X0 directement à la barre PE de X1, et ne passe plus par Q0.
@@ -66,7 +84,7 @@ Les renvois entre folios (petites flèches) sont liés : QElectroTech affiche le
 
 ## Limites (à lire)
 
-- **Brochage PiBot V5.88 Ultra non publié** : les noms IN1…IN8, COM, RELAIS NO/COM, 0-10V, X STEP… sont des noms logiques, pas la sérigraphie de la carte. Le cavalier NPN/PNP des entrées, la borne commune et l'affectation des voies moteurs sont à vérifier sur le wiki PiBot avant de câbler.
+- **Brochage PiBot V5.88 Ultra** : les noms IN1…IN9, GND IN, RELAIS NO/COM, 0-10V, X STEP… sont des noms logiques, pas la sérigraphie de la carte. Entrées pull-low (NPN ou contact vers GND), cavaliers SW-VCC et VDD : voir le wiki PiBot (pinout reference) avant de câbler.
 - **Bornes du variateur** (FOR, DCM, VI, ACM) et paramètres PD001/PD002 : selon la version du Huanyang, à confirmer sur la notice livrée.
 - **Capteurs** IWF12-04NO-L22 : NPN ou PNP à vérifier ; le symbole utilisé est un capteur inductif 3 fils générique.
 - **iCL57-23** : niveau d'entrée (5 V ou 24 V) et logique de ENA à vérifier.
