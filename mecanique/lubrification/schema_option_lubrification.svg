@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" font-family="DejaVu Sans, Helvetica, Arial, sans-serif">
+<defs><marker id="arr" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#333"/></marker></defs>
+<rect x="0" y="0" width="1200" height="760" fill="#fff"/>
+<text x="600.0" y="34.0" font-size="20" text-anchor="middle" font-weight="bold" fill="#222">Option lubrification : pilotage depuis l'armoire (hors total, pointillés)</text>
+<text x="600.0" y="58.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-style="italic">Schéma de principe, à reporter dans QElectroTech si l'option est retenue. 230 V : contrôle par un électricien.</text>
+<rect x="40.0" y="100.0" width="250.0" height="420.0" rx="4" fill="#f4f4f4" stroke="#333" stroke-width="2"/>
+<text x="165.0" y="128.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#222">A1 PiBot V5.88 Ultra</text>
+<text x="165.0" y="146.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">(FluidNC)</text>
+<text x="280.0" y="194.0" font-size="12" text-anchor="end" font-weight="normal" fill="#c62828">Vmot-Main +24 V</text>
+<circle cx="290.0" cy="190.0" r="3.5" fill="#c62828"/>
+<text x="280.0" y="294.0" font-size="12" text-anchor="end" font-weight="normal" fill="#333">io.4-MOS-GND  GPIO.4</text>
+<circle cx="290.0" cy="290.0" r="3.5" fill="#333"/>
+<text x="280.0" y="394.0" font-size="12" text-anchor="end" font-weight="normal" fill="#333">io.5-MOS-GND  GPIO.5</text>
+<circle cx="290.0" cy="390.0" r="3.5" fill="#333"/>
+<text x="280.0" y="474.0" font-size="12" text-anchor="end" font-weight="normal" fill="#333">GPIO.10 (M64/M65 P0)</text>
+<circle cx="290.0" cy="470.0" r="3.5" fill="#333"/>
+<text x="55.0" y="222.0" font-size="11" text-anchor="start" font-weight="normal" fill="#555">coolant:</text>
+<text x="55.0" y="235.0" font-size="11" text-anchor="start" font-weight="normal" fill="#555">  mist_pin: gpio.4   (M7)</text>
+<text x="55.0" y="248.0" font-size="11" text-anchor="start" font-weight="normal" fill="#555">  flood_pin: gpio.5  (M8)</text>
+<text x="55.0" y="261.0" font-size="11" text-anchor="start" font-weight="normal" fill="#555">user_outputs:</text>
+<text x="55.0" y="274.0" font-size="11" text-anchor="start" font-weight="normal" fill="#555">  digital0_pin: gpio.10</text>
+<polyline points="290.0,190.0 1000.0,190.0" fill="none" stroke="#c62828" stroke-width="2" stroke-linejoin="round"/>
+<text x="1005.0" y="194.0" font-size="11" text-anchor="start" font-weight="normal" fill="#c62828">+24 V (HDR-60-24 via PiBot)</text>
+<polyline points="360.0,190.0 360.0,250.0" fill="none" stroke="#888" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7,5"/>
+<rect x="338.0" y="250.0" width="44.0" height="36.0" rx="2" fill="#fff" stroke="#888" stroke-width="2" stroke-dasharray="7,5"/>
+<polyline points="338.0,286.0 382.0,250.0" fill="none" stroke="#888" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="7,5"/>
+<text x="392.0" y="266.0" font-size="13" text-anchor="start" font-weight="bold" fill="#888">KA3 Finder 22.32 (aspiration)</text>
+<text x="392.0" y="282.0" font-size="11" text-anchor="start" font-weight="normal" fill="#888">déjà proposé (achats/aspiration.md)</text>
+<text x="392.0" y="296.9" font-size="11" text-anchor="start" font-weight="normal" fill="#888">contact → prise T13 aspirateur</text>
+<polyline points="360.0,286.0 360.0,290.0 290.0,290.0" fill="none" stroke="#888" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7,5"/>
+<text x="300.0" y="282.0" font-size="12" text-anchor="start" font-weight="bold" fill="#888">M7</text>
+<polyline points="620.0,190.0 620.0,302.0" fill="none" stroke="#1565c0" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7,5"/>
+<rect x="598.0" y="302.0" width="44.0" height="36.0" rx="2" fill="#fff" stroke="#1565c0" stroke-width="2" stroke-dasharray="7,5"/>
+<polyline points="598.0,338.0 642.0,302.0" fill="none" stroke="#1565c0" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="7,5"/>
+<text x="652.0" y="318.0" font-size="13" text-anchor="start" font-weight="bold" fill="#1565c0">Y1 électrovanne air 2/2 NF 24 V DC</text>
+<text x="652.0" y="334.0" font-size="11" text-anchor="start" font-weight="normal" fill="#1565c0">2V025-08 1/4" (variante compresseur)</text>
+<text x="652.0" y="348.9" font-size="11" text-anchor="start" font-weight="normal" fill="#1565c0">≈ 3–5 W ≈ 0,2 A &lt; 0,5 A MOSFET</text>
+<polyline points="620.0,338.0 620.0,390.0 290.0,390.0" fill="none" stroke="#1565c0" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7,5"/>
+<text x="300.0" y="382.0" font-size="12" text-anchor="start" font-weight="bold" fill="#1565c0">M8</text>
+<polyline points="1000.0,190.0 1000.0,302.0" fill="none" stroke="#1565c0" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7,5"/>
+<circle cx="1000.0" cy="190.0" r="3.5" fill="#1565c0"/>
+<polyline points="620.0,390.0 1000.0,390.0 1000.0,338.0" fill="none" stroke="#1565c0" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7,5"/>
+<circle cx="620.0" cy="390.0" r="3.5" fill="#1565c0"/>
+<rect x="978.0" y="302.0" width="44.0" height="36.0" rx="2" fill="#fff" stroke="#1565c0" stroke-width="2" stroke-dasharray="7,5"/>
+<polyline points="978.0,338.0 1022.0,302.0" fill="none" stroke="#1565c0" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="7,5"/>
+<text x="1030.0" y="316.0" font-size="12" text-anchor="start" font-weight="bold" fill="#1565c0">ou KA4</text>
+<text x="1030.0" y="332.0" font-size="11" text-anchor="start" font-weight="normal" fill="#1565c0">relais 24 V</text>
+<text x="1030.0" y="346.9" font-size="11" text-anchor="start" font-weight="normal" fill="#1565c0">Finder 38.51</text>
+<text x="970.0" y="410.0" font-size="11" text-anchor="end" font-weight="normal" fill="#1565c0">variante B : pompe à air 230 V du kit cncfraises</text>
+<text x="970.0" y="424.0" font-size="11" text-anchor="end" font-weight="normal" fill="#1565c0" font-style="italic">(une seule des deux variantes est câblée)</text>
+<polyline points="290.0,470.0 520.0,470.0" fill="none" stroke="#1565c0" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="3,4"/>
+<text x="530.0" y="466.0" font-size="11" text-anchor="start" font-weight="normal" fill="#1565c0">Option non nécessaire : M64 P0 → relais → pompe de graissage</text>
+<text x="530.0" y="480.0" font-size="11" text-anchor="start" font-weight="normal" fill="#1565c0" font-style="italic">(si on préfère un graissage commandé par G-code ou macro)</text>
+<rect x="40.0" y="560.0" width="1120.0" height="170.0" rx="4" fill="#fffdf5" stroke="#b58900" stroke-width="1.5" stroke-dasharray="4,4"/>
+<text x="60.0" y="584.0" font-size="13" text-anchor="start" font-weight="bold" fill="#8a6d00">230 V après K1 (X1 : L2 / N2 / PE, comme la pompe de la broche à eau)</text>
+<polyline points="80.0,610.0 80.0,690.0" fill="none" stroke="#8d6e63" stroke-width="2" stroke-linejoin="round"/>
+<text x="86.0" y="622.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">L2</text>
+<polyline points="120.0,610.0 120.0,710.0" fill="none" stroke="#1e88e5" stroke-width="2" stroke-linejoin="round"/>
+<text x="126.0" y="622.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">N2</text>
+<polyline points="80.0,640.0 240.0,640.0" fill="none" stroke="#1565c0" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7,5"/>
+<rect x="240.0" y="628.0" width="60.0" height="24.0" rx="2" fill="#fff" stroke="#1565c0" stroke-width="2" stroke-dasharray="7,5"/>
+<text x="270.0" y="645.0" font-size="11" text-anchor="middle" font-weight="normal" fill="#1565c0">F3 1 A</text>
+<polyline points="300.0,640.0 400.0,640.0" fill="none" stroke="#1565c0" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7,5"/>
+<circle cx="425.0" cy="650.0" r="25.0" fill="#fff" stroke="#1565c0" stroke-width="1.5" stroke-dasharray="7,5"/>
+<text x="425.0" y="655.0" font-size="13" text-anchor="middle" font-weight="bold" fill="#1565c0">M2</text>
+<polyline points="425.0,675.0 425.0,710.0 120.0,710.0" fill="none" stroke="#1565c0" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7,5"/>
+<circle cx="120.0" cy="710.0" r="3.5" fill="#1e88e5"/>
+<text x="460.0" y="640.0" font-size="11" text-anchor="start" font-weight="normal" fill="#1565c0">M2 pompe de graissage électrique, minuterie intégrée</text>
+<text x="460.0" y="654.9" font-size="11" text-anchor="start" font-weight="normal" fill="#1565c0">(ou manuelle : rien à câbler). Tourne seulement quand K1 est fermé.</text>
+<polyline points="80.0,690.0 760.0,690.0" fill="none" stroke="#1565c0" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7,5"/>
+<text x="770.0" y="686.0" font-size="11" text-anchor="start" font-weight="normal" fill="#1565c0">KA4 11-14 → pompe à air microlub (variante B), F4 1 A</text>
+<text x="770.0" y="700.0" font-size="11" text-anchor="start" font-weight="normal" fill="#888">ou prise T13 commutée par KA3 pour l'aspirateur (déjà proposé)</text>
+<polyline points="870.0,110.0 920.0,110.0" fill="none" stroke="#1565c0" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7,5"/>
+<text x="930.0" y="114.0" font-size="11" text-anchor="start" font-weight="normal" fill="#1565c0">option lubrification (hors total)</text>
+<polyline points="870.0,132.0 920.0,132.0" fill="none" stroke="#888" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7,5"/>
+<text x="930.0" y="136.0" font-size="11" text-anchor="start" font-weight="normal" fill="#888">option aspiration déjà proposée</text>
+<polyline points="870.0,154.0 920.0,154.0" fill="none" stroke="#c62828" stroke-width="2" stroke-linejoin="round"/>
+<text x="930.0" y="158.0" font-size="11" text-anchor="start" font-weight="normal" fill="#c62828">existant</text>
+</svg>
