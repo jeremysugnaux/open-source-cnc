@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="660" viewBox="0 0 1200 660" font-family="DejaVu Sans, Helvetica, Arial, sans-serif">
+<defs><marker id="arr" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#333"/></marker></defs>
+<rect x="0" y="0" width="1200" height="660" fill="#fff"/>
+<text x="600.0" y="34.0" font-size="20" text-anchor="middle" font-weight="bold" fill="#222">Graissage centralisé : arborescence des tuyaux</text>
+<text x="600.0" y="58.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" font-style="italic">16 points : 4 patins Y + 2 écrous Y (portique), 4 patins X + écrou X + 4 patins Z + écrou Z (chariot)</text>
+<rect x="20.0" y="90.0" width="230.0" height="500.0" rx="4" fill="#f5f5f5" stroke="#bbb" stroke-width="1" stroke-dasharray="4,4"/>
+<text x="135.0" y="110.0" font-size="13" text-anchor="middle" font-weight="bold" fill="#666">Base (fixe)</text>
+<rect x="270.0" y="90.0" width="430.0" height="500.0" rx="4" fill="#eceff1" stroke="#90a4ae" stroke-width="1" stroke-dasharray="4,4"/>
+<text x="485.0" y="110.0" font-size="13" text-anchor="middle" font-weight="bold" fill="#455a64">Portique (bouge en Y)</text>
+<rect x="720.0" y="90.0" width="460.0" height="500.0" rx="4" fill="#fff8e1" stroke="#ffb74d" stroke-width="1" stroke-dasharray="4,4"/>
+<text x="950.0" y="110.0" font-size="13" text-anchor="middle" font-weight="bold" fill="#e65100">Chariot X + plaque Z</text>
+<rect x="40.0" y="300.0" width="190.0" height="70.0" rx="4" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="135.0" y="325.0" font-size="11" text-anchor="middle" font-weight="normal" fill="#222">Pompe</text>
+<text x="135.0" y="339.0" font-size="11" text-anchor="middle" font-weight="normal" fill="#222">manuelle Y-8 500 cm³</text>
+<text x="135.0" y="353.0" font-size="11" text-anchor="middle" font-weight="normal" fill="#222">ou électrique minuterie</text>
+<polyline points="230.0,335.0 300.0,335.0" fill="none" stroke="#1565c0" stroke-width="3" stroke-linejoin="round"/>
+<text x="265.0" y="395.0" font-size="11" text-anchor="middle" font-weight="normal" fill="#1565c0">tube Ø 4</text>
+<text x="265.0" y="409.0" font-size="11" text-anchor="middle" font-weight="normal" fill="#1565c0">chaîne Y</text>
+<rect x="300.0" y="305.0" width="80.0" height="60.0" rx="4" fill="#1565c0" stroke="#1565c0" stroke-width="1.6"/>
+<text x="340.0" y="332.0" font-size="11" text-anchor="middle" font-weight="bold" fill="#fff">D1</text>
+<text x="340.0" y="346.0" font-size="11" text-anchor="middle" font-weight="bold" fill="#fff">7 voies</text>
+<polyline points="380.0,335.0 430.0,335.0 430.0,168.0 480.0,168.0" fill="none" stroke="#1565c0" stroke-width="1.3" stroke-linejoin="round"/>
+<rect x="480.0" y="150.0" width="200.0" height="36.0" rx="4" fill="#fff" stroke="#1565c0" stroke-width="1.6"/>
+<text x="580.0" y="172.0" font-size="11" text-anchor="middle" font-weight="normal" fill="#222">patin Y gauche avant  (M4)</text>
+<polyline points="380.0,335.0 430.0,335.0 430.0,223.0 480.0,223.0" fill="none" stroke="#1565c0" stroke-width="1.3" stroke-linejoin="round"/>
+<rect x="480.0" y="205.0" width="200.0" height="36.0" rx="4" fill="#fff" stroke="#1565c0" stroke-width="1.6"/>
+<text x="580.0" y="227.0" font-size="11" text-anchor="middle" font-weight="normal" fill="#222">patin Y gauche arrière  (M4)</text>
+<polyline points="380.0,335.0 430.0,335.0 430.0,278.0 480.0,278.0" fill="none" stroke="#1565c0" stroke-width="1.3" stroke-linejoin="round"/>
+<rect x="480.0" y="260.0" width="200.0" height="36.0" rx="4" fill="#fff" stroke="#1565c0" stroke-width="1.6"/>
+<text x="580.0" y="282.0" font-size="11" text-anchor="middle" font-weight="normal" fill="#222">patin Y droit avant  (M4)</text>
+<polyline points="380.0,335.0 430.0,335.0 430.0,333.0 480.0,333.0" fill="none" stroke="#1565c0" stroke-width="1.3" stroke-linejoin="round"/>
+<rect x="480.0" y="315.0" width="200.0" height="36.0" rx="4" fill="#fff" stroke="#1565c0" stroke-width="1.6"/>
+<text x="580.0" y="337.0" font-size="11" text-anchor="middle" font-weight="normal" fill="#222">patin Y droit arrière  (M4)</text>
+<polyline points="380.0,335.0 430.0,335.0 430.0,438.0 480.0,438.0" fill="none" stroke="#1565c0" stroke-width="1.3" stroke-linejoin="round"/>
+<rect x="480.0" y="420.0" width="200.0" height="36.0" rx="4" fill="#fff" stroke="#e65100" stroke-width="1.6"/>
+<text x="580.0" y="442.0" font-size="11" text-anchor="middle" font-weight="normal" fill="#222">écrou vis Y gauche  (M6)</text>
+<polyline points="380.0,335.0 430.0,335.0 430.0,493.0 480.0,493.0" fill="none" stroke="#1565c0" stroke-width="1.3" stroke-linejoin="round"/>
+<rect x="480.0" y="475.0" width="200.0" height="36.0" rx="4" fill="#fff" stroke="#e65100" stroke-width="1.6"/>
+<text x="580.0" y="497.0" font-size="11" text-anchor="middle" font-weight="normal" fill="#222">écrou vis Y droite  (M6)</text>
+<polyline points="380.0,350.0 410.0,350.0 410.0,545.0 740.0,545.0 740.0,335.0 760.0,335.0" fill="none" stroke="#1565c0" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="575.0" y="538.0" font-size="11" text-anchor="middle" font-weight="normal" fill="#1565c0">sortie libre → tube Ø 4 dans la chaîne X</text>
+<rect x="760.0" y="305.0" width="80.0" height="60.0" rx="4" fill="#1565c0" stroke="#1565c0" stroke-width="1.6"/>
+<text x="800.0" y="332.0" font-size="11" text-anchor="middle" font-weight="bold" fill="#fff">D2</text>
+<text x="800.0" y="346.0" font-size="11" text-anchor="middle" font-weight="bold" fill="#fff">10 voies</text>
+<polyline points="840.0,335.0 880.0,335.0 880.0,146.0 920.0,146.0" fill="none" stroke="#1565c0" stroke-width="1.3" stroke-linejoin="round"/>
+<rect x="920.0" y="130.0" width="240.0" height="32.0" rx="4" fill="#fff" stroke="#1565c0" stroke-width="1.6"/>
+<text x="1040.0" y="150.0" font-size="11" text-anchor="middle" font-weight="normal" fill="#222">patin X 1 (M4)</text>
+<polyline points="840.0,335.0 880.0,335.0 880.0,191.0 920.0,191.0" fill="none" stroke="#1565c0" stroke-width="1.3" stroke-linejoin="round"/>
+<rect x="920.0" y="175.0" width="240.0" height="32.0" rx="4" fill="#fff" stroke="#1565c0" stroke-width="1.6"/>
+<text x="1040.0" y="195.0" font-size="11" text-anchor="middle" font-weight="normal" fill="#222">patin X 2 (M4)</text>
+<polyline points="840.0,335.0 880.0,335.0 880.0,236.0 920.0,236.0" fill="none" stroke="#1565c0" stroke-width="1.3" stroke-linejoin="round"/>
+<rect x="920.0" y="220.0" width="240.0" height="32.0" rx="4" fill="#fff" stroke="#1565c0" stroke-width="1.6"/>
+<text x="1040.0" y="240.0" font-size="11" text-anchor="middle" font-weight="normal" fill="#222">patin X 3 (M4)</text>
+<polyline points="840.0,335.0 880.0,335.0 880.0,281.0 920.0,281.0" fill="none" stroke="#1565c0" stroke-width="1.3" stroke-linejoin="round"/>
+<rect x="920.0" y="265.0" width="240.0" height="32.0" rx="4" fill="#fff" stroke="#1565c0" stroke-width="1.6"/>
+<text x="1040.0" y="285.0" font-size="11" text-anchor="middle" font-weight="normal" fill="#222">patin X 4 (M4)</text>
+<polyline points="840.0,335.0 880.0,335.0 880.0,326.0 920.0,326.0" fill="none" stroke="#1565c0" stroke-width="1.3" stroke-linejoin="round"/>
+<rect x="920.0" y="310.0" width="240.0" height="32.0" rx="4" fill="#fff" stroke="#e65100" stroke-width="1.6"/>
+<text x="1040.0" y="330.0" font-size="11" text-anchor="middle" font-weight="normal" fill="#222">écrou vis X (M6)</text>
+<polyline points="840.0,335.0 880.0,335.0 880.0,371.0 920.0,371.0" fill="none" stroke="#1565c0" stroke-width="1.3" stroke-linejoin="round"/>
+<rect x="920.0" y="355.0" width="240.0" height="32.0" rx="4" fill="#fff" stroke="#1565c0" stroke-width="1.6"/>
+<text x="1040.0" y="375.0" font-size="11" text-anchor="middle" font-weight="normal" fill="#222">patin Z 1 (M3)  boucle PU souple</text>
+<polyline points="840.0,335.0 880.0,335.0 880.0,416.0 920.0,416.0" fill="none" stroke="#1565c0" stroke-width="1.3" stroke-linejoin="round"/>
+<rect x="920.0" y="400.0" width="240.0" height="32.0" rx="4" fill="#fff" stroke="#1565c0" stroke-width="1.6"/>
+<text x="1040.0" y="420.0" font-size="11" text-anchor="middle" font-weight="normal" fill="#222">patin Z 2 (M3)  boucle PU souple</text>
+<polyline points="840.0,335.0 880.0,335.0 880.0,461.0 920.0,461.0" fill="none" stroke="#1565c0" stroke-width="1.3" stroke-linejoin="round"/>
+<rect x="920.0" y="445.0" width="240.0" height="32.0" rx="4" fill="#fff" stroke="#1565c0" stroke-width="1.6"/>
+<text x="1040.0" y="465.0" font-size="11" text-anchor="middle" font-weight="normal" fill="#222">patin Z 3 (M3)  boucle PU souple</text>
+<polyline points="840.0,335.0 880.0,335.0 880.0,506.0 920.0,506.0" fill="none" stroke="#1565c0" stroke-width="1.3" stroke-linejoin="round"/>
+<rect x="920.0" y="490.0" width="240.0" height="32.0" rx="4" fill="#fff" stroke="#1565c0" stroke-width="1.6"/>
+<text x="1040.0" y="510.0" font-size="11" text-anchor="middle" font-weight="normal" fill="#222">patin Z 4 (M3)  boucle PU souple</text>
+<polyline points="840.0,335.0 880.0,335.0 880.0,551.0 920.0,551.0" fill="none" stroke="#1565c0" stroke-width="1.3" stroke-linejoin="round"/>
+<rect x="920.0" y="535.0" width="240.0" height="32.0" rx="4" fill="#fff" stroke="#e65100" stroke-width="1.6"/>
+<text x="1040.0" y="555.0" font-size="11" text-anchor="middle" font-weight="normal" fill="#222">écrou vis Z (M6)  boucle PU souple</text>
+<text x="20.0" y="612.0" font-size="11" text-anchor="start" font-weight="normal" fill="#444">Filetages entre parenthèses = valeurs habituelles (HGW15 M4, MGN15 M3, écrou SFU1605 M6) : à vérifier sur les pièces JLCMC à réception.</text>
+<text x="20.0" y="626.9" font-size="11" text-anchor="start" font-weight="normal" fill="#444">D1, D2 : distributeurs à résistance réglables (huile). Tube PA Ø 4 sur les parties fixes, PU 4 × 2,5 souple dans les chaînes et sur Z.</text>
+</svg>
