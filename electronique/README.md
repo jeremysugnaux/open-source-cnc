@@ -12,6 +12,7 @@ Ajouts à la CNC Teys Cocset (le dépôt d'origine ne couvre que la mécanique).
 | `raspberry_pi.md` | Raspberry Pi 4 (CNCjs) : USB vers la PiBot à côté du pendant RJ12, antenne, alim 5 V, place et choix du coffret (10 déc.) |
 | `controle_armoire.md` | Contrôle du 6 déc. : ce qui manque, incohérences, à décider, mises à jour du schéma |
 | `dimensions_composants.md` | Cotes, découpes et dégagements de chaque composant, bilan de place pour le coffret 500 × 400 × 250 |
+| `armoire_3d/` | Modèle 3D de l'armoire (STEP, vues PNG, câbles, contrôle des collisions et dégagements), généré par `armoire_3d/assemblage_armoire.py` (10 déc.) |
 | `fiches_techniques/` | Liens vers les fiches des composants |
 | `sources/` | Générateurs Python des deux plans (`python3 schema.py sortie.svg`) et du fichier QElectroTech (`sources/qet/build.py`) |
 
