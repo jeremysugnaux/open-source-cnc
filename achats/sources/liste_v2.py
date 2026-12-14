@@ -27,9 +27,11 @@ DATA = [
   "1", 20.95, "CHF", "Alimente la PiBot, la bobine de K1, le relais d'auto-maintien, les capteurs et le ventilateur. Conrad n° 1894079."),
 ]),
 ("Broche", "", [
- ("Kit broche carrée 2,2 kW refroidie par air + VFD Huanyang + pinces ER20", ALI,
-  "https://www.aliexpress.com/w/wholesale-2.2kw-air-cooled-square-spindle-flange.html", "1", 265.00, "CHF",
-  "Même ligne qu'avant (fourchette 230–300 CHF). Vérifie la bride : 8 × M6, 2 rangées à 95 mm, pas de 35 mm (plaque MP-014)."),
+ ("Kit broche carrée 2,2 kW refroidie par air + VFD Huanyang + pinces ER20", "eBay.de (reco, pas encore choisi)",
+  "https://www.ebay.de/itm/117203072284", "1", 280.00, "CHF",
+  "Pas encore décidé par jéjé. Reco du comparatif achats/notes_broche.md : Powace/RATTM carrée + VFD Huanyang, stock en Allemagne, 297.28 EUR + 8.65 port, "
+  "≈ 257–305 CHF livrés (eBay perçoit la TVA suisse) ; 280 CHF = estimation. Vérifier la bride : 8 × M6, 2 rangées à 95 mm (entraxe à demander au vendeur), pas de 35 mm (plaque MP-014). "
+  "Les entrepôts UE d'AliExpress ne livrent pas la Suisse."),
  ("Câble broche Lapp ÖLFLEX CHAIN 809 CY 4G1, blindé, au mètre", CONRAD,
   "https://www.conrad.ch/de/search.html?search=CY%204%20G%201%20mm%C2%B2%20Meterware", "5 m", 23.00, "CHF",
   "À quoi il sert : relie le VFD (dans l'armoire) au moteur de la broche, en passant dans la chaîne porte-câbles. "
@@ -61,8 +63,9 @@ DATA = [
   "1", 24.95, "CHF", "Coupe le VFD et l'alim 36 V. Pas de contact auxiliaire : l'auto-maintien passe par le relais ci-dessous. Conrad n° 1217470."),
  ("Relais d'auto-maintien Finder 38.51.0.024.0060 (24 V)", CONRAD, "https://www.conrad.ch/de/p/503116.html",
   "1", 17.95, "CHF", "En parallèle de la bobine K1, son contact NO shunte le bouton Marche : K1 reste enclenché quand on lâche le bouton. Conrad n° 503116."),
- ("Disjoncteur C10 1P+N (F1)", "Jumbo (ou Galaxus, à comparer)", "-", "1", 15.00, "CHF",
-  "Protège toute l'armoire contre les surintensités et les courts-circuits. Prix estimé chez Jumbo ; comparer avec Galaxus."),
+ ("Disjoncteur ABB SN201-C10, 1P+N, 10 A courbe C (F1)", CONRAD, "https://www.conrad.ch/fr/p/2321189.html", "1", 33.95, "CHF",
+  "Pris par jéjé chez Conrad le 6 déc (livraison annoncée le 20 janv.). Protège toute l'armoire contre les surintensités et les courts-circuits. Conrad n° 2321189. "
+  "1P+N en 1 module : coupe la phase et le neutre. Le Hager NCN 010 a été écarté (1 seul pôle)."),
  ("Interrupteur principal TRU COMPONENTS TC-LW26-20 (Q0), rouge/jaune, 20 A", CONRAD,
   "https://www.conrad.ch/de/p/tru-components-tc-lw26-20-20gs-04-2-nockenschalter-20-a-690-v-1-x-90-gelb-rot-1-st-3758672.html",
   "1", 9.05, "CHF", "Sur le flanc de l'armoire : on allume et coupe tout sans ouvrir la porte. On utilise 2 pôles (L et N). Conrad n° 3758672."),
@@ -85,7 +88,7 @@ DATA = [
  ("Rail DIN Delock 35 × 7,5 mm acier, 1 m", GALAXUS,
   "https://www.galaxus.ch/fr/s1/product/delock-profile-chapeau-35-x-75-mm-100cm-en-acier-avec-trous-pour-fentes-armoire-serveur-accessoires-12720155",
   "1", 6.60, "CHF", "3 rails sur la plaque 450 × 450 : 256 + 256 + 420 = 932 mm, ça tient dans 1 m (couper juste). Dans la même commande Galaxus que la goulotte."),
- ("Port Conrad", CONRAD, "-", "1", 9.95, "CHF", "Une seule commande Conrad pour tout (coffret, alims, câble broche, câbles signaux et moteurs, cosses, embase C14, cordon, fils 24 V rouge et noir, boutons, K1, relais, Q0, ventilateur, grille, AU)."),
+ ("Port Conrad", CONRAD, "-", "1", 9.95, "CHF", "Une seule commande Conrad pour tout (passée par jéjé dans son propre panier) : coffret, alims, C10, câble broche, cosses, embase C14, cordon, fils, boutons, K1, relais, Q0, ventilateur, grille, AU, presse-étoupes M16, petit matériel de terre, repères. Les câbles de chaîne viendront plus tard (à mesurer)."),
 ]),
 ("Borniers, presse-étoupes, goulotte, sertissage", "", [
  ("Borniers PT2.5 gris, sachet de 10", ALI, BORN, "2", 7.04, "CHF", "Même annonce pour tous les borniers (même pas, mêmes ponts). Variante « PT2.5-gray »."),
@@ -107,7 +110,7 @@ DATA = [
  ("Goulotte de câblage à fentes Delock 30 × 40 mm, 1 m", GALAXUS, "https://www.galaxus.ch/fr/s4/product/delock-goulotte-de-cablage-30-x-40-mm-conduite-de-cable-100-cm-goulotte-passe-cables-76473718", "2", 33.80, "CHF",
   "16.90 CHF le mètre (Galaxus, 6 déc), livraison 11–19 déc. La Delock 30 × 30 (12.30) n'avait plus qu'1 pièce en stock. Plan rév. B : ≈ 1,5 m (450 + 260 + 325 + 450). 40 mm de haut : OK pour la profondeur."),
 ]),
-("Petit matériel d'armoire", "Les petits oublis. Prix estimés, liens = recherches AliExpress / magasin.", [
+("Petit matériel d'armoire", "Les petits oublis. Lignes Conrad : prix relevés le 6 déc. Lignes AliExpress / Bauhaus : prix estimés, liens = recherches.", [
  ("Fil HELU H07V-K 2,5 mm² vert-jaune (29146), au mètre", CONRAD, "https://www.conrad.ch/fr/p/1524361.html", "3 m", 4.05, "CHF",
   "Terre du châssis de la machine (PE7 du schéma, ≥ 2,5 mm²). 1.35 CHF/m, Conrad n° 1524361 (6 déc)."),
  ("Cosses à œillet M6, 2,5 mm², bleues TRU T2010C289, 25 pièces", CONRAD, "https://www.conrad.ch/fr/p/2380607.html", "1", 6.60, "CHF",
@@ -137,8 +140,9 @@ DATA = [
   "Tiennent les câbles le long des profilés et dans la chaîne porte-câbles, et les faisceaux hors goulotte."),
  ("Gaine spirale / gaine tressée extensible Ø 10–20 mm", ALI, "https://www.aliexpress.com/w/wholesale-braided-cable-sleeve.html", "2–3 m", 6.00, "CHF",
   "Protège et regroupe les câbles entre la sortie de chaîne et les moteurs/capteurs (copeaux, frottement)."),
- ("Repères de fils (manchons numérotés) + étiquettes de borniers", ALI, "https://www.aliexpress.com/w/wholesale-wire-marker-number.html", "1 lot", 5.00, "CHF",
-  "Numéroter chaque fil aux deux bouts selon le schéma : indispensable pour le dépannage et pour le contrôle par l'électricien. Une étiqueteuse fait aussi l'affaire."),
+ ("Repères de fils à clipser TRU COMPONENTS ECMKS-2, couleurs, 250 clips, fils Ø 2–5 mm", CONRAD, "https://www.conrad.ch/fr/p/1570071.html", "1", 20.95, "CHF",
+  "Retenus le 6 déc. Numéroter chaque fil aux deux bouts selon le schéma : indispensable pour le dépannage et pour le contrôle par l'électricien. Conrad n° 1570071. "
+  "Attention : 15 clips de chaque chiffre seulement, juste pour ≈ 60 fils repérés aux deux bouts ; complément possible : livrets d'étiquettes TRU 1566879 (1–45) et 1565168 (A–Z), 5.75 CHF chacun."),
 ]),
 ("Câbles", "Tous chez Conrad (vérifié le 6 déc 2026 : prix TTC, stock et caractéristiques lus sur les fiches conrad.ch). Les notes expliquent le rôle de chaque câble.", [
  ("Câble signaux Lapp UNITRONIC FD CY 4 × 0,25 mm², blindé, spécial chaîne, au mètre (27427/1)", CONRAD, "https://www.conrad.ch/fr/p/609214.html", "≈ 25 m (à mesurer)", 88.75, "CHF",
@@ -165,6 +169,17 @@ DATA = [
   "https://www.conrad.ch/fr/p/1548822.html", "10 m", 8.40, "CHF",
   "Choisi par jéjé, même série que le rouge. À quoi il sert : le 0 V du circuit de commande 24 V, le retour du rouge. Conrad n° 1548822, 8.40 CHF (25 en stock le 6 déc)."),
 ]),
+("Outils pour l'armoire", "Proposés le 6 déc (Conrad), pas encore choisis par jéjé : hors total ferme. Voir aussi achats/checklist_finale.md (frein-filet, graisse, tournevis dynamométrique).", [
+ ("Pince à sertir à cliquet pour cosses isolées TOOLCRAFT 1486609 (rouge / bleu / jaune, 0,5–6 mm²)", CONRAD, "https://www.conrad.ch/fr/p/1486609.html", "1", 22.95, "CHF",
+  "Reco. Sertit les cosses isolées de l'assortiment TC-12888380 ; la pince à embouts AliExpress écrase mal le manchon plastique. 404 en stock, livr. 10 déc. "
+  "Version pro : Cimco 106144 (Conrad n° 809525), 103.95 CHF."),
+ ("Foret étagé RUKO 101096, 6–32 mm (paliers 16 / 20 / 22,5)", CONRAD, "https://www.conrad.ch/fr/p/2205521.html", "1", 35.95, "CHF",
+  "Reco. Perce presque tous les trous du coffret : 16 pour les M16, 20 pour le M20, 22,5 pour les boutons. 22 en stock, livr. 10 déc. "
+  "Budget : jeu de 3 Brüder Mannesmann M54603 (Conrad n° 2138891), 17.95 CHF, trous de 22 à agrandir à 22,5 à la lime."),
+ ("Lames de scie sauteuse métal Wolfcraft 8021100, tige T, tôle ≤ 3 mm, 10 pièces", CONRAD, "https://www.conrad.ch/fr/p/3805260.html", "1", 16.95, "CHF",
+  "Pour les découpes du ventilateur, de la grille et de l'embase C14. Livr. annoncée le 7 janv. "
+  "Plus rapide : Bosch Set Metal Advanced (Conrad n° 3757640), 12.95 CHF, livr. 10 déc. Vérifier que la scie prend la tige T."),
+]),
 ("Mécanique (hors JLC)", "", [
  ("Vis fraisées Torx M5 × 12 inox A2, DIN 965, TOOLCRAFT", CONRAD, "https://www.conrad.ch/fr/p/889799.html", "16", 1.60, "CHF",
   "14 fixent les 2 profilés 20 × 40 sur la plaque arrière du chariot X (MP-018), + 2 de réserve. 0.10 CHF pièce, 1242 en stock (vérifié 6 déc), Conrad n° 889799. "
@@ -184,7 +199,7 @@ DATA = [
 ]
 
 # Lignes pas encore décidées : affichées, mais hors du total ferme.
-A_DECIDER = ()
+A_DECIDER = ("Kit broche", "Pince à sertir à cliquet", "Foret étagé", "Lames de scie sauteuse")
 
 
 A_MESURER = ("Câble signaux Lapp", "Câble alim moteurs Lapp")
@@ -220,7 +235,7 @@ def hors_total():
 
 RETIRE = [
  "Plateau martyr (MDF, écrous à frapper, brides) : plus tard.",
- "Outillage (Loctite, Torx, fraises, palpeur, étau…) : plus tard.",
+ "Outillage de montage et d'usinage (Loctite, graisse, tournevis dynamométrique, fraises, palpeur, étau…) : voir achats/checklist_finale.md. Seuls les 3 outils pour l'armoire sont ici.",
  "Pendant PiBot et les variantes non retenues (autres alims, Rittal AX, Reichelt…) : voir l'ancienne liste `liste_achat.md`.",
 ]
 
@@ -263,8 +278,8 @@ def md():
     for c, v in t.items():
         o.append(f"- **{v:,.2f} {c}**".replace(",", "’"))
     for lab, d in hors_total():
-        o.append(f"- {lab} : " + " + ".join(money(v, c) for c, v in d.items()) + (" (coffret Tibox + plaque)" if lab.startswith("À décider") else " (câbles de chaîne, à mesurer sur la machine montée)"))
-    o += ["", "Sans les ports Galaxus et AliExpress.", "",
+        o.append(f"- {lab} : " + " + ".join(money(v, c) for c, v in d.items()) + (" (broche + VFD, outils pour l'armoire)" if lab.startswith("À décider") else " (câbles de chaîne, à mesurer sur la machine montée)"))
+    o += ["", "Sans les ports Galaxus et AliExpress, et sans le prix des 15 presse-étoupes M16 (à reporter).", "",
           "## Retiré pour l'instant", ""] + [f"- {x}" for x in RETIRE]
     o += ["", "## Déjà commandé (pour mémoire, hors total)", ""] + [f"- {a} : {p}" for a, p in DEJA]
     return "\n".join(o) + "\n"
@@ -293,7 +308,7 @@ def htm():
                      + "".join(tr) + "</tbody></table>")
     tot = " + ".join(f"{v:,.2f} {c}".replace(",", "’") for c, v in t.items())
     dec = "".join(f"{lab} : " + " + ".join(f"{v:.2f} {c}" for c, v in d.items())
-                  + (" (coffret Tibox + plaque)" if lab.startswith("À décider") else " (câbles de chaîne, à mesurer sur la machine montée)") + "<br>"
+                  + (" (broche + VFD, outils pour l'armoire)" if lab.startswith("À décider") else " (câbles de chaîne, à mesurer sur la machine montée)") + "<br>"
                   for lab, d in hors_total())
     return f"""<!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -314,7 +329,7 @@ ul{{color:#444}}
 </style></head><body>
 <h1>Liste d'achat CNC v2</h1>
 <p class=lead>6 déc. 2026. Liste propre sans variantes. Coche une ligne quand elle est commandée (non enregistré). Généré par <code>achats/sources/liste_v2.py</code>.</p>
-<div class=total>Total des lignes chiffrées : <b>{tot}</b><br>{dec}<small>Sans les ports Galaxus et AliExpress.</small></div>
+<div class=total>Total des lignes chiffrées : <b>{tot}</b><br>{dec}<small>Sans les ports Galaxus et AliExpress, et sans le prix des 15 presse-étoupes M16 (à reporter).</small></div>
 {''.join(parts)}
 <h2>Retiré pour l'instant</h2><ul>{''.join(f'<li>{e(x)}</li>' for x in RETIRE)}</ul>
 <h2>Déjà commandé (pour mémoire, hors total)</h2><ul>{''.join(f'<li>{e(a)} : {e(p)}</li>' for a, p in DEJA)}</ul>
