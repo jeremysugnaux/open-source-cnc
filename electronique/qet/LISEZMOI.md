@@ -2,6 +2,10 @@
 
 `armoire_CNC.qet` est le schéma électrique de l'armoire au format QElectroTech (projet de 10 folios, en français). Il reprend le schéma rév. F (`../schema_armoire_CNC.svg`, coffret Schneider S3D 600×500, sélecteur broche S3) et la liste d'achat v2 (`../../achats/liste_achat_v2.md`), avec les mêmes repères que le plan d'implantation.
 
+## Lisibilité du folio 3 (14 décembre 2026)
+
+Sous K1, les départs L' et N' (vers G1 et U1) étaient tracés sur le même trait horizontal : on aurait dit un court-circuit L-N. Ce n'était qu'un défaut de dessin : le contrôle du fichier confirme que L' et N' sont deux potentiels séparés. Maintenant, L' part à gauche et N' à droite, sans aucun croisement. Même défaut et même correction pour les ponts X1:L1 → L2 (tracé par le haut) et X1:N1 → N2 (tracé par le bas). Synthèse : le PE va de X0 directement à la barre PE de X1, et ne passe plus par Q0.
+
 ## Thermostat du ventilateur (14 décembre 2026)
 
 Commandé par jéjé : **B8** TRU COMPONENTS TC-NTL42-F01-NO (Conrad 3594056, 5.70 CHF), contact **NO** qui se ferme quand ça chauffe, réglé vers 35 °C. Folio 4 : X3:10 (+24) → B8 → E1 (potentiel **+24T**), retour E1 → X3:20. Ajouté à la nomenclature, au bornier, à la synthèse, au plan d'implantation (rail 1, en haut du coffret), au schéma SVG et à la liste v2.
