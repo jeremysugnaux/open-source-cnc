@@ -102,3 +102,14 @@ python3 electronique/sources/qet/build.py electronique/qet/armoire_CNC.qet
 ```
 
 Il faut QElectroTech installé (la collection est lue dans `/usr/share/qelectrotech/elements`, ou dans le dossier donné par la variable `QET_COLL`). Si le fichier est modifié à la main dans QElectroTech, ne plus le régénérer (les modifications seraient perdues).
+
+## Options du 14 déc. 2026 (folio 10)
+
+Nouveau folio 10 « Raspberry Pi A2 » : le Pi quitte le folio 4. G3 y arrive par deux renvois, +5 V et 0 V. La nomenclature passe au folio 11.
+Dessiné en pointillés, à monter plus tard :
+- **S4** : bouton « Arrêt Pi », XB5AW36B5. Son contact est entre GPIO3 et GND, sur le circuit 3,3 V. **H4** est la LED 24 V intégrée au bouton.
+- **K2** : relais statique Crydom DRA1-MPDCD3, commandé par GPIO17. **R1** : résistance 2,2 kΩ 1 W, charge minimale de K2.
+- **X3:21 / X3:22** : 2 bornes en plus.
+- **X5** : traversée USB vers le Pi.
+
+X4 (RJ45 Neutrik NE8FDX-P6) est ferme. Script et installation de la LED d'état : `electronique/raspberry_pi/`.

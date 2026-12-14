@@ -1,0 +1,7 @@
+#!/bin/sh
+# Lancé par systemd juste avant l'arrêt ou le redémarrage (dossier system-shutdown) :
+# éteint la LED de S4. Après l'arrêt, le GPIO17 garde cet état bas.
+LED=/sys/class/leds/s4led
+[ -d "$LED" ] || exit 0
+echo none > "$LED/trigger"
+echo 0 > "$LED/brightness"

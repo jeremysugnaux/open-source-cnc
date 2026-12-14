@@ -2,7 +2,7 @@
 <defs><marker id="arr" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#333"/></marker></defs>
 <rect x="0" y="0" width="2300" height="1440" fill="#fff"/>
 <text x="20.0" y="36.0" font-size="24" text-anchor="start" font-weight="bold" fill="#222">Armoire électrique CNC : plan d'implantation (plaque de montage, flancs, fond)</text>
-<text x="20.0" y="60.0" font-size="14" text-anchor="start" font-weight="normal" fill="#555">Rév. D du 10 déc. 2026 · coffret Schneider Spacial S3D NSYS3D6525P H 600 × L 500 × P 250 (Conrad 2972386) · plaque ≈ 550 × 450 fournie · Raspberry Pi 4 (CNCjs) + alim 5 V · sélecteur broche S3, bloc aux. 022.33 au lieu de KA1 · 1 mm = 1,25 px, cotes en mm · remplace la rév. C</text>
+<text x="20.0" y="60.0" font-size="14" text-anchor="start" font-weight="normal" fill="#555">Rév. D du 10 déc. 2026 · coffret Schneider Spacial S3D NSYS3D6525P H 600 × L 500 × P 250 (Conrad 2972386) · plaque ≈ 550 × 450 fournie · Raspberry Pi 4 (CNCjs) + alim 5 V · sélecteur broche S3, bloc aux. 022.33 au lieu de KA1 · options 14 déc : S4, K2, X5 (pointillés bleus) · 1 mm = 1,25 px, cotes en mm · remplace la rév. C</text>
 <text x="90.0" y="100.0" font-size="16" text-anchor="start" font-weight="bold" fill="#222">Vue de face, porte ouverte (plaque de montage 450 de large × 550 de haut)</text>
 <rect x="58.8" y="138.8" width="625.0" height="750.0" rx="2" fill="none" stroke="#999" stroke-width="1.5" stroke-dasharray="8,5"/>
 <text x="62.8" y="132.8" font-size="11" text-anchor="start" font-weight="normal" fill="#777">coffret 500 × 600 (extérieur), plaque centrée</text>
@@ -193,6 +193,9 @@
 <text x="478.8" y="645.0" font-size="9" text-anchor="start" font-weight="normal" fill="#777">câbles USB + RJ45 du Pi</text>
 <text x="478.8" y="661.2" font-size="9" text-anchor="start" font-weight="normal" fill="#777">puis réserve ≈ 100 × 90</text>
 <text x="478.8" y="677.5" font-size="9" text-anchor="start" font-weight="normal" fill="#777">(4e axe, laser, I/O…)</text>
+<rect x="627.5" y="620.0" width="12.5" height="112.5" rx="1" fill="#bbdefb" stroke="#1565c0" stroke-width="1.3" stroke-dasharray="4,3"/>
+<text x="621.2" y="725.0" font-size="9" text-anchor="end" font-weight="bold" fill="#1565c0">K2</text>
+<text x="621.2" y="710.0" font-size="8" text-anchor="end" font-weight="normal" fill="#1565c0">option</text>
 <rect x="121.2" y="754.4" width="525.0" height="43.8" rx="1" fill="#b0bec5" stroke="#607d8b" stroke-width="1.3"/>
 <rect x="125.0" y="746.2" width="11.9" height="60.0" rx="1" fill="#546e7a" stroke="#333" stroke-width="1.3"/>
 <rect x="136.9" y="745.9" width="6.5" height="60.6" rx="1" fill="#bdbdbd" stroke="#444" stroke-width="0.6"/>
@@ -364,11 +367,21 @@
 <text x="1395.0" y="718.0" font-size="12" text-anchor="start" font-weight="bold" fill="#c62828">X0 embase C14</text>
 <text x="1395.0" y="733.0" font-size="10" text-anchor="start" font-weight="normal" fill="#555">découpe 27,5 × 19,9</text>
 <text x="1395.0" y="746.0" font-size="10" text-anchor="start" font-weight="normal" fill="#555">à encliqueter, y 440</text>
-<circle cx="1365.0" cy="826.2" r="16.2" fill="#cfd8dc" stroke="#333" stroke-width="1.5"/>
+<circle cx="1365.0" cy="772.5" r="18.8" fill="#1e88e5" stroke="#333" stroke-width="1.8"/>
+<circle cx="1365.0" cy="772.5" r="8.8" fill="#bbdefb" stroke="#0d47a1" stroke-width="1.5"/>
+<text x="1395.0" y="770.5" font-size="12" text-anchor="start" font-weight="bold" fill="#1565c0">S4 Arrêt Pi</text>
+<text x="1395.0" y="785.5" font-size="10" text-anchor="start" font-weight="normal" fill="#555">option · XB5AW36B5 · y 482</text>
+<rect x="1348.8" y="806.9" width="32.5" height="38.8" rx="3" fill="#cfd8dc" stroke="#333" stroke-width="1.5"/>
+<circle cx="1365.0" cy="826.2" r="15.0" fill="#eceff1" stroke="#222" stroke-width="1.5"/>
 <rect x="1357.5" y="820.0" width="15.0" height="12.5" rx="1" fill="#555" stroke="#222" stroke-width="1"/>
-<text x="1395.0" y="824.2" font-size="12" text-anchor="start" font-weight="bold" fill="#2e7d32">X4 RJ45 IP67</text>
-<text x="1395.0" y="839.2" font-size="10" text-anchor="start" font-weight="normal" fill="#555">traversée Ethernet du Pi, y 525</text>
-<text x="1395.0" y="852.2" font-size="10" text-anchor="start" font-weight="normal" fill="#555">perçage selon modèle (≈ Ø 22)</text>
+<text x="1395.0" y="824.2" font-size="12" text-anchor="start" font-weight="bold" fill="#2e7d32">X4 RJ45</text>
+<text x="1395.0" y="839.2" font-size="10" text-anchor="start" font-weight="normal" fill="#555">Neutrik NE8FDX-P6 · y 525</text>
+<rect x="1348.8" y="856.9" width="32.5" height="38.8" rx="3" fill="#cfd8dc" stroke="#333" stroke-width="1.5" stroke-dasharray="4,3"/>
+<circle cx="1365.0" cy="876.2" r="15.0" fill="#eceff1" stroke="#222" stroke-width="1.5"/>
+<rect x="1357.5" y="870.0" width="15.0" height="12.5" rx="1" fill="#555" stroke="#222" stroke-width="1"/>
+<text x="1395.0" y="874.2" font-size="12" text-anchor="start" font-weight="bold" fill="#1565c0">X5 USB (option)</text>
+<text x="1395.0" y="889.2" font-size="10" text-anchor="start" font-weight="normal" fill="#555">Neutrik NAUSB-W · y 565</text>
+<text x="1244.0" y="912.0" font-size="10" text-anchor="start" font-weight="normal" fill="#555">X4/X5 : Ø 24 + 2×M3 · capot SCDX + joint SCDP-FX</text>
 <text x="1240.0" y="945.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">Tous à 150 du fond (100 de l'avant) : les corps</text>
 <text x="1240.0" y="960.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">(Q0 44, boutons/sélecteur ≈ 50, C14 27) dépassent</text>
 <text x="1240.0" y="975.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">de ≈ 20–30 mm sur le bord droit de la plaque,</text>

@@ -13,7 +13,7 @@ k = 1.25  # px par mm (vues de face et flancs)
 
 s.text(20, 36, "Armoire électrique CNC : plan d'implantation (plaque de montage, flancs, fond)", 24, bold=True)
 s.text(20, 60, "Rév. D du 10 déc. 2026 · coffret Schneider Spacial S3D NSYS3D6525P H 600 × L 500 × P 250 (Conrad 2972386) · "
-       "plaque ≈ 550 × 450 fournie · Raspberry Pi 4 (CNCjs) + alim 5 V · sélecteur broche S3, bloc aux. 022.33 au lieu de KA1 · 1 mm = 1,25 px, cotes en mm · remplace la rév. C",
+       "plaque ≈ 550 × 450 fournie · Raspberry Pi 4 (CNCjs) + alim 5 V · sélecteur broche S3, bloc aux. 022.33 au lieu de KA1 · options 14 déc : S4, K2, X5 (pointillés bleus) · 1 mm = 1,25 px, cotes en mm · remplace la rév. C",
        14, fill="#555")
 
 # ------------------------------------------------------------------ VUE DE FACE
@@ -99,6 +99,8 @@ T(249, 400, "CNCjs, boîtier DIN", 9, anchor="middle"); T(249, 412, "Joy-it RB-C
 T(249, 424, "≈ 105 × 90 (estimé)", 9, anchor="middle", fill=RD); T(249, 437, "ports USB/RJ45 →", 9, anchor="middle")
 R(307, 360, 139, 90, fill="none", stroke="#999", dash="4,3"); T(311, 380, "câbles USB + RJ45 du Pi", 9, fill="#777")
 T(311, 393, "puis réserve ≈ 100 × 90", 9, fill="#777"); T(311, 406, "(4e axe, laser, I/O…)", 9, fill="#777")
+R(430, 360, 10, 90, fill="#bbdefb", stroke="#1565c0", dash="4,3"); T(425, 444, "K2", 9, anchor="end", bold=True, fill="#1565c0")
+T(425, 432, "option", 8, anchor="end", fill="#1565c0")
 
 # Rail 3 (y axe 485) : X1 230 V, X3 24 V, X2 36 V
 Y3 = 485
@@ -186,8 +188,16 @@ for (yy, c, lab) in ((280, "#e53935", "S2 Arrêt"), (330, "#43a047", "S1 Marche"
 a, b = F(150, 440); s.rect(a - 15.5 * k, b - 12 * k, 31 * k, 24 * k, fill="#424242", stroke=DK, sw=1.5, rx=2)
 s.rect(a - 9 * k, b - 6 * k, 18 * k, 12 * k, fill="#9e9e9e", stroke="#222", sw=1, rx=1)
 s.text(a + 24 * k, b - 2, "X0 embase C14", 12, bold=True, fill=RD); s.text(a + 24 * k, b + 13, "découpe 27,5 × 19,9", 10, fill="#555"); s.text(a + 24 * k, b + 26, "à encliqueter, y 440", 10, fill="#555")
-a, b = F(150, 525); s.circle(a, b, 13 * k, fill="#cfd8dc", stroke=DK, sw=1.5); s.rect(a - 6 * k, b - 5 * k, 12 * k, 10 * k, fill="#555", stroke="#222", sw=1, rx=1)
-s.text(a + 24 * k, b - 2, "X4 RJ45 IP67", 12, bold=True, fill=GY); s.text(a + 24 * k, b + 13, "traversée Ethernet du Pi, y 525", 10, fill="#555"); s.text(a + 24 * k, b + 26, "perçage selon modèle (≈ Ø 22)", 10, fill="#555")
+# S4 (option) : poussoir lumineux « Arrêt Pi », sous S3 et C14
+a, b = F(150, 482); s.circle(a, b, 15 * k, fill="#1e88e5", stroke=DK, sw=1.8); s.circle(a, b, 7 * k, fill="#bbdefb", stroke="#0d47a1")
+s.text(a + 24 * k, b - 2, "S4 Arrêt Pi", 12, bold=True, fill="#1565c0"); s.text(a + 24 * k, b + 13, "option · XB5AW36B5 · y 482", 10, fill="#555")
+# X4 / X5 : traversées Neutrik format D (trou Ø 24 + 2 × M3), couvercle SCDX
+for (yy, lab, sub, opt) in ((525, "X4 RJ45", "Neutrik NE8FDX-P6 · y 525", False),
+                            (565, "X5 USB (option)", "Neutrik NAUSB-W · y 565", True)):
+    a, b = F(150, yy); s.rect(a - 13 * k, b - 15.5 * k, 26 * k, 31 * k, fill="#cfd8dc", stroke=DK, sw=1.5, rx=3, dash="4,3" if opt else None)
+    s.circle(a, b, 12 * k, fill="#eceff1", stroke="#222"); s.rect(a - 6 * k, b - 5 * k, 12 * k, 10 * k, fill="#555", stroke="#222", sw=1, rx=1)
+    s.text(a + 24 * k, b - 2, lab, 12, bold=True, fill="#1565c0" if opt else GY); s.text(a + 24 * k, b + 13, sub, 10, fill="#555")
+s.text(RX + 4, RY + FH * k - 8, "X4/X5 : Ø 24 + 2×M3 · capot SCDX + joint SCDP-FX", 10, fill="#555")
 s.lines(RX, RY + FH * k + 25, ["Tous à 150 du fond (100 de l'avant) : les corps", "(Q0 44, boutons/sélecteur ≈ 50, C14 27) dépassent",
                                "de ≈ 20–30 mm sur le bord droit de la plaque,", "là où il n'y a que les goulottes (devant elles).",
                                "Monter à blanc avant de percer.", "Air : entre en bas à gauche, sort en haut à droite."], 11, lh=15)

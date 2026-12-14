@@ -32,7 +32,7 @@ Solution retenue : **Pi en Ethernet**, câble réseau jusqu'au routeur ou au PC,
 | G3 | Mean Well **DDR-15G-5**, convertisseur rail DIN 9–36 V → 5 V 3 A, isolé | [2113497](https://www.conrad.ch/fr/p/2113497.html) | 25.95 (prix barré 27.95) | 17,5 mm de large. Pris sur le **24 V de G2** : pas de 230 V en plus. |
 | — | Carte microSD 32 Go (A1/A2, marque connue) | — | ≈ 10 | Galaxus ou autre |
 | — | Câble USB-A → USB-C 0,5 m + ferrite | — | ≈ 8 | |
-| X4 | Traversée RJ45 IP67 à visser + câble réseau | — | ≈ 15–20 | Modèle à choisir (perçage ≈ Ø 22) |
+| X4 | Traversée RJ45 Neutrik NE8FDX-P6 + patch Digitus 0,5 m (choisi le 14 déc) | 1419447, 3409838 | 21.60 | Trou Ø 24 + 2 × M3, capot SCDX + joint SCDP-FX (Thomann) |
 | — | Petit câble 5 V : G3 → Pi (USB-C à souder ou bornier vers USB-C) | — | ≈ 5 | Fil 0,75 mm² rouge/noir déjà prévu |
 
 **Total ≈ 145 CHF**, dont 103.70 lus chez Conrad.
@@ -62,3 +62,8 @@ Implantation rév. C (500 × 600) : rails 1 et 2 inchangés, G3 ajouté au bout 
 - ✅ jéjé a déjà un Raspberry Pi : ajoutés à la liste seulement G3 DDR-15G-5 (25.95) et le support DIN universel Joy-it RB-DIN-Rail (4.60). Total ferme 970.09 CHF + 102.25 USD. Modèle du Pi à confirmer (un Pi 5 demande une alim 5 A).
 - Schéma : A2 Pi, G3 DDR-15G-5 sur X3 (+24 / 0 V), liaison USB A2 → A1 (port CP2102), X4.
 - FluidNC : rien à changer pour l'USB (console UART0 à 115 200 bauds). CNCjs : choisir le port `/dev/ttyUSB0` (CP2102), contrôleur Grbl.
+
+
+## Mise à jour du 14 déc. 2026
+
+Tout passe par le Pi : le laptop ouvre l'interface par le RJ45 X4, il ne se branche plus sur la PiBot. Options dessinées, à monter plus tard : bouton « Arrêt Pi » S4 lumineux (LED d'état par K2), traversée USB X5 vers le Pi. Voir [`raspberry_pi/LISEZMOI.md`](raspberry_pi/LISEZMOI.md) et le folio 10 du schéma QET.
