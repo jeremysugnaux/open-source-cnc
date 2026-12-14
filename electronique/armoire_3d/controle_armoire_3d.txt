@@ -1,0 +1,44 @@
+Contrôle de l'armoire 3D (généré par assemblage_armoire.py)
+
+Collisions (volume commun > 0,5 mm³), porte fermée : aucune
+
+Dégagements d'aération (zones à garder libres) :
+  - G1 : 40 au-dessus (Mean Well XDR) : libre
+  - G1 : 20 en dessous (Mean Well XDR) : libre
+  - G2 : 40 au-dessus (Mean Well HDR) : libre
+  - G2 : 20 en dessous (Mean Well HDR) : libre
+  - G1/G2 : 5 entre eux (Mean Well) : libre
+  - U1 VFD : 50 au-dessus (choix de jéjé (5 cm)) : libre
+  - U1 VFD : 50 en dessous (choix de jéjé (5 cm)) : libre
+  - U1 VFD : 40 devant (air, câbles) (accès au clavier) : libre
+
+Profondeur libre devant les composants de la plaque (jusqu'au joint de porte, z = 242) :
+  - butées                       avant à z =  62.5 → 180.0 mm libres
+  - G1 XDR-240E-36               avant à z = 143.7 →  98.8 mm libres
+  - G2 HDR-60-24                 avant à z =  82.0 → 160.5 mm libres
+  - F1 C10 1P+N                  avant à z = 107.5 → 135.0 mm libres
+  - K1 Finder 22.32              avant à z =  88.3 → 154.2 mm libres
+  - K1 aux. 022.33               avant à z =  88.3 → 154.2 mm libres
+  - G3 DDR-15G-5                 avant à z =  83.5 → 159.0 mm libres
+  - A1 PiBot V5.88 Ultra         avant à z =  74.5 → 168.0 mm libres
+  - A2 Raspberry Pi 4            avant à z =  87.5 → 155.0 mm libres
+  - X1 230 V + PE                avant à z =  72.5 → 170.0 mm libres
+  - X3 24 V                      avant à z =  72.5 → 170.0 mm libres
+  - X2 36 V                      avant à z =  72.5 → 170.0 mm libres
+  - U1 VFD Huanyang 2,2 kW       avant à z = 193.0 →  49.5 mm libres
+
+Longueurs de câble modélisées (+10 % de mou, sans les sorties vers la machine) :
+  - Ethernet Pi → X4                      0.29 m
+  - UNITRONIC FD CY 4×0,25 (signaux)      3.84 m
+  - USB Pi → PiBot                        0.04 m
+  - bleu 1,5 (N)                          3.87 m
+  - brun 1,5 (L)                          3.90 m
+  - coax antenne                          0.43 m
+  - noir 0,75 (0 V)                       6.11 m
+  - orange 36 V (+36)                     0.78 m
+  - rouge 0,75 (+24)                      6.63 m
+  - vert-jaune 1,5 (PE)                   2.61 m
+  - ÖLFLEX CHAIN 809 CY 4G1 (broche)      0.49 m
+  - ÖLFLEX FD 810 2×1 (moteurs)           1.21 m
+
+Câbles représentatifs : un fil par liaison principale du schéma rév. F, pas chaque pont de bornier.

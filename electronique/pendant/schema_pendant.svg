@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="960" viewBox="0 0 1800 960" font-family="DejaVu Sans, Helvetica, Arial, sans-serif">
+<defs><marker id="arr" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#333"/></marker></defs>
+<rect x="0" y="0" width="1800" height="960" fill="#fff"/>
+<text x="20.0" y="36.0" font-size="24" text-anchor="start" font-weight="bold" fill="#222">Pendant FluidNC maison — schéma de principe rév. B (simple : écran tactile + volant)</text>
+<text x="20.0" y="60.0" font-size="14" text-anchor="start" font-weight="normal" fill="#555">9 déc. 2026 · écran ESP32-S3 4,3" IPS 800×480 capacitif (ESP32-8048S043C) · interface LVGL personnalisée · UART filaire vers PiBot V5.88 Ultra · pas d'AU sur le pendant</text>
+<rect x="15.0" y="80.0" width="1150.0" height="780.0" rx="10" fill="#f6fbff" stroke="#1565c0" stroke-width="2" stroke-dasharray="10,6"/>
+<text x="30.0" y="104.0" font-size="15" text-anchor="start" font-weight="bold" fill="#1565c0">BOÎTIER DU PENDANT (tenu à la main ou aimanté sur le portique)</text>
+<rect x="1195.0" y="80.0" width="590.0" height="780.0" rx="10" fill="#fff8f0" stroke="#ef6c00" stroke-width="2" stroke-dasharray="10,6"/>
+<text x="1210.0" y="104.0" font-size="15" text-anchor="start" font-weight="bold" fill="#ef6c00">ARMOIRE (Rittal)</text>
+<rect x="40.0" y="130.0" width="440.0" height="330.0" rx="4" fill="#e3f2fd" stroke="#333" stroke-width="1.5"/>
+<text x="260.0" y="150.0" font-size="14" text-anchor="middle" font-weight="bold" fill="#222">U1 — écran ESP32-8048S043C (Sunton / Guition)</text>
+<text x="50.0" y="170.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">ESP32-S3 · 16 Mo flash · 8 Mo PSRAM</text>
+<text x="50.0" y="186.2" font-size="12" text-anchor="start" font-weight="normal" fill="#222">écran 4,3" IPS 800×480 (RGB parallèle, ST7262)</text>
+<text x="50.0" y="202.4" font-size="12" text-anchor="start" font-weight="normal" fill="#222">tactile capacitif GT911 (I2C IO19/IO20)</text>
+<text x="50.0" y="218.6" font-size="12" text-anchor="start" font-weight="normal" fill="#222">USB-C : flash, debug, alim 5 V pour les essais</text>
+<text x="50.0" y="234.8" font-size="12" text-anchor="start" font-weight="normal" fill="#222"></text>
+<text x="50.0" y="251.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Connecteur UART (P1, 4 pts) : 5 V · TX · RX · GND</text>
+<text x="50.0" y="267.2" font-size="12" text-anchor="start" font-weight="normal" fill="#222">   → liaison FluidNC + alimentation 5 V</text>
+<text x="50.0" y="283.4" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Connecteur d'extension : IO17 · IO18 (+3V3, GND)</text>
+<text x="50.0" y="299.6" font-size="12" text-anchor="start" font-weight="normal" fill="#222">   → volant A = IO17, B = IO18 (compteur PCNT)</text>
+<text x="50.0" y="315.8" font-size="12" text-anchor="start" font-weight="normal" fill="#222"></text>
+<text x="50.0" y="332.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Brochage des connecteurs : à confirmer sur la</text>
+<text x="50.0" y="348.2" font-size="12" text-anchor="start" font-weight="normal" fill="#222">sérigraphie de la carte reçue (versions variables).</text>
+<rect x="520.0" y="130.0" width="620.0" height="450.0" rx="8" fill="#fff" stroke="#6a1b9a" stroke-width="2.5"/>
+<text x="830.0" y="152.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#6a1b9a">Petite carte « PND-B » (PCB 2 couches JLCPCB, 60 × 45 mm)</text>
+<rect x="540.0" y="175.0" width="280.0" height="175.0" rx="4" fill="#e8f5e9" stroke="#333" stroke-width="1.5"/>
+<text x="680.0" y="195.0" font-size="14" text-anchor="middle" font-weight="bold" fill="#222">Alimentation 24 V → 5 V</text>
+<text x="550.0" y="215.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">J1 bornier 3,5 mm : +24 V · 0 V</text>
+<text x="550.0" y="229.8" font-size="11" text-anchor="start" font-weight="normal" fill="#222">F1 PTC 1206 300 mA · D1 SS34</text>
+<text x="550.0" y="244.7" font-size="11" text-anchor="start" font-weight="normal" fill="#222">D2 TVS SMBJ33A · C1 10 µF/50 V</text>
+<text x="550.0" y="259.6" font-size="11" text-anchor="start" font-weight="normal" fill="#222">U2 Traco TSR 1-2450 (1 A)</text>
+<text x="550.0" y="274.4" font-size="11" text-anchor="start" font-weight="normal" fill="#222">C2 22 µF · LED1 « 5 V »</text>
+<text x="550.0" y="289.2" font-size="11" text-anchor="start" font-weight="normal" fill="#222">écran 4,3" ≈ 400 mA sous 5 V</text>
+<rect x="840.0" y="175.0" width="280.0" height="175.0" rx="4" fill="#e1f5fe" stroke="#333" stroke-width="1.5"/>
+<text x="980.0" y="195.0" font-size="14" text-anchor="middle" font-weight="bold" fill="#222">Liaison série</text>
+<text x="850.0" y="215.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">J2 bornier : TX · RX · GND (câble)</text>
+<text x="850.0" y="229.8" font-size="11" text-anchor="start" font-weight="normal" fill="#222">R8/R9 100 Ω + U4 USBLC6-2SC6 (ESD)</text>
+<text x="850.0" y="244.7" font-size="11" text-anchor="start" font-weight="normal" fill="#222">J7 → P1 de l'écran : 5V TX RX GND</text>
+<text x="850.0" y="259.6" font-size="11" text-anchor="start" font-weight="normal" fill="#222">3,3 V TTL, 115 200 bauds</text>
+<text x="850.0" y="274.4" font-size="11" text-anchor="start" font-weight="normal" fill="#222">TX pendant → RX PiBot (croisé)</text>
+<rect x="540.0" y="370.0" width="580.0" height="190.0" rx="4" fill="#ede7f6" stroke="#333" stroke-width="1.5"/>
+<text x="830.0" y="390.0" font-size="14" text-anchor="middle" font-weight="bold" fill="#222">Volant MPG : 5 V → 3,3 V</text>
+<text x="550.0" y="410.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">J3 bornier 4 pts : +5 V · 0 V · A · B</text>
+<text x="550.0" y="424.9" font-size="11" text-anchor="start" font-weight="normal" fill="#222">R1/R2 4,7 kΩ pull-up vers +5 V (sorties NPN ou push-pull)</text>
+<text x="550.0" y="439.7" font-size="11" text-anchor="start" font-weight="normal" fill="#222">R3/R4 100 Ω + C3/C4 1 nF · U3 74LVC2G17 (Schmitt, entrées 5 V tolérantes)</text>
+<text x="550.0" y="454.6" font-size="11" text-anchor="start" font-weight="normal" fill="#222">U3 alimenté par le 3V3 de l'écran + C5 100 nF</text>
+<text x="550.0" y="469.4" font-size="11" text-anchor="start" font-weight="normal" fill="#222">J4 → extension de l'écran : IO17 (A), IO18 (B), GND, 3V3</text>
+<text x="550.0" y="484.2" font-size="11" text-anchor="start" font-weight="normal" fill="#222">Option sans PCB : 2 diviseurs 2,2 k / 3,3 k sur plaque à pastilles</text>
+<rect x="40.0" y="500.0" width="440.0" height="140.0" rx="4" fill="#ede7f6" stroke="#333" stroke-width="1.5"/>
+<text x="260.0" y="520.0" font-size="14" text-anchor="middle" font-weight="bold" fill="#222">Volant MPG 60 mm</text>
+<text x="50.0" y="540.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">100 impulsions/tour, 5 V, 4 bornes (+5V, 0V, A, B)</text>
+<text x="50.0" y="556.2" font-size="12" text-anchor="start" font-weight="normal" fill="#222">bride Ø 80 · découpe Ø 62 · 3 × M4 sur Ø 72</text>
+<text x="50.0" y="572.4" font-size="12" text-anchor="start" font-weight="normal" fill="#222">(cotes à vérifier à réception)</text>
+<rect x="40.0" y="670.0" width="440.0" height="150.0" rx="4" fill="#fff3e0" stroke="#333" stroke-width="1.5"/>
+<text x="260.0" y="690.0" font-size="14" text-anchor="middle" font-weight="bold" fill="#222">Câble pendant (fixe)</text>
+<text x="50.0" y="710.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">PUR highflex 8 × 0,14 mm², Ø 4,1 (Conrad 486525)</text>
+<text x="50.0" y="726.2" font-size="12" text-anchor="start" font-weight="normal" fill="#222">3 à 5 m, presse-étoupe M16 aux deux bouts</text>
+<text x="50.0" y="742.4" font-size="12" text-anchor="start" font-weight="normal" fill="#222">1 +24 V · 2 0 V · 3 TX→RX PiBot · 4 RX←TX PiBot</text>
+<text x="50.0" y="758.6" font-size="12" text-anchor="start" font-weight="normal" fill="#222">5 GND signal · 6–8 réserve (bouton futur…)</text>
+<polyline points="480.0,210.0 520.0,210.0" fill="none" stroke="#6a1b9a" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="484.0" y="204.0" font-size="11" text-anchor="start" font-weight="bold" fill="#6a1b9a">P1</text>
+<polyline points="480.0,320.0 520.0,320.0 520.0,470.0 540.0,470.0" fill="none" stroke="#6a1b9a" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="484.0" y="314.0" font-size="11" text-anchor="start" font-weight="bold" fill="#6a1b9a">ext.</text>
+<polyline points="480.0,570.0 510.0,570.0 510.0,520.0 540.0,520.0" fill="none" stroke="#6a1b9a" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="480.0,745.0 1170.0,745.0 1170.0,260.0 1215.0,260.0" fill="none" stroke="#6a1b9a" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1170.0,520.0 1215.0,520.0" fill="none" stroke="#2e7d32" stroke-width="3" stroke-linejoin="round"/>
+<text x="1176.0" y="252.0" font-size="11" text-anchor="start" font-weight="bold" fill="#6a1b9a">3·4·5</text>
+<text x="1176.0" y="512.0" font-size="11" text-anchor="start" font-weight="bold" fill="#2e7d32">1·2</text>
+<rect x="1215.0" y="140.0" width="550.0" height="250.0" rx="4" fill="#e3f2fd" stroke="#333" stroke-width="1.5"/>
+<text x="1490.0" y="160.0" font-size="14" text-anchor="middle" font-weight="bold" fill="#222">PiBot V5.88 Ultra (ESP32-S3, FluidNC)</text>
+<text x="1225.0" y="180.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Port RJ12 « pendant / UART » (3,3 V TTL)</text>
+<text x="1225.0" y="196.2" font-size="12" text-anchor="start" font-weight="normal" fill="#222">→ fiche RJ12 6P6C sur les conducteurs 3, 4, 5</text>
+<text x="1225.0" y="212.4" font-size="12" text-anchor="start" font-weight="normal" fill="#222">BROCHAGE RJ12 À VÉRIFIER (doc / config PiBot)</text>
+<text x="1225.0" y="228.6" font-size="12" text-anchor="start" font-weight="normal" fill="#222">ne pas utiliser le 5 V du RJ12</text>
+<text x="1225.0" y="244.8" font-size="12" text-anchor="start" font-weight="normal" fill="#222"></text>
+<text x="1225.0" y="261.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">config.yaml : uart1 (broches du RJ12, baud 115200)</text>
+<text x="1225.0" y="277.2" font-size="12" text-anchor="start" font-weight="normal" fill="#222">+ uart_channel1 (report_interval_ms: 75)</text>
+<text x="1225.0" y="293.4" font-size="12" text-anchor="start" font-weight="normal" fill="#222">→ firmware/config_fluidnc_pendant.yaml</text>
+<rect x="1215.0" y="420.0" width="550.0" height="150.0" rx="4" fill="#e8f5e9" stroke="#333" stroke-width="1.5"/>
+<text x="1490.0" y="440.0" font-size="14" text-anchor="middle" font-weight="bold" fill="#222">Alim G2 24 V (HDR-60-24) / bornier X3</text>
+<text x="1225.0" y="460.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">+24 V et 0 V sur X3 (avant K1) : le pendant reste</text>
+<text x="1225.0" y="476.2" font-size="12" text-anchor="start" font-weight="normal" fill="#222">allumé pendant un AU et affiche l'alarme</text>
+<text x="1225.0" y="492.4" font-size="12" text-anchor="start" font-weight="normal" fill="#222">≈ 2,5 W, négligeable pour 60 W</text>
+<rect x="1215.0" y="600.0" width="550.0" height="130.0" rx="4" fill="#ffebee" stroke="#333" stroke-width="1.5"/>
+<text x="1490.0" y="620.0" font-size="14" text-anchor="middle" font-weight="bold" fill="#c62828">Arrêt d'urgence</text>
+<text x="1225.0" y="640.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Pas d'AU sur le pendant (choix du 9 déc.) :</text>
+<text x="1225.0" y="656.2" font-size="12" text-anchor="start" font-weight="normal" fill="#222">l'AU fixe XALK178F près du poste reste la seule</text>
+<text x="1225.0" y="672.4" font-size="12" text-anchor="start" font-weight="normal" fill="#222">coupure d'urgence (chaîne K1 inchangée).</text>
+<text x="20.0" y="900.0" font-size="12" text-anchor="start" font-weight="normal" fill="#555">Références : ESP3D-X github.com/luc-github/ESP3D-X (GPL-3) · LVGL lvgl.io (MIT) · FluidDial / GrblParser (bdring, MitchBradley). Valeurs indicatives, rév. B non testée.</text>
+<text x="20.0" y="920.0" font-size="12" text-anchor="start" font-weight="normal" fill="#555">Source : electronique/pendant/sources/schema_pendant.py</text>
+</svg>

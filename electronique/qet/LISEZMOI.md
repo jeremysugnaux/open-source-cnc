@@ -1,0 +1,78 @@
+# Schéma de l'armoire dans QElectroTech
+
+`armoire_CNC.qet` est le schéma électrique de l'armoire au format QElectroTech (projet de 10 folios, en français). Il reprend le schéma rév. F (`../schema_armoire_CNC.svg`, coffret Schneider S3D 600×500, sélecteur broche S3) et la liste d'achat v2 (`../../achats/liste_achat_v2.md`), avec les mêmes repères que le plan d'implantation.
+
+## Contrôle du 14 décembre 2026 (2e passe)
+
+Contrôle du XML par script (toutes les liaisons, renvois, références croisées) et visuel dans QElectroTech 0.90.
+
+**OK** : aucun fil vers une borne inexistante, aucun renvoi de folio orphelin, bobine K1 liée à ses 3 contacts (pôles, 022.33 13-14 et 23-24). Seules bornes libres : X1:PE1 côté bas et X1:PE9 (réserve), normal. Conforme à la rév. F : S3-1 en série dans FOR, S3-2 sur IN9, S0 21-22 + K1 23-24 entre IN8 et COM, auto-maintien par 022.33 13-14, G2 avant K1, G1 et U1 après K1. Pas de court-circuit entre +24, 0 V, +36 et 0 V 36 ; 0 V 24 V relié au PE en un seul point (X3:11 → X1:PE8). Calibres cohérents entre folios (X0 C14 10 A, Q0 20 A, F1 C10, fils 1,5 mm² / 0,75 mm²) ; renvois et numéros de folio justes.
+
+**Corrigé** :
+- Raspberry Pi **A2**, convertisseur **G3** DDR-15G-5 et traversée RJ45 **X4** ajoutés au folio 4 (achetés, au plan d'implantation, mais absents du schéma). G3 sur X3:10 / X3:20 avec le ventilateur (embouts doubles), USB A2 → A1 (renvoi vers le folio 6), aussi dans la synthèse.
+- Numéros de fils par potentiel partout : plus de « pont », BN/BU/BK ni fils sans numéro (IN1…IN9, COM, X.STEP…). Potentiels séparés par un organe = numéros différents : L0/N0 avant Q0, L01/N01 entre Q0 et F1, L/N après F1, L'/N' après K1 ; FOR1 (relais PiBot → S3-1) et FOR (S3-1 → variateur).
+- Nomenclature : colonne Qté, câbles numérotés W1 (commande VFD), W2 (broche), W3 (alim moteurs), W4 (signaux) au lieu de « W » ; W1 manquait.
+- Folio 4 : bornier X3 décrit « rouge = +24 » alors que le folio 9 dit « pas de borniers rouges » ; texte qui sortait du cadre. Folios 2, 6, 8 : textes superposés déplacés.
+
+**Proposé, pas fait** (choix à valider) :
+1. **F1 → Q1** : selon la CEI 81346-2:2019 et l'usage français, un disjoncteur est repéré Q (F = fusible). Touche aussi l'implantation et les listes.
+2. **Couleurs 24 V** : l'EN 60204-1 recommande le bleu foncé pour la commande en courant continu et réserve le noir à la puissance. Le rouge (+24) / noir (0 V) est admis s'il est documenté (c'est le cas au folio 1) ; à changer seulement si le fil n'est pas encore acheté.
+3. **U1** variateur : la CEI 81346-2:2019 dirait T (convertisseur) ; U (ancienne CEI 60750) reste très courant. Garder.
+4. S0 (2 contacts) et S3 (2 contacts) sont dessinés comme deux symboles « maître » de même repère : QElectroTech n'a pas de symbole esclave pour ces boutons, donc pas de référence croisée automatique entre eux. Repères justes, rien à corriger.
+5. `../schema_armoire_CNC.svg` (rév. F) n'a pas non plus A2 / G3 / X4.
+
+## Mise à jour du 14 décembre 2026
+
+Ajout des points à vérifier notés le 13 décembre (schéma inchangé, seulement des notes) :
+
+- **Folio 1** (points 7 à 10) et **folio 3** : l'embase X0 C14 10 A, le cordon T12 et F1 C10 suffisent seulement si le variateur ne tire pas plus de 10 A. Lire le courant d'entrée sur la plaque du VFD 2,2 kW. S'il dépasse 10 A : embase C20 16 A, F1 C16 et prise 16 A (T23/T25).
+- **Folio 5** : K1 Finder 22.32.0.024.4320 a une bobine AC/DC, alimentée ici en 24 V DC. Pas de pont redresseur externe ; une diode seulement si la fiche Finder indique une bobine DC pure.
+- **Folio 6** : l'AU est un contact NF (S0 21-22 + K1 23-24). Dans FluidNC, l'inverser par `:low` sur la pin, pas par `$10`. La coupure de puissance reste faite par K1. S3-2 → `safety_door_pin` : tester à vide (pause puis redémarrage de la broche par FluidNC) avant le premier usinage.
+
+## Ouvrir le fichier
+
+1. Télécharger `armoire_CNC.qet` (sur GitHub : ouvrir le fichier, puis bouton « Download raw file »).
+2. Le copier dans le dossier du projet CNC sur l'ordinateur (n'importe quel dossier : le fichier contient tous ses symboles).
+3. Dans QElectroTech : **Fichier > Ouvrir** (Ctrl+O), choisir `armoire_CNC.qet`.
+4. Les folios apparaissent à gauche dans « Projets » et en onglets. Double-cliquer sur un folio pour l'afficher.
+5. Pour sauver les modifications : **Fichier > Enregistrer**. Pour une image ou un PDF : **Fichier > Exporter** ou **Fichier > Exporter en PDF**.
+
+Testé avec QElectroTech 0.90 (Linux) le 14 décembre 2026 : le fichier s'ouvre sans erreur, les 10 folios s'affichent et s'exportent (images et PDF dans `apercu/`). Les versions plus récentes (0.100…) ouvrent les fichiers 0.90.
+
+## Contenu
+
+| Folio | Contenu |
+|---|---|
+| 1 | Page de garde, sommaire, points à vérifier, sécurité |
+| 2 | **Synthèse** : vue d'ensemble de toute l'armoire sur une page (blocs et liaisons : 230 V, alims, AU/K1, PiBot, moteurs, broche) |
+| 3 | Puissance 230 V : embase C14 (X0), Q0, F1, bornier X1, contacteur K1, terre PE1…PE9 |
+| 4 | Alimentations G2 24 V (avant K1) et G1 36 V (après K1), bornier X3, ventilateur E1, convertisseur G3 24 → 5 V, Raspberry Pi A2, traversée RJ45 X4 |
+| 5 | Commande 24 V : arrêt d'urgence S0 (11-12), Arrêt S2, Marche S1, auto-maintien par le bloc 022.33 de K1 (13-14), bobine K1 ; S0 21-22 + K1 23-24 vers la PiBot |
+| 6 | PiBot A1 : alimentation et entrées, capteurs B1…B6, palpeur B7, entrée AU ; **sortie broche** (RELAIS NO/COM, 0-10V, GND) avec renvois vers U1 au folio 8 |
+| 7 | PiBot A1 : sorties drivers, moteurs M2…M5 (iCL57-23), bornier X2 |
+| 8 | Variateur U1, broche M1 ; commande FOR, DCM, VI, ACM arrivant de la PiBot (renvois du folio 6, câble W1) |
+| 9 | Liste des bornes X1, X2, X3 |
+| 10 | Nomenclature |
+
+Les renvois entre folios (petites flèches) sont liés : QElectroTech affiche le folio et la case de l'autre bout (ex. « 3-B2 »). La bobine K1 est liée à ses contacts (pôles et bloc 022.33) (références croisées).
+
+## Limites (à lire)
+
+- **Brochage PiBot V5.88 Ultra non publié** : les noms IN1…IN8, COM, RELAIS NO/COM, 0-10V, X STEP… sont des noms logiques, pas la sérigraphie de la carte. Le cavalier NPN/PNP des entrées, la borne commune et l'affectation des voies moteurs sont à vérifier sur le wiki PiBot avant de câbler.
+- **Bornes du variateur** (FOR, DCM, VI, ACM) et paramètres PD001/PD002 : selon la version du Huanyang, à confirmer sur la notice livrée.
+- **Capteurs** IWF12-04NO-L22 : NPN ou PNP à vérifier ; le symbole utilisé est un capteur inductif 3 fils générique.
+- **iCL57-23** : niveau d'entrée (5 V ou 24 V) et logique de ENA à vérifier.
+- **Symboles standard** de la collection QElectroTech pour Q0, F1, K1, S0, S1, S2, S3, bornes, terre, broche, ventilateur, capteurs et renvois. Les appareils sans symbole adapté (embase C14, alimentations Mean Well, variateur, PiBot, iCL57-23) sont dessinés comme des rectangles avec leurs bornes nommées.
+- F1 est dessiné avec le symbole 2 pôles de la collection ; le disjoncteur réel est un 1P+N.
+- Les tableaux des folios 8 et 9 sont du texte simple (pas les tableaux automatiques de QElectroTech) : à mettre à jour à la main si le schéma change.
+- Schéma de principe, non certifié : tout le 230 V doit être contrôlé par un électricien avant la première mise sous tension.
+
+## Régénérer le fichier
+
+`../sources/qet/build.py` produit le fichier (`qetlib.py` écrit le XML et embarque les symboles de la collection installée) :
+
+```
+python3 electronique/sources/qet/build.py electronique/qet/armoire_CNC.qet
+```
+
+Il faut QElectroTech installé (la collection est lue dans `/usr/share/qelectrotech/elements`, ou dans le dossier donné par la variable `QET_COLL`). Si le fichier est modifié à la main dans QElectroTech, ne plus le régénérer (les modifications seraient perdues).
