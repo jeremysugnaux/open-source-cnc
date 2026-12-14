@@ -18,7 +18,7 @@ def blk(name, title, lines, w, h, terms, fill=None):
 S = f0
 # ------------------------------------------------------------------ chaîne 230 V (haut)
 bX0 = S.add(blk("X0", "Arrivée 230 V", ["cordon T12 → C13 10 A", "embase C14 (flanc droit)"], 140, 60,
-                [("e", 0, "L N PE")]), 110, 150, "X0", lpos=(-70, -50))
+                [("e", 0, "L N"), ("s", 30, "PE")]), 110, 150, "X0", lpos=(-70, -50))
 bQ0 = S.add(blk("Q0", "Interrupteur général", ["TRU TC-LW26-20, 20 A", "flanc droit, coupe L et N"], 150, 60,
                 [("w", 0, "in"), ("e", 0, "out")]), 300, 150, "Q0", lpos=(-75, -50))
 bF1 = S.add(blk("F1", "Disjoncteur C10", ["1P+N, rail DIN", "FI 30 mA : celui de la maison"], 150, 60,
@@ -31,7 +31,8 @@ bU1 = S.add(blk("U1", "Variateur Huanyang 2,2 kW", ["230 V mono → 3~ 0–400 H
                 [("w", 0, "R S PE"), ("e", 0, "U V W PE"), ("s", 0, "commande")]), 1150, 150, "U1", lpos=(-90, -55))
 bM1 = S.add(blk("M1", "Broche 2,2 kW", ["refroidie par air", "ÖLFLEX CHAIN 809 CY 4G1, 5 m"], 150, 60,
                 [("w", 0, "U V W PE")]), 1430, 150, "M1", lpos=(-75, -50))
-S.wire(bX0.t(0), bQ0.t("in"), "L N PE · 1,5 mm²", BR)
+S.wire(bX0.t("L N"), bQ0.t("in"), "L N · 1,5 mm²", BR)
+S.wire(bX0.t("PE"), bX1.t("PE"), "PE (direct, pas par Q0)", GN)
 S.wire(bQ0.t("out"), bF1.t("in"), "L N", BR)
 S.wire(bF1.t("out"), bX1.t("in"), "L N", BR)
 S.wire(bX1.t("vers K1"), bK1.t("L N"), "L N", BR)
@@ -58,7 +59,7 @@ bCMD = S.add(blk("CMD", "Commande Marche / Arrêt / AU", ["S0 AU Pizzato (11-12,
                  [("w", 0, "+24 0V"), ("n", 0, "bobine K1"), ("s", 0, "S0 21-22")]), 940, 540, "S0 S1 S2 S3", lpos=(-95, -60))
 S.wire(bX3.t("commande"), bCMD.t("+24 0V"), "+24 0V", RD)
 S.wire(bCMD.t("bobine K1"), bK1.t("bobine"), "K1 A1-A2", RD, dash=True)
-bE1 = S.add(blk("E1", "Ventilateur 24 V", ["Elmeko LV 80 + grille GV 80, thermostat B8"], 160, 40,
+bE1 = S.add(blk("E1", "Ventilateur 24 V", ["LV 80 + GV 80 · thermostat B8"], 160, 40,
                 [("e", 0, "+ -")]), 470, 520, "E1", lpos=(-80, -40))
 S.wire(bX3.t("E1"), bE1.t("+ -"), "+24 0V", RD)
 bA2 = S.add(blk("A2", "Raspberry Pi 4 (CNCjs) + G3", ["G3 DDR-15G-5 : 24 V → 5 V isolé", "Ethernet : traversée RJ45 X4"], 190, 50,
