@@ -65,7 +65,7 @@ def terms(x, yc, cols, lab):
     a, b = P((x + xx) / 2, yc + 36); s.text(a, b, lab, 10, anchor="middle", bold=True)
     return xx
 
-# Rail 1 (y axe 132) : butée, G1, G2, F1, K1 + bloc aux. 022.33, G3, butée
+# Rail 1 (y axe 132) : butée, G1, G2, F1, K1 + bloc aux. 022.33, G3, B8, butée
 Y1 = 132
 rail(192, Y1, 256)
 x = stop(195, Y1)
@@ -75,6 +75,7 @@ comp(x, Y1, 36, 85, "F1 C10 1P+N", "#fff9c4"); x += 36 + 9
 comp(x, Y1, 17.5, 84, "K1 22.32", "#ffe0b2"); x += 17.5
 comp(x, Y1, 9, 84, "", "#ffcc80"); T(x + 4.5, Y1 + 56, "022.33", 8, anchor="middle", bold=True); x += 9 + 9
 comp(x, Y1, 17.5, 93, "G3 DDR-15G-5", "#b2ebf2", 9); x += 17.5
+comp(x, Y1, 17, 83, "B8 thermostat", "#ffcdd2", 9); x += 17
 x = stop(x, Y1)
 R(x + 3, 95, 446 - x - 3, 75, fill="none", stroke="#999", dash="4,3"); T(x + 6, 135, "libre", 9, fill="#777"); T(x + 6, 147, f"≈ {446 - x:.0f}", 9, fill="#777")
 a, b = P(215, 62); s.text(a, b, "40 libres ↑", 9, anchor="middle", fill=OR, bold=True)
@@ -138,7 +139,7 @@ T(470, 539, "← GT3 : y 520–550", 11, fill="#455a64"); T(470, 112, "← VFD :
 s.lines(OX, OY + 600 * k, [
     "Cotes depuis le coin haut gauche de la plaque (450 × 550, cote à confirmer à réception), fixée par 4 vis M8 sur les goujons.",
     "Rails : 256 + 256 + 256 + 420 = 1188 mm : 2 rails Delock 1 m. Goulottes 30 mm : 450 + 260 + 425 + 450 ≈ 1,6 m.",
-    "Rail 1 : G1, G2, F1, K1 + bloc aux. 022.33 clipsé à droite (+ 9 mm de chaque côté), G3 (24 V → 5 V du Pi). Rail 4 : Raspberry Pi.",
+    "Rail 1 : G1, G2, F1, K1 + bloc aux. 022.33 clipsé à droite (+ 9 mm de chaque côté), G3 (24 V → 5 V du Pi), B8 thermostat du ventilateur (en haut : air le plus chaud). Rail 4 : Raspberry Pi.",
     "Rail 3 : X1 (L, N, 9 PE), X3 (10 × +24, 10 × 0 V, PE), X2 (5 × +36, 5 × 0 V), une butée entre chaque groupe.",
     "Borniers gris = + (L, +24, +36), bleus = N et 0 V, vert-jaune = PE : repérer chaque groupe avec les étiquettes."], 11, lh=15)
 
@@ -234,6 +235,7 @@ rows = [("Coffret NSYS3D6525P", "L 500 × H 600 × P 250", "Conrad / Schneider �
         ("A1 PiBot boîtier DIN", "≈ 160 × 100 × 45", "estimé, à mesurer"),
         ("A2 Pi 4 + boîtier DIN", "≈ 105 × 90 × 60 (Pi 85 × 56)", "boîtier estimé, à mesurer"),
         ("G3 DDR-15G-5", "17,5 × 93 × 56", "catalogue Mean Well ✓"),
+        ("B8 thermostat TC-NTL42-F01-NO", "17 × 83 × 48", "fiche Conrad ✓"),
         ("U1 VFD Huanyang 2,2 kW", "≈ 130 × 175 × 160–175", "estimé, à mesurer"),
         ("Q0 TC-LW26-20", "65 × 65, corps 43 × 44", "fiche ✓"),
         ("X0 embase C14", "31 × 24, découpe 27,5 × 19,9", "fiche ✓"),

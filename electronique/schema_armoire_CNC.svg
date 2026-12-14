@@ -367,11 +367,12 @@
 <text x="1590.0" y="932.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">PiBot acceptent NPN/contact sec ; un capteur PNP demande le cavalier inverse</text>
 <text x="1590.0" y="950.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">ou un autre capteur. Tester chaque capteur au multimètre avant de câbler.</text>
 <polyline points="1880.0,820.0 1880.0,770.0" fill="none" stroke="#6a1b9a" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="6,4"/>
-<rect x="990.0" y="280.0" width="270.0" height="95.0" rx="4" fill="#fff" stroke="#333" stroke-width="1.5"/>
+<rect x="990.0" y="280.0" width="270.0" height="110.0" rx="4" fill="#fff" stroke="#333" stroke-width="1.5"/>
 <text x="1125.0" y="298.0" font-size="14" text-anchor="middle" font-weight="bold" fill="#222">E1 ventilateur à filtre 24 V</text>
 <text x="998.0" y="316.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Elmeko LV 80, 2,6 W, + / − sur X3</text>
-<text x="998.0" y="332.2" font-size="12" text-anchor="start" font-weight="normal" fill="#222">en bas du flanc gauche, sous le VFD</text>
-<text x="998.0" y="348.4" font-size="12" text-anchor="start" font-weight="normal" fill="#222">grille GV 80 en haut du flanc droit</text>
+<text x="998.0" y="332.2" font-size="12" text-anchor="start" font-weight="normal" fill="#222">+ via thermostat B8 (NO, ≈ 35 °C, rail 1)</text>
+<text x="998.0" y="348.4" font-size="12" text-anchor="start" font-weight="normal" fill="#222">en bas du flanc gauche, sous le VFD</text>
+<text x="998.0" y="364.6" font-size="12" text-anchor="start" font-weight="normal" fill="#222">grille GV 80 en haut du flanc droit</text>
 <rect x="1280.0" y="280.0" width="280.0" height="95.0" rx="4" fill="#fff" stroke="#333" stroke-width="1.5"/>
 <text x="1420.0" y="298.0" font-size="14" text-anchor="middle" font-weight="bold" fill="#222">Palpeur de longueur d'outil</text>
 <text x="1288.0" y="316.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">sur l'entrée palpeur de la PiBot</text>
