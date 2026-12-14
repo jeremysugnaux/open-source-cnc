@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1300" viewBox="0 0 2400 1300" font-family="DejaVu Sans, Helvetica, Arial, sans-serif">
 <defs><marker id="arr" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#333"/></marker></defs>
 <rect x="0" y="0" width="2400" height="1300" fill="#fff"/>
-<text x="1200.0" y="46.0" font-size="30" text-anchor="middle" font-weight="bold" fill="#222">CNC Teys Cocset – capot de protection 1200 × 1350 × 650 (profilés 30×30 rainure 8 + panneaux 4 mm)</text>
+<text x="1200.0" y="46.0" font-size="30" text-anchor="middle" font-weight="bold" fill="#222">CNC Teys Cocset – capot de protection 1200 × 1350 × 650 (profilés 30×30 B rainure 8 + panneaux 4 mm)</text>
 <text x="1200.0" y="80.0" font-size="16" text-anchor="middle" font-weight="normal" fill="#555" font-style="italic">Cotes en mm. Panneaux vissés en applique à l'extérieur du cadre (pas dans les rainures). Rév. A – 8 déc. 2026</text>
 <text x="420.0" y="150.0" font-size="20" text-anchor="middle" font-weight="bold" fill="#222">Vue de face (portes fermées)</text>
 <rect x="120.0" y="555.0" width="600.0" height="18.0" rx="0" fill="#e3c38e" stroke="#8a6a35" stroke-width="1.5"/>
@@ -101,7 +101,7 @@
 <text x="680.0" y="845.0" font-size="13" text-anchor="start" font-weight="normal" fill="#222">vis M6×12 tête bombée (ISO 7380)</text>
 <text x="680.0" y="862.5" font-size="13" text-anchor="start" font-weight="normal" fill="#222">+ grande rondelle M6 (DIN 9021)</text>
 <text x="680.0" y="880.1" font-size="13" text-anchor="start" font-weight="normal" fill="#222">+ écrou marteau M6 rainure 8 B</text>
-<text x="680.0" y="897.6" font-size="13" text-anchor="start" font-weight="normal" fill="#222">trous Ø 8 dans le PC (dilatation)</text>
+<text x="680.0" y="897.6" font-size="13" text-anchor="start" font-weight="normal" fill="#222">trous Ø 8 dans le panneau (dilatation)</text>
 <text x="680.0" y="915.2" font-size="13" text-anchor="start" font-weight="normal" fill="#222">1 vis tous les 200–250 mm</text>
 <text x="680.0" y="932.8" font-size="13" text-anchor="start" font-weight="normal" fill="#222">ne pas serrer à bloc (PC fissure)</text>
 <text x="1050.0" y="770.0" font-size="18" text-anchor="start" font-weight="bold" fill="#222">Liste de coupe – profilé 30×30 B rainure 8</text>
@@ -148,10 +148,8 @@
 <text x="1880.0" y="903.3" font-size="13" text-anchor="start" font-weight="normal" fill="#222">• Équerres (cornières 30) sur les</text>
 <text x="1880.0" y="920.9" font-size="13" text-anchor="start" font-weight="normal" fill="#222">  faces intérieures uniquement.</text>
 <text x="1880.0" y="938.4" font-size="13" text-anchor="start" font-weight="normal" fill="#222">• Cadre bas vissé au plateau par</text>
-<text x="1880.0" y="956.0" font-size="13" text-anchor="start" font-weight="normal" fill="#222">  8 cornières + inserts M6 :</text>
+<text x="1880.0" y="956.0" font-size="13" text-anchor="start" font-weight="normal" fill="#222">  8 cornières + inserts :</text>
 <text x="1880.0" y="973.5" font-size="13" text-anchor="start" font-weight="normal" fill="#222">  le capot se dépose en entier.</text>
 <text x="1880.0" y="991.0" font-size="13" text-anchor="start" font-weight="normal" fill="#222">• Option : contact de porte</text>
 <text x="1880.0" y="1008.6" font-size="13" text-anchor="start" font-weight="normal" fill="#222">  → entrée « feed hold » PiBot.</text>
-<text x="1880.0" y="1026.2" font-size="13" text-anchor="start" font-weight="normal" fill="#222">• Option : ruban LED 24 V dans</text>
-<text x="1880.0" y="1043.7" font-size="13" text-anchor="start" font-weight="normal" fill="#222">  la rainure du cadre haut.</text>
 </svg>
