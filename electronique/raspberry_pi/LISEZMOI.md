@@ -8,20 +8,21 @@ Références et prix : `achats/liste_achat_v2.md` (lignes « Option : »).
 | Repère | Article | Conrad | Prix |
 |---|---|---|---|
 | S4 / H4 | Poussoir lumineux Schneider XB5AW36B5, bleu, LED 24 V intégrée, 1 NO + 1 NF | 1982312 | 27.95 |
-| K2 | Relais statique Crydom DRA1-MPDCD3, rail DIN 10 mm, commande 3–32 V DC, sortie 3–60 V DC 3 A | 505355 | 77.95 |
-| R1 | Résistance 2,2 kΩ 1 W (charge minimale de K2) | — | ≈ 0.50 |
+| K2 | Relais statique slim **OMCH SSR-41FDD** sur socle rail DIN, commande 3–32 V DC, sortie DC 6 A ([AliExpress 1005010449854749](https://www.aliexpress.com/item/1005010449854749.html), choisir la variante **41FDD**, pas 41FDA) | — | ≈ 6.95 |
+| (K2 alt.) | Crydom DRA1-MPDCD3, même rôle, de marque, livré vite | 505355 | 77.95 |
+| R1 | Résistance 2,2 kΩ 1 W, seulement si besoin (voir plus bas) | — | ≈ 0.50 |
 | X3:21 / X3:22 | 2 bornes PT2.5 de plus au bout de X3 (+24 depuis X3:10, 0 V depuis X3:20) | stock | — |
 
-K2 est cher, mais c'est le seul module rail DIN de Conrad dont l'entrée est garantie dès 3 V. Les modules Weidmüller TOS (≈ 14 CHF) demandent 5 V ou 24 V : un GPIO à 3,3 V ne les commande pas de façon sûre.
+K2 : le SSR-41FDD (« DD » = commande DC, sortie DC) est un relais statique slim de 6 mm sur son socle rail DIN, comme les relais d'interface. Son entrée 3–32 V DC accepte le 3,3 V du GPIO (quelques mA, le GPIO en donne 16). À vérifier à réception : l'étiquette dit bien **DC-DC** et **3–32 VDC**, et les repères des bornes (3 + / 4 − en entrée, 1 / 2 en sortie). Le Crydom DRA1-MPDCD3 de Conrad (77.95) fait la même chose, en plus cher. Les modules Weidmüller TOS (≈ 14 CHF) ne conviennent pas : ils demandent 5 V ou 24 V en entrée.
 
 ## Câblage
 
 - **Bouton** : contact NO 13-14 de S4 entre **GPIO3 (broche 5)** et **GND (broche 6)** du Pi. Circuit 3,3 V, **jamais de 24 V** sur le Pi.
 - **LED** : **GPIO17 (broche 11)** → K2 borne 3 (+), **GND (broche 9)** → K2 borne 4 (−).
-  Sortie : X3:21 (+24) → K2 1 (+) → K2 2 (−) → LED de S4 (X1) → LED (X2) → X3:22 (0 V). **R1 en parallèle sur la LED**.
+  Sortie : X3:21 (+24) → K2 1 (+) → K2 2 (−) → LED de S4 (X1) → LED (X2) → X3:22 (0 V). R1 en parallèle sur la LED, si besoin.
 - Lire les repères sur le boîtier de K2 et de S4 avant de câbler.
 
-Pourquoi R1 : K2 ne commute correctement qu'à partir de 20 mA. La LED tire moins. Avec R1 (≈ 11 mA en plus), le courant suffit, et la LED ne luit pas faiblement quand K2 est ouvert.
+R1 : un relais statique laisse passer un tout petit courant quand il est ouvert. Si la LED luit faiblement alors que le Pi est arrêté, ajouter R1 en parallèle sur la LED : elle absorbe ce courant. Avec le Crydom, R1 est obligatoire (il demande au moins 20 mA en sortie).
 
 ## Ce que fait le bouton
 
