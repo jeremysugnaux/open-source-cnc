@@ -57,20 +57,20 @@ SP_TERMS = ["RELAIS NO", "RELAIS COM", "0-10V", "GND 0-10V"]
 VFD_CTL = ["FOR", "DCM", "VI", "ACM"]
 
 def PX(i):
-    """x relatif de l'entrée IN(i+1) de la PiBot (COM = PX(9))."""
+    """x relatif de l'entrée IN(i+1) de la PiBot (GND entrées = PX(9))."""
     return -380 + 90 * i
 
 
 PIB_IN = custom("A1_PiBot_alim_entrees", "PiBot V5.88 Ultra : alimentation et entrées", 1000, 100,
                 [(-520, -20, "w", "+24 V", 1), (-520, 20, "w", "GND", 1)]
                 + [(PX(i), 70, "s", "IN%d" % (i + 1), 1) for i in range(9)]
-                + [(PX(9), 70, "s", "COM", 1)]
+                + [(PX(9), 70, "s", "GND IN", 1)]
                 + [(270 + 60 * k, -70, "n", n, 1) for k, n in enumerate(SP_TERMS)]
                 + [(-440, -70, "n", "USB", 1)],
                 T(-470, -20, "A1  PiBot V5.88 Ultra (FluidNC, ESP32-S3) — alimentation 12–24 V et 10 entrées isolées", 9, True)
-                + T(-470, -4, "Numéros d'entrée, borne commune et cavalier NPN/PNP : À VÉRIFIER sur le wiki PiBot (brochage public introuvable).", 7)
-                + T(-470, 8, "Ici IN1…IN9 = ordre logique proposé, pas la sérigraphie de la carte. Jamais plus de 24 V sur l'alimentation.", 7)
-                + T(-470, 20, "En haut à droite : sortie broche (relais NO/COM + 0–10 V) → variateur U1, folio 8.", 7))
+                + T(-470, -4, "Entrées optocouplées « pull-low » (wiki PiBot) : contact sec ou capteur NPN vers GND ; PNP non compatible. Cavalier SW-VCC à droite (Vmot-Main 24 V).", 7)
+                + T(-470, 8, "IN1…IN9 = ordre logique proposé (GPIO au choix dans FluidNC), pas la sérigraphie. GND IN = un GND du connecteur d'entrées. Jamais plus de 24 V.", 7)
+                + T(-470, 20, "En haut à droite : sortie broche (relais NO/COM de la carte relais du kit + 0–10 V GPIO.6/GND) → variateur U1, folio 8.", 7))
 
 AXES = ["X", "Y1", "Y2", "Z"]
 PIB_AX = custom("A1_PiBot_sorties_axes", "PiBot V5.88 Ultra : sorties drivers externes 5 V", 1000, 80,
@@ -289,8 +289,8 @@ f4.wire(s0b.t(0), g.t(0), "AU1", VI)
 k1d = f4.add(KAUX, 760, 420, "K1", lpos=(15, -30), texts=[(15, 0, "bloc aux. Finder 022.33"), (15, 11, "NO 23-24 : ouvert si K1 retombé")])
 k1c.links.append(k1d.uuid); k1d.links.append(k1c.uuid)
 f4.wire(s0b.t(1), k1d.t(0), "AU2", VI)
-g, cAUb = report(f4, 760, 520, f5, 660 + PX(9) + 40, 330, "K1:24 → A1 COM", ob=3)
-f4.wire(k1d.t(1), g.t(0), "COM", VI)
+g, cAUb = report(f4, 760, 520, f5, 660 + PX(9) + 40, 330, "K1:24 → A1 GND IN", ob=3)
+f4.wire(k1d.t(1), g.t(0), "0V", VI)
 f4.text(430, 600, "Fonctionnement", 9, True)
 for k, s in enumerate([
         "• Marche (S1) : K1 colle ; son contact auxiliaire 13-14 (bloc 022.33) shunte S1 (auto-maintien).",
@@ -329,14 +329,14 @@ for i, (lab, fn) in enumerate(noms):
 xin7 = PX(6) + 660
 palp = f5.add(BP_NO, xin7, 420, "B7", lpos=(10, -30), texts=[(10, -15, "palpeur de longueur d'outil"), (10, -4, "(contact sec, NO)")])
 f5.wire(a1.t("IN7"), palp.t(0), "IN7", VI)
-f5.wire(palp.t(1), a1.t("COM"), "COM", VI)
+f5.wire(palp.t(1), a1.t("GND IN"), "0V", VI)
 f5.wire(cUSB.t(0), a1.t("USB"), "USB", VI)
 f5.wire(cAUa.t(0), a1.t("IN8"), "AU1", VI)
-f5.wire(cAUb.t(0), a1.t("COM"), "COM", VI)
+f5.wire(cAUb.t(0), a1.t("GND IN"), "0V", VI)
 xin9 = PX(8) + 660
 s3b = f5.add(SEL, xin9 - 20, 540, "S3", lpos=(25, -40), texts=[(25, -26, "S3-2 sélecteur BROCHE"), (25, -15, "NO 23-24 (ZBE101)"), (25, 30, "→ safety_door_pin")])
 f5.wire(a1.t("IN9"), s3b.t(0), "IN9", VI)
-f5.wire(s3b.t(1), a1.t("COM"), "COM", VI)
+f5.wire(s3b.t(1), a1.t("GND IN"), "0V", VI)
 # commande broche : A1 (folio 6) → renvois → U1 (folio 8), câble W1
 cSP = []
 for k, (tp, tv) in enumerate(zip(SP_TERMS, VFD_CTL)):
@@ -347,9 +347,9 @@ for k, (tp, tv) in enumerate(zip(SP_TERMS, VFD_CTL)):
     cSP.append(c)
 f5.text(640, 50, "W1 : commande broche → variateur U1 (folio 8)", 8, True)
 f5.text(40, 672, "Capteurs inductifs IWF12-04NO-L22 (M12, 24 V, JLCMC) : brun BN → +24, bleu BU → 0 V, noir BK → entrée. "
-        "NPN ou PNP À VÉRIFIER (tester au multimètre) ; régler le cavalier des entrées PiBot en conséquence.", 8)
+        "Ils DOIVENT être NPN (entrées PiBot pull-low, PNP non compatible) : tester au multimètre avant de câbler.", 8)
 f5.text(40, 686, "Câble : celui du capteur ou UNITRONIC FD CY 4×0,25 blindé, un presse-étoupe M16 par capteur. Antenne Wi-Fi hors du coffret (SMA).", 8)
-f5.text(40, 700, "Palpeur et AU (IN + COM) : câblage selon le mode des entrées (wiki PiBot). AU NC (S0 21-22 + K1 23-24), fermé en marche : "
+f5.text(40, 700, "Palpeur, AU et S3-2 : contact entre IN et GND IN (0 V). AU NC (S0 21-22 + K1 23-24), fermé en marche : "
         "inverser par « :low » sur la pin FluidNC, pas par $10.", 8)
 f5.text(40, 714, "La coupure de puissance reste faite par K1. S3-2 → safety_door_pin : tester à vide (pause, puis spinup FluidNC au retour sur USINAGE).", 8)
 
@@ -377,7 +377,7 @@ for gi, ax in enumerate(AXES):
     f6.wire(x20[-1].t(1), b0.t(1), "0V36", BK)
     x2p.append(bp); x20.append(b0)
 f6.text(40, 690, "W3 alim moteurs : ÖLFLEX FD 810 2×1 mm², un presse-étoupe M16. W4 signaux : UNITRONIC FD CY 4×0,25 blindé (STEP, DIR, EN, GND), blindage au PE côté armoire.", 8)
-f6.text(40, 706, "Câblage 5 V asymétrique (PUL-, DIR-, ENA- au GND). Niveau d'entrée de l'iCL57-23 (5 V ou 24 V) et logique de ENA : À VÉRIFIER sur l'étiquette / la notice.", 8)
+f6.text(40, 706, "Câblage 5 V asymétrique (PUL-, DIR-, ENA- au GND). Cavalier VDD de la PiBot sur 5 V (3,3 V par défaut). Logique de ENA : À VÉRIFIER sur la notice iCL57.", 8)
 
 # =============================================================== F7 BROCHE
 u1 = f7.add(VFD, 330, 330, "U1", lpos=(-130, -110))
@@ -508,10 +508,10 @@ for k, s in enumerate([
     f1.text(70, 192 + 16 * k, s, 9)
 f1.text(60, 360, "Points incertains à vérifier avant de câbler", 11, True)
 for k, s in enumerate([
-        "1. Brochage PiBot V5.88 Ultra : numéros des entrées, borne commune, cavalier NPN/PNP, bornes 0–10 V et relais, connecteurs des sorties drivers.",
-        "    Pas de schéma public trouvé : les noms IN1…IN9, COM, RELAIS NO/COM sont des noms logiques, pas la sérigraphie. Suivre le wiki PiBot.",
+        "1. Brochage PiBot V5.88 Ultra : sérigraphie des entrées (GPIO), bornes 0–10 V, carte relais du kit, connecteurs des sorties drivers.",
+        "    Wiki PiBot (pinout V5.88) : entrées pull-low vers GND, NPN seulement, cavalier SW-VCC sur Vmot-Main (24 V), cavalier VDD des sorties drivers sur 5 V.",
         "2. Bornes de commande du variateur Huanyang (FOR, DCM, VI, ACM) et paramètres PD001/PD002 : selon la version, lire la notice livrée.",
-        "3. Capteurs IWF12-04NO-L22 : sortie NPN ou PNP ; niveau d'entrée des iCL57-23 (5 V ou 24 V) et logique de ENA.",
+        "3. Capteurs IWF12-04NO-L22 : doivent être NPN (PNP non compatible PiBot) ; niveau d'entrée des iCL57-23 (5 V) et logique de ENA.",
         "4. Marquage des bornes de puissance du Finder 22.32 et repères 11-12 / 21-22 du Pizzato : suivre les étiquettes.",
         "5. F1 est dessiné avec un symbole 2 pôles de la collection standard ; le disjoncteur réel est un 1P+N (N coupé, non protégé).",
         "6. Après Arrêt/AU, l'axe Z n'a plus de couple : vérifier qu'il ne descend pas seul (vis 16×5).",
