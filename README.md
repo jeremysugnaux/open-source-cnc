@@ -11,6 +11,7 @@ Ce fork ajoute tout ce qui a servi à préparer ma machine (le reste du README e
 | [`mecanique/`](mecanique/) | Plan de taraudage corrigé en RH, plans du plateau martyr (`martyr/`), base / établi en profilés alu (`base_alu/`) |
 | [`electronique/`](electronique/) | Schéma électrique de l'armoire, plan d'implantation à l'échelle, sources des dimensions, générateurs des plans |
 | [`interface/`](interface/) | **Interface web de contrôle maison** (JavaScript + Node.js) avec simulateur FluidNC intégré et palpage guidé : lancer `interface/demarrer.bat` sur Windows |
+| [`outillage/`](outillage/) | Fraises, forets, pinces ER20 : analyse de cncfraises.fr, liste d'achat de départ, paramètres de coupe (paramCoupe), conversion des bibliothèques Fusion 360 vers l'interface |
 
 ---
 
