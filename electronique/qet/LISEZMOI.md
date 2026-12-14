@@ -1,6 +1,6 @@
 # Schéma de l'armoire dans QElectroTech
 
-`armoire_CNC.qet` est le schéma électrique de l'armoire au format QElectroTech (projet de 10 folios, en français). Il reprend le schéma rév. D (`../schema_armoire_CNC.svg`, PR #8, coffret Schneider S3D 500×500) et la liste d'achat v2 (`../../achats/liste_achat_v2.md`), avec les mêmes repères que le plan d'implantation.
+`armoire_CNC.qet` est le schéma électrique de l'armoire au format QElectroTech (projet de 10 folios, en français). Il reprend le schéma rév. E (`../schema_armoire_CNC.svg`, coffret Schneider S3D 500×500) et la liste d'achat v2 (`../../achats/liste_achat_v2.md`), avec les mêmes repères que le plan d'implantation.
 
 ## Ouvrir le fichier
 
@@ -21,9 +21,9 @@ Testé avec QElectroTech 0.90 (Linux) : le fichier s'ouvre sans erreur, les 10 f
 | 3 | Puissance 230 V : embase C14 (X0), Q0, F1, bornier X1, contacteur K1, terre PE1…PE9 |
 | 4 | Alimentations G2 24 V (avant K1) et G1 36 V (après K1), bornier X3, ventilateur E1 |
 | 5 | Commande 24 V : arrêt d'urgence S0 (11-12), Arrêt S2, Marche S1, auto-maintien KA1, bobine K1 ; 2e contact S0 (21-22) vers la PiBot |
-| 6 | PiBot A1 : alimentation et entrées, capteurs B1…B6, palpeur B7, entrée AU |
+| 6 | PiBot A1 : alimentation et entrées, capteurs B1…B6, palpeur B7, entrée AU ; **sortie broche** (RELAIS NO/COM, 0-10V, GND) avec renvois vers U1 au folio 8 |
 | 7 | PiBot A1 : sorties drivers, moteurs M2…M5 (iCL57-23), bornier X2 |
-| 8 | Variateur U1, broche M1, commande 0–10 V et relais depuis la PiBot |
+| 8 | Variateur U1, broche M1 ; commande FOR, DCM, VI, ACM arrivant de la PiBot (renvois du folio 6, câble W1) |
 | 9 | Liste des bornes X1, X2, X3 |
 | 10 | Nomenclature |
 
