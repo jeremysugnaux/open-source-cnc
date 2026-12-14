@@ -103,6 +103,24 @@ DATA = [
  ("Support rail DIN universel Joy-it RB-DIN-Rail pour Raspberry Pi (le Pi de jéjé)", CONRAD,
   "https://www.conrad.ch/fr/p/1380372.html", "1", 4.60, "CHF",
   "A2 au plan rév. C, rail 4. Universel (Pi 2 à 5). Si c'est un Pi 4 : boîtier fermé Joy-it RB-CaseP4+07, n° 2159179, 7.80. Le Pi se branche en USB sur le port CP2102 de la PiBot et en Ethernet vers l'extérieur."),
+ ("Traversée RJ45 Neutrik NE8FDX-P6 (X4), Cat6 blindée, format D, flanc droit", CONRAD, "https://www.conrad.ch/fr/search.html?search=1419447", "1", 18.95, "CHF",
+  "Décidé le 14 déc : tout passe par le Pi, le laptop ouvre l'interface dans un navigateur par ce port, sans jamais ouvrir l'armoire. "
+  "Perçage : trou Ø 24 + 2 trous M3 (format D Neutrik). Étanchéité IP65 capot fermé avec le couvercle à charnière Neutrik SCDX + joint SCDP-FX (Thomann, ≈ 3 € chacun, pas chez Conrad). "
+  "Le câble du laptop est un câble RJ45 standard. Conrad n° 1419447 (18.95, 1086 en stock, 14 déc)."),
+ ("Câble patch Digitus DK-1632-A-005S Cat6a F/FTP 0,5 m (Pi A2 → X4, intérieur)", CONRAD, "https://www.conrad.ch/fr/search.html?search=3409838", "1", 2.65, "CHF",
+  "Câble court dans l'armoire, entre le port Ethernet du Pi et l'arrière de la traversée X4. Conrad n° 3409838 (2.65, 14 déc)."),
+ ("Option : poussoir lumineux Schneider XB5AW36B5 (S4), bleu, LED 24 V, 1 NO + 1 NF, Ø 22 mm", CONRAD, "https://www.conrad.ch/fr/search.html?search=1982312", "1", 27.95, "CHF",
+  "À monter plus tard. Bouton « Arrêt Pi » : appui 3 s = arrêt propre du Raspberry Pi, appui court quand le Pi est arrêté = redémarrage (contact NO entre GPIO3 / broche 5 et GND / broche 6, jamais de 24 V). "
+  "La LED 24 V montre l'état du Pi (lent = démarrage, fixe = prêt, rapide = arrêt en cours, éteinte = arrêté), commandée par K2. Flanc droit, sous S3. Conrad n° 1982312 (27.95, 14 déc). Voir electronique/raspberry_pi/."),
+ ("Option : relais statique Crydom DRA1-MPDCD3 (K2), rail DIN, commande 3–32 V DC, sortie 3–60 V DC 3 A", CONRAD,
+  "https://www.conrad.ch/fr/p/crydom-relais-a-semi-conducteurs-dra1-mpdcd3-3-a-tension-de-contact-max-60-v-dc-1-pc-s-505355.html", "1", 77.95, "CHF",
+  "À monter plus tard, avec S4. Interface 3,3 V → 24 V : le GPIO17 du Pi (3,3 V) commande la LED 24 V du bouton sans jamais mettre de 24 V sur le Pi. "
+  "Seul module DIN Conrad dont l'entrée est garantie dès 3 V (les Weidmüller TOS, 14 CHF, demandent 5 V ou 24 V). Courant de charge mini 20 mA : résistance 2,2 kΩ 1 W en parallèle sur la LED. 10 mm de large. Conrad n° 505355 (77.95, 42 en stock, 14 déc)."),
+ ("Option : résistance 2,2 kΩ 1 W (charge mini de K2, en parallèle sur la LED de S4)", CONRAD, "https://www.conrad.ch/fr/search.html?search=r%C3%A9sistance%202.2%20kOhm%201%20W", "1", None, "CHF",
+  "≈ 11 mA à 24 V (0,26 W) : K2 voit LED + résistance > 20 mA, et la LED ne luit pas quand K2 est ouvert. À serrer dans la borne X3 ou sur K2. N'importe quelle résistance à fil 1 W (≈ 0.50 CHF)."),
+ ("Option : traversée USB Neutrik NAUSB-W (X5), USB-A femelle des deux côtés, format D", CONRAD, "https://www.conrad.ch/fr/search.html?search=746647", "1", 6.00, "CHF",
+  "Dessinée, pas à acheter tout de suite. Reliée à un port USB libre du Pi (clé USB avec les G-codes, clavier), PAS à la PiBot : la PiBot reste branchée au Pi, "
+  "et FluidNC se met à jour par le Wi-Fi (OTA). Même perçage et même couvercle que X4. Câble intérieur USB-A mâle/mâle 0,5 m. Conrad n° 746647 (6.00, 14 déc)."),
  ("Rail DIN Delock 35 × 7,5 mm acier, 1 m", GALAXUS,
   "https://www.galaxus.ch/fr/s1/product/delock-profile-chapeau-35-x-75-mm-100cm-en-acier-avec-trous-pour-fentes-armoire-serveur-accessoires-12720155",
   "2", 13.20, "CHF", "Rév. C (600 × 500) : 4 rails, 256 + 256 + 256 + 420 = 1188 mm, donc 2 rails de 1 m. Dans la même commande Galaxus que la goulotte."),
@@ -217,7 +235,7 @@ DATA = [
 ]
 
 # Lignes pas encore décidées : affichées, mais hors du total ferme.
-A_DECIDER = ("Kit broche", "Pince à sertir à cliquet", "Foret étagé", "Lames de scie sauteuse")
+A_DECIDER = ("Option :", "Kit broche", "Pince à sertir à cliquet", "Foret étagé", "Lames de scie sauteuse")
 
 
 A_MESURER = ("Câble signaux Lapp", "Câble alim moteurs Lapp")
@@ -296,7 +314,7 @@ def md():
     for c, v in t.items():
         o.append(f"- **{v:,.2f} {c}**".replace(",", "’"))
     for lab, d in hors_total():
-        o.append(f"- {lab} : " + " + ".join(money(v, c) for c, v in d.items()) + (" (broche + VFD, outils pour l'armoire)" if lab.startswith("À décider") else " (câbles de chaîne, à mesurer sur la machine montée)"))
+        o.append(f"- {lab} : " + " + ".join(money(v, c) for c, v in d.items()) + (" (broche + VFD, outils pour l'armoire, options bouton Pi et USB)" if lab.startswith("À décider") else " (câbles de chaîne, à mesurer sur la machine montée)"))
     o += ["", "Sans les ports Galaxus et AliExpress, et sans le prix des 15 presse-étoupes M16 (à reporter).", "",
           "## Retiré pour l'instant", ""] + [f"- {x}" for x in RETIRE]
     o += ["", "## Déjà commandé (pour mémoire, hors total)", ""] + [f"- {a} : {p}" for a, p in DEJA]
@@ -326,7 +344,7 @@ def htm():
                      + "".join(tr) + "</tbody></table>")
     tot = " + ".join(f"{v:,.2f} {c}".replace(",", "’") for c, v in t.items())
     dec = "".join(f"{lab} : " + " + ".join(f"{v:.2f} {c}" for c, v in d.items())
-                  + (" (broche + VFD, outils pour l'armoire)" if lab.startswith("À décider") else " (câbles de chaîne, à mesurer sur la machine montée)") + "<br>"
+                  + (" (broche + VFD, outils pour l'armoire, options bouton Pi et USB)" if lab.startswith("À décider") else " (câbles de chaîne, à mesurer sur la machine montée)") + "<br>"
                   for lab, d in hors_total())
     return f"""<!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">

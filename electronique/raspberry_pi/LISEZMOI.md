@@ -1,0 +1,80 @@
+# Bouton « Arrêt Pi » S4 lumineux et LED d'état (OPTION)
+
+Option à monter plus tard (14 déc. 2026). Schéma : folio 10 du schéma QET (`electronique/qet/`). Plan : flanc droit, S4 à y 482 sous l'embase C14.
+Références et prix : `achats/liste_achat_v2.md` (lignes « Option : »).
+
+## Matériel
+
+| Repère | Article | Conrad | Prix |
+|---|---|---|---|
+| S4 / H4 | Poussoir lumineux Schneider XB5AW36B5, bleu, LED 24 V intégrée, 1 NO + 1 NF | 1982312 | 27.95 |
+| K2 | Relais statique Crydom DRA1-MPDCD3, rail DIN 10 mm, commande 3–32 V DC, sortie 3–60 V DC 3 A | 505355 | 77.95 |
+| R1 | Résistance 2,2 kΩ 1 W (charge minimale de K2) | — | ≈ 0.50 |
+| X3:21 / X3:22 | 2 bornes PT2.5 de plus au bout de X3 (+24 depuis X3:10, 0 V depuis X3:20) | stock | — |
+
+K2 est cher, mais c'est le seul module rail DIN de Conrad dont l'entrée est garantie dès 3 V. Les modules Weidmüller TOS (≈ 14 CHF) demandent 5 V ou 24 V : un GPIO à 3,3 V ne les commande pas de façon sûre.
+
+## Câblage
+
+- **Bouton** : contact NO 13-14 de S4 entre **GPIO3 (broche 5)** et **GND (broche 6)** du Pi. Circuit 3,3 V, **jamais de 24 V** sur le Pi.
+- **LED** : **GPIO17 (broche 11)** → K2 borne 3 (+), **GND (broche 9)** → K2 borne 4 (−).
+  Sortie : X3:21 (+24) → K2 1 (+) → K2 2 (−) → LED de S4 (X1) → LED (X2) → X3:22 (0 V). **R1 en parallèle sur la LED**.
+- Lire les repères sur le boîtier de K2 et de S4 avant de câbler.
+
+Pourquoi R1 : K2 ne commute correctement qu'à partir de 20 mA. La LED tire moins. Avec R1 (≈ 11 mA en plus), le courant suffit, et la LED ne luit pas faiblement quand K2 est ouvert.
+
+## Ce que fait le bouton
+
+- **Pi allumé** : appui **3 s** = arrêt propre (`gpio-shutdown`, `debounce=3000`). Un appui bref ne fait rien.
+- **Pi arrêté mais alimenté** (Q0 en marche) : appui **bref** = le Pi redémarre (GPIO3 réveille le Pi).
+- Couper Q0 seulement **après** que la LED s'est éteinte.
+
+## Ce que dit la LED
+
+| LED | État du Pi |
+|---|---|
+| clignote lentement (1 Hz) | démarrage, ou CNCjs ne répond pas encore |
+| double battement | CNCjs prêt, mais la PiBot n'est pas branchée en USB |
+| **fixe** | **prêt** : CNCjs répond et la PiBot est branchée |
+| clignote vite (5 Hz) | arrêt en cours |
+| éteinte | Pi arrêté : on peut couper Q0 |
+
+Le clignotement lent démarre dès le début du démarrage du noyau, avant le service. Le clignotement rapide continue pendant tout l'arrêt, car c'est le noyau qui le gère.
+
+## Installation (sur le Pi)
+
+Copier ce dossier sur le Pi, puis :
+
+```sh
+sudo sh install.sh
+sudo reboot
+```
+
+`install.sh` ajoute ces deux lignes à `/boot/firmware/config.txt` (ou `/boot/config.txt`) :
+
+```
+dtoverlay=gpio-shutdown,gpio_pin=3,debounce=3000
+dtoverlay=gpio-led,gpio=17,label=s4led,trigger=timer
+```
+
+Il installe aussi trois fichiers :
+
+- `pi-led.py` dans `/usr/local/bin/`. C'est le service qui choisit l'état de la LED. Il n'a aucune dépendance.
+- `pi-led.service` dans `/etc/systemd/system/`, activé au démarrage. Si CNCjs n'utilise pas le port 8000, changer `CNCJS_PORT` dans ce fichier.
+- `pi-led-off` dans `/usr/lib/systemd/system-shutdown/`. Il éteint la LED juste avant l'arrêt.
+
+## À vérifier au premier essai
+
+1. `ls /sys/class/leds/s4led` existe après le redémarrage. `cat /sys/class/leds/s4led/trigger` doit lister `timer` et `heartbeat`.
+2. `sudo systemctl status pi-led` doit être actif. La LED doit devenir fixe quand CNCjs est prêt.
+3. Appui 3 s sur S4 : la LED clignote vite, puis s'éteint. Elle doit **rester éteinte** une fois le Pi arrêté. Le GPIO garde son dernier état, bas.
+4. Appui bref sur S4 : le Pi redémarre.
+5. Si le Pi ne redémarre plus avec S4 : vérifier que l'EEPROM du Pi 4 a `POWER_OFF_ON_HALT=0` (réglage par défaut, `sudo rpi-eeprom-config`). Avec 1, le Pi coupe tout à l'arrêt et seul Q0 le relance.
+6. GPIO3 est aussi la broche SDA de l'I²C. Ne rien brancher en I²C sur ces broches.
+
+## Ports du flanc
+
+- **X4**, traversée RJ45 Neutrik NE8FDX-P6 (Conrad 1419447, 18.95). Câble court Digitus DK-1632-A-005S, 0,5 m, Pi → X4 (Conrad 3409838, 2.65). Le laptop se branche sur X4 et ouvre l'interface dans un navigateur.
+- **X5 (option)**, traversée USB-A Neutrik NAUSB-W (Conrad 746647, 6.00). Elle va vers un port USB libre **du Pi** : clé USB avec les G-codes, clavier. Elle ne va **pas** à la PiBot. La PiBot reste branchée au Pi, et FluidNC se met à jour et se configure par le Wi-Fi. Rien à débrancher dans l'armoire.
+- Perçage pour les deux : trou Ø 24 + 2 trous M3, format D Neutrik.
+- Étanchéité : couvercle à charnière Neutrik SCDX + joint SCDP-FX, IP65 capot fermé. Pas chez Conrad, environ 3 € chacun chez Thomann.
