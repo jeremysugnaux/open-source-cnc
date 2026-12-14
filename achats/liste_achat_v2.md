@@ -37,6 +37,7 @@ Nouvelle liste propre, sans variantes. Généré par `achats/sources/liste_v2.py
 | Cordon d'alimentation Value 19.99.1220, fiche T12 → C13, 10 A, 1,8 m | Conrad.ch | [lien](https://www.conrad.ch/fr/p/2341708.html) | 1 | 4.25 CHF | Le cordon amovible entre la prise murale suisse (fiche T12) et l'embase C14. 10 A indiqué sur la fiche Conrad (vérifié 6 déc, 91 en stock). Conrad n° 2341708. Section des fils non indiquée sur la fiche. Plus long : Value T12 → C13 3 m, Conrad n° 2887681, 8.40 CHF (10 A non écrit sur sa fiche, mais sur la version 0,8 m de la même série). |
 | Ventilateur à filtre Elmeko LV 80, 24 V DC, 80 × 80 mm | Conrad.ch | [lien](https://www.conrad.ch/de/p/elmeko-lv-80-24v-dc-filterluefter-24-v-dc-2-6-w-b-x-h-x-t-80-x-80-x-44-5-mm-piece-1-st-2267197.html) | 1 | 41.95 CHF | Le VFD chauffe : le ventilateur souffle de l'air frais filtré, en bas d'un flanc. Découpe 68 × 68 mm. Conrad n° 2267197. |
 | Grille de sortie avec filtre Elmeko GV 80, 80 × 80 mm | Conrad.ch | [lien](https://www.conrad.ch/de/p/elmeko-gv-80-austrittsfilter-b-x-h-x-t-80-x-80-x-16-mm-piece-1-st-2267215.html) | 1 | 16.95 CHF | La sortie d'air assortie au ventilateur, en haut du flanc opposé. Sans sortie, pas de débit. Conrad n° 2267215. |
+| Thermostat d'armoire TRU COMPONENTS TC-NTL42-F01-NO, 1 NO, rail DIN (B8) | Conrad.ch | [lien](https://www.conrad.ch/fr/p/3594056.html) | 1 | 5.70 CHF | Commandé par jéjé le 14 déc. Contact NO : il se ferme quand ça chauffe et démarre le ventilateur E1. En série dans le +24 V du ventilateur (X3:10 → B8 → E1), réglé vers 35 °C (plage -10 à 80 °C). Contact donné pour 30 W en 24 V DC (le ventilateur fait 2,6 W). 17 × 83 × 48 mm, au bout du rail 1 (haut du coffret). Ne pas confondre avec le NTL41 « NC » (chauffage). Conrad n° 3594056. |
 | Convertisseur rail DIN Mean Well DDR-15G-5 (9–36 V → 5 V, 3 A, isolé) : alim du Raspberry Pi | Conrad.ch | [lien](https://www.conrad.ch/fr/p/2113497.html) | 1 | 25.95 CHF | G3 au plan rév. C, au bout du rail 1. Pris sur le 24 V de G2 (≈ 0,3 A en usage, 0,8 A max) : pas de 230 V en plus. 17,5 mm de large. 3 A suffisent pour un Pi 3 ou 4 ; pour un Pi 5, prendre plus gros (5 A). Conrad n° 2113497 (25.95 au lieu de 27.95, 10 déc). Voir electronique/raspberry_pi.md. |
 | Support rail DIN universel Joy-it RB-DIN-Rail pour Raspberry Pi (le Pi de jéjé) | Conrad.ch | [lien](https://www.conrad.ch/fr/p/1380372.html) | 1 | 4.60 CHF | A2 au plan rév. C, rail 4. Universel (Pi 2 à 5). Si c'est un Pi 4 : boîtier fermé Joy-it RB-CaseP4+07, n° 2159179, 7.80. Le Pi se branche en USB sur le port CP2102 de la PiBot et en Ethernet vers l'extérieur. |
 | Rail DIN Delock 35 × 7,5 mm acier, 1 m | Galaxus | [lien](https://www.galaxus.ch/fr/s1/product/delock-profile-chapeau-35-x-75-mm-100cm-en-acier-avec-trous-pour-fentes-armoire-serveur-accessoires-12720155) | 2 | 13.20 CHF | Rév. C (600 × 500) : 4 rails, 256 + 256 + 256 + 420 = 1188 mm, donc 2 rails de 1 m. Dans la même commande Galaxus que la goulotte. |
@@ -112,7 +113,7 @@ Proposés le 6 déc (Conrad), pas encore choisis par jéjé : hors total ferme. 
 ## Total (lignes chiffrées)
 
 - **102.25 USD**
-- **766.19 CHF**
+- **771.89 CHF**
 - À décider, hors total : 355.85 CHF (broche + VFD, outils pour l'armoire)
 - À mesurer, hors total (estimation) : 110.50 CHF (câbles de chaîne, à mesurer sur la machine montée)
 

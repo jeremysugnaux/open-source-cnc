@@ -164,10 +164,12 @@
 <text x="557.5" y="405.0" font-size="8" text-anchor="middle" font-weight="bold" fill="#222">022.33</text>
 <rect x="574.4" y="276.9" width="21.9" height="116.2" rx="1" fill="#b2ebf2" stroke="#333" stroke-width="1.5"/>
 <text x="589.3" y="335.0" font-size="9" text-anchor="middle" font-weight="bold" fill="#222" transform="rotate(-90 589.3 335.0)">G3 DDR-15G-5</text>
-<rect x="596.2" y="305.0" width="11.9" height="60.0" rx="1" fill="#546e7a" stroke="#333" stroke-width="1.3"/>
-<rect x="611.9" y="288.8" width="35.6" height="93.8" rx="1" fill="none" stroke="#999" stroke-width="1.3" stroke-dasharray="4,3"/>
-<text x="615.6" y="338.8" font-size="9" text-anchor="start" font-weight="normal" fill="#777">libre</text>
-<text x="615.6" y="353.8" font-size="9" text-anchor="start" font-weight="normal" fill="#777">≈ 32</text>
+<rect x="596.2" y="283.1" width="21.2" height="103.8" rx="1" fill="#ffcdd2" stroke="#333" stroke-width="1.5"/>
+<text x="610.9" y="335.0" font-size="9" text-anchor="middle" font-weight="bold" fill="#222" transform="rotate(-90 610.9 335.0)">B8 thermostat</text>
+<rect x="617.5" y="305.0" width="11.9" height="60.0" rx="1" fill="#546e7a" stroke="#333" stroke-width="1.3"/>
+<rect x="633.1" y="288.8" width="14.4" height="93.8" rx="1" fill="none" stroke="#999" stroke-width="1.3" stroke-dasharray="4,3"/>
+<text x="636.9" y="338.8" font-size="9" text-anchor="start" font-weight="normal" fill="#777">libre</text>
+<text x="636.9" y="353.8" font-size="9" text-anchor="start" font-weight="normal" fill="#777">≈ 14</text>
 <text x="358.8" y="247.5" font-size="9" text-anchor="middle" font-weight="bold" fill="#ef6c00">40 libres ↑</text>
 <text x="358.8" y="430.0" font-size="9" text-anchor="middle" font-weight="bold" fill="#ef6c00">20 ↓</text>
 <rect x="330.0" y="523.1" width="320.0" height="43.8" rx="1" fill="#b0bec5" stroke="#607d8b" stroke-width="1.3"/>
@@ -309,7 +311,7 @@
 <text x="677.5" y="310.0" font-size="11" text-anchor="start" font-weight="normal" fill="#455a64">← VFD : y 105–280, x 15–145</text>
 <text x="90.0" y="920.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">Cotes depuis le coin haut gauche de la plaque (450 × 550, cote à confirmer à réception), fixée par 4 vis M8 sur les goujons.</text>
 <text x="90.0" y="935.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">Rails : 256 + 256 + 256 + 420 = 1188 mm : 2 rails Delock 1 m. Goulottes 30 mm : 450 + 260 + 425 + 450 ≈ 1,6 m.</text>
-<text x="90.0" y="950.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">Rail 1 : G1, G2, F1, K1 + bloc aux. 022.33 clipsé à droite (+ 9 mm de chaque côté), G3 (24 V → 5 V du Pi). Rail 4 : Raspberry Pi.</text>
+<text x="90.0" y="950.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">Rail 1 : G1, G2, F1, K1 + bloc aux. 022.33 clipsé à droite (+ 9 mm de chaque côté), G3 (24 V → 5 V du Pi), B8 thermostat du ventilateur (en haut : air le plus chaud). Rail 4 : Raspberry Pi.</text>
 <text x="90.0" y="965.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">Rail 3 : X1 (L, N, 9 PE), X3 (10 × +24, 10 × 0 V, PE), X2 (5 × +36, 5 × 0 V), une butée entre chaque groupe.</text>
 <text x="90.0" y="980.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">Borniers gris = + (L, +24, +36), bleus = N et 0 V, vert-jaune = PE : repérer chaque groupe avec les étiquettes.</text>
 <text x="900.0" y="130.0" font-size="16" text-anchor="start" font-weight="bold" fill="#222">Flanc GAUCHE (vu de l'extérieur)</text>
@@ -462,21 +464,24 @@
 <text x="1600.0" y="934.0" font-size="11" text-anchor="start" font-weight="bold" fill="#222">G3 DDR-15G-5</text>
 <text x="1770.0" y="934.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">17,5 × 93 × 56</text>
 <text x="1980.0" y="934.0" font-size="11" text-anchor="start" font-weight="normal" fill="#2e7d32">catalogue Mean Well ✓</text>
-<text x="1600.0" y="953.0" font-size="11" text-anchor="start" font-weight="bold" fill="#222">U1 VFD Huanyang 2,2 kW</text>
-<text x="1770.0" y="953.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">≈ 130 × 175 × 160–175</text>
-<text x="1980.0" y="953.0" font-size="11" text-anchor="start" font-weight="normal" fill="#c62828">estimé, à mesurer</text>
+<text x="1600.0" y="953.0" font-size="11" text-anchor="start" font-weight="bold" fill="#222">B8 thermostat TC-NTL42-F01-NO</text>
+<text x="1770.0" y="953.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">17 × 83 × 48</text>
+<text x="1980.0" y="953.0" font-size="11" text-anchor="start" font-weight="normal" fill="#2e7d32">fiche Conrad ✓</text>
 <rect x="1596.0" y="958.0" width="690.0" height="19.0" rx="0" fill="#f5f5f5" stroke="none" stroke-width="0"/>
-<text x="1600.0" y="972.0" font-size="11" text-anchor="start" font-weight="bold" fill="#222">Q0 TC-LW26-20</text>
-<text x="1770.0" y="972.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">65 × 65, corps 43 × 44</text>
-<text x="1980.0" y="972.0" font-size="11" text-anchor="start" font-weight="normal" fill="#2e7d32">fiche ✓</text>
-<text x="1600.0" y="991.0" font-size="11" text-anchor="start" font-weight="bold" fill="#222">X0 embase C14</text>
-<text x="1770.0" y="991.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">31 × 24, découpe 27,5 × 19,9</text>
+<text x="1600.0" y="972.0" font-size="11" text-anchor="start" font-weight="bold" fill="#222">U1 VFD Huanyang 2,2 kW</text>
+<text x="1770.0" y="972.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">≈ 130 × 175 × 160–175</text>
+<text x="1980.0" y="972.0" font-size="11" text-anchor="start" font-weight="normal" fill="#c62828">estimé, à mesurer</text>
+<text x="1600.0" y="991.0" font-size="11" text-anchor="start" font-weight="bold" fill="#222">Q0 TC-LW26-20</text>
+<text x="1770.0" y="991.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">65 × 65, corps 43 × 44</text>
 <text x="1980.0" y="991.0" font-size="11" text-anchor="start" font-weight="normal" fill="#2e7d32">fiche ✓</text>
 <rect x="1596.0" y="996.0" width="690.0" height="19.0" rx="0" fill="#f5f5f5" stroke="none" stroke-width="0"/>
-<text x="1600.0" y="1010.0" font-size="11" text-anchor="start" font-weight="bold" fill="#222">E1 LV 80 / E2 GV 80</text>
-<text x="1770.0" y="1010.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">80 × 80, découpe 68 × 68</text>
-<text x="1980.0" y="1010.0" font-size="11" text-anchor="start" font-weight="normal" fill="#2e7d32">fiche Elmeko ✓</text>
-<text x="1600.0" y="1035.0" font-size="11" text-anchor="start" font-weight="normal" fill="#555" font-style="italic">✓ = lu sur une fiche technique. Le reste : mesurer à réception avant de percer. Détails : dimensions_composants.md.</text>
+<text x="1600.0" y="1010.0" font-size="11" text-anchor="start" font-weight="bold" fill="#222">X0 embase C14</text>
+<text x="1770.0" y="1010.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">31 × 24, découpe 27,5 × 19,9</text>
+<text x="1980.0" y="1010.0" font-size="11" text-anchor="start" font-weight="normal" fill="#2e7d32">fiche ✓</text>
+<text x="1600.0" y="1029.0" font-size="11" text-anchor="start" font-weight="bold" fill="#222">E1 LV 80 / E2 GV 80</text>
+<text x="1770.0" y="1029.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">80 × 80, découpe 68 × 68</text>
+<text x="1980.0" y="1029.0" font-size="11" text-anchor="start" font-weight="normal" fill="#2e7d32">fiche Elmeko ✓</text>
+<text x="1600.0" y="1054.0" font-size="11" text-anchor="start" font-weight="normal" fill="#555" font-style="italic">✓ = lu sur une fiche technique. Le reste : mesurer à réception avant de percer. Détails : dimensions_composants.md.</text>
 <text x="1600.0" y="1095.0" font-size="15" text-anchor="start" font-weight="bold" fill="#222">Place, chaleur, règles</text>
 <text x="1600.0" y="1117.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">• Surface occupée ≈ 177 000 mm² sur 247 500 : ≈ 28 % libres (rail 4, carte relais, rails 1 et 3).</text>
 <text x="1600.0" y="1134.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">• Profondeur : ≈ 215–220 mm devant la plaque. VFD ≈ 160–175 → 40–50 mm devant lui :</text>

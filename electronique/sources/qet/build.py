@@ -19,6 +19,7 @@ BORNE = std(A + "130_terminals_terminal_strips/borne_continuite.elmt")
 TERRE = std(A + "110_network_supplies/terre.elmt")
 MOT3 = std(A + "391_consumers_actuators/10_engines/moteur_tri.elmt")
 MOTDC = std(A + "391_consumers_actuators/10_engines/moteur_dc.elmt")
+THERM = std(A + "390_sensors_instruments/15_sensors_temperature/thermostat_01.elmt")
 CAPT = std(A + "390_sensors_instruments/02_sensors_inductive/capteur_inductif_3.elmt")
 SEL = std(A + "380_signaling_operating/21_selector_switches/contact_001.elmt")
 GOING = std(A + "100_folio_referencing/02going_arrow.elmt")
@@ -232,7 +233,9 @@ f3.wire(x3[11].t(1), g.t(0), "0V", DB)
 f3.wire(cPE8.t(0), x3[11].t(1), "PE", GN)
 e1 = f3.add(MOTDC, 380, 650, "E1", lpos=(25, -20),
             texts=[(25, -5, "Ventilateur à filtre Elmeko LV 80, 24 V DC 2,6 W"), (25, 6, "sortie d'air : grille Elmeko GV 80")])
-f3.wire(x3[10].t(1), e1.t(0), "+24", RD)
+b8 = f3.add(THERM, 280, 600, "B8", lpos=(10, -26), texts=[(10, -12, "thermostat"), (10, -2, "NO ≈ 35 °C")])
+f3.wire(x3[10].t(1), b8.t(1), "+24", RD)
+f3.wire(b8.t(0), e1.t(0), "+24T", RD)
 f3.wire(e1.t(1), x3[20].t(1), "0V", DB)
 # X2 36 V
 g, c36 = report(f3, 835, 400, f6, 60, 470, "+36 V moteurs")
@@ -254,7 +257,7 @@ f3.text(640, 600, "X3 : bornier 24 V (gris repéré = +24, bleu = 0 V, ponts FBS
 for k, s in enumerate([
         "+24 : X3:1…10 · 0 V : X3:11…20 · fil H05V-K 0,75 mm² rouge (+24) / noir (0 V)",
         "X3:3…9 et X3:13…19 sont dessinés au folio 6 (PiBot et capteurs).",
-        "X3:10 / X3:20 : ventilateur E1 + G3 (2 fils par borne, embouts doubles).",
+        "X3:10 / X3:20 : ventilateur E1 (via thermostat B8, NO, réglé ≈ 35 °C) + G3 (embouts doubles).",
         "0 V 24 V relié au PE en un seul point (X3:11 → X1:PE8) : TBTP/PELV.",
         "0 V 36 V (G1) et 0 V 5 V (G3, isolé) : PAS reliés au PE.",
         "G1 → X2 : FD 810 2×1. Régler G1 à 36 V à vide avant de brancher les moteurs."]):
@@ -429,7 +432,7 @@ rows8 = [
     ("X3", "2", "+24", "pont", "S0 (circuit de commande)", "3→4"),
     ("X3", "3", "+24", "X3:1", "A1 +24 V, pont X3:4…9", "5"),
     ("X3", "4…9", "+24", "pont", "B1…B6 brun", "5"),
-    ("X3", "10", "+24", "pont", "E1 ventilateur + · G3 +Vin", "3"),
+    ("X3", "10", "+24", "pont", "B8 → E1 ventilateur + · G3 +Vin", "3"),
     ("X3", "11", "0V", "G2 −V", "A1 GND (via X3:13), X1:PE8", "3"),
     ("X3", "12", "0V", "pont", "bobine K1 (A2)", "3→4"),
     ("X3", "13", "0V", "X3:11", "A1 GND, pont X3:14…19", "5"),
@@ -468,6 +471,7 @@ rows9 = [
     ("G1", "1", "Alimentation 36 V 6,66 A rail DIN", "Mean Well XDR-240E-36", "Conrad", "3"),
     ("G2", "1", "Alimentation 24 V 60 W rail DIN", "Mean Well HDR-60-24", "Conrad", "3"),
     ("G3", "1", "Convertisseur 24 V → 5 V 3 A isolé (alim du Pi)", "Mean Well DDR-15G-5", "Conrad", "3"),
+    ("B8", "1", "Thermostat d'armoire 1 NO (ferme quand ça chauffe), rail DIN", "TRU COMPONENTS TC-NTL42-F01-NO", "Conrad 3594056", "3"),
     ("E1", "1", "Ventilateur à filtre 24 V + grille de sortie", "Elmeko LV 80 24 V DC + GV 80", "Conrad", "3"),
     ("A1", "1", "Contrôleur CNC FluidNC", "PiBot V5.88 Ultra (kit)", "PiBot", "5, 6, 7"),
     ("A2", "1", "Raspberry Pi 4 (CNCjs) + support DIN", "Pi de jéjé · Joy-it RB-DIN-Rail", "Conrad", "3, 5"),
@@ -488,8 +492,8 @@ rows9 = [
 cols9 = [40, 100, 150, 450, 790, 960]
 for r, row in enumerate(rows9):
     for c, s in enumerate(row):
-        f9.text(cols9[c], 56 + 22 * r, shift(s) if (c == 5 and r) else s, 9, bold=(r == 0))
-f9.text(40, 700, "Coffret : Schneider Spacial S3D NSYS3D6525P 600×500×250 avec plaque (Conrad 2972386). Références et prix : achats/liste_achat_v2.md.", 8)
+        f9.text(cols9[c], 56 + 21 * r, shift(s) if (c == 5 and r) else s, 9, bold=(r == 0))
+f9.text(40, 692, "Coffret : Schneider Spacial S3D NSYS3D6525P 600×500×250 avec plaque (Conrad 2972386). Références et prix : achats/liste_achat_v2.md.", 8)
 
 # =============================================================== F1 PAGE DE GARDE
 f1.text(60, 80, "Armoire électrique — CNC Teys Cocset (fork jeremysugnaux/open-source-cnc)", 16, True)
@@ -498,7 +502,7 @@ f1.text(60, 126, "Repères identiques au plan d'implantation. Schéma de princip
 f1.text(60, 170, "Sommaire", 11, True)
 for k, s in enumerate([
         "1  Page de garde, sommaire, points à vérifier", "2  Synthèse : vue d'ensemble sur une page", "3  Puissance 230 V : X0, Q0, F1, X1, K1, terre PE1…PE9",
-        "4  Alimentations G2 (24 V), G1 (36 V), G3 (5 V), Raspberry Pi A2, ventilateur E1, bornier X3", "5  Commande 24 V : S0 (AU), S2 (Arrêt), S1 (Marche), K1 + bloc 022.33",
+        "4  Alimentations G2 (24 V), G1 (36 V), G3 (5 V), Raspberry Pi A2, ventilateur E1 + thermostat B8, bornier X3", "5  Commande 24 V : S0 (AU), S2 (Arrêt), S1 (Marche), K1 + bloc 022.33",
         "6  PiBot A1 : alimentation, entrées, capteurs B1…B6, palpeur B7, sortie broche", "7  Moteurs pas à pas M2…M5 (iCL57-23), bornier X2",
         "8  Broche M1, variateur U1, commande W1, sélecteur broche S3", "9  Borniers X1, X2, X3", "10  Nomenclature"]):
     f1.text(70, 192 + 16 * k, s, 9)

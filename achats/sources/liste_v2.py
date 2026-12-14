@@ -91,6 +91,11 @@ DATA = [
  ("Grille de sortie avec filtre Elmeko GV 80, 80 × 80 mm", CONRAD,
   "https://www.conrad.ch/de/p/elmeko-gv-80-austrittsfilter-b-x-h-x-t-80-x-80-x-16-mm-piece-1-st-2267215.html",
   "1", 16.95, "CHF", "La sortie d'air assortie au ventilateur, en haut du flanc opposé. Sans sortie, pas de débit. Conrad n° 2267215."),
+ ("Thermostat d'armoire TRU COMPONENTS TC-NTL42-F01-NO, 1 NO, rail DIN (B8)", CONRAD,
+  "https://www.conrad.ch/fr/p/3594056.html", "1", 5.70, "CHF",
+  "Commandé par jéjé le 14 déc. Contact NO : il se ferme quand ça chauffe et démarre le ventilateur E1. En série dans le +24 V du ventilateur (X3:10 → B8 → E1), "
+  "réglé vers 35 °C (plage -10 à 80 °C). Contact donné pour 30 W en 24 V DC (le ventilateur fait 2,6 W). 17 × 83 × 48 mm, au bout du rail 1 (haut du coffret). "
+  "Ne pas confondre avec le NTL41 « NC » (chauffage). Conrad n° 3594056."),
  ("Convertisseur rail DIN Mean Well DDR-15G-5 (9–36 V → 5 V, 3 A, isolé) : alim du Raspberry Pi", CONRAD,
   "https://www.conrad.ch/fr/p/2113497.html", "1", 25.95, "CHF",
   "G3 au plan rév. C, au bout du rail 1. Pris sur le 24 V de G2 (≈ 0,3 A en usage, 0,8 A max) : pas de 230 V en plus. 17,5 mm de large. "

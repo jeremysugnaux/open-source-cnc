@@ -58,7 +58,7 @@ bCMD = S.add(blk("CMD", "Commande Marche / Arrêt / AU", ["S0 AU Pizzato (11-12,
                  [("w", 0, "+24 0V"), ("n", 0, "bobine K1"), ("s", 0, "S0 21-22")]), 940, 540, "S0 S1 S2 S3", lpos=(-95, -60))
 S.wire(bX3.t("commande"), bCMD.t("+24 0V"), "+24 0V", RD)
 S.wire(bCMD.t("bobine K1"), bK1.t("bobine"), "K1 A1-A2", RD, dash=True)
-bE1 = S.add(blk("E1", "Ventilateur 24 V", ["Elmeko LV 80 + grille GV 80"], 160, 40,
+bE1 = S.add(blk("E1", "Ventilateur 24 V", ["Elmeko LV 80 + grille GV 80, thermostat B8"], 160, 40,
                 [("e", 0, "+ -")]), 470, 520, "E1", lpos=(-80, -40))
 S.wire(bX3.t("E1"), bE1.t("+ -"), "+24 0V", RD)
 bA2 = S.add(blk("A2", "Raspberry Pi 4 (CNCjs) + G3", ["G3 DDR-15G-5 : 24 V → 5 V isolé", "Ethernet : traversée RJ45 X4"], 190, 50,
