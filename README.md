@@ -10,6 +10,7 @@ Ce fork ajoute tout ce qui a servi à préparer ma machine (le reste du README e
 | [`mecanique/jlccnc/`](mecanique/jlccnc/) | Pièces MP001…MP018 prêtes pour JLCCNC (STEP + PDF de taraudage renommés) |
 | [`mecanique/`](mecanique/) | Plan de taraudage corrigé en RH, plans du plateau martyr (`martyr/`), base / établi en profilés alu (`base_alu/`) |
 | [`electronique/`](electronique/) | Schéma électrique de l'armoire, plan d'implantation à l'échelle, sources des dimensions, générateurs des plans |
+| [`interface/`](interface/) | **Interface web de contrôle maison** (JavaScript + Node.js) avec simulateur FluidNC intégré et palpage guidé : lancer `interface/demarrer.bat` sur Windows |
 
 ---
 

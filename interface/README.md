@@ -1,0 +1,105 @@
+# Interface web CNC (maison)
+
+Petite interface de contrôle pour la CNC sous **FluidNC** (PiBot V5.88 Ultra), écrite en **JavaScript** :
+
+- `public/` : la page (HTML + CSS + JavaScript), ouverte dans un navigateur ; `public/disposition.js` range les panneaux avec **Dockview** (onglets déplaçables, disposition retenue, bouton ⊞ pour revenir à la disposition d'origine) ;
+- `server.js` : un petit serveur **Node.js** qui parle à FluidNC par le port USB et relaie vers la page (WebSocket) ;
+- `simulateur.js` : un **simulateur FluidNC intégré** avec une pièce virtuelle, pour tout essayer sur le PC sans machine ;
+- `palpage.js` : les routines de palpage guidé (c'est le fichier le plus facile à modifier) ;
+- `public/vue3d.js` et `public/gcode.js` : la vue 3D (Three.js, installé par npm, marche sans Internet) et la lecture du G-code ;
+- `outils.js` : la bibliothèque d'outils, dans une base SQLite (`donnees/outils.sqlite`, créée au premier lancement, pas dans Git) ;
+- `public/calcul.js` : le calculateur d'avances et de vitesses (tableau des matières facile à modifier) ;
+- `public/operations.js` : les opérations rapides sans FAO (perçage, surfaçage, poches, filetage).
+
+Tant que tu choisis « Simulateur » dans la liste, **rien ne part vers une machine réelle**. Pour la machine, il faut choisir son port USB et confirmer.
+
+![Interface style atelier sombre](apercu_interface.png)
+
+## Lancer sur Windows
+
+1. Installer **Node.js LTS** (version 22.13 ou plus, pour SQLite intégré) depuis <https://nodejs.org> (bouton « LTS », installation par défaut).
+2. Récupérer le dépôt (bouton vert *Code → Download ZIP* sur GitHub, ou `git clone`).
+3. Ouvrir le dossier `interface` et **double-cliquer sur `demarrer.bat`**.
+   La première fois, il installe les modules (une minute), puis ouvre <http://localhost:8000>. Si la page est vide, recharge-la (F5).
+4. Dans la page : laisser « Simulateur (sans machine) », cliquer **Connecter**, puis **Origine** (la machine démarre en alarme, comme la vraie).
+
+Pour arrêter : fermer la fenêtre noire (ou Ctrl+C dedans).
+
+En ligne de commande, c'est la même chose :
+
+```bat
+cd interface
+npm install
+npm start
+```
+
+## Ce qui marche (v0.4)
+
+| Fonction | Détail |
+|---|---|
+| Écran | Style « atelier sombre » : bandeau d'état (état, programme, ligne, outil, broche, Pause, ARRÊT logiciel), gros affichage de position vert, panneaux en onglets déplaçables, barre du bas (connexion, palpeur, fins de course, overrides) |
+| Connexion | Simulateur ou port USB (115 200 bauds), liste des ports, avertissement « machine réelle » |
+| Position | Coordonnées pièce et machine, état (Idle, Run, Hold, Alarm…), avance et vitesse broche |
+| Zéro pièce | X, Y, Z, XY ou tout (`G10 L20 P1`) |
+| Déplacements | Boutons X/Y/Z ± avec pas 0,01 à 50 mm, flèches du clavier et Page↑/↓, arrêt du jog |
+| Broche | Marche M3 avec vitesse, arrêt M5 |
+| Programme | Chargement d'un fichier G-code, démarrer, pause, reprendre, arrêter (pause puis reset, sans perdre la position) |
+| Vue 3D | Machine (course 700 × 520 × 100, plateau), parcours du programme avec les arcs, outil en direct, trace de l'outil, brut à dimensions réglables, pièce virtuelle du simulateur, vues iso / dessus / face |
+| Réglages en direct | Avance 10–200 %, broche 10–200 %, rapides 25/50/100 %, utilisables pendant l'usinage (commandes temps réel FluidNC) |
+| Palpage guidé | Zéro Z avec plaque, coin (4 coins, X+Y+Z), centre de trou, centre de bossage, voyant du palpeur |
+| Bibliothèque d'outils | Liste, ajout, modification, suppression, outil monté, temps de broche cumulé par outil, Z capteur de la dernière mesure |
+| Longueur d'outil | Capteur fixe : la 1re mesure après le zéro Z sert de référence, les suivantes corrigent le zéro Z après un changement d'outil |
+| Calculateur | Vitesse, avance, plongée, ap/ae et puissance estimée selon l'outil et la matière (alu, laiton, bois, MDF, plexi, plastiques), limites de la broche 8 000–24 000 tr/min et 2,2 kW ; enregistrable dans l'outil |
+| Opérations rapides | Perçage (points, grille, cercle, débourrage), surfaçage, poche rectangulaire, poche ronde, filetage à la fraise intérieur/extérieur : formulaire → G-code chargé et visible en 3D, ou téléchargé en .nc |
+| Console | Toutes les lignes échangées, champ pour taper du G-code ou des commandes `$` |
+
+### Palpage guidé
+
+Chaque routine touche deux fois (approche rapide, recul, touche lente) et écrit le zéro pièce G54 avec `G10 L2 P1`.
+Les déplacements à vide autour de la pièce sont faits en `G38.3` : si le palpeur touche quelque chose en chemin, la routine s'arrête.
+
+| Routine | Position de départ | Résultat |
+|---|---|---|
+| Z (plaque) | Fraise 3 à 10 mm au-dessus de la plaque | Z0 = dessus de la pièce (épaisseur de plaque déduite) |
+| Coin | Bille au-dessus de la pièce, ~10 mm à l'intérieur des deux bords | X0, Y0 sur les bords, Z0 sur le dessus |
+| Centre de trou | Bille dans le trou, sous le bord | X0 Y0 au centre, diamètre mesuré |
+| Centre de bossage | Bille au-dessus du centre | X0 Y0 au centre, diamètre mesuré |
+
+Les réglages (Ø de bille, épaisseur de plaque, avances, distances) sont retenus par le navigateur.
+
+### Pièce virtuelle du simulateur
+
+En coordonnées **machine** (après « Origine », la machine est en 0, 0, 0 et la course va vers les négatifs : X −700, Y −520, Z −100) :
+
+- bloc 200 × 150 × 30 mm : X −450 à −250, Y −350 à −200, dessus à Z −70 ;
+- trou débouchant Ø 30 au centre du bloc : X −350, Y −275 ;
+- bossage Ø 40 : X −150, Y −100, dessus à Z −80 ;
+- capteur d'outil Ø 20 : X −650, Y −480, dessus à Z −60 ; l'outil « monté » a la longueur « sortie de pince » de la bibliothèque (30 mm = référence), donc un outil plus long touche plus haut ;
+- bille simulée Ø 2 mm, **pas de plaque** : pour tester le zéro Z, mettre l'épaisseur à 0.
+
+Pour essayer le centre de trou, par exemple, taper dans la console `G53 G0 X-347 Y-272` puis `G53 G0 Z-80`, et lancer la routine.
+
+## Test automatique
+
+```bat
+npm test
+```
+
+Il lance le serveur avec le simulateur (10 fois plus vite) et une bibliothèque d'outils en mémoire, puis vérifie : overrides, jog, zéro, les 4 palpages, un palpage dans le vide (alarme attendue), la mesure de longueur avec changement d'outil, le calculateur, les 5 opérations rapides et un petit programme (≈ 2 min).
+
+## Plus tard, sur le Raspberry Pi de l'armoire
+
+Même code. Lancer avec `HOST=0.0.0.0 npm start` pour que la page soit accessible depuis le réseau (par défaut elle n'est visible que sur le PC qui la lance), puis ouvrir `http://<adresse-du-pi>:8000` depuis le PC ou une tablette.
+
+## Limites connues
+
+- Les arcs G2/G3 sont dessinés correctement dans la vue 3D, mais le simulateur les parcourt en ligne droite (la vraie machine les fait bien, c'est FluidNC qui les calcule).
+- Envoi du G-code ligne par ligne (on attend le « ok ») : simple et sûr, un peu moins fluide que le remplissage du tampon pour les programmes à très petits segments.
+- Pas encore testé sur la vraie PiBot : à valider au premier branchement, broche débranchée.
+- L'arrêt d'urgence reste le bouton câblé dans l'armoire : cette interface ne le remplace pas.
+
+## Idées pour la suite
+
+- Panneau d'état de l'armoire (entrées, fins de course, VFD, alarmes FluidNC expliquées en français).
+- Jog continu au maintien du bouton.
+- Estimation du temps d'usinage, enlèvement de matière simulé dans la vue 3D.
