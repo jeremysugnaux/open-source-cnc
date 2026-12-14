@@ -2,6 +2,14 @@
 
 `armoire_CNC.qet` est le schéma électrique de l'armoire au format QElectroTech (projet de 10 folios, en français). Il reprend le schéma rév. F (`../schema_armoire_CNC.svg`, coffret Schneider S3D 600×500, sélecteur broche S3) et la liste d'achat v2 (`../../achats/liste_achat_v2.md`), avec les mêmes repères que le plan d'implantation.
 
+## Mise à jour du 14 décembre 2026
+
+Ajout des points à vérifier notés le 13 décembre (schéma inchangé, seulement des notes) :
+
+- **Folio 1** (points 7 à 10) et **folio 3** : l'embase X0 C14 10 A, le cordon T12 et F1 C10 suffisent seulement si le variateur ne tire pas plus de 10 A. Lire le courant d'entrée sur la plaque du VFD 2,2 kW. S'il dépasse 10 A : embase C20 16 A, F1 C16 et prise 16 A (T23/T25).
+- **Folio 5** : K1 Finder 22.32.0.024.4320 a une bobine AC/DC, alimentée ici en 24 V DC. Pas de pont redresseur externe ; une diode seulement si la fiche Finder indique une bobine DC pure.
+- **Folio 6** : l'AU est un contact NF (S0 21-22 + K1 23-24). Dans FluidNC, l'inverser par `:low` sur la pin, pas par `$10`. La coupure de puissance reste faite par K1. S3-2 → `safety_door_pin` : tester à vide (pause puis redémarrage de la broche par FluidNC) avant le premier usinage.
+
 ## Ouvrir le fichier
 
 1. Télécharger `armoire_CNC.qet` (sur GitHub : ouvrir le fichier, puis bouton « Download raw file »).
@@ -10,7 +18,7 @@
 4. Les folios apparaissent à gauche dans « Projets » et en onglets. Double-cliquer sur un folio pour l'afficher.
 5. Pour sauver les modifications : **Fichier > Enregistrer**. Pour une image ou un PDF : **Fichier > Exporter** ou **Fichier > Exporter en PDF**.
 
-Testé avec QElectroTech 0.90 (Linux) : le fichier s'ouvre sans erreur, les 10 folios s'affichent et s'exportent (images dans `apercu/`). Les versions plus récentes (0.100…) ouvrent les fichiers 0.90.
+Testé avec QElectroTech 0.90 (Linux) le 14 décembre 2026 : le fichier s'ouvre sans erreur, les 10 folios s'affichent et s'exportent (images et PDF dans `apercu/`). Les versions plus récentes (0.100…) ouvrent les fichiers 0.90.
 
 ## Contenu
 

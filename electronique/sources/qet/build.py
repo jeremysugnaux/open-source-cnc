@@ -89,7 +89,7 @@ def icl57(name):
 ICL = icl57("M")
 
 P = Project("Armoire électrique CNC Teys Cocset")
-INFO = dict(author="jéjé (généré par Claude)", date="20261210", filename="armoire_CNC.qet",
+INFO = dict(author="jéjé (généré par Claude)", date="20261214", filename="armoire_CNC.qet",
             plant="CNC Teys Cocset", locmach="Armoire électrique", indexrev="F")
 
 f1 = P.folio("Page de garde, sommaire, points à vérifier")
@@ -129,6 +129,9 @@ xs0 = f2.add(C14, 140, 110, "X0", lpos=(-80, -20),
 q0 = f2.add(SECT, 140, 230, "Q0", texts=[(15, 2, "Interrupteur général TRU TC-LW26-20, 20 A"), (15, 13, "rouge/jaune, sur le flanc · 2 pôles : L et N")])
 f1d = f2.add(DISJ, 140, 370, "F1", lpos=(-75, -10),
              texts=[(20, -8, "Disjoncteur C10 1P+N (rail DIN)"), (20, 3, "symbole 2 pôles : le N est coupé, non protégé"), (20, 14, "pas de FI ici : FI 30 mA de la maison")])
+f2.text(480, 90, "À vérifier (13 déc) : X0 C14 10 A, cordon T12 et F1 C10 sont justes si le VFD tire 2,2 kW à fond.", 8, True)
+f2.text(480, 104, "Lire le courant d'entrée sur la plaque du variateur U1. S'il dépasse 10 A : embase C20 16 A + cordon T23,", 8)
+f2.text(480, 118, "F1 C16 et une prise 16 A (T23/T25). Sinon garder C14 10 A.", 8)
 f2.wire(xs0.t("L"), q0.t(3), "L", BR, "1,5 mm²")
 f2.wire(xs0.t("N"), q0.t(2), "N", BL, "1,5 mm²")
 f2.wire(q0.t(0), f1d.t(0), "L", BR)
@@ -247,7 +250,8 @@ s1 = f4.add(BP_NO, 200, 420, "S1", lpos=(-60, -10),
 ka1c = f4.add(KAUX, 340, 420, "K1", lpos=(15, -30), texts=[(15, 0, "bloc aux. Finder 022.33"), (15, 11, "NO 13-14 : auto-maintien")])
 f4.wire(s2.t(1), s1.t(0), "2", RD)
 f4.wire(s2.t(1), ka1c.t(0), "2", RD)
-k1c = f4.add(BOB, 200, 560, "K1", lpos=(-60, -10), texts=[(-150, -30, "bobine K1 24 V (A1-A2)")])
+k1c = f4.add(BOB, 200, 560, "K1", lpos=(-60, -10), texts=[(-150, -30, "bobine K1 24 V (A1-A2)"), (40, -12, "4320 : bobine AC/DC, alimentée en 24 V DC (G2)"),
+                    (40, -1, "sans pont redresseur externe (déjà intégré)"), (40, 10, "diode seulement si bobine DC pure : fiche Finder")])
 f4.wire(s1.t(1), k1c.t(0), "3", RD)
 f4.wire(ka1c.t(1), s1.t(1), "3", RD)
 f4.wire(k1c.t(1), c0a.t(0), "0V", DB)
@@ -316,10 +320,12 @@ for k, (tp, tv) in enumerate(zip(SP_TERMS, VFD_CTL)):
     f5.wire(a1.t(tp), g.t(0), tv, VI, "W1" if k == 0 else "")
     cSP.append(c)
 f5.text(640, 50, "W1 : commande broche → variateur U1 (folio 8)", 8, True)
-f5.text(40, 680, "Capteurs inductifs IWF12-04NO-L22 (M12, 24 V, JLCMC) : brun BN → +24, bleu BU → 0 V, noir BK → entrée. "
+f5.text(40, 672, "Capteurs inductifs IWF12-04NO-L22 (M12, 24 V, JLCMC) : brun BN → +24, bleu BU → 0 V, noir BK → entrée. "
         "NPN ou PNP À VÉRIFIER (tester au multimètre) ; régler le cavalier des entrées PiBot en conséquence.", 8)
-f5.text(40, 696, "Câble : celui du capteur ou UNITRONIC FD CY 4×0,25 blindé, un presse-étoupe M16 par capteur. "
-        "Le câblage du palpeur et de l'AU (IN + COM) dépend du mode des entrées : à confirmer sur le wiki PiBot. Antenne Wi-Fi hors du coffret (SMA).", 8)
+f5.text(40, 686, "Câble : celui du capteur ou UNITRONIC FD CY 4×0,25 blindé, un presse-étoupe M16 par capteur. Antenne Wi-Fi hors du coffret (SMA).", 8)
+f5.text(40, 700, "Palpeur et AU (IN + COM) : câblage selon le mode des entrées (wiki PiBot). AU NC (S0 21-22 + K1 23-24), fermé en marche : "
+        "inverser par « :low » sur la pin FluidNC, pas par $10.", 8)
+f5.text(40, 714, "La coupure de puissance reste faite par K1. S3-2 → safety_door_pin : tester à vide (pause, puis spinup FluidNC au retour sur USINAGE).", 8)
 
 # =============================================================== F6 MOTEURS
 a1x = f6.add(PIB_AX, 640, 130, "A1", lpos=(-500, -60))
@@ -459,7 +465,7 @@ f9.text(40, 640, "Coffret : Schneider Spacial S3D NSYS3D6525P 600×500×250 avec
 
 # =============================================================== F1 PAGE DE GARDE
 f1.text(60, 80, "Armoire électrique — CNC Teys Cocset (fork jeremysugnaux/open-source-cnc)", 16, True)
-f1.text(60, 110, "Schéma QElectroTech du 10 décembre 2026, tiré de electronique/schema_armoire_CNC.svg (rév. F) et de la liste d'achat v2.", 9)
+f1.text(60, 110, "Schéma QElectroTech du 14 décembre 2026, tiré de electronique/schema_armoire_CNC.svg (rév. F) et de la liste d'achat v2.", 9)
 f1.text(60, 126, "Repères identiques au plan d'implantation. Schéma de principe, non certifié.", 9)
 f1.text(60, 170, "Sommaire", 11, True)
 for k, s in enumerate([
@@ -477,16 +483,19 @@ for k, s in enumerate([
         "4. Marquage des bornes de puissance du Finder 22.32 et repères 11-12 / 21-22 du Pizzato : suivre les étiquettes.",
         "5. F1 est dessiné avec un symbole 2 pôles de la collection standard ; le disjoncteur réel est un 1P+N (N coupé, non protégé).",
         "6. Après Arrêt/AU, l'axe Z n'a plus de couple : vérifier qu'il ne descend pas seul (vis 16×5).",
-        "7. Polarité de l'entrée AU (S0 + K1 23-24) et de safety_door_pin (S3-2) dans la config FluidNC : à régler à l'essai."]):
+        "7. AU NC (S0 21-22 + K1 23-24) : inverser dans FluidNC par « :low » sur la pin, pas par $10 ; la coupure de puissance reste faite par K1.",
+        "8. S3-2 → safety_door_pin : tester à vide (pause, puis spinup de la broche par FluidNC au retour sur USINAGE) avant le premier usinage.",
+        "9. X0 C14 10 A / F1 C10 : justes si le VFD tire 2,2 kW à fond. Lire le courant sur la plaque de U1 ; au-delà de 10 A : C20 16 A, F1 C16, prise 16 A.",
+        "10. K1 22.32.0.024.4320 : bobine AC/DC en 24 V DC, pas de pont redresseur externe ; diode seulement si la fiche Finder indique une bobine DC pure."]):
     f1.text(70, 382 + 16 * k, s, 8)
-f1.text(60, 520, "Sécurité", 11, True)
+f1.text(60, 570, "Sécurité", 11, True)
 for k, s in enumerate([
         "• L'arrêt d'urgence coupe toujours la bobine de K1 en direct (câblage en dur).",
         "• Tout le câblage 230 V doit être contrôlé par un électricien avant la première mise sous tension (OIBT : isolement, continuité PE).",
         "• Pas de FI dans l'armoire : la prise doit être protégée par le FI 30 mA de la maison. S'il déclenche à cause du variateur, prévoir un FI type F ou B.",
         "• Couper Q0 et attendre 5 minutes avant d'ouvrir l'armoire."]):
-    f1.text(70, 542 + 16 * k, s, 8)
-f1.text(60, 630, "Couleurs des fils : brun L · bleu N · vert-jaune PE · rouge +24 V · noir 0 V · orange +36 V · violet signaux · noir U V W broche", 8)
+    f1.text(70, 592 + 16 * k, s, 8)
+f1.text(60, 670, "Couleurs des fils : brun L · bleu N · vert-jaune PE · rouge +24 V · noir 0 V · orange +36 V · violet signaux · noir U V W broche", 8)
 
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "synthese.py"), encoding="utf-8").read())
 P.diagrams.remove(f0)
