@@ -16,5 +16,7 @@ Ajouts à la CNC Teys Cocset (le dépôt d'origine ne couvre que la mécanique).
 | `alternatives_suisse_panier_conrad.md` | Équivalents moins chers en Suisse pour le panier Conrad (7 déc 2026) : doublon d'alimentation, disjoncteur C10, relais Finder |
 | `fiches_techniques/` | Liens vers les fiches des composants |
 | `sources/` | Générateurs Python des deux plans (`python3 schema.py sortie.svg`) et du fichier QElectroTech (`sources/qet/build.py`) |
+| `pendant/` | Pendant (télécommande) FluidNC maison rév. B : écran ESP32-S3 4,3" IPS + volant, interface LVGL custom, petite carte 24→5 V, nomenclature CHF, boîtier imprimé + alu (STEP/STL) |
+| `sources/` | Générateurs Python des deux plans (`python3 schema.py sortie.svg`) |
 
 **Sécurité :** l'arrêt d'urgence coupe toujours la bobine de K1 en direct. Tout le câblage 230 V doit être contrôlé par un électricien avant la première mise sous tension. Les brochages PiBot, bornes du VFD et type NPN/PNP des capteurs sont à vérifier (voir les notes sur le schéma).
