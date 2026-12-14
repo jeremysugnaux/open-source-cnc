@@ -1,0 +1,468 @@
+"""Génère electronique/qet/armoire_CNC.qet (QElectroTech 0.90+).
+Usage : python3 build.py sortie.qet
+Source des données : electronique/sources/schema.py (rév. D, PR #8) + achats/liste_achat_v2.md.
+"""
+import sys, os, re
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from qetlib import Project, std, custom, T
+
+A = "10_electric/10_allpole/"
+SECT = std(A + "200_fuses_protective_gears/20_disconnecting_switches/interrupteur_sectionneur_biphase.elmt")
+DISJ = std(A + "200_fuses_protective_gears/12_magneto_thermal_circuit_breakers/dis_mag_term_2f-2.elmt")
+KPUI = std(A + "310_relays_contactors_contacts/02_contacts_cross_referencing/02_power_contacts/contact_puissance_2ph.elmt")
+KAUX = std(A + "310_relays_contactors_contacts/02_contacts_cross_referencing/01_auxiliary_contacts/con_simple.elmt")
+BOB = std(A + "310_relays_contactors_contacts/01_coils/bobine3.elmt")
+AU = std(A + "380_signaling_operating/20_push_buttons/au.elmt")
+BP_NO = std(A + "380_signaling_operating/20_push_buttons/poussoir.elmt")
+BP_NF = std(A + "380_signaling_operating/20_push_buttons/poussoir_nf.elmt")
+BORNE = std(A + "130_terminals_terminal_strips/borne_continuite.elmt")
+TERRE = std(A + "110_network_supplies/terre.elmt")
+MOT3 = std(A + "391_consumers_actuators/10_engines/moteur_tri.elmt")
+MOTDC = std(A + "391_consumers_actuators/10_engines/moteur_dc.elmt")
+CAPT = std(A + "390_sensors_instruments/02_sensors_inductive/capteur_inductif_3.elmt")
+GOING = std(A + "100_folio_referencing/02going_arrow.elmt")
+COMING = std(A + "100_folio_referencing/01coming_arrow.elmt")
+
+# couleurs de fils (affichage seulement)
+BR, BL, GN, RD, DB, OR, VI, BK = "#8b4513", "#1e50dc", "#2e8b57", "#d00000", "#303030", "#e07000", "#7b1fa2", "#000000"
+
+# --------------------------------------------------------------- éléments dessinés
+C14 = custom("X0_embase_C14", "Embase secteur C14 + cordon T12", 80, 50,
+             [(-20, 40, "s", "L", 1), (0, 40, "s", "N", 1), (20, 40, "s", "PE", 1)],
+             T(-34, -6, "C14 10 A", 8, True) + T(-34, 6, "cordon T12→C13", 7))
+
+
+def alim(name, title, sub):
+    return custom(name, title, 150, 80,
+                  [(-45, -60, "n", "L", 1), (-15, -60, "n", "N", 1), (15, -60, "n", "PE", 1),
+                   (15, 60, "s", "+V", 1), (45, 60, "s", "-V", 1)],
+                  T(-70, -8, title, 8, True) + T(-70, 6, sub, 7) + T(-70, 30, "AC → DC", 7))
+
+
+G1 = alim("G1_XDR-240E-36", "Mean Well XDR-240E-36", "36 V 6,66 A 240 W")
+G2 = alim("G2_HDR-60-24", "Mean Well HDR-60-24", "24 V 2,5 A 60 W")
+
+VFD = custom("U1_VFD_Huanyang", "Variateur Huanyang HY02D223B 2,2 kW", 260, 170,
+             [(-90, -110, "n", "R", 1), (-60, -110, "n", "S", 1), (-30, -110, "n", "PE", 1),
+              (-90, 110, "s", "U", 1), (-60, 110, "s", "V", 1), (-30, 110, "s", "W", 1), (0, 110, "s", "PE ", 1),
+              (150, -40, "e", "FOR", 1), (150, -20, "e", "DCM", 1), (150, 20, "e", "VI", 1), (150, 40, "e", "ACM", 1)],
+             T(-120, -40, "Huanyang HY02D223B", 9, True) + T(-120, -26, "230 V mono → 3~ 0–400 Hz, 2,2 kW", 7)
+             + T(-120, 0, "PD001 = 1 (marche par bornier)", 7) + T(-120, 12, "PD002 = 1 (consigne 0–10 V)", 7)
+             + T(-120, 36, "Noms des bornes de commande", 7) + T(-120, 47, "à confirmer sur la notice reçue", 7))
+
+PIB_IN = custom("A1_PiBot_alim_entrees", "PiBot V5.88 Ultra : alimentation et entrées", 1000, 100,
+                [(-520, -20, "w", "+24 V", 1), (-520, 20, "w", "GND", 1)]
+                + [(-360 + 100 * i, 70, "s", "IN%d" % (i + 1), 1) for i in range(8)]
+                + [(-360 + 100 * 8, 70, "s", "COM", 1)],
+                T(-470, -20, "A1  PiBot V5.88 Ultra (FluidNC, ESP32-S3) — alimentation 12–24 V et 10 entrées isolées", 9, True)
+                + T(-470, -4, "Numéros d'entrée, borne commune et cavalier NPN/PNP : À VÉRIFIER sur le wiki PiBot (brochage public introuvable).", 7)
+                + T(-470, 8, "Ici IN1…IN8 = ordre logique proposé, pas la sérigraphie de la carte. Jamais plus de 24 V sur l'alimentation.", 7))
+
+AXES = ["X", "Y1", "Y2", "Z"]
+PIB_AX = custom("A1_PiBot_sorties_axes", "PiBot V5.88 Ultra : sorties drivers externes 5 V", 1000, 80,
+                sum([[(-405 + 270 * g + 20 * k, 60, "s", "%s %s" % (AXES[g], s), 1)
+                      for k, s in enumerate(["STEP", "DIR", "EN", "GND"])] for g in range(4)], []),
+                T(-480, -16, "A1  PiBot V5.88 Ultra — sorties « 5V external Step/Dir/Enable » (une voie par moteur)", 9, True)
+                + T(-480, 0, "Affectation des voies (X, Y, A=Y2, Z) = configuration FluidNC à choisir ; brochage des connecteurs à vérifier sur le wiki PiBot.", 7))
+
+PIB_SP = custom("A1_PiBot_broche", "PiBot V5.88 Ultra : commande broche", 200, 130,
+                [(-120, -40, "w", "RELAIS NO", 1), (-120, -20, "w", "RELAIS COM", 1),
+                 (-120, 20, "w", "0-10V", 1), (-120, 40, "w", "GND 0-10V", 1)],
+                T(-40, -50, "A1 PiBot", 9, True) + T(-40, -36, "sortie broche", 7)
+                + T(-40, 4, "0–10 V + relais", 7) + T(-40, 16, "(option : RS485", 7) + T(-40, 28, "Modbus isolé)", 7)
+                + T(-40, 46, "bornes : à vérifier", 7))
+
+
+def icl57(name):
+    return custom("M_iCL57-23", "Leadshine iCL57-23 (moteur pas à pas + driver intégré)", 180, 90,
+                  [(-50 + 20 * k, -65, "n", s, 1) for k, s in enumerate(["PUL+", "DIR+", "ENA+", "PUL-", "DIR-", "ENA-"])]
+                  + [(-20, 65, "s", "+V", 1), (20, 65, "s", "GND", 1)],
+                  T(-85, 0, "iCL57-23", 9, True) + T(-85, 13, "driver intégré", 7) + T(-85, 25, "20–50 V DC", 7)
+                  + '<ellipse x="45" y="-20" width="36" height="36" antialias="true" style="line-style:normal;line-weight:normal;filling:none;color:black"/>'
+                  + T(56, 3, "M", 11, True))
+
+
+ICL = icl57("M")
+
+P = Project("Armoire électrique CNC Teys Cocset")
+INFO = dict(author="jéjé (généré par Claude)", date="20261206", filename="armoire_CNC.qet",
+            plant="CNC Teys Cocset", locmach="Armoire électrique", indexrev="D")
+
+f1 = P.folio("Page de garde, sommaire, points à vérifier")
+f0 = P.folio("Synthèse : vue d'ensemble de l'armoire", cols=26, rows=11)
+f2 = P.folio("Puissance 230 V : arrivée, Q0, F1, K1, terre")
+f3 = P.folio("Alimentations 24 V (G2) et 36 V (G1), ventilateur")
+f4 = P.folio("Commande 24 V : arrêt d'urgence, Arrêt, Marche, K1")
+f5 = P.folio("PiBot : alimentation et entrées (capteurs, palpeur, AU)")
+f6 = P.folio("Moteurs pas à pas iCL57-23 (X, Y1, Y2, Z)")
+f7 = P.folio("Broche 2,2 kW et variateur U1")
+f8 = P.folio("Borniers X1, X2, X3")
+f9 = P.folio("Nomenclature")
+
+
+def shift(t):
+    """Folios de détail décalés d'un cran par la synthèse (folio 2)."""
+    return re.sub(r"\d", lambda m: str(int(m.group(0)) + 1), t)
+
+
+def report(da, xa, ya, db, xb, yb, name, oa=1, ob=1):
+    """Renvoi de folio : flèche « vers » dans da, flèche « depuis » dans db, liées.
+    orientation 1 : borne en haut (vers) / en bas (depuis) ; 3 : l'inverse."""
+    g = da.add(GOING, xa, ya, "", orient=oa, texts=[(10, 0, name)])
+    c = db.add(COMING, xb, yb, "", orient=ob, texts=[(10, 0, name)])
+    g.links.append(c.uuid)
+    c.links.append(g.uuid)
+    return g, c
+
+
+def borne(d, x, y, lab, desc=None, lp=(6, -14)):
+    return d.add(BORNE, x, y, lab, texts=[(6, 2, desc)] if desc else [], lpos=lp)
+
+
+# =============================================================== F2 PUISSANCE 230 V
+xs0 = f2.add(C14, 140, 110, "X0", lpos=(-80, -20),
+             texts=[(50, -20, "Embase C14 TRU TC-10088384 (10 A) sur le flanc"), (50, -8, "cordon T12 → C13 10 A, 1,8 m")])
+q0 = f2.add(SECT, 140, 230, "Q0", texts=[(15, 2, "Interrupteur général TRU TC-LW26-20, 20 A"), (15, 13, "rouge/jaune, sur le flanc · 2 pôles : L et N")])
+f1d = f2.add(DISJ, 140, 370, "F1", lpos=(-75, -10),
+             texts=[(20, -8, "Disjoncteur C10 1P+N (rail DIN)"), (20, 3, "symbole 2 pôles : le N est coupé, non protégé"), (20, 14, "pas de FI ici : FI 30 mA de la maison")])
+f2.wire(xs0.t("L"), q0.t(3), "L", BR, "1,5 mm²")
+f2.wire(xs0.t("N"), q0.t(2), "N", BL, "1,5 mm²")
+f2.wire(q0.t(0), f1d.t(0), "L", BR)
+f2.wire(q0.t(1), f1d.t(1), "N", BL)
+x1l1 = borne(f2, 100, 500, "X1:L1")
+x1n1 = borne(f2, 160, 500, "X1:N1")
+x1l2 = borne(f2, 380, 500, "X1:L2")
+x1n2 = borne(f2, 440, 500, "X1:N2")
+f2.wire(f1d.t(2), x1l1.t(0), "L", BR)
+f2.wire(f1d.t(3), x1n1.t(0), "N", BL)
+f2.wire(x1l1.t(0), x1l2.t(0), "pont", BR)
+f2.wire(x1n1.t(0), x1n2.t(0), "pont", BL)
+k1p = f2.add(KPUI, 150, 590, "K1", lpos=(-70, -10),
+             texts=[(15, -12, "Finder 22.32.0.024.4320"), (15, -1, "2 NO 25 A, bobine au folio 5")])
+f2.wire(x1l1.t(1), k1p.t(0), "L", BR)
+f2.wire(x1n1.t(1), k1p.t(2), "N", BL)
+# sorties K1 : L' N' vers G1 (f3) et U1 (f7)
+gL1, cL1 = report(f2, 60, 690, f3, 775, 110, "L' → G1")
+gN1, cN1 = report(f2, 100, 690, f3, 805, 110, "N' → G1")
+gL2, cL2 = report(f2, 190, 690, f7, 240, 110, "L' → U1")
+gN2, cN2 = report(f2, 230, 690, f7, 270, 110, "N' → U1")
+f2.wire(k1p.t(1), gL1.t(0), "L'", BR)
+f2.wire(k1p.t(3), gN1.t(0), "N'", BL)
+f2.wire(k1p.t(1), gL2.t(0), "L'", BR)
+f2.wire(k1p.t(3), gN2.t(0), "N'", BL)
+# L2/N2 (avant K1) vers G2
+gL3, cL3 = report(f2, 380, 600, f3, 175, 110, "L → G2")
+gN3, cN3 = report(f2, 440, 600, f3, 205, 110, "N → G2")
+f2.wire(x1l2.t(1), gL3.t(0), "L", BR)
+f2.wire(x1n2.t(1), gN3.t(0), "N", BL)
+# Terre
+pe = []
+for i in range(9):
+    pe.append(borne(f2, 500 + 75 * i, 300, "X1:PE%d" % (i + 1)))
+f2.wire(xs0.t("PE"), pe[0].t(0), "PE", GN, "1,5 mm²")
+for i in range(8):
+    f2.wire(pe[i].t(0), pe[i + 1].t(0), "", GN)
+g, cPE2 = report(f2, 575, 400, f3, 235, 110, "PE → G2"); f2.wire(pe[1].t(1), g.t(0), "PE", GN)
+g, cPE3 = report(f2, 650, 400, f3, 835, 110, "PE → G1"); f2.wire(pe[2].t(1), g.t(0), "PE", GN)
+g, cPE4 = report(f2, 725, 400, f7, 300, 110, "PE → U1"); f2.wire(pe[3].t(1), g.t(0), "PE", GN)
+for i, t1, t2 in ((4, "plaque", "(goujon)"), (5, "porte", "(tresse)"), (6, "châssis", "≥ 2,5 mm²")):
+    t = f2.add(TERRE, 500 + 75 * i, 420, "", texts=[(-18, 10, t1), (-18, 20, t2)])
+    f2.wire(pe[i].t(1), t.t(0), "PE", GN, "2,5 mm²" if i == 6 else "")
+g, cPE8 = report(f2, 1025, 400, f3, 560, 110, "PE ↔ 0 V")
+f2.wire(pe[7].t(1), g.t(0), "PE", GN)
+f2.text(480, 190, "Terre (PE) : bornier X1:PE1…PE9, vert-jaune 1,5 mm² (2,5 mm² vers le châssis)", 9, True)
+f2.text(480, 206, "PE1 arrivée · PE2 G2 · PE3 G1 · PE4 U1 + blindage broche · PE5 plaque de montage", 8)
+f2.text(480, 220, "PE6 porte · PE7 châssis · PE8 0 V 24 V (PELV, un seul point) · PE9 réserve · barrette PE à part pour les blindages", 8)
+f2.text(560, 540, "Notes", 9, True)
+for k, s in enumerate([
+        "• Fil 230 V : 1,5 mm², brun L, bleu N, vert-jaune PE. Le 230 V a sa propre goulotte.",
+        "• G2 (24 V) est branchée AVANT K1 : la PiBot et les capteurs restent alimentés pendant un AU.",
+        "• G1 (36 V moteurs) et le variateur U1 sont APRÈS K1 : coupés par l'AU et par Arrêt.",
+        "• K1 : 2 fils par borne de sortie (embouts doubles).",
+        "• Pas de FI dans l'armoire : la prise doit être protégée par le FI 30 mA de la maison.",
+        "• Tout le 230 V doit être contrôlé par un électricien avant la 1re mise sous tension (OIBT)."]):
+    f2.text(560, 560 + 16 * k, s, 8)
+
+# =============================================================== F3 ALIMENTATIONS
+g2 = f3.add(G2, 220, 260, "G2", lpos=(-75, -55))
+f3.wire(cL3.t(0), g2.t("L"), "L", BR)
+f3.wire(cN3.t(0), g2.t("N"), "N", BL)
+f3.wire(cPE2.t(0), g2.t("PE"), "PE", GN)
+g1 = f3.add(G1, 820, 260, "G1", lpos=(-75, -55))
+f3.wire(cL1.t(0), g1.t("L"), "L'", BR)
+f3.wire(cN1.t(0), g1.t("N"), "N'", BL)
+f3.wire(cPE3.t(0), g1.t("PE"), "PE", GN)
+# X3 côté alim
+x3 = {}
+for n, x in ((1, 160), (2, 220), (10, 280)):
+    x3[n] = borne(f3, x, 450, "X3:%d" % n)
+for n, x in ((11, 360), (12, 420), (20, 480)):
+    x3[n] = borne(f3, x, 450, "X3:%d" % n)
+f3.wire(g2.t("+V"), x3[1].t(0), "+24", RD, "0,75 mm²")
+f3.wire(g2.t("-V"), x3[11].t(0), "0V", DB, "0,75 mm²")
+f3.wire(x3[1].t(0), x3[2].t(0), "pont", RD)
+f3.wire(x3[2].t(0), x3[10].t(0), "pont", RD)
+f3.wire(x3[11].t(0), x3[12].t(0), "pont", DB)
+f3.wire(x3[12].t(0), x3[20].t(0), "pont", DB)
+g, c24a = report(f3, 220, 560, f4, 200, 80, "+24 commande")
+f3.wire(x3[2].t(1), g.t(0), "+24", RD)
+g, c0a = report(f3, 420, 560, f4, 200, 690, "0 V bobines", ob=3)
+f3.wire(x3[12].t(1), g.t(0), "0V", DB)
+g, c24b = report(f3, 160, 560, f5, 50, 90, "+24 PiBot/capteurs")
+f3.wire(x3[1].t(1), g.t(0), "+24", RD)
+g, c0b = report(f3, 360, 560, f5, 90, 90, "0 V PiBot/capteurs")
+f3.wire(x3[11].t(1), g.t(0), "0V", DB)
+f3.wire(cPE8.t(0), x3[11].t(1), "PE", GN)
+e1 = f3.add(MOTDC, 380, 650, "E1", lpos=(25, -20),
+            texts=[(25, -5, "Ventilateur à filtre Elmeko LV 80, 24 V DC 2,6 W"), (25, 6, "sortie d'air : grille Elmeko GV 80")])
+f3.wire(x3[10].t(1), e1.t(0), "+24", RD)
+f3.wire(e1.t(1), x3[20].t(1), "0V", DB)
+# X2 36 V
+g, c36 = report(f3, 835, 400, f6, 60, 470, "+36 V moteurs")
+f3.wire(g1.t("+V"), g.t(0), "+36", OR, "FD 810 2×1")
+g, c036 = report(f3, 865, 400, f6, 100, 470, "0 V 36 V")
+f3.wire(g1.t("-V"), g.t(0), "0V36", BK, "FD 810 2×1")
+f3.text(600, 470, "X3 : bornier 24 V (rouge = +24, bleu = 0 V, ponts FBS)", 9, True)
+for k, s in enumerate([
+        "+24 : X3:1…10   ·   0 V : X3:11…20   ·   fil H05V-K 0,75 mm² rouge (+24) / noir (0 V)",
+        "X3:3…9 et X3:13…19 sont dessinés au folio 6 (PiBot et capteurs).",
+        "Le 0 V 24 V est relié au PE en un seul point (X3:11 → X1:PE8) : TBTP/PELV.",
+        "Le 0 V 36 V (G1) n'est PAS relié au PE.",
+        "G1 → X2 : chute de câble FD 810 2×1. G1 : réglage de tension sur la face avant, vérifier 36 V à vide avant de brancher les moteurs."]):
+    f3.text(600, 488 + 16 * k, s, 8)
+
+# =============================================================== F4 COMMANDE 24 V
+s0 = f4.add(AU, 200, 190, "S0", lpos=(-60, -10),
+            texts=[(18, -12, "Arrêt d'urgence Pizzato ES AC31003"), (18, -1, "contact NF 11-12 (bloc livré)"), (18, 10, "boîtier déporté près de la machine")])
+f4.wire(c24a.t(0), s0.t(0), "+24", RD)
+s2 = f4.add(BP_NF, 200, 300, "S2", lpos=(-60, -10),
+            texts=[(18, -6, "Arrêt : Schneider XB5AA42, rouge, NF"), (18, 5, "sur le flanc de l'armoire")])
+f4.wire(s0.t(1), s2.t(0), "1", RD)
+s1 = f4.add(BP_NO, 200, 420, "S1", lpos=(-60, -10),
+            texts=[(-150, 20, "Marche : XB5AA31 vert, NO 13-14")])
+ka1c = f4.add(KAUX, 340, 420, "KA1", lpos=(15, -30), texts=[(15, 0, "auto-maintien (NO 11-14)")])
+f4.wire(s2.t(1), s1.t(0), "2", RD)
+f4.wire(s2.t(1), ka1c.t(0), "2", RD)
+k1c = f4.add(BOB, 200, 560, "K1", lpos=(-60, -10), texts=[(-150, -30, "bobine K1 24 V (A1-A2)")])
+ka1 = f4.add(BOB, 340, 560, "KA1", lpos=(25, -10), texts=[(25, 4, "relais Finder 38.51.0.024.0060")])
+f4.wire(s1.t(1), k1c.t(0), "3", RD)
+f4.wire(ka1c.t(1), s1.t(1), "3", RD)
+f4.wire(ka1c.t(1), ka1.t(0), "3", RD)
+f4.wire(k1c.t(1), c0a.t(0), "0V", DB)
+f4.wire(ka1.t(1), k1c.t(1), "0V", DB)
+k1c.links.append(k1p.uuid); k1p.links.append(k1c.uuid)
+ka1.links.append(ka1c.uuid); ka1c.links.append(ka1.uuid)
+s0b = f4.add(AU, 760, 300, "S0", lpos=(-60, -10),
+             texts=[(18, -12, "2e contact NF 21-22"), (18, -1, "bloc Pizzato E2 CF01G2V1 ajouté"), (18, 10, "→ entrée AU de la PiBot")])
+g, cAUa = report(f4, 760, 190, f5, 660 - 360 + 700, 400, "S0:21 → A1 IN8", oa=3, ob=3)
+f4.wire(s0b.t(0), g.t(0), "AU1", VI)
+g, cAUb = report(f4, 760, 410, f5, 660 - 360 + 800, 400, "S0:22 → A1 COM", ob=3)
+f4.wire(s0b.t(1), g.t(0), "AU2", VI)
+f4.text(600, 520, "Fonctionnement", 9, True)
+for k, s in enumerate([
+        "• Marche (S1) : K1 et KA1 collent ; le contact de KA1 shunte S1 (auto-maintien).",
+        "• Arrêt (S2) ou AU (S0) : K1 et KA1 retombent, G1 (36 V) et le variateur U1 sont coupés.",
+        "  Il faut rappuyer sur Marche : pas de redémarrage seul au retour du secteur.",
+        "• L'AU coupe toujours la bobine de K1 en direct (câblé), jamais seulement par logiciel.",
+        "• La PiBot reste alimentée (G2 avant K1) : refaire un homing après un AU.",
+        "• Option : bloc auxiliaire Finder 022.33 sur K1 au lieu de KA1 (non retenu)."]):
+    f4.text(600, 540 + 16 * k, s, 8)
+
+# =============================================================== F5 PIBOT ENTREES
+a1 = f5.add(PIB_IN, 660, 200, "A1", lpos=(-500, -80))
+x3b = {}
+x3b[3] = borne(f5, 50, 230, "X3:3", lp=(-34, -14))
+x3b[13] = borne(f5, 90, 230, "X3:13", lp=(6, -14))
+f5.wire(c24b.t(0), x3b[3].t(0), "+24", RD)
+f5.wire(c0b.t(0), x3b[13].t(0), "0V", DB)
+f5.wire(x3b[3].t(1), a1.t("+24 V"), "+24", RD)
+f5.wire(x3b[13].t(1), a1.t("GND"), "0V", DB)
+noms = [("B1", "fin de course X"), ("B2", "fin de course Y1"), ("B3", "fin de course Y2"),
+        ("B4", "fin de course Z"), ("B5", "selon manuel"), ("B6", "selon manuel")]
+prev_p, prev_0 = x3b[3], x3b[13]
+for i, (lab, fn) in enumerate(noms):
+    xin = -360 + 100 * i + 660           # x de l'entrée INi
+    xc = xin - 30                         # colonne du capteur
+    bp = borne(f5, xc - 10, 380, "X3:%d" % (4 + i))
+    b = f5.add(CAPT, xc, 480, lab, lpos=(-45, -30), texts=[(-45, 22, fn)])
+    b0 = borne(f5, xc - 10, 610, "X3:%d" % (14 + i))
+    f5.wire(prev_p.t(1) if i == 0 else prev_p.t(0), bp.t(0), "+24", RD)
+    f5.wire(prev_0.t(1) if i == 0 else prev_0.t(1), b0.t(1), "0V", DB)
+    f5.wire(bp.t(1), b.t(0), "BN", RD)
+    f5.wire(b.t(2), b0.t(0), "BU", DB)
+    f5.wire(b.t(1), a1.t("IN%d" % (i + 1)), "BK", VI)
+    prev_p, prev_0 = bp, b0
+xin7 = -360 + 100 * 6 + 660
+palp = f5.add(BP_NO, xin7, 420, "B7", lpos=(10, -30), texts=[(10, -15, "palpeur de longueur d'outil"), (10, -4, "(contact sec, NO)")])
+f5.wire(a1.t("IN7"), palp.t(0), "", VI)
+f5.wire(palp.t(1), a1.t("COM"), "", VI)
+f5.wire(cAUa.t(0), a1.t("IN8"), "AU1", VI)
+f5.wire(cAUb.t(0), a1.t("COM"), "AU2", VI)
+f5.text(40, 680, "Capteurs inductifs IWF12-04NO-L22 (M12, 24 V, JLCMC) : brun BN → +24, bleu BU → 0 V, noir BK → entrée. "
+        "NPN ou PNP À VÉRIFIER (tester au multimètre) ; régler le cavalier des entrées PiBot en conséquence.", 8)
+f5.text(40, 696, "Câble : celui du capteur ou UNITRONIC FD CY 4×0,25 blindé, un presse-étoupe M16 par capteur. "
+        "Le câblage du palpeur et de l'AU (IN + COM) dépend du mode des entrées : à confirmer sur le wiki PiBot. Antenne Wi-Fi hors du coffret (SMA).", 8)
+
+# =============================================================== F6 MOTEURS
+a1x = f6.add(PIB_AX, 640, 130, "A1", lpos=(-500, -60))
+x2p = [borne(f6, 60, 560, "X2:1", lp=(-40, -14))]
+x20 = [borne(f6, 100, 640, "X2:6", lp=(6, -14))]
+f6.wire(c36.t(0), x2p[0].t(0), "+36", OR)
+f6.wire(c036.t(0), x20[0].t(0), "0V36", BK)
+for gi, ax in enumerate(AXES):
+    xg = -405 + 270 * gi + 640 + 30       # centre du groupe
+    m = f6.add(ICL, xg + 20, 340, "M%d" % (gi + 2), lpos=(-90, -75),
+               texts=[(-90, 50, "axe %s" % ax)])
+    f6.wire(a1x.t("%s STEP" % ax), m.t("PUL+"), "", VI)
+    f6.wire(a1x.t("%s DIR" % ax), m.t("DIR+"), "", VI)
+    f6.wire(a1x.t("%s EN" % ax), m.t("ENA+"), "", VI)
+    f6.wire(a1x.t("%s GND" % ax), m.t("PUL-"), "", VI)
+    f6.wire(m.t("PUL-"), m.t("DIR-"), "", VI)
+    f6.wire(m.t("DIR-"), m.t("ENA-"), "", VI)
+    bp = borne(f6, xg, 560, "X2:%d" % (2 + gi))
+    b0 = borne(f6, xg + 40, 640, "X2:%d" % (7 + gi))
+    f6.wire(m.t("+V"), bp.t(0), "+36", OR, "1 mm²")
+    f6.wire(m.t("GND"), b0.t(0), "0V36", BK, "1 mm²")
+    f6.wire(x2p[-1].t(1) if gi == 0 else x2p[-1].t(1), bp.t(1), "pont", OR)
+    f6.wire(x20[-1].t(1), b0.t(1), "pont", BK)
+    x2p.append(bp); x20.append(b0)
+f6.text(40, 690, "Alim moteurs : ÖLFLEX FD 810 2×1 mm², un presse-étoupe M16. Signaux : UNITRONIC FD CY 4×0,25 blindé (STEP, DIR, EN, GND), blindage au PE côté armoire.", 8)
+f6.text(40, 706, "Câblage 5 V asymétrique (PUL-, DIR-, ENA- au GND). Niveau d'entrée de l'iCL57-23 (5 V ou 24 V) et logique de ENA : À VÉRIFIER sur l'étiquette / la notice.", 8)
+
+# =============================================================== F7 BROCHE
+u1 = f7.add(VFD, 330, 330, "U1", lpos=(-130, -110))
+f7.wire(cL2.t(0), u1.t("R"), "L'", BR)
+f7.wire(cN2.t(0), u1.t("S"), "N'", BL)
+f7.wire(cPE4.t(0), u1.t("PE"), "PE", GN)
+m1 = f7.add(MOT3, 260, 600, "M1", lpos=(40, -25),
+            texts=[(40, -8, "Broche 2,2 kW refroidie par air (3~, 0–400 Hz)"), (40, 4, "câble ÖLFLEX CHAIN 809 CY 4G1 blindé ≈ 5 m"),
+                   (40, 16, "presse-étoupe CEM M20 laiton : blindage à 360° au PE")])
+f7.wire(u1.t("U"), m1.t("U1"), "U", BK, "1 mm²")
+f7.wire(u1.t("V"), m1.t("V1"), "V", BK, "1 mm²")
+f7.wire(u1.t("W"), m1.t("W1"), "W", BK, "1 mm²")
+f7.wire(u1.t("PE "), m1.t("PE"), "PE", GN, "1 mm²")
+a1s = f7.add(PIB_SP, 880, 330, "A1", lpos=(-100, -85))
+f7.wire(u1.t("FOR"), a1s.t("RELAIS NO"), "", VI)
+f7.wire(u1.t("DCM"), a1s.t("RELAIS COM"), "", VI)
+f7.wire(u1.t("VI"), a1s.t("0-10V"), "", VI)
+f7.wire(u1.t("ACM"), a1s.t("GND 0-10V"), "", VI)
+f7.text(560, 480, "Commande du variateur : câble UNITRONIC FD CY 4×0,25 blindé ≤ 1 m, blindage au PE d'un seul côté (variateur).", 8)
+f7.text(560, 496, "FOR-DCM fermé = marche avant ; VI-ACM = consigne de vitesse 0–10 V.", 8)
+f7.text(560, 512, "Pour arrêter la broche en usinage : M5 via la PiBot, pas K1 (pas de coupures répétées du variateur).", 8)
+f7.text(560, 528, "Couper Q0 et attendre 5 min (condensateurs du variateur) avant d'ouvrir.", 8)
+
+# =============================================================== F8 BORNIERS
+rows8 = [
+    ("Bornier", "Borne", "Potentiel", "Origine", "Destination", "Folio"),
+    ("X1", "L1", "L", "F1", "K1 (pôle 1) · pont vers L2", "2"),
+    ("X1", "L2", "L", "pont L1", "G2 L (avant K1)", "2→3"),
+    ("X1", "N1", "N", "F1", "K1 (pôle 2) · pont vers N2", "2"),
+    ("X1", "N2", "N", "pont N1", "G2 N (avant K1)", "2→3"),
+    ("X1", "PE1", "PE", "embase C14", "barre PE", "2"),
+    ("X1", "PE2", "PE", "barre PE", "G2", "2→3"),
+    ("X1", "PE3", "PE", "barre PE", "G1", "2→3"),
+    ("X1", "PE4", "PE", "barre PE", "U1 + blindage broche", "2→7"),
+    ("X1", "PE5", "PE", "barre PE", "plaque de montage", "2"),
+    ("X1", "PE6", "PE", "barre PE", "porte (tresse)", "2"),
+    ("X1", "PE7", "PE", "barre PE", "châssis machine 2,5 mm²", "2"),
+    ("X1", "PE8", "PE", "barre PE", "0 V 24 V (X3:11)", "2→3"),
+    ("X1", "PE9", "PE", "barre PE", "réserve", "2"),
+    ("X2", "1", "+36", "G1 +V", "pont X2:2…5", "3→6"),
+    ("X2", "2…5", "+36", "pont", "M2…M5 +V", "6"),
+    ("X2", "6", "0V36", "G1 −V", "pont X2:7…10", "3→6"),
+    ("X2", "7…10", "0V36", "pont", "M2…M5 GND", "6"),
+    ("X3", "1", "+24", "G2 +V", "A1 +24 V (via X3:3), ponts", "3"),
+    ("X3", "2", "+24", "pont", "S0 (circuit de commande)", "3→4"),
+    ("X3", "3", "+24", "X3:1", "A1 +24 V, pont X3:4…9", "5"),
+    ("X3", "4…9", "+24", "pont", "B1…B6 brun", "5"),
+    ("X3", "10", "+24", "pont", "E1 ventilateur +", "3"),
+    ("X3", "11", "0V", "G2 −V", "A1 GND (via X3:13), X1:PE8", "3"),
+    ("X3", "12", "0V", "pont", "bobines K1, KA1 (A2)", "3→4"),
+    ("X3", "13", "0V", "X3:11", "A1 GND, pont X3:14…19", "5"),
+    ("X3", "14…19", "0V", "pont", "B1…B6 bleu", "5"),
+    ("X3", "20", "0V", "pont", "E1 ventilateur −", "3"),
+]
+cols8 = [40, 120, 190, 280, 420, 700]
+for r, row in enumerate(rows8):
+    for c, s in enumerate(row):
+        f8.text(cols8[c], 60 + 22 * r, shift(s) if (c == 5 and r) else s, 9, bold=(r == 0))
+f8.text(760, 60, "Matériel des borniers", 9, True)
+for k, s in enumerate([
+        "Borniers à vis PT2.5 sur rail DIN 35 mm :",
+        "gris (L), bleu (N et 0 V), vert-jaune PT2.5-PE (terre).",
+        "Ponts FBS10-5 coupés à la longueur, couvercles d'extrémité,",
+        "butées E/UK aux deux bouts de chaque rangée.",
+        "Embouts sertis sur tous les fils souples.",
+        "Repérer chaque fil aux deux bouts (n° de potentiel).",
+        "",
+        "X1 13 + X2 10 + X3 20 bornes (+ PE de X3).",
+        "Pas de borniers rouges : repérer les + avec les étiquettes."]):
+    f8.text(760, 82 + 16 * k, s, 8)
+
+# =============================================================== F9 NOMENCLATURE
+rows9 = [
+    ("Repère", "Désignation", "Référence", "Fournisseur", "Folio"),
+    ("X0", "Embase secteur C14 10 A + cordon T12→C13", "TRU TC-10088384 · Value 19.99.1220", "Conrad", "2"),
+    ("Q0", "Interrupteur général 20 A, rouge/jaune", "TRU COMPONENTS TC-LW26-20", "Conrad", "2"),
+    ("F1", "Disjoncteur C10 1P+N", "à choisir", "Jumbo / Galaxus", "2"),
+    ("K1", "Contacteur 2 NO 25 A, bobine 24 V", "Finder 22.32.0.024.4320", "Conrad", "2, 4"),
+    ("KA1", "Relais d'auto-maintien 24 V, 1 RT", "Finder 38.51.0.024.0060", "Conrad", "4"),
+    ("S0", "Arrêt d'urgence en boîtier, 1 NF + 2e bloc NF", "Pizzato ES AC31003 + E2 CF01G2V1", "Conrad", "4"),
+    ("S1", "Bouton Marche vert, 1 NO", "Schneider XB5AA31", "Conrad", "4"),
+    ("S2", "Bouton Arrêt rouge, 1 NF", "Schneider XB5AA42", "Conrad", "4"),
+    ("G1", "Alimentation 36 V 6,66 A rail DIN", "Mean Well XDR-240E-36", "Conrad", "3"),
+    ("G2", "Alimentation 24 V 60 W rail DIN", "Mean Well HDR-60-24", "Conrad", "3"),
+    ("E1", "Ventilateur à filtre 24 V + grille de sortie", "Elmeko LV 80 24 V DC + GV 80", "Conrad", "3"),
+    ("A1", "Contrôleur CNC FluidNC", "PiBot V5.88 Ultra (kit)", "PiBot", "5, 6, 7"),
+    ("U1", "Variateur 2,2 kW 230 V mono", "Huanyang HY02D223B (avec la broche)", "eBay.de (à valider)", "7"),
+    ("M1", "Broche 2,2 kW refroidie par air", "carrée, pas 35 mm (à valider)", "eBay.de (à valider)", "7"),
+    ("M2…M5", "Moteur pas à pas + driver intégré", "Leadshine iCL57-23", "JLCMC", "6"),
+    ("B1…B6", "Capteurs inductifs M12 24 V", "IWF12-04NO-L22 (NPN/PNP à vérifier)", "JLCMC", "5"),
+    ("B7", "Palpeur de longueur d'outil", "à choisir", "", "5"),
+    ("X1", "Bornier 230 V + PE", "PT2.5 gris/bleu/PE", "AliExpress", "2, 8"),
+    ("X2", "Bornier 36 V", "PT2.5", "AliExpress", "6, 8"),
+    ("X3", "Bornier 24 V", "PT2.5", "AliExpress", "3, 5, 8"),
+    ("W", "Câble broche", "Lapp ÖLFLEX CHAIN 809 CY 4G1, 5 m", "Conrad", "7"),
+    ("W", "Câbles moteurs / signaux", "ÖLFLEX FD 810 2×1 · UNITRONIC FD CY 4×0,25", "Conrad", "5, 6"),
+]
+cols9 = [40, 110, 420, 760, 940]
+for r, row in enumerate(rows9):
+    for c, s in enumerate(row):
+        f9.text(cols9[c], 60 + 24 * r, shift(s) if (c == 4 and r) else s, 9, bold=(r == 0))
+f9.text(40, 640, "Coffret : Schneider Spacial S3D NSYS3D5525P 500×500×250 avec plaque (Conrad 2972338). Références et prix : achats/liste_achat_v2.md.", 8)
+
+# =============================================================== F1 PAGE DE GARDE
+f1.text(60, 80, "Armoire électrique — CNC Teys Cocset (fork jeremysugnaux/open-source-cnc)", 16, True)
+f1.text(60, 110, "Schéma QElectroTech du 6 décembre 2026, tiré de electronique/schema_armoire_CNC.svg (rév. D, PR #8) et de la liste d'achat v2.", 9)
+f1.text(60, 126, "Repères identiques au plan d'implantation. Schéma de principe, non certifié.", 9)
+f1.text(60, 170, "Sommaire", 11, True)
+for k, s in enumerate([
+        "1  Page de garde, sommaire, points à vérifier", "2  Synthèse : vue d'ensemble sur une page", "3  Puissance 230 V : X0, Q0, F1, X1, K1, terre PE1…PE9",
+        "4  Alimentations G2 (24 V) et G1 (36 V), ventilateur E1, bornier X3", "5  Commande 24 V : S0 (AU), S2 (Arrêt), S1 (Marche), K1, KA1",
+        "6  PiBot A1 : alimentation et entrées, capteurs B1…B6, palpeur B7", "7  Moteurs pas à pas M2…M5 (iCL57-23), bornier X2",
+        "8  Broche M1 et variateur U1", "9  Borniers X1, X2, X3", "10  Nomenclature"]):
+    f1.text(70, 192 + 16 * k, s, 9)
+f1.text(60, 360, "Points incertains à vérifier avant de câbler", 11, True)
+for k, s in enumerate([
+        "1. Brochage PiBot V5.88 Ultra : numéros des entrées, borne commune, cavalier NPN/PNP, bornes 0–10 V et relais, connecteurs des sorties drivers.",
+        "    Pas de schéma public trouvé : les noms IN1…IN8, COM, RELAIS NO/COM sont des noms logiques, pas la sérigraphie. Suivre le wiki PiBot.",
+        "2. Bornes de commande du variateur Huanyang (FOR, DCM, VI, ACM) et paramètres PD001/PD002 : selon la version, lire la notice livrée.",
+        "3. Capteurs IWF12-04NO-L22 : sortie NPN ou PNP ; niveau d'entrée des iCL57-23 (5 V ou 24 V) et logique de ENA.",
+        "4. Marquage des bornes de puissance du Finder 22.32 et repères 11-12 / 21-22 du Pizzato : suivre les étiquettes.",
+        "5. F1 est dessiné avec un symbole 2 pôles de la collection standard ; le disjoncteur réel est un 1P+N (N coupé, non protégé).",
+        "6. Après Arrêt/AU, l'axe Z n'a plus de couple : vérifier qu'il ne descend pas seul."]):
+    f1.text(70, 382 + 16 * k, s, 8)
+f1.text(60, 520, "Sécurité", 11, True)
+for k, s in enumerate([
+        "• L'arrêt d'urgence coupe toujours la bobine de K1 en direct (câblage en dur).",
+        "• Tout le câblage 230 V doit être contrôlé par un électricien avant la première mise sous tension (OIBT : isolement, continuité PE).",
+        "• Pas de FI dans l'armoire : la prise doit être protégée par le FI 30 mA de la maison. S'il déclenche à cause du variateur, prévoir un FI type F ou B.",
+        "• Couper Q0 et attendre 5 minutes avant d'ouvrir l'armoire."]):
+    f1.text(70, 542 + 16 * k, s, 8)
+f1.text(60, 630, "Couleurs des fils : brun L · bleu N · vert-jaune PE · rouge +24 V · noir 0 V · orange +36 V · violet signaux · noir U V W broche", 8)
+
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "synthese.py"), encoding="utf-8").read())
+P.diagrams.remove(f0)
+P.diagrams.insert(1, f0)
+P.write(sys.argv[1], INFO)
+print("ok", sys.argv[1])
