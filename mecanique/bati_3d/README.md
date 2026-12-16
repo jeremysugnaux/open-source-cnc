@@ -33,7 +33,7 @@ x = distance depuis le bout **avant** (le bout encore ouvert, MP-003 étant déj
 | C | Face extérieure du profilé à plat, rainure du **haut** (30 mm au-dessus du plateau) | 3 × 4 M5 des TPDD (rangée du bas) **+ 3 M5 des équerres de fixation au plateau** (x ≈ 50, 530, 850) | § 2.1 |
 | D | Face extérieure du profilé à plat, rainure du bas | 6 M5 de réserve, 2 par tronçon (supports de chaîne Y côté chaîne, carters…) | § 2.1 |
 | E | Dessus du profilé à plat, rainure **intérieure** (rebord) | 3 M5 pour le martyr (x ≈ 150, 450, 750, [plan martyr](../martyr/plan_martyr.png)) | § 2.1 |
-| F | Face intérieure du profilé debout, rainure du haut | 2 M5 pour le capteur Y, vers l'arrière (x ≈ 850) | § 2.1 |
+| F | Face intérieure du profilé debout, rainure du haut | 2 M5 en réserve (prévus pour un support de capteur Y ; finalement le capteur se visse dans le trou Ø12,2 de MP-003, voir plus bas) | § 2.1 |
 | G | Face intérieure du profilé à plat (2 rainures) | écrous des équerres TPDC des traverses | avec les traverses (§ 2.3) |
 
 ⚠️ Rainures C et D : les 4 vis **M6×85** des traverses centrales traversent le fond de ces rainures (x = 300/320 et 580/600). Une fois vissées, un écrou ne peut plus passer d'un tronçon à l'autre : mettre chaque écrou dans le bon tronçon (0–290, 330–570, 610–900) **avant** le § 2.3.
@@ -44,6 +44,47 @@ Pourquoi l'extérieur pour la fixation au plateau : à l'intérieur, le bas des 
 
 **Côté de la chaîne Y** : dans les STEP, MP-013 (support de chaîne) est sur la flasque **droite** MP-006, côté MP-001/MP-004. Les réserves D du côté droit servent donc aux 3 supports de chaîne 20×40×156 (§ 5.2).
 
+## Machine complète (moteurs, vis à billes, axes mobiles)
+
+Générateur : [`sources/machine_3d.py`](sources/machine_3d.py), rendus : [`sources/rendus_machine.py`](sources/rendus_machine.py).
+
+![machine](rendus/machine_iso_avant.png)
+
+| Fichier | Contenu |
+|---|---|
+| [`CNC_machine_complete.step`](CNC_machine_complete.step) (24 Mo) | Toute la machine, en 4 groupes : `1_bati`, `2_portique`, `3_chariot_X`, `4_chariot_Z` |
+| [`fusion_CNC_glissieres/`](fusion_CNC_glissieres/) | Script Fusion qui fige chaque groupe et crée 3 liaisons glissières X, Y, Z avec leurs butées |
+| [`courses.json`](courses.json) | Courses calculées et pièces qui font butée |
+| [`rendus/machine_*.png`](rendus/) | Vues avant, arrière, côté droit, zoom chariot |
+
+**Ajouté par rapport au bâti** : tôles JLCCNC du portique et du chariot (MP-006 à MP-018, toutes reprises des STEP du dépôt), 2 poutres 40×80×731, 2 profilés 20×40×292 du chariot, rails MGN15 X et Z avec patins, 4 moteurs iCL57, 3 vis SFU1605 (Y ×2, X, Z) avec écrous, paliers FK12 / FF12, accouplements, entretoises, broche (simplifiée, Ø80) et fraise, 6 capteurs IWF12 M12 avec écrous, principales vis (rails, TPDD, moteurs).
+
+**Exact / approché** : les tôles et profilés sont exacts. Moteurs, paliers, écrous, accouplements et capteurs sont **modélisés d'après les fiches techniques** (cotes d'encombrement), pas les STEP fabricant : jlcmc.com et leadshine.com sont bloqués depuis le cloud. Hypothèses : accouplement L35, paliers FK montés « bride côté opposé, corps dans le trou de la tôle » (MP-009 et MP-015 ont le perçage pour), entretoises MP-009 à 54,6 (la BOM dit L50 : contrôler au montage).
+
+**Courses mesurées dans le modèle** (contrôle de collision pas à pas, 0 collision en position de repos) :
+
+| Axe | Course | Butée |
+|---|---|---|
+| X | ≈ 556 mm | écrou X contre palier FK12 (côté moteur), MP-018 contre MP-007 (côté gauche) |
+| Y | ≈ 759 mm | MP-004/005 contre MP-001/002 (avant) et MP-003 (arrière) |
+| Z | ≈ 152 mm | MP-014 contre MP-017 (haut) et MP-016 (bas) |
+
+En pratique, retirer quelques mm de chaque côté pour les capteurs et le dépassement (`$130–132` FluidNC).
+
+**Capteurs de fin de course** (trous Ø12,2 déjà dans les tôles JLCCNC) :
+- **Y** (×2, Y1 et Y2) : dans MP-003 à l'arrière, côté droit et gauche ; cible = MP-004/005. Homing vers l'arrière.
+- **X** : dans la flasque droite MP-006, en haut ; le capteur dépasse de ≈ 21 mm vers l'intérieur pour voir MP-018 (cible) avant la butée de l'écrou. Homing vers la droite.
+- **Z** : dans la plaque haute MP-017 ; cible = MP-014. Homing vers le haut.
+Régler chaque capteur à 1–1,5 mm de la cible (alu : portée réduite).
+
+**Faire bouger les axes dans Fusion** :
+1. Ouvrir `CNC_machine_complete.step` (Fichier > Ouvrir > depuis mon ordinateur), attendre la fin de la traduction, l'enregistrer comme conception.
+2. Utilitaires > Compléments > Scripts et compléments (Maj+S) > onglet Scripts > **+** à côté de « Mes scripts » > choisir le dossier `fusion_CNC_glissieres` > Exécuter.
+3. Le script fige chaque groupe (groupe rigide), fixe `1_bati` et crée les liaisons `Axe_Y`, `Axe_X`, `Axe_Z` avec les limites de course. Ensuite : clic droit sur une liaison > **Animer la liaison**, ou simplement glisser le portique / chariot à la souris.
+4. Sans script : Assembler > Groupe rigide sur chaque groupe, Fixe sur `1_bati`, puis Assembler > **Liaison telle que construite** > Glissière entre `2_portique` et `1_bati` (direction Y), `3_chariot_X` et `2_portique` (X), `4_chariot_Z` et `3_chariot_X` (Z). Limites dans l'onglet Mouvement : valeurs de `courses.json` (bloc `fusion`, en mm depuis la position exportée).
+
+Chaîne porte-câbles Y côté droit (MP-013 sur MP-006), moteurs Y à l'avant (MP-001/002).
+
 ## Régénérer
 
 ```bash
@@ -51,6 +92,8 @@ pip install cadquery pyvista matplotlib
 cd mecanique/bati_3d
 python3 sources/bati_3d.py ../jlccnc .          # STEP + contrôle (≈ 40 s)
 xvfb-run python3 sources/rendus.py rendus       # rendus PNG
+python3 sources/machine_3d.py ../jlccnc .       # machine complète + script Fusion (≈ 3 min)
+xvfb-run python3 sources/rendus_machine.py rendus
 python3 sources/plan_rainures.py .              # plan des rainures
 ```
 Les positions sont en tête de `bati_3d.py` (`X_TPDD`, `X_FIX`, `X_MARTYR`, `X_GANTRY`…).

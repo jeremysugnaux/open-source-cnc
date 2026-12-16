@@ -12,7 +12,7 @@ data = json.load(open(os.path.join(D, "sources", "bati_3d_data.json")))
 COL = {"M4_rail": "#f2c500", "M5_manuel": "#ff8000", "M5_fixation": "#e00d0d", "M5_martyr": "#1ab333",
        "M5_capteur": "#d91ad9", "M5_reserve": "#00c8e6"}
 LBL = {"M4_rail": "M4 rail Y", "M5_manuel": "M5 du manuel", "M5_fixation": "M5 fixation plateau (fork)",
-       "M5_martyr": "M5 martyr (fork)", "M5_capteur": "M5 capteur Y (fork)", "M5_reserve": "M5 réserve (fork)"}
+       "M5_martyr": "M5 martyr (fork)", "M5_capteur": "M5 réserve capteur (fork)", "M5_reserve": "M5 réserve (fork)"}
 
 # rainures du côté droit : (code, libellé, face, centre de la rainure dans la coupe y,z, sens de la flèche)
 SLOTS = [
