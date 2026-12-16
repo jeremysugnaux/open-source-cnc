@@ -1,0 +1,19 @@
+Contrôle du modèle 3D du bâti (généré par sources/bati_3d.py)
+
+Écrous en T par groupe et par côté (D = droit, G = gauche) :
+  M4_rail      D : 15
+  M4_rail      G : 15
+  M5_capteur   D : 2
+  M5_capteur   G : 2
+  M5_fixation  D : 3
+  M5_fixation  G : 3
+  M5_manuel    D : 36
+  M5_manuel    G : 36
+  M5_martyr    D : 3
+  M5_martyr    G : 3
+  M5_reserve   D : 6
+  M5_reserve   G : 6
+  TOTAL : 130
+
+Pièces : 198
+Interférences > 1 mm³ : 0

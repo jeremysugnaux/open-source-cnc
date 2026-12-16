@@ -1,0 +1,56 @@
+# Bâti + axe Y en 3D (STEP pour Fusion 360) et plan des écrous en T
+
+Rév. A, 16 déc. 2026. Générateur : [`sources/bati_3d.py`](sources/bati_3d.py) (CadQuery), rendus : [`sources/rendus.py`](sources/rendus.py), plan : [`sources/plan_rainures.py`](sources/plan_rainures.py).
+
+![plan des rainures](plan_rainures_ecrous.png)
+
+## Fichiers
+
+| Fichier | Contenu |
+|---|---|
+| [`CNC_bati_axe_Y_ecrous.step`](CNC_bati_axe_Y_ecrous.step) (17 Mo) | Assemblage STEP AP214 avec noms et couleurs : 3 groupes `bati_axe_Y`, `ecrous_en_T` (130 écrous), `portique_contexte` |
+| [`plan_rainures_ecrous.png`](plan_rainures_ecrous.png) | Coupe d'un côté + chaque rainure « dépliée » avec la cote x de chaque écrou |
+| [`rendus/`](rendus/) | Vue d'ensemble, profilés transparents, bout avant ouvert, côté droit vu de l'extérieur |
+| [`controle_bati_3d.txt`](controle_bati_3d.txt) | Comptage des écrous par groupe et contrôle d'interférences (0) |
+
+**Ouvrir dans Fusion** : Fichier > Ouvrir > « Ouvrir à partir de mon ordinateur » > le `.step` (ou glisser-déposer dans le Data Panel). Chaque pièce arrive comme un composant. Repère : X = axe X machine (droite +), Y = axe Y machine (arrière +), Z en haut, origine au centre du bâti, sous les profilés. Si le modèle arrive couché, c'est le réglage « Y en haut » de Fusion : Préférences > Général > Orientation par défaut = Z en haut.
+
+## Ce qui est modélisé
+
+- **Exact (repris des STEP JLCCNC du dépôt, déjà dans le repère de l'auteur)** : MP-001, MP-002, MP-003 ×2, MP-004, MP-005, MP-006, MP-007, MP-008, MP-013. Ces STEP donnent aussi la géométrie du bâti : profilé à plat 80 × 40 dessous, profilé debout 40 × 80 dessus, **côté extérieur** (M6 de MP-003), rail Y dans la **rainure extérieure** du dessus du profilé debout (trous des patins de MP-004 à 38 mm d'entraxe, centrés à 10 mm du bord), vis à billes Y à 46,5 mm à l'extérieur, 70 mm de haut.
+- **Cotes du BOM** : profilés 40×80×900 (avec les 4 trous M6 des traverses centrales à x = 300, 320, 580 et 600, code `A300 B20 C260 D20`), traverses 40×40×540 à x = 0, 290, 570, 860, rails BHW15 898 (E30, pas 60, 15 trous), patins (hauteur 24), poutres du portique 40×80×731.
+- **Approché** : section des profilés (rainure série 20 type B simplifiée), plaques TPDD-206-2040Y (80 × 40 × 4, 2 × 4 trous, à cheval sur le joint des deux profilés, centres à x ≈ 150 / 450 / 750 lus sur la fig. 7 du manuel), équerres TPDC 3534, équerres acier de fixation 40×40×40, écrous en T.
+- **Pas modélisé** : MP-009/010 (pas de position dans les STEP), paliers FK/FF, moteurs, chaînes, chariot X et axe Z. Le portique est posé à x = 400 pour le contexte (dégagements), pas pour cotation.
+
+## Où vont les écrous (par côté, le gauche est le miroir du droit)
+
+x = distance depuis le bout **avant** (le bout encore ouvert, MP-003 étant déjà à l'arrière).
+
+| Rainure | Où | Écrous | Quand |
+|---|---|---|---|
+| A | Dessus du profilé debout, rainure **extérieure** | 15 × M4 du rail | § 2.1 |
+| B | Face extérieure du profilé debout, rainure du bas | 3 × 4 M5 des TPDD (rangée du haut) | § 2.1 |
+| C | Face extérieure du profilé à plat, rainure du **haut** (30 mm au-dessus du plateau) | 3 × 4 M5 des TPDD (rangée du bas) **+ 3 M5 des équerres de fixation au plateau** (x ≈ 50, 530, 850) | § 2.1 |
+| D | Face extérieure du profilé à plat, rainure du bas | 6 M5 de réserve, 2 par tronçon (supports de chaîne Y côté chaîne, carters…) | § 2.1 |
+| E | Dessus du profilé à plat, rainure **intérieure** (rebord) | 3 M5 pour le martyr (x ≈ 150, 450, 750, [plan martyr](../martyr/plan_martyr.png)) | § 2.1 |
+| F | Face intérieure du profilé debout, rainure du haut | 2 M5 pour le capteur Y, vers l'arrière (x ≈ 850) | § 2.1 |
+| G | Face intérieure du profilé à plat (2 rainures) | écrous des équerres TPDC des traverses | avec les traverses (§ 2.3) |
+
+⚠️ Rainures C et D : les 4 vis **M6×85** des traverses centrales traversent le fond de ces rainures (x = 300/320 et 580/600). Une fois vissées, un écrou ne peut plus passer d'un tronçon à l'autre : mettre chaque écrou dans le bon tronçon (0–290, 330–570, 610–900) **avant** le § 2.3.
+
+Total par côté : 15 M4 + 24 M5 TPDD + 14 M5 fork (3 fixation, 3 martyr, 2 capteur, 6 réserve).
+
+Pourquoi l'extérieur pour la fixation au plateau : à l'intérieur, le bas des profilés à plat est couvert par la base du martyr (615 de large) et par les équerres des traverses, donc inaccessible une fois le martyr posé. À l'extérieur, la seule chose qui passe est la vis à billes Y et son écrou (bas de MP-009 à 38 mm au-dessus du dessus des profilés à plat) et le bas des flasques MP-006/007 (z = 42) : l'équerre (40 de haut depuis le plateau) passe dessous sans contact. Le contrôle d'interférences du modèle le confirme.
+
+**Côté de la chaîne Y** : dans les STEP, MP-013 (support de chaîne) est sur la flasque **droite** MP-006, côté MP-001/MP-004. Les réserves D du côté droit servent donc aux 3 supports de chaîne 20×40×156 (§ 5.2).
+
+## Régénérer
+
+```bash
+pip install cadquery pyvista matplotlib
+cd mecanique/bati_3d
+python3 sources/bati_3d.py ../jlccnc .          # STEP + contrôle (≈ 40 s)
+xvfb-run python3 sources/rendus.py rendus       # rendus PNG
+python3 sources/plan_rainures.py .              # plan des rainures
+```
+Les positions sont en tête de `bati_3d.py` (`X_TPDD`, `X_FIX`, `X_MARTYR`, `X_GANTRY`…).

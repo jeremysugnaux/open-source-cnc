@@ -163,8 +163,12 @@ Pour **chaque** pièce (manuel § 3.2) : géométrie générale, trous / lamages
 3. ☐ Côté 2 en **miroir**. Contrôler : même orientation, MP-003 symétriques, rails sur les faces du haut, tout encore réglable.
 
 > **Ajouts du fork, à faire maintenant (le bâti n'est pas encore fermé) :**
-> - ☐ Glisser **6 écrous en T M5** dans la rainure extérieure basse des 40 × 80 qui seront posés à plat : ils serviront à fixer la machine sur le plateau (§ 6).
-> - ☐ Prévoir 2 à 4 écrous M5 de plus là où iront les **supports des capteurs Y** (fin de course Y1 et Y2, un par côté) et ceux des **supports de chaîne** (§ 5.3).
+> Plan détaillé avec les cotes : [`mecanique/bati_3d/plan_rainures_ecrous.png`](../mecanique/bati_3d/plan_rainures_ecrous.png) (et le STEP pour Fusion dans le même dossier). Par côté :
+> - ☐ **3 M5 fixation plateau** (§ 6) : face extérieure du profilé à plat, rainure du **haut** (30 mm au-dessus du plateau, la même que la rangée basse des TPDD), x ≈ 50, 530, 850 depuis l'avant.
+> - ☐ **3 M5 martyr** : dessus du profilé à plat, rainure intérieure (rebord), x ≈ 150, 450, 750.
+> - ☐ **2 M5 capteur Y** : face intérieure du profilé debout, rainure du haut, vers l'arrière (x ≈ 850).
+> - ☐ **6 M5 de réserve** (supports de chaîne Y côté droit, § 5.2 ; carters) : face extérieure du profilé à plat, rainure du bas, 2 par tronçon.
+> - ⚠️ Les vis M6×85 des traverses centrales (x = 300/320 et 580/600) traversent les deux rainures extérieures du profilé à plat : chaque écrou doit être dans son tronçon **avant** le § 2.3.
 
 ### 2.2 Traverses (manuel § 4.2, p. 31)
 
