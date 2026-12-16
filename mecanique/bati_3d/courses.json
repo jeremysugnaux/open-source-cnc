@@ -1,0 +1,118 @@
+{
+ "fusion": {
+  "Y": {
+   "min": -379.7,
+   "max": 379.8
+  },
+  "X": {
+   "min": -278.2,
+   "max": 278.3
+  },
+  "Z": {
+   "min": -75.9,
+   "max": 75.9
+  },
+  "course_mm": {
+   "X": 556.5,
+   "Y": 759.5,
+   "Z": 151.8
+  },
+  "position_exportee": {
+   "g": 418.2,
+   "c": -288.6,
+   "h": -78.1
+  }
+ },
+ "rapport": {
+  "defaut": {
+   "g": 450.0,
+   "c": -299.4,
+   "h": -60.0
+  },
+  "collisions_position_defaut": [],
+  "butees": {
+   "h_min": [
+    [
+     "MP-016_plaque_basse_chariot",
+     "MP-014_plaque_broche",
+     1630.9
+    ]
+   ],
+   "h_max": [
+    [
+     "MP-017_plaque_haute_chariot",
+     "MP-014_plaque_broche",
+     1154.1
+    ]
+   ],
+   "c_min": [
+    [
+     "palier_FK12_X",
+     "ecrou_SFU1605_X",
+     5807.8
+    ]
+   ],
+   "c_max": [
+    [
+     "MP-007_flasque_gauche",
+     "MP-018_plaque_arriere_chariot",
+     4511.3
+    ],
+    [
+     "MP-007_flasque_gauche",
+     "profile_20x40_292_chariot_gauche",
+     2816.2
+    ]
+   ],
+   "g_min": [
+    [
+     "MP-001_AV_droite",
+     "MP-004_chariot_Y_droite",
+     1769.6
+    ],
+    [
+     "MP-002_AV_gauche",
+     "MP-005_chariot_Y_gauche",
+     1769.6
+    ]
+   ],
+   "g_max": [
+    [
+     "MP-003_AR_droite",
+     "MP-004_chariot_Y_droite",
+     2062.4
+    ],
+    [
+     "MP-003_AR_droite",
+     "MP-006_flasque_droite",
+     2997.8
+    ],
+    [
+     "MP-003_AR_droite",
+     "poutre_portique_40x80_731_bas",
+     1414.5
+    ],
+    [
+     "MP-003_AR_gauche",
+     "MP-005_chariot_Y_gauche",
+     2062.4
+    ]
+   ]
+  },
+  "limites": {
+   "h": [
+    -154.0,
+    -2.1999999999999984
+   ],
+   "c": [
+    -566.9,
+    -10.399999999999977
+   ],
+   "g": [
+    38.5,
+    798.0
+   ]
+  },
+  "capteur_X_depasse_mm": 20.9
+ }
+}

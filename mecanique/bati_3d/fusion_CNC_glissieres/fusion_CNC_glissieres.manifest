@@ -1,0 +1,10 @@
+{
+ "autodeskProduct": "Fusion360",
+ "type": "script",
+ "author": "CNC Teys Cocset (fork)",
+ "description": {
+  "": "Pose les glissi\u00e8res X, Y, Z avec les but\u00e9es sur CNC_machine_complete.step"
+ },
+ "supportedOS": "windows|mac",
+ "editEnabled": true
+}
