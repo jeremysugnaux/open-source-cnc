@@ -11,158 +11,149 @@
 <circle cx="640.0" cy="182.5" r="5.6" fill="#fff" stroke="#78909c" stroke-width="1.2"/>
 <circle cx="102.5" cy="970.0" r="5.6" fill="#fff" stroke="#78909c" stroke-width="1.2"/>
 <circle cx="640.0" cy="970.0" r="5.6" fill="#fff" stroke="#78909c" stroke-width="1.2"/>
-<rect x="90.0" y="170.0" width="562.5" height="37.5" rx="1" fill="#cfd8dc" stroke="#78909c" stroke-width="1.3"/>
-<polyline points="100.0,175.0 100.0,202.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="115.0,175.0 115.0,202.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="130.0,175.0 130.0,202.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="145.0,175.0 145.0,202.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="160.0,175.0 160.0,202.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="175.0,175.0 175.0,202.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="190.0,175.0 190.0,202.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="205.0,175.0 205.0,202.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="220.0,175.0 220.0,202.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="235.0,175.0 235.0,202.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="250.0,175.0 250.0,202.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="265.0,175.0 265.0,202.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="280.0,175.0 280.0,202.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="295.0,175.0 295.0,202.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="310.0,175.0 310.0,202.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="325.0,175.0 325.0,202.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="340.0,175.0 340.0,202.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="355.0,175.0 355.0,202.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="370.0,175.0 370.0,202.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="385.0,175.0 385.0,202.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="400.0,175.0 400.0,202.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="415.0,175.0 415.0,202.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="430.0,175.0 430.0,202.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="445.0,175.0 445.0,202.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="460.0,175.0 460.0,202.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="475.0,175.0 475.0,202.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="490.0,175.0 490.0,202.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="505.0,175.0 505.0,202.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="520.0,175.0 520.0,202.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="535.0,175.0 535.0,202.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="550.0,175.0 550.0,202.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="565.0,175.0 565.0,202.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="580.0,175.0 580.0,202.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="595.0,175.0 595.0,202.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="610.0,175.0 610.0,202.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="625.0,175.0 625.0,202.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="640.0,175.0 640.0,202.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<rect x="327.5" y="457.5" width="325.0" height="37.5" rx="1" fill="#cfd8dc" stroke="#78909c" stroke-width="1.3"/>
-<polyline points="337.5,462.5 337.5,490.0" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="352.5,462.5 352.5,490.0" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="367.5,462.5 367.5,490.0" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="382.5,462.5 382.5,490.0" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="397.5,462.5 397.5,490.0" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="412.5,462.5 412.5,490.0" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="427.5,462.5 427.5,490.0" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="442.5,462.5 442.5,490.0" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="457.5,462.5 457.5,490.0" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="472.5,462.5 472.5,490.0" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="487.5,462.5 487.5,490.0" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="502.5,462.5 502.5,490.0" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="517.5,462.5 517.5,490.0" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="532.5,462.5 532.5,490.0" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="547.5,462.5 547.5,490.0" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="562.5,462.5 562.5,490.0" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="577.5,462.5 577.5,490.0" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="592.5,462.5 592.5,490.0" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="607.5,462.5 607.5,490.0" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="622.5,462.5 622.5,490.0" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="637.5,462.5 637.5,490.0" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<rect x="290.0" y="207.5" width="37.5" height="737.5" rx="1" fill="#cfd8dc" stroke="#78909c" stroke-width="1.3"/>
-<polyline points="295.0,217.5 322.5,217.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="295.0,232.5 322.5,232.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="295.0,247.5 322.5,247.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="295.0,262.5 322.5,262.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="295.0,277.5 322.5,277.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="295.0,292.5 322.5,292.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="295.0,307.5 322.5,307.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="295.0,322.5 322.5,322.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="295.0,337.5 322.5,337.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="295.0,352.5 322.5,352.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="295.0,367.5 322.5,367.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="295.0,382.5 322.5,382.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="295.0,397.5 322.5,397.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="295.0,412.5 322.5,412.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="295.0,427.5 322.5,427.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="295.0,442.5 322.5,442.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="295.0,457.5 322.5,457.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="295.0,472.5 322.5,472.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="295.0,487.5 322.5,487.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="295.0,502.5 322.5,502.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="295.0,517.5 322.5,517.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="295.0,532.5 322.5,532.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="295.0,547.5 322.5,547.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="295.0,562.5 322.5,562.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="295.0,577.5 322.5,577.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="295.0,592.5 322.5,592.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="295.0,607.5 322.5,607.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="295.0,622.5 322.5,622.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="295.0,637.5 322.5,637.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="295.0,652.5 322.5,652.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="295.0,667.5 322.5,667.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="295.0,682.5 322.5,682.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="295.0,697.5 322.5,697.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="295.0,712.5 322.5,712.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="295.0,727.5 322.5,727.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="295.0,742.5 322.5,742.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="295.0,757.5 322.5,757.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="295.0,772.5 322.5,772.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="295.0,787.5 322.5,787.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="295.0,802.5 322.5,802.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="295.0,817.5 322.5,817.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="295.0,832.5 322.5,832.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="295.0,847.5 322.5,847.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="295.0,862.5 322.5,862.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="295.0,877.5 322.5,877.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="295.0,892.5 322.5,892.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="295.0,907.5 322.5,907.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="295.0,922.5 322.5,922.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="295.0,937.5 322.5,937.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<rect x="90.0" y="945.0" width="562.5" height="37.5" rx="1" fill="#cfd8dc" stroke="#78909c" stroke-width="1.3"/>
-<polyline points="100.0,950.0 100.0,977.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="115.0,950.0 115.0,977.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="130.0,950.0 130.0,977.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="145.0,950.0 145.0,977.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="160.0,950.0 160.0,977.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="175.0,950.0 175.0,977.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="190.0,950.0 190.0,977.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="205.0,950.0 205.0,977.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="220.0,950.0 220.0,977.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="235.0,950.0 235.0,977.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="250.0,950.0 250.0,977.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="265.0,950.0 265.0,977.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="280.0,950.0 280.0,977.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="295.0,950.0 295.0,977.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="310.0,950.0 310.0,977.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="325.0,950.0 325.0,977.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="340.0,950.0 340.0,977.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="355.0,950.0 355.0,977.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="370.0,950.0 370.0,977.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="385.0,950.0 385.0,977.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="400.0,950.0 400.0,977.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="415.0,950.0 415.0,977.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="430.0,950.0 430.0,977.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="445.0,950.0 445.0,977.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="460.0,950.0 460.0,977.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="475.0,950.0 475.0,977.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="490.0,950.0 490.0,977.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="505.0,950.0 505.0,977.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="520.0,950.0 520.0,977.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="535.0,950.0 535.0,977.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="550.0,950.0 550.0,977.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="565.0,950.0 565.0,977.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="580.0,950.0 580.0,977.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="595.0,950.0 595.0,977.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="610.0,950.0 610.0,977.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="625.0,950.0 625.0,977.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="640.0,950.0 640.0,977.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<text x="371.2" y="193.8" font-size="10" text-anchor="middle" font-weight="bold" fill="#1565c0">GT1 : sorties 24 V / 36 V des alims, fils PiBot</text>
-<text x="490.0" y="481.2" font-size="10" text-anchor="middle" font-weight="bold" fill="#c62828">GT2 : 230 V (F1, K1, entrées des alims)</text>
-<text x="312.5" y="545.0" font-size="10" text-anchor="middle" font-weight="bold" fill="#c62828" transform="rotate(-90 312.5 545.0)">GV : 230 V vers le VFD et X1 · câbles PiBot vers GT3</text>
-<text x="371.2" y="968.8" font-size="10" text-anchor="middle" font-weight="bold" fill="#455a64">GT3 : câbles machine vers le fond (broche à gauche, signaux à droite)</text>
+<rect x="90.0" y="170.0" width="562.5" height="43.8" rx="1" fill="#cfd8dc" stroke="#78909c" stroke-width="1.3"/>
+<polyline points="100.0,175.0 100.0,208.8" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="115.0,175.0 115.0,208.8" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="130.0,175.0 130.0,208.8" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="145.0,175.0 145.0,208.8" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="160.0,175.0 160.0,208.8" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="175.0,175.0 175.0,208.8" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="190.0,175.0 190.0,208.8" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="205.0,175.0 205.0,208.8" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="220.0,175.0 220.0,208.8" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="235.0,175.0 235.0,208.8" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="250.0,175.0 250.0,208.8" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="265.0,175.0 265.0,208.8" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="280.0,175.0 280.0,208.8" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="295.0,175.0 295.0,208.8" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="310.0,175.0 310.0,208.8" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="325.0,175.0 325.0,208.8" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="340.0,175.0 340.0,208.8" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="355.0,175.0 355.0,208.8" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="370.0,175.0 370.0,208.8" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="385.0,175.0 385.0,208.8" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="400.0,175.0 400.0,208.8" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="415.0,175.0 415.0,208.8" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="430.0,175.0 430.0,208.8" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="445.0,175.0 445.0,208.8" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="460.0,175.0 460.0,208.8" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="475.0,175.0 475.0,208.8" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="490.0,175.0 490.0,208.8" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="505.0,175.0 505.0,208.8" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="520.0,175.0 520.0,208.8" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="535.0,175.0 535.0,208.8" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="550.0,175.0 550.0,208.8" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="565.0,175.0 565.0,208.8" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="580.0,175.0 580.0,208.8" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="595.0,175.0 595.0,208.8" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="610.0,175.0 610.0,208.8" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="625.0,175.0 625.0,208.8" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="640.0,175.0 640.0,208.8" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<rect x="327.5" y="451.2" width="325.0" height="43.8" rx="1" fill="#cfd8dc" stroke="#78909c" stroke-width="1.3"/>
+<polyline points="337.5,456.2 337.5,490.0" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="352.5,456.2 352.5,490.0" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="367.5,456.2 367.5,490.0" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="382.5,456.2 382.5,490.0" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="397.5,456.2 397.5,490.0" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="412.5,456.2 412.5,490.0" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="427.5,456.2 427.5,490.0" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="442.5,456.2 442.5,490.0" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="457.5,456.2 457.5,490.0" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="472.5,456.2 472.5,490.0" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="487.5,456.2 487.5,490.0" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="502.5,456.2 502.5,490.0" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="517.5,456.2 517.5,490.0" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="532.5,456.2 532.5,490.0" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="547.5,456.2 547.5,490.0" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="562.5,456.2 562.5,490.0" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="577.5,456.2 577.5,490.0" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="592.5,456.2 592.5,490.0" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="607.5,456.2 607.5,490.0" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="622.5,456.2 622.5,490.0" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="637.5,456.2 637.5,490.0" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<rect x="283.8" y="213.8" width="43.8" height="612.5" rx="1" fill="#cfd8dc" stroke="#78909c" stroke-width="1.3"/>
+<polyline points="288.8,223.8 322.5,223.8" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="288.8,238.8 322.5,238.8" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="288.8,253.8 322.5,253.8" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="288.8,268.8 322.5,268.8" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="288.8,283.8 322.5,283.8" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="288.8,298.8 322.5,298.8" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="288.8,313.8 322.5,313.8" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="288.8,328.8 322.5,328.8" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="288.8,343.8 322.5,343.8" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="288.8,358.8 322.5,358.8" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="288.8,373.8 322.5,373.8" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="288.8,388.8 322.5,388.8" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="288.8,403.8 322.5,403.8" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="288.8,418.8 322.5,418.8" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="288.8,433.8 322.5,433.8" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="288.8,448.8 322.5,448.8" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="288.8,463.8 322.5,463.8" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="288.8,478.8 322.5,478.8" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="288.8,493.8 322.5,493.8" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="288.8,508.8 322.5,508.8" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="288.8,523.8 322.5,523.8" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="288.8,538.8 322.5,538.8" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="288.8,553.8 322.5,553.8" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="288.8,568.8 322.5,568.8" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="288.8,583.8 322.5,583.8" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="288.8,598.8 322.5,598.8" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="288.8,613.8 322.5,613.8" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="288.8,628.8 322.5,628.8" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="288.8,643.8 322.5,643.8" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="288.8,658.8 322.5,658.8" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="288.8,673.8 322.5,673.8" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="288.8,688.8 322.5,688.8" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="288.8,703.8 322.5,703.8" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="288.8,718.8 322.5,718.8" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="288.8,733.8 322.5,733.8" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="288.8,748.8 322.5,748.8" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="288.8,763.8 322.5,763.8" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="288.8,778.8 322.5,778.8" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="288.8,793.8 322.5,793.8" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="288.8,808.8 322.5,808.8" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<rect x="90.0" y="938.8" width="562.5" height="43.8" rx="1" fill="#cfd8dc" stroke="#78909c" stroke-width="1.3"/>
+<polyline points="100.0,943.8 100.0,977.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="115.0,943.8 115.0,977.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="130.0,943.8 130.0,977.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="145.0,943.8 145.0,977.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="160.0,943.8 160.0,977.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="175.0,943.8 175.0,977.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="190.0,943.8 190.0,977.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="205.0,943.8 205.0,977.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="220.0,943.8 220.0,977.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="235.0,943.8 235.0,977.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="250.0,943.8 250.0,977.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="265.0,943.8 265.0,977.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="280.0,943.8 280.0,977.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="295.0,943.8 295.0,977.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="310.0,943.8 310.0,977.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="325.0,943.8 325.0,977.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="340.0,943.8 340.0,977.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="355.0,943.8 355.0,977.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="370.0,943.8 370.0,977.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="385.0,943.8 385.0,977.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="400.0,943.8 400.0,977.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="415.0,943.8 415.0,977.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="430.0,943.8 430.0,977.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="445.0,943.8 445.0,977.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="460.0,943.8 460.0,977.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="475.0,943.8 475.0,977.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="490.0,943.8 490.0,977.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="505.0,943.8 505.0,977.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="520.0,943.8 520.0,977.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="535.0,943.8 535.0,977.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="550.0,943.8 550.0,977.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="565.0,943.8 565.0,977.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="580.0,943.8 580.0,977.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="595.0,943.8 595.0,977.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="610.0,943.8 610.0,977.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="625.0,943.8 625.0,977.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="640.0,943.8 640.0,977.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<text x="371.2" y="196.2" font-size="10" text-anchor="middle" font-weight="bold" fill="#1565c0">GT1 : sorties 24 V / 36 V des alims, fils PiBot</text>
+<text x="490.0" y="477.5" font-size="10" text-anchor="middle" font-weight="bold" fill="#c62828">GT2 : 230 V (F1, K1, entrées des alims)</text>
+<text x="310.0" y="532.5" font-size="10" text-anchor="middle" font-weight="bold" fill="#c62828" transform="rotate(-90 310.0 532.5)">GV : 230 V vers le VFD et X1 · câbles PiBot vers GT3</text>
+<text x="371.2" y="965.0" font-size="10" text-anchor="middle" font-weight="bold" fill="#455a64">GT3 : câbles machine vers le fond (broche à gauche, signaux à droite)</text>
 <rect x="330.0" y="323.1" width="320.0" height="43.8" rx="1" fill="#b0bec5" stroke="#607d8b" stroke-width="1.3"/>
 <rect x="333.8" y="315.0" width="11.9" height="60.0" rx="1" fill="#546e7a" stroke="#333" stroke-width="1.3"/>
 <rect x="345.6" y="267.4" width="50.0" height="155.2" rx="1" fill="#bbdefb" stroke="#333" stroke-width="1.5"/>
@@ -184,8 +175,8 @@
 <rect x="633.1" y="298.8" width="14.4" height="93.8" rx="1" fill="none" stroke="#999" stroke-width="1.3" stroke-dasharray="4,3"/>
 <text x="636.9" y="348.8" font-size="9" text-anchor="start" font-weight="normal" fill="#777">libre</text>
 <text x="636.9" y="363.8" font-size="9" text-anchor="start" font-weight="normal" fill="#777">≈ 14</text>
-<text x="358.8" y="252.5" font-size="9" text-anchor="middle" font-weight="bold" fill="#ef6c00">48 libres ↑</text>
-<text x="358.8" y="440.0" font-size="9" text-anchor="middle" font-weight="bold" fill="#ef6c00">20 ↓</text>
+<text x="358.8" y="252.5" font-size="9" text-anchor="middle" font-weight="bold" fill="#ef6c00">43 libres ↑</text>
+<text x="358.8" y="440.0" font-size="9" text-anchor="middle" font-weight="bold" fill="#ef6c00">23 ↓</text>
 <rect x="330.0" y="566.9" width="320.0" height="43.8" rx="1" fill="#b0bec5" stroke="#607d8b" stroke-width="1.3"/>
 <rect x="336.2" y="526.2" width="200.0" height="125.0" rx="1" fill="#e1bee7" stroke="#6a1b9a" stroke-width="1.8"/>
 <text x="436.2" y="570.0" font-size="11" text-anchor="middle" font-weight="bold" fill="#6a1b9a">A1 PiBot V5.88 Ultra</text>
@@ -210,87 +201,87 @@
 <rect x="627.5" y="676.2" width="12.5" height="112.5" rx="1" fill="#bbdefb" stroke="#1565c0" stroke-width="1.3" stroke-dasharray="4,3"/>
 <text x="621.2" y="781.2" font-size="9" text-anchor="end" font-weight="bold" fill="#1565c0">K2</text>
 <text x="621.2" y="766.2" font-size="8" text-anchor="end" font-weight="normal" fill="#1565c0">option</text>
-<rect x="121.2" y="848.1" width="162.5" height="43.8" rx="1" fill="#b0bec5" stroke="#607d8b" stroke-width="1.3"/>
-<rect x="333.8" y="848.1" width="312.5" height="43.8" rx="1" fill="#b0bec5" stroke="#607d8b" stroke-width="1.3"/>
-<rect x="127.5" y="840.0" width="11.9" height="60.0" rx="1" fill="#546e7a" stroke="#333" stroke-width="1.3"/>
-<rect x="139.4" y="839.7" width="6.5" height="60.6" rx="1" fill="#bdbdbd" stroke="#444" stroke-width="0.6"/>
-<rect x="145.9" y="839.7" width="6.5" height="60.6" rx="1" fill="#bdbdbd" stroke="#444" stroke-width="0.6"/>
-<rect x="152.4" y="839.7" width="6.5" height="60.6" rx="1" fill="#64b5f6" stroke="#444" stroke-width="0.6"/>
-<rect x="158.9" y="839.7" width="6.5" height="60.6" rx="1" fill="#64b5f6" stroke="#444" stroke-width="0.6"/>
-<rect x="165.4" y="839.7" width="6.5" height="60.6" rx="1" fill="#81c784" stroke="#444" stroke-width="0.6"/>
-<rect x="171.9" y="839.7" width="6.5" height="60.6" rx="1" fill="#81c784" stroke="#444" stroke-width="0.6"/>
-<rect x="178.4" y="839.7" width="6.5" height="60.6" rx="1" fill="#81c784" stroke="#444" stroke-width="0.6"/>
-<rect x="184.9" y="839.7" width="6.5" height="60.6" rx="1" fill="#81c784" stroke="#444" stroke-width="0.6"/>
-<rect x="191.4" y="839.7" width="6.5" height="60.6" rx="1" fill="#81c784" stroke="#444" stroke-width="0.6"/>
-<rect x="197.9" y="839.7" width="6.5" height="60.6" rx="1" fill="#81c784" stroke="#444" stroke-width="0.6"/>
-<rect x="204.4" y="839.7" width="6.5" height="60.6" rx="1" fill="#81c784" stroke="#444" stroke-width="0.6"/>
-<rect x="210.9" y="839.7" width="6.5" height="60.6" rx="1" fill="#81c784" stroke="#444" stroke-width="0.6"/>
-<rect x="217.4" y="839.7" width="6.5" height="60.6" rx="1" fill="#81c784" stroke="#444" stroke-width="0.6"/>
-<rect x="223.9" y="840.0" width="2.8" height="60.0" rx="1" fill="#90a4ae" stroke="#333" stroke-width="0.6"/>
-<rect x="226.6" y="840.0" width="11.9" height="60.0" rx="1" fill="#546e7a" stroke="#333" stroke-width="1.3"/>
-<text x="183.0" y="915.0" font-size="10" text-anchor="middle" font-weight="bold" fill="#222">X1 230 V + PE</text>
-<rect x="241.0" y="841.2" width="42.7" height="57.5" rx="1" fill="none" stroke="#999" stroke-width="1.3" stroke-dasharray="4,3"/>
-<text x="243.5" y="866.2" font-size="9" text-anchor="start" font-weight="normal" fill="#777">libre</text>
-<text x="243.5" y="881.2" font-size="9" text-anchor="start" font-weight="normal" fill="#777">≈ 36</text>
-<rect x="337.5" y="840.0" width="11.9" height="60.0" rx="1" fill="#546e7a" stroke="#333" stroke-width="1.3"/>
-<rect x="349.4" y="839.7" width="6.5" height="60.6" rx="1" fill="#bdbdbd" stroke="#444" stroke-width="0.6"/>
-<rect x="355.9" y="839.7" width="6.5" height="60.6" rx="1" fill="#bdbdbd" stroke="#444" stroke-width="0.6"/>
-<rect x="362.4" y="839.7" width="6.5" height="60.6" rx="1" fill="#bdbdbd" stroke="#444" stroke-width="0.6"/>
-<rect x="368.9" y="839.7" width="6.5" height="60.6" rx="1" fill="#bdbdbd" stroke="#444" stroke-width="0.6"/>
-<rect x="375.4" y="839.7" width="6.5" height="60.6" rx="1" fill="#bdbdbd" stroke="#444" stroke-width="0.6"/>
-<rect x="381.9" y="839.7" width="6.5" height="60.6" rx="1" fill="#bdbdbd" stroke="#444" stroke-width="0.6"/>
-<rect x="388.4" y="839.7" width="6.5" height="60.6" rx="1" fill="#bdbdbd" stroke="#444" stroke-width="0.6"/>
-<rect x="394.9" y="839.7" width="6.5" height="60.6" rx="1" fill="#bdbdbd" stroke="#444" stroke-width="0.6"/>
-<rect x="401.4" y="839.7" width="6.5" height="60.6" rx="1" fill="#bdbdbd" stroke="#444" stroke-width="0.6"/>
-<rect x="407.9" y="839.7" width="6.5" height="60.6" rx="1" fill="#bdbdbd" stroke="#444" stroke-width="0.6"/>
-<rect x="414.4" y="839.7" width="6.5" height="60.6" rx="1" fill="#64b5f6" stroke="#444" stroke-width="0.6"/>
-<rect x="420.9" y="839.7" width="6.5" height="60.6" rx="1" fill="#64b5f6" stroke="#444" stroke-width="0.6"/>
-<rect x="427.4" y="839.7" width="6.5" height="60.6" rx="1" fill="#64b5f6" stroke="#444" stroke-width="0.6"/>
-<rect x="433.9" y="839.7" width="6.5" height="60.6" rx="1" fill="#64b5f6" stroke="#444" stroke-width="0.6"/>
-<rect x="440.4" y="839.7" width="6.5" height="60.6" rx="1" fill="#64b5f6" stroke="#444" stroke-width="0.6"/>
-<rect x="446.9" y="839.7" width="6.5" height="60.6" rx="1" fill="#64b5f6" stroke="#444" stroke-width="0.6"/>
-<rect x="453.4" y="839.7" width="6.5" height="60.6" rx="1" fill="#64b5f6" stroke="#444" stroke-width="0.6"/>
-<rect x="459.9" y="839.7" width="6.5" height="60.6" rx="1" fill="#64b5f6" stroke="#444" stroke-width="0.6"/>
-<rect x="466.4" y="839.7" width="6.5" height="60.6" rx="1" fill="#64b5f6" stroke="#444" stroke-width="0.6"/>
-<rect x="472.9" y="839.7" width="6.5" height="60.6" rx="1" fill="#64b5f6" stroke="#444" stroke-width="0.6"/>
-<rect x="479.4" y="839.7" width="6.5" height="60.6" rx="1" fill="#81c784" stroke="#444" stroke-width="0.6"/>
-<rect x="485.9" y="840.0" width="2.8" height="60.0" rx="1" fill="#90a4ae" stroke="#333" stroke-width="0.6"/>
-<rect x="488.6" y="840.0" width="11.9" height="60.0" rx="1" fill="#546e7a" stroke="#333" stroke-width="1.3"/>
-<text x="419.0" y="915.0" font-size="10" text-anchor="middle" font-weight="bold" fill="#222">X3 24 V</text>
-<rect x="488.6" y="840.0" width="11.9" height="60.0" rx="1" fill="#546e7a" stroke="#333" stroke-width="1.3"/>
-<rect x="500.5" y="839.7" width="6.5" height="60.6" rx="1" fill="#bdbdbd" stroke="#444" stroke-width="0.6"/>
-<rect x="507.0" y="839.7" width="6.5" height="60.6" rx="1" fill="#bdbdbd" stroke="#444" stroke-width="0.6"/>
-<rect x="513.5" y="839.7" width="6.5" height="60.6" rx="1" fill="#bdbdbd" stroke="#444" stroke-width="0.6"/>
-<rect x="520.0" y="839.7" width="6.5" height="60.6" rx="1" fill="#bdbdbd" stroke="#444" stroke-width="0.6"/>
-<rect x="526.5" y="839.7" width="6.5" height="60.6" rx="1" fill="#bdbdbd" stroke="#444" stroke-width="0.6"/>
-<rect x="533.0" y="839.7" width="6.5" height="60.6" rx="1" fill="#64b5f6" stroke="#444" stroke-width="0.6"/>
-<rect x="539.5" y="839.7" width="6.5" height="60.6" rx="1" fill="#64b5f6" stroke="#444" stroke-width="0.6"/>
-<rect x="546.0" y="839.7" width="6.5" height="60.6" rx="1" fill="#64b5f6" stroke="#444" stroke-width="0.6"/>
-<rect x="552.5" y="839.7" width="6.5" height="60.6" rx="1" fill="#64b5f6" stroke="#444" stroke-width="0.6"/>
-<rect x="559.0" y="839.7" width="6.5" height="60.6" rx="1" fill="#64b5f6" stroke="#444" stroke-width="0.6"/>
-<rect x="565.5" y="840.0" width="2.8" height="60.0" rx="1" fill="#90a4ae" stroke="#333" stroke-width="0.6"/>
-<rect x="568.2" y="840.0" width="11.9" height="60.0" rx="1" fill="#546e7a" stroke="#333" stroke-width="1.3"/>
-<text x="534.4" y="915.0" font-size="10" text-anchor="middle" font-weight="bold" fill="#222">X2 36 V</text>
-<rect x="568.2" y="840.0" width="11.9" height="60.0" rx="1" fill="#546e7a" stroke="#333" stroke-width="1.3"/>
-<rect x="580.1" y="839.7" width="6.5" height="60.6" rx="1" fill="#81c784" stroke="#444" stroke-width="0.6"/>
-<rect x="586.6" y="839.7" width="6.5" height="60.6" rx="1" fill="#81c784" stroke="#444" stroke-width="0.6"/>
-<rect x="593.1" y="839.7" width="6.5" height="60.6" rx="1" fill="#81c784" stroke="#444" stroke-width="0.6"/>
-<rect x="599.6" y="839.7" width="6.5" height="60.6" rx="1" fill="#81c784" stroke="#444" stroke-width="0.6"/>
-<rect x="606.1" y="839.7" width="6.5" height="60.6" rx="1" fill="#81c784" stroke="#444" stroke-width="0.6"/>
-<rect x="612.6" y="839.7" width="6.5" height="60.6" rx="1" fill="#81c784" stroke="#444" stroke-width="0.6"/>
-<rect x="619.1" y="840.0" width="2.8" height="60.0" rx="1" fill="#90a4ae" stroke="#333" stroke-width="0.6"/>
-<rect x="621.9" y="840.0" width="11.9" height="60.0" rx="1" fill="#546e7a" stroke="#333" stroke-width="1.3"/>
-<text x="601.0" y="915.0" font-size="10" text-anchor="middle" font-weight="bold" fill="#222">PE blind.</text>
-<text x="636.2" y="875.0" font-size="8" text-anchor="start" font-weight="normal" fill="#777">10 libres</text>
+<rect x="121.2" y="848.1" width="525.0" height="43.8" rx="1" fill="#b0bec5" stroke="#607d8b" stroke-width="1.3"/>
+<rect x="125.0" y="840.0" width="11.9" height="60.0" rx="1" fill="#546e7a" stroke="#333" stroke-width="1.3"/>
+<rect x="136.9" y="839.7" width="6.5" height="60.6" rx="1" fill="#bdbdbd" stroke="#444" stroke-width="0.6"/>
+<rect x="143.4" y="839.7" width="6.5" height="60.6" rx="1" fill="#bdbdbd" stroke="#444" stroke-width="0.6"/>
+<rect x="149.9" y="839.7" width="6.5" height="60.6" rx="1" fill="#64b5f6" stroke="#444" stroke-width="0.6"/>
+<rect x="156.4" y="839.7" width="6.5" height="60.6" rx="1" fill="#64b5f6" stroke="#444" stroke-width="0.6"/>
+<rect x="162.9" y="839.7" width="6.5" height="60.6" rx="1" fill="#81c784" stroke="#444" stroke-width="0.6"/>
+<rect x="169.4" y="839.7" width="6.5" height="60.6" rx="1" fill="#81c784" stroke="#444" stroke-width="0.6"/>
+<rect x="175.9" y="839.7" width="6.5" height="60.6" rx="1" fill="#81c784" stroke="#444" stroke-width="0.6"/>
+<rect x="182.4" y="839.7" width="6.5" height="60.6" rx="1" fill="#81c784" stroke="#444" stroke-width="0.6"/>
+<rect x="188.9" y="839.7" width="6.5" height="60.6" rx="1" fill="#81c784" stroke="#444" stroke-width="0.6"/>
+<rect x="195.4" y="839.7" width="6.5" height="60.6" rx="1" fill="#81c784" stroke="#444" stroke-width="0.6"/>
+<rect x="201.9" y="839.7" width="6.5" height="60.6" rx="1" fill="#81c784" stroke="#444" stroke-width="0.6"/>
+<rect x="208.4" y="839.7" width="6.5" height="60.6" rx="1" fill="#81c784" stroke="#444" stroke-width="0.6"/>
+<rect x="214.9" y="839.7" width="6.5" height="60.6" rx="1" fill="#81c784" stroke="#444" stroke-width="0.6"/>
+<rect x="221.4" y="840.0" width="2.8" height="60.0" rx="1" fill="#90a4ae" stroke="#333" stroke-width="0.6"/>
+<rect x="224.1" y="840.0" width="11.9" height="60.0" rx="1" fill="#546e7a" stroke="#333" stroke-width="1.3"/>
+<text x="180.5" y="915.0" font-size="10" text-anchor="middle" font-weight="bold" fill="#222">X1 230 V + PE</text>
+<rect x="236.0" y="832.5" width="97.7" height="75.0" fill="#ef6c00" fill-opacity="0.12" stroke="#ef6c00" stroke-dasharray="4,3"/>
+<text x="284.9" y="867.5" font-size="9" text-anchor="middle" font-weight="bold" fill="#ef6c00">passage</text>
+<text x="284.9" y="882.5" font-size="8" text-anchor="middle" font-weight="normal" fill="#ef6c00">câbles GV → GT3</text>
+<text x="284.9" y="896.2" font-size="8" text-anchor="middle" font-weight="normal" fill="#ef6c00">rail nu 78</text>
+<rect x="333.8" y="840.0" width="11.9" height="60.0" rx="1" fill="#546e7a" stroke="#333" stroke-width="1.3"/>
+<rect x="345.6" y="839.7" width="6.5" height="60.6" rx="1" fill="#bdbdbd" stroke="#444" stroke-width="0.6"/>
+<rect x="352.1" y="839.7" width="6.5" height="60.6" rx="1" fill="#bdbdbd" stroke="#444" stroke-width="0.6"/>
+<rect x="358.6" y="839.7" width="6.5" height="60.6" rx="1" fill="#bdbdbd" stroke="#444" stroke-width="0.6"/>
+<rect x="365.1" y="839.7" width="6.5" height="60.6" rx="1" fill="#bdbdbd" stroke="#444" stroke-width="0.6"/>
+<rect x="371.6" y="839.7" width="6.5" height="60.6" rx="1" fill="#bdbdbd" stroke="#444" stroke-width="0.6"/>
+<rect x="378.1" y="839.7" width="6.5" height="60.6" rx="1" fill="#bdbdbd" stroke="#444" stroke-width="0.6"/>
+<rect x="384.6" y="839.7" width="6.5" height="60.6" rx="1" fill="#bdbdbd" stroke="#444" stroke-width="0.6"/>
+<rect x="391.1" y="839.7" width="6.5" height="60.6" rx="1" fill="#bdbdbd" stroke="#444" stroke-width="0.6"/>
+<rect x="397.6" y="839.7" width="6.5" height="60.6" rx="1" fill="#bdbdbd" stroke="#444" stroke-width="0.6"/>
+<rect x="404.1" y="839.7" width="6.5" height="60.6" rx="1" fill="#bdbdbd" stroke="#444" stroke-width="0.6"/>
+<rect x="410.6" y="839.7" width="6.5" height="60.6" rx="1" fill="#64b5f6" stroke="#444" stroke-width="0.6"/>
+<rect x="417.1" y="839.7" width="6.5" height="60.6" rx="1" fill="#64b5f6" stroke="#444" stroke-width="0.6"/>
+<rect x="423.6" y="839.7" width="6.5" height="60.6" rx="1" fill="#64b5f6" stroke="#444" stroke-width="0.6"/>
+<rect x="430.1" y="839.7" width="6.5" height="60.6" rx="1" fill="#64b5f6" stroke="#444" stroke-width="0.6"/>
+<rect x="436.6" y="839.7" width="6.5" height="60.6" rx="1" fill="#64b5f6" stroke="#444" stroke-width="0.6"/>
+<rect x="443.1" y="839.7" width="6.5" height="60.6" rx="1" fill="#64b5f6" stroke="#444" stroke-width="0.6"/>
+<rect x="449.6" y="839.7" width="6.5" height="60.6" rx="1" fill="#64b5f6" stroke="#444" stroke-width="0.6"/>
+<rect x="456.1" y="839.7" width="6.5" height="60.6" rx="1" fill="#64b5f6" stroke="#444" stroke-width="0.6"/>
+<rect x="462.6" y="839.7" width="6.5" height="60.6" rx="1" fill="#64b5f6" stroke="#444" stroke-width="0.6"/>
+<rect x="469.1" y="839.7" width="6.5" height="60.6" rx="1" fill="#64b5f6" stroke="#444" stroke-width="0.6"/>
+<rect x="475.6" y="839.7" width="6.5" height="60.6" rx="1" fill="#81c784" stroke="#444" stroke-width="0.6"/>
+<rect x="482.1" y="840.0" width="2.8" height="60.0" rx="1" fill="#90a4ae" stroke="#333" stroke-width="0.6"/>
+<rect x="484.9" y="840.0" width="11.9" height="60.0" rx="1" fill="#546e7a" stroke="#333" stroke-width="1.3"/>
+<text x="415.2" y="915.0" font-size="10" text-anchor="middle" font-weight="bold" fill="#222">X3 24 V</text>
+<rect x="484.9" y="840.0" width="11.9" height="60.0" rx="1" fill="#546e7a" stroke="#333" stroke-width="1.3"/>
+<rect x="496.7" y="839.7" width="6.5" height="60.6" rx="1" fill="#bdbdbd" stroke="#444" stroke-width="0.6"/>
+<rect x="503.2" y="839.7" width="6.5" height="60.6" rx="1" fill="#bdbdbd" stroke="#444" stroke-width="0.6"/>
+<rect x="509.7" y="839.7" width="6.5" height="60.6" rx="1" fill="#bdbdbd" stroke="#444" stroke-width="0.6"/>
+<rect x="516.2" y="839.7" width="6.5" height="60.6" rx="1" fill="#bdbdbd" stroke="#444" stroke-width="0.6"/>
+<rect x="522.7" y="839.7" width="6.5" height="60.6" rx="1" fill="#bdbdbd" stroke="#444" stroke-width="0.6"/>
+<rect x="529.2" y="839.7" width="6.5" height="60.6" rx="1" fill="#64b5f6" stroke="#444" stroke-width="0.6"/>
+<rect x="535.7" y="839.7" width="6.5" height="60.6" rx="1" fill="#64b5f6" stroke="#444" stroke-width="0.6"/>
+<rect x="542.2" y="839.7" width="6.5" height="60.6" rx="1" fill="#64b5f6" stroke="#444" stroke-width="0.6"/>
+<rect x="548.7" y="839.7" width="6.5" height="60.6" rx="1" fill="#64b5f6" stroke="#444" stroke-width="0.6"/>
+<rect x="555.2" y="839.7" width="6.5" height="60.6" rx="1" fill="#64b5f6" stroke="#444" stroke-width="0.6"/>
+<rect x="561.7" y="840.0" width="2.8" height="60.0" rx="1" fill="#90a4ae" stroke="#333" stroke-width="0.6"/>
+<rect x="564.5" y="840.0" width="11.9" height="60.0" rx="1" fill="#546e7a" stroke="#333" stroke-width="1.3"/>
+<text x="530.6" y="915.0" font-size="10" text-anchor="middle" font-weight="bold" fill="#222">X2 36 V</text>
+<rect x="564.5" y="840.0" width="11.9" height="60.0" rx="1" fill="#546e7a" stroke="#333" stroke-width="1.3"/>
+<rect x="576.4" y="839.7" width="6.5" height="60.6" rx="1" fill="#81c784" stroke="#444" stroke-width="0.6"/>
+<rect x="582.9" y="839.7" width="6.5" height="60.6" rx="1" fill="#81c784" stroke="#444" stroke-width="0.6"/>
+<rect x="589.4" y="839.7" width="6.5" height="60.6" rx="1" fill="#81c784" stroke="#444" stroke-width="0.6"/>
+<rect x="595.9" y="839.7" width="6.5" height="60.6" rx="1" fill="#81c784" stroke="#444" stroke-width="0.6"/>
+<rect x="602.4" y="839.7" width="6.5" height="60.6" rx="1" fill="#81c784" stroke="#444" stroke-width="0.6"/>
+<rect x="608.9" y="839.7" width="6.5" height="60.6" rx="1" fill="#81c784" stroke="#444" stroke-width="0.6"/>
+<rect x="615.4" y="840.0" width="2.8" height="60.0" rx="1" fill="#90a4ae" stroke="#333" stroke-width="0.6"/>
+<rect x="618.1" y="840.0" width="11.9" height="60.0" rx="1" fill="#546e7a" stroke="#333" stroke-width="1.3"/>
+<text x="597.2" y="915.0" font-size="10" text-anchor="middle" font-weight="bold" fill="#222">PE blind.</text>
+<text x="632.5" y="875.0" font-size="8" text-anchor="start" font-weight="normal" fill="#777">13 libres</text>
 <rect x="111.9" y="307.5" width="156.2" height="232.5" rx="1" fill="#ffe0b2" stroke="#333" stroke-width="1.8"/>
 <text x="190.0" y="388.8" font-size="13" text-anchor="middle" font-weight="bold" fill="#222">U1 VFD</text>
 <text x="190.0" y="410.0" font-size="11" text-anchor="middle" font-weight="normal" fill="#222">Vevor 2,2 kW</text>
 <text x="190.0" y="428.8" font-size="11" text-anchor="middle" font-weight="normal" fill="#222">125 × 186</text>
 <text x="190.0" y="447.5" font-size="11" text-anchor="middle" font-weight="normal" fill="#222">prof. 126 (vendeur)</text>
 <text x="190.0" y="466.2" font-size="10" text-anchor="middle" font-weight="normal" fill="#c62828">entraxe des trous : à mesurer</text>
-<rect x="108.8" y="207.5" width="162.5" height="100.0" fill="#ef6c00" fill-opacity="0.10" stroke="none"/>
+<rect x="108.8" y="213.8" width="162.5" height="93.8" fill="#ef6c00" fill-opacity="0.10" stroke="none"/>
 <rect x="108.8" y="540.0" width="162.5" height="292.5" fill="#ef6c00" fill-opacity="0.10" stroke="none"/>
-<text x="190.0" y="252.5" font-size="10" text-anchor="middle" font-weight="bold" fill="#ef6c00">air chaud ↑ 80 libres</text>
+<text x="190.0" y="252.5" font-size="10" text-anchor="middle" font-weight="bold" fill="#ef6c00">air chaud ↑ 75 libres</text>
 <text x="190.0" y="676.2" font-size="10" text-anchor="middle" font-weight="bold" fill="#ef6c00">air frais ↑ 240 libres</text>
 <text x="190.0" y="687.5" font-size="9" text-anchor="middle" font-weight="normal" fill="#ef6c00">(ventilateur en face, flanc gauche)</text>
 <polyline points="90.0,120.0 652.5,120.0" fill="none" stroke="#555" stroke-width="1" stroke-linejoin="round"/>
@@ -313,18 +304,18 @@
 <polyline points="50.0,540.0 60.0,540.0" fill="none" stroke="#555" stroke-width="1" stroke-linejoin="round"/>
 <polyline points="50.0,870.0 60.0,870.0" fill="none" stroke="#555" stroke-width="1" stroke-linejoin="round"/>
 <text x="50.0" y="705.0" font-size="11" text-anchor="middle" font-weight="normal" fill="#333" transform="rotate(-90 50.0 705.0)">264</text>
-<polyline points="90.0,1007.5 108.8,1007.5" fill="none" stroke="#555" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="90.0,1007.5 111.9,1007.5" fill="none" stroke="#555" stroke-width="1" stroke-linejoin="round"/>
 <polyline points="90.0,1002.5 90.0,1012.5" fill="none" stroke="#555" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="108.8,1002.5 108.8,1012.5" fill="none" stroke="#555" stroke-width="1" stroke-linejoin="round"/>
-<text x="99.4" y="1003.5" font-size="11" text-anchor="middle" font-weight="normal" fill="#333">15</text>
-<polyline points="108.8,1007.5 271.2,1007.5" fill="none" stroke="#555" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="108.8,1002.5 108.8,1012.5" fill="none" stroke="#555" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="271.2,1002.5 271.2,1012.5" fill="none" stroke="#555" stroke-width="1" stroke-linejoin="round"/>
-<text x="190.0" y="1003.5" font-size="11" text-anchor="middle" font-weight="normal" fill="#333">130</text>
-<polyline points="290.0,1007.5 327.5,1007.5" fill="none" stroke="#555" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="290.0,1002.5 290.0,1012.5" fill="none" stroke="#555" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="111.9,1002.5 111.9,1012.5" fill="none" stroke="#555" stroke-width="1" stroke-linejoin="round"/>
+<text x="100.9" y="1003.5" font-size="11" text-anchor="middle" font-weight="normal" fill="#333">17,5</text>
+<polyline points="111.9,1007.5 268.1,1007.5" fill="none" stroke="#555" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="111.9,1002.5 111.9,1012.5" fill="none" stroke="#555" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="268.1,1002.5 268.1,1012.5" fill="none" stroke="#555" stroke-width="1" stroke-linejoin="round"/>
+<text x="190.0" y="1003.5" font-size="11" text-anchor="middle" font-weight="normal" fill="#333">125</text>
+<polyline points="283.8,1007.5 327.5,1007.5" fill="none" stroke="#555" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="283.8,1002.5 283.8,1012.5" fill="none" stroke="#555" stroke-width="1" stroke-linejoin="round"/>
 <polyline points="327.5,1002.5 327.5,1012.5" fill="none" stroke="#555" stroke-width="1" stroke-linejoin="round"/>
-<text x="308.8" y="1003.5" font-size="11" text-anchor="middle" font-weight="normal" fill="#333">30</text>
+<text x="305.6" y="1003.5" font-size="11" text-anchor="middle" font-weight="normal" fill="#333">35</text>
 <polyline points="333.8,1007.5 536.2,1007.5" fill="none" stroke="#555" stroke-width="1" stroke-linejoin="round"/>
 <polyline points="333.8,1002.5 333.8,1012.5" fill="none" stroke="#555" stroke-width="1" stroke-linejoin="round"/>
 <polyline points="536.2,1002.5 536.2,1012.5" fill="none" stroke="#555" stroke-width="1" stroke-linejoin="round"/>
@@ -333,18 +324,18 @@
 <text x="677.5" y="593.8" font-size="11" text-anchor="start" font-weight="normal" fill="#455a64">← axe rail 2 : y = 335</text>
 <text x="677.5" y="737.5" font-size="11" text-anchor="start" font-weight="normal" fill="#455a64">← axe rail 4 : y = 450 (Pi)</text>
 <text x="677.5" y="875.0" font-size="11" text-anchor="start" font-weight="normal" fill="#455a64">← axe rail 3 : y = 560</text>
-<text x="677.5" y="193.8" font-size="11" text-anchor="start" font-weight="normal" fill="#455a64">← GT1 : y 0–30</text>
-<text x="677.5" y="481.2" font-size="11" text-anchor="start" font-weight="normal" fill="#455a64">← GT2 : y 230–260 (x 190–450)</text>
-<text x="677.5" y="968.8" font-size="11" text-anchor="start" font-weight="normal" fill="#455a64">← GT3 : y 620–650</text>
+<text x="677.5" y="196.2" font-size="11" text-anchor="start" font-weight="normal" fill="#455a64">← GT1 : y 0–35</text>
+<text x="677.5" y="477.5" font-size="11" text-anchor="start" font-weight="normal" fill="#455a64">← GT2 : y 225–260 (x 190–450)</text>
+<text x="677.5" y="965.0" font-size="11" text-anchor="start" font-weight="normal" fill="#455a64">← GT3 : y 615–650</text>
 <text x="677.5" y="316.2" font-size="11" text-anchor="start" font-weight="normal" fill="#455a64">← VFD : y 110–296, x 17,5–142,5</text>
 <text x="90.0" y="1045.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">Cotes depuis le coin haut gauche de la plaque (450 × 650 mesurée le 17 déc.), fixée par 4 vis sur les goujons :</text>
 <text x="90.0" y="1060.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">laisser leurs trous libres (entailler la goulotte si besoin).</text>
-<text x="90.0" y="1075.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">Rails : 256 × 3 + 130 + 250 = 1148 mm → 2 rails Delock 1 m (256 + 256 + 256 + 130 | 250). Rail 3 coupé en deux : la GV passe entre.</text>
-<text x="90.0" y="1090.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">Goulottes 30 : 450 + 260 + 590 + 450 = 1750 mm → 2 × 1 m (GT1 + GT3 | GT2 + GV).</text>
+<text x="90.0" y="1075.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">Rails : 256 × 3 + 420 = 1188 mm → 2 rails Delock 1 m (420 + 256 + 256 | 256). Rail 3 d'un seul morceau.</text>
+<text x="90.0" y="1090.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">Goulottes 35 de large : 450 + 260 + 490 + 450 = 1650 mm → 2 × 1 m (GT1 + GT3 | GT2 + GV).</text>
 <text x="90.0" y="1105.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">Rail 1 : G1, G2, F1, K1 + bloc aux. 022.33 clipsé à droite (+ 9 mm de chaque côté), G3 (24 V → 5 V du Pi),</text>
 <text x="90.0" y="1120.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">B8 thermostat du ventilateur (en haut : air le plus chaud). Rail 2 : PiBot. Rail 4 : Raspberry Pi.</text>
-<text x="90.0" y="1135.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">Rail 3a : X1 (L, N, 9 PE). Rail 3b : X3 (10 × +24, 10 × 0 V, PE), X2 (5 × +36, 5 × 0 V), 6 PE blindages ; une butée partagée entre groupes.</text>
-<text x="90.0" y="1150.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">Câbles PiBot → machine : sortie gauche du boîtier → GV → GT3 → presse-étoupes M16 du fond (signaux à droite de GT3).</text>
+<text x="90.0" y="1135.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">Rail 3 : X1 (L, N, 9 PE) | passage nu sous la GV | X3 (10 × +24, 10 × 0 V, PE), X2 (5 × +36, 5 × 0 V), 6 PE blind., butées partagées.</text>
+<text x="90.0" y="1150.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">Câbles PiBot → machine : sortie gauche du boîtier → GV → enjambent le rail nu (x 117–195) → GT3 → presse-étoupes M16 du fond.</text>
 <text x="90.0" y="1165.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">Borniers gris = + (L, +24, +36), bleus = N et 0 V, vert-jaune = PE : repérer chaque groupe avec les étiquettes.</text>
 <text x="20.0" y="1210.0" font-size="14" text-anchor="start" font-weight="bold" fill="#222">Cotes à percer sur la plaque (mm, depuis le coin HAUT GAUCHE, x vers la droite, y vers le bas) · perçage Ø 4,2, vis M4 + écrou freiné</text>
 <text x="20.0" y="1234.0" font-size="11" text-anchor="start" font-weight="bold" fill="#455a64">Élément</text>
@@ -353,8 +344,8 @@
 <text x="580.0" y="1234.0" font-size="11" text-anchor="start" font-weight="bold" fill="#455a64">Longueur</text>
 <text x="670.0" y="1234.0" font-size="11" text-anchor="start" font-weight="bold" fill="#455a64">Vis proposées</text>
 <rect x="16.0" y="1239.0" width="860.0" height="19.0" rx="0" fill="#f5f5f5" stroke="none" stroke-width="0"/>
-<text x="20.0" y="1253.0" font-size="11" text-anchor="start" font-weight="bold" fill="#333">GT1 goulotte 30</text>
-<text x="250.0" y="1253.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">y 15</text>
+<text x="20.0" y="1253.0" font-size="11" text-anchor="start" font-weight="bold" fill="#333">GT1 goulotte 35</text>
+<text x="250.0" y="1253.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">y 17,5</text>
 <text x="400.0" y="1253.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">x 0 → 450</text>
 <text x="580.0" y="1253.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">450</text>
 <text x="670.0" y="1253.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">x 25 / 225 / 425</text>
@@ -364,8 +355,8 @@
 <text x="580.0" y="1272.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">256</text>
 <text x="670.0" y="1272.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">x 205 / 320 / 435</text>
 <rect x="16.0" y="1277.0" width="860.0" height="19.0" rx="0" fill="#f5f5f5" stroke="none" stroke-width="0"/>
-<text x="20.0" y="1291.0" font-size="11" text-anchor="start" font-weight="bold" fill="#333">GT2 goulotte 30</text>
-<text x="250.0" y="1291.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">y 245</text>
+<text x="20.0" y="1291.0" font-size="11" text-anchor="start" font-weight="bold" fill="#333">GT2 goulotte 35</text>
+<text x="250.0" y="1291.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">y 242,5</text>
 <text x="400.0" y="1291.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">x 190 → 450</text>
 <text x="580.0" y="1291.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">260</text>
 <text x="670.0" y="1291.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">x 215 / 425</text>
@@ -380,34 +371,29 @@
 <text x="400.0" y="1329.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">x 192 → 448</text>
 <text x="580.0" y="1329.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">256</text>
 <text x="670.0" y="1329.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">x 205 / 320 / 435</text>
-<text x="20.0" y="1348.0" font-size="11" text-anchor="start" font-weight="bold" fill="#333">Rail 3a : borniers X1</text>
+<text x="20.0" y="1348.0" font-size="11" text-anchor="start" font-weight="bold" fill="#333">Rail 3 : X1 | passage | X3 X2 PE</text>
 <text x="250.0" y="1348.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">y 560</text>
-<text x="400.0" y="1348.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">x 25 → 155</text>
-<text x="580.0" y="1348.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">130</text>
-<text x="670.0" y="1348.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">x 40 / 140</text>
+<text x="400.0" y="1348.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">x 25 → 445</text>
+<text x="580.0" y="1348.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">420</text>
+<text x="670.0" y="1348.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">x 40 / 160 / 430</text>
 <rect x="16.0" y="1353.0" width="860.0" height="19.0" rx="0" fill="#f5f5f5" stroke="none" stroke-width="0"/>
-<text x="20.0" y="1367.0" font-size="11" text-anchor="start" font-weight="bold" fill="#333">Rail 3b : X3, X2, PE blindages</text>
-<text x="250.0" y="1367.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">y 560</text>
-<text x="400.0" y="1367.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">x 195 → 445</text>
-<text x="580.0" y="1367.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">250</text>
-<text x="670.0" y="1367.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">x 210 / 320 / 430</text>
-<text x="20.0" y="1386.0" font-size="11" text-anchor="start" font-weight="bold" fill="#333">GT3 goulotte 30</text>
-<text x="250.0" y="1386.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">y 635</text>
-<text x="400.0" y="1386.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">x 0 → 450</text>
-<text x="580.0" y="1386.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">450</text>
-<text x="670.0" y="1386.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">x 25 / 225 / 425</text>
+<text x="20.0" y="1367.0" font-size="11" text-anchor="start" font-weight="bold" fill="#333">GT3 goulotte 35</text>
+<text x="250.0" y="1367.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">y 632,5</text>
+<text x="400.0" y="1367.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">x 0 → 450</text>
+<text x="580.0" y="1367.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">450</text>
+<text x="670.0" y="1367.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">x 25 / 225 / 425</text>
+<text x="20.0" y="1386.0" font-size="11" text-anchor="start" font-weight="bold" fill="#333">GV goulotte verticale 35</text>
+<text x="250.0" y="1386.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">x 172,5</text>
+<text x="400.0" y="1386.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">y 35 → 525</text>
+<text x="580.0" y="1386.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">490</text>
+<text x="670.0" y="1386.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">y 60 / 280 / 500</text>
 <rect x="16.0" y="1391.0" width="860.0" height="19.0" rx="0" fill="#f5f5f5" stroke="none" stroke-width="0"/>
-<text x="20.0" y="1405.0" font-size="11" text-anchor="start" font-weight="bold" fill="#333">GV goulotte verticale 30</text>
-<text x="250.0" y="1405.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">x 175</text>
-<text x="400.0" y="1405.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">y 30 → 620</text>
-<text x="580.0" y="1405.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">590</text>
-<text x="670.0" y="1405.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">y 55 / 330 / 600</text>
-<text x="20.0" y="1424.0" font-size="11" text-anchor="start" font-weight="bold" fill="#333">U1 VFD Vevor 125 × 186</text>
-<text x="250.0" y="1424.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">centre x 80, y 203</text>
-<text x="400.0" y="1424.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">x 17,5–142,5, y 110–296</text>
-<text x="580.0" y="1424.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">—</text>
-<text x="670.0" y="1424.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">entraxe à mesurer à réception</text>
-<text x="20.0" y="1447.0" font-size="11" text-anchor="start" font-weight="normal" fill="#555" font-style="italic">Vis à ≈ 15–25 mm des bouts puis tous les ≈ 100–200 mm. Vérifier d'abord la position des 4 trous de fixation de la plaque.</text>
+<text x="20.0" y="1405.0" font-size="11" text-anchor="start" font-weight="bold" fill="#333">U1 VFD Vevor 125 × 186</text>
+<text x="250.0" y="1405.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">centre x 80, y 203</text>
+<text x="400.0" y="1405.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">x 17,5–142,5, y 110–296</text>
+<text x="580.0" y="1405.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">—</text>
+<text x="670.0" y="1405.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">entraxe à mesurer à réception</text>
+<text x="20.0" y="1428.0" font-size="11" text-anchor="start" font-weight="normal" fill="#555" font-style="italic">Vis à ≈ 15–25 mm des bouts puis tous les ≈ 100–200 mm. Vérifier d'abord la position des 4 trous de fixation de la plaque.</text>
 <text x="900.0" y="130.0" font-size="16" text-anchor="start" font-weight="bold" fill="#222">Flanc GAUCHE (vu de l'extérieur)</text>
 <rect x="900.0" y="170.0" width="312.5" height="875.0" rx="2" fill="#f5f5f5" stroke="#333" stroke-width="2"/>
 <text x="904.0" y="164.0" font-size="11" text-anchor="start" font-weight="normal" fill="#555">← fond</text>
@@ -590,9 +576,9 @@
 <text x="1600.0" y="1117.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">• Surface occupée ≈ 180 000 mm² sur 292 500 : ≈ 38 % libres, surtout entre les rails (air, câblage).</text>
 <text x="1600.0" y="1134.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">• Profondeur : ≈ 215–220 mm devant la plaque. VFD 126 → ≈ 95 mm devant lui :</text>
 <text x="1600.0" y="1151.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">  aucun appareil sur la porte (tout est sur le flanc droit). Pi + G3 : ≈ 8 W de plus.</text>
-<text x="1600.0" y="1168.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">• VFD : 80 mm libres au-dessus, 240 en dessous ; air de bas en haut. Ventilateur en bas</text>
+<text x="1600.0" y="1168.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">• VFD : 75 mm libres au-dessus, 240 en dessous ; air de bas en haut. Ventilateur en bas</text>
 <text x="1600.0" y="1185.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">  du flanc gauche, sous le VFD ; grille en haut du flanc droit, au-dessus des alims.</text>
-<text x="1600.0" y="1202.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">• Alims Mean Well : 40 mm au-dessus, 20 en dessous, montage vertical (entrée 230 V en bas).</text>
+<text x="1600.0" y="1202.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">• Alims Mean Well : 40 mm au-dessus (43 réels), 20 en dessous (23 réels), montage vertical (entrée 230 V en bas).</text>
 <text x="1600.0" y="1219.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">• Séparation : 230 V dans GT2 et GV, très basse tension dans GT1 et à droite ; croiser à 90°.</text>
 <text x="1600.0" y="1236.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">• PE : bornes PE de X1 + goujon de terre du coffret + tresse de porte.</text>
 <text x="1600.0" y="1253.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">  Blindages : barrette de terre dans la place libre du rail 3.</text>

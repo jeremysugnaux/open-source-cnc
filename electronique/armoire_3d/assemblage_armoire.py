@@ -32,7 +32,7 @@ PL_W, PL_H, PL_E = 450.0, 650.0, 2.0   # plaque de montage fournie, mesurée 450
 PL_X0, PL_YTOP = 25.0, 675.0       # plaque centrée
 PF = 20.0                          # face avant de la plaque (plaque + entretoises ≈ 20)
 RF = PF + 7.5                      # face avant d'un rail DIN 35 × 7,5
-G_PROF = 30.0                      # goulottes 30 × 30 (?) (Delock / OBO, à confirmer)
+G_PROF = 30.0                      # hauteur des goulottes (?) ; largeur 35 mesurée par jéjé (GOUL)
 Z_FLANC = 150.0                    # appareils des flancs : à 150 du fond (plan rév. E)
 ANGLE_PORTE = 110.0                # ouverture de la porte pour les vues
 GP_X0, GP_Z0, GP_W, GP_D = 27.5, 60.0, 445.0, 130.0   # plaque passe-câbles dans le fond (≈, à mesurer)
@@ -165,8 +165,8 @@ def porte(angle):
 
 
 # ------------------------------------------------------------------ plaque, rails, goulottes
-GOUL = [("GT1", 0, 450, 0, 30), ("GT2", 190, 450, 215, 245), ("GV", 160, 190, A(30), A(620)), ("GT3", 0, 450, 520, 550)]
-RAILS = [("rail 1", 192, 256, 132), ("rail 2", 192, 256, 300), ("rail 4", 192, 256, 405), ("rail 3a", 25, 130, 485), ("rail 3b", 195, 250, 485)]
+GOUL = [("GT1", 0, 450, A(0), A(35)), ("GT2", 190, 450, A(225), A(260)), ("GV", 155, 190, A(35), A(525)), ("GT3", 0, 450, A(615), A(650))]   # 35 de large
+RAILS = [("rail 1", 192, 256, 132), ("rail 2", 192, 256, 300), ("rail 4", 192, 256, 405), ("rail 3", 25, 420, 485)]
 
 
 def plaque_rails_goulottes():
@@ -273,10 +273,10 @@ def composants():
         return px
     GR, BLU, VJ = "#9e9e9e", "#1e88e5", "#c0ca33"
     global X1_0, X3_0, X2_0
-    X1_0 = 30                       # rail 3a, à gauche de la GV
-    borniers(30, [GR] * 2 + [BLU] * 2 + [VJ] * 9, "X1 230 V + PE")
-    X3_0 = 198                      # rail 3b, à droite de la GV ; butées partagées entre groupes
-    e = borniers(198, [GR] * 10 + [BLU] * 10 + [VJ], "X3 24 V")
+    X1_0 = 28
+    borniers(28, [GR] * 2 + [BLU] * 2 + [VJ] * 9, "X1 230 V + PE")
+    X3_0 = 195                      # rail nu x 117–195 sous la GV : passage des câbles vers GT3 ; butées partagées
+    e = borniers(195, [GR] * 10 + [BLU] * 10 + [VJ], "X3 24 V")
     X2_0 = e - 9.5
     e = borniers(e - 9.5, [GR] * 5 + [BLU] * 5, "X2 36 V")
     borniers(e - 9.5, [VJ] * 6, "PE blindages")
@@ -521,8 +521,8 @@ def collisions(groupes):
 def degagements():
     Y1 = 132
     zones = [
-        ("G1 : 40 au-dessus", 204.5, 244.5, Y1 - 62.1 - 40 + 0.5, Y1 - 62.1, RF, RF + 116, "Mean Well XDR"),
-        ("G1 : 20 en dessous", 204.5, 244.5, Y1 + 62.1, Y1 + 62.1 + 20, RF, RF + 116, "Mean Well XDR"),
+        ("G1 : 40 au-dessus", 204.5, 244.5, A(77.9 - 40), A(77.9), RF, RF + 116, "Mean Well XDR"),
+        ("G1 : 20 en dessous", 204.5, 244.5, A(202.1), A(222.1), RF, RF + 116, "Mean Well XDR"),
         ("G2 : 40 au-dessus", 249.5, 302, Y1 - 45 - 40, Y1 - 45, RF, RF + 54.5, "Mean Well HDR"),
         ("G2 : 20 en dessous", 249.5, 302, Y1 + 45, Y1 + 45 + 20, RF, RF + 54.5, "Mean Well HDR"),
         ("G1/G2 : 5 entre eux", 244.5, 249.5, Y1 - 45, Y1 + 45, RF, RF + 54.5, "Mean Well"),

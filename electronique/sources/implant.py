@@ -40,14 +40,14 @@ def goul(x, y, w, h):
     else:
         for xx in range(int(x) + 8, int(x + w) - 4, 12):
             a, b = P(xx, y + 4); s.pl([(a, b), (a, b + (h - 8) * k)], "#90a4ae", 1)
-goul(0, 0, 450, 30)        # GT1
-goul(190, 230, 260, 30)    # GT2
-goul(160, 30, 30, 590)     # GV (jusqu'à GT3, passe entre les deux rails 3)
-goul(0, 620, 450, 30)      # GT3
-T(225, 19, "GT1 : sorties 24 V / 36 V des alims, fils PiBot", 10, anchor="middle", fill=BL, bold=True)
-T(320, 249, "GT2 : 230 V (F1, K1, entrées des alims)", 10, anchor="middle", fill=RD, bold=True)
-T(178, 300, "GV : 230 V vers le VFD et X1 · câbles PiBot vers GT3", 10, anchor="middle", fill=RD, bold=True, rot=-90)
-T(225, 639, "GT3 : câbles machine vers le fond (broche à gauche, signaux à droite)", 10, anchor="middle", fill="#455a64", bold=True)
+goul(0, 0, 450, 35)        # GT1 (goulottes de 35 de large)
+goul(190, 225, 260, 35)    # GT2
+goul(155, 35, 35, 490)     # GV : s'arrête au-dessus du rail 3 ; les câbles enjambent le rail nu jusqu'à GT3
+goul(0, 615, 450, 35)      # GT3
+T(225, 21, "GT1 : sorties 24 V / 36 V des alims, fils PiBot", 10, anchor="middle", fill=BL, bold=True)
+T(320, 246, "GT2 : 230 V (F1, K1, entrées des alims)", 10, anchor="middle", fill=RD, bold=True)
+T(176, 290, "GV : 230 V vers le VFD et X1 · câbles PiBot vers GT3", 10, anchor="middle", fill=RD, bold=True, rot=-90)
+T(225, 636, "GT3 : câbles machine vers le fond (broche à gauche, signaux à droite)", 10, anchor="middle", fill="#455a64", bold=True)
 
 def rail(x, yc, w):
     R(x, yc - 17.5, w, 35, fill="#b0bec5", stroke="#607d8b")
@@ -78,8 +78,8 @@ comp(x, Y1, 17.5, 93, "G3 DDR-15G-5", "#b2ebf2", 9); x += 17.5
 comp(x, Y1, 17, 83, "B8 thermostat", "#ffcdd2", 9); x += 17
 x = stop(x, Y1)
 R(x + 3, Y1 - 37, 446 - x - 3, 75, fill="none", stroke="#999", dash="4,3"); T(x + 6, Y1 + 3, "libre", 9, fill="#777"); T(x + 6, Y1 + 15, f"≈ {446 - x:.0f}", 9, fill="#777")
-a, b = P(215, 66); s.text(a, b, "48 libres ↑", 9, anchor="middle", fill=OR, bold=True)
-a, b = P(215, 216); s.text(a, b, "20 ↓", 9, anchor="middle", fill=OR, bold=True)
+a, b = P(215, 66); s.text(a, b, "43 libres ↑", 9, anchor="middle", fill=OR, bold=True)
+a, b = P(215, 216); s.text(a, b, "23 ↓", 9, anchor="middle", fill=OR, bold=True)
 
 # Rail 2 (y axe 335) : boîtier PiBot
 Y2 = 335
@@ -104,11 +104,14 @@ T(425, 477, "option", 8, anchor="end", fill="#1565c0")
 
 # Rail 3 (y axe 560) : X1 230 V, X3 24 V, X2 36 V
 Y3 = 560
-rail(25, Y3, 130)    # rail 3a (gauche de la GV)
-rail(195, Y3, 250)   # rail 3b (droite de la GV)
-e = terms(30, Y3, ["#bdbdbd"] * 2 + ["#64b5f6"] * 2 + ["#81c784"] * 9, "X1 230 V + PE")
-R(e + 2, Y3 - 23, 153 - e, 46, fill="none", stroke="#999", dash="4,3"); T(e + 4, Y3 - 3, f"libre", 9, fill="#777"); T(e + 4, Y3 + 9, f"≈ {155 - e:.0f}", 9, fill="#777")
-e = terms(198, Y3, ["#bdbdbd"] * 10 + ["#64b5f6"] * 10 + ["#81c784"], "X3 24 V")
+rail(25, Y3, 420)    # rail 3 d'un seul morceau
+e = terms(28, Y3, ["#bdbdbd"] * 2 + ["#64b5f6"] * 2 + ["#81c784"] * 9, "X1 230 V + PE")
+X1E = e
+# passage des câbles sous la GV : rail nu entre X1 et X3 (butée de chaque côté)
+a, b = P(X1E, Y3 - 30); s.add(f'<rect x="{a:.1f}" y="{b:.1f}" width="{(195 - X1E)*k:.1f}" height="{60*k:.1f}" fill="#ef6c00" fill-opacity="0.12" stroke="#ef6c00" stroke-dasharray="4,3"/>')
+T((X1E + 195) / 2, Y3 - 2, "passage", 9, anchor="middle", fill=OR, bold=True); T((X1E + 195) / 2, Y3 + 10, "câbles GV → GT3", 8, anchor="middle", fill=OR)
+T((X1E + 195) / 2, Y3 + 21, f"rail nu {195 - X1E:.0f}", 8, anchor="middle", fill=OR)
+e = terms(195, Y3, ["#bdbdbd"] * 10 + ["#64b5f6"] * 10 + ["#81c784"], "X3 24 V")
 e = terms(e - 9.5, Y3, ["#bdbdbd"] * 5 + ["#64b5f6"] * 5, "X2 36 V")   # butée partagée entre groupes
 e = terms(e - 9.5, Y3, ["#81c784"] * 6, "PE blind.")
 T(e + 2, Y3 + 4, f"{445 - e:.0f} libres", 8, fill="#777")
@@ -117,9 +120,9 @@ T(e + 2, Y3 + 4, f"{445 - e:.0f} libres", 8, fill="#777")
 R(17.5, 110, 125, 186, fill="#ffe0b2", stroke=DK, sw=1.8)
 T(80, 175, "U1 VFD", 13, anchor="middle", bold=True); T(80, 192, "Vevor 2,2 kW", 11, anchor="middle")
 T(80, 207, "125 × 186", 11, anchor="middle"); T(80, 222, "prof. 126 (vendeur)", 11, anchor="middle"); T(80, 237, "entraxe des trous : à mesurer", 10, anchor="middle", fill=RD)
-a, b = P(15, 30); s.add(f'<rect x="{a:.1f}" y="{b:.1f}" width="{130*k:.1f}" height="{80*k:.1f}" fill="{OR}" fill-opacity="0.10" stroke="none"/>')
+a, b = P(15, 35); s.add(f'<rect x="{a:.1f}" y="{b:.1f}" width="{130*k:.1f}" height="{75*k:.1f}" fill="{OR}" fill-opacity="0.10" stroke="none"/>')
 a, b = P(15, 296); s.add(f'<rect x="{a:.1f}" y="{b:.1f}" width="{130*k:.1f}" height="{234*k:.1f}" fill="{OR}" fill-opacity="0.10" stroke="none"/>')
-T(80, 66, "air chaud ↑ 80 libres", 10, anchor="middle", fill=OR, bold=True)
+T(80, 66, "air chaud ↑ 75 libres", 10, anchor="middle", fill=OR, bold=True)
 T(80, 405, "air frais ↑ 240 libres", 10, anchor="middle", fill=OR, bold=True)
 T(80, 414, "(ventilateur en face, flanc gauche)", 9, anchor="middle", fill=OR)
 
@@ -134,22 +137,22 @@ def vdim(x, y1, y2, t):
 hdim(0, 450, -40, "450")
 vdim(-50, 0, 650, "650")
 vdim(-28, 0, 110, "110"); vdim(-28, 110, 296, "186"); vdim(-28, 296, 560, "264")
-hdim(0, 15, 670, "15"); hdim(15, 145, 670, "130"); hdim(160, 190, 670, "30"); hdim(195, 357, 670, "162")
+hdim(0, 17.5, 670, "17,5"); hdim(17.5, 142.5, 670, "125"); hdim(155, 190, 670, "35"); hdim(195, 357, 670, "162")
 T(470, Y1 + 4, f"← axe rail 1 : y = {Y1}", 11, fill="#455a64")
 T(470, Y2 + 4, f"← axe rail 2 : y = {Y2}", 11, fill="#455a64")
 T(470, Y4 + 4, f"← axe rail 4 : y = {Y4} (Pi)", 11, fill="#455a64")
 T(470, Y3 + 4, f"← axe rail 3 : y = {Y3}", 11, fill="#455a64")
-T(470, 19, "← GT1 : y 0–30", 11, fill="#455a64"); T(470, 249, "← GT2 : y 230–260 (x 190–450)", 11, fill="#455a64")
-T(470, 639, "← GT3 : y 620–650", 11, fill="#455a64"); T(470, 117, "← VFD : y 110–296, x 17,5–142,5", 11, fill="#455a64")
+T(470, 21, "← GT1 : y 0–35", 11, fill="#455a64"); T(470, 246, "← GT2 : y 225–260 (x 190–450)", 11, fill="#455a64")
+T(470, 636, "← GT3 : y 615–650", 11, fill="#455a64"); T(470, 117, "← VFD : y 110–296, x 17,5–142,5", 11, fill="#455a64")
 s.lines(OX, OY + 700 * k, [
     "Cotes depuis le coin haut gauche de la plaque (450 × 650 mesurée le 17 déc.), fixée par 4 vis sur les goujons :",
     "laisser leurs trous libres (entailler la goulotte si besoin).",
-    "Rails : 256 × 3 + 130 + 250 = 1148 mm → 2 rails Delock 1 m (256 + 256 + 256 + 130 | 250). Rail 3 coupé en deux : la GV passe entre.",
-    "Goulottes 30 : 450 + 260 + 590 + 450 = 1750 mm → 2 × 1 m (GT1 + GT3 | GT2 + GV).",
+    "Rails : 256 × 3 + 420 = 1188 mm → 2 rails Delock 1 m (420 + 256 + 256 | 256). Rail 3 d'un seul morceau.",
+    "Goulottes 35 de large : 450 + 260 + 490 + 450 = 1650 mm → 2 × 1 m (GT1 + GT3 | GT2 + GV).",
     "Rail 1 : G1, G2, F1, K1 + bloc aux. 022.33 clipsé à droite (+ 9 mm de chaque côté), G3 (24 V → 5 V du Pi),",
     "B8 thermostat du ventilateur (en haut : air le plus chaud). Rail 2 : PiBot. Rail 4 : Raspberry Pi.",
-    "Rail 3a : X1 (L, N, 9 PE). Rail 3b : X3 (10 × +24, 10 × 0 V, PE), X2 (5 × +36, 5 × 0 V), 6 PE blindages ; une butée partagée entre groupes.",
-    "Câbles PiBot → machine : sortie gauche du boîtier → GV → GT3 → presse-étoupes M16 du fond (signaux à droite de GT3).",
+    "Rail 3 : X1 (L, N, 9 PE) | passage nu sous la GV | X3 (10 × +24, 10 × 0 V, PE), X2 (5 × +36, 5 × 0 V), 6 PE blind., butées partagées.",
+    "Câbles PiBot → machine : sortie gauche du boîtier → GV → enjambent le rail nu (x 117–195) → GT3 → presse-étoupes M16 du fond.",
     "Borniers gris = + (L, +24, +36), bleus = N et 0 V, vert-jaune = PE : repérer chaque groupe avec les étiquettes."], 11, lh=15)
 
 
@@ -157,15 +160,14 @@ s.lines(OX, OY + 700 * k, [
 DX, DY = 20, OY + 700 * k + 165
 s.text(DX, DY, "Cotes à percer sur la plaque (mm, depuis le coin HAUT GAUCHE, x vers la droite, y vers le bas) · perçage Ø 4,2, vis M4 + écrou freiné", 14, bold=True)
 drows = [("Élément", "Axe", "Étendue", "Longueur", "Vis proposées"),
-         ("GT1 goulotte 30", "y 15", "x 0 → 450", "450", "x 25 / 225 / 425"),
+         ("GT1 goulotte 35", "y 17,5", "x 0 → 450", "450", "x 25 / 225 / 425"),
          ("Rail 1 : G1 G2 F1 K1 G3 B8", f"y {Y1}", "x 192 → 448", "256", "x 205 / 320 / 435"),
-         ("GT2 goulotte 30", "y 245", "x 190 → 450", "260", "x 215 / 425"),
+         ("GT2 goulotte 35", "y 242,5", "x 190 → 450", "260", "x 215 / 425"),
          ("Rail 2 : PiBot", f"y {Y2}", "x 192 → 448", "256", "x 205 / 320 / 435"),
          ("Rail 4 : Raspberry Pi", f"y {Y4}", "x 192 → 448", "256", "x 205 / 320 / 435"),
-         ("Rail 3a : borniers X1", f"y {Y3}", "x 25 → 155", "130", "x 40 / 140"),
-         ("Rail 3b : X3, X2, PE blindages", f"y {Y3}", "x 195 → 445", "250", "x 210 / 320 / 430"),
-         ("GT3 goulotte 30", "y 635", "x 0 → 450", "450", "x 25 / 225 / 425"),
-         ("GV goulotte verticale 30", "x 175", "y 30 → 620", "590", "y 55 / 330 / 600"),
+         ("Rail 3 : X1 | passage | X3 X2 PE", f"y {Y3}", "x 25 → 445", "420", "x 40 / 160 / 430"),
+         ("GT3 goulotte 35", "y 632,5", "x 0 → 450", "450", "x 25 / 225 / 425"),
+         ("GV goulotte verticale 35", "x 172,5", "y 35 → 525", "490", "y 60 / 280 / 500"),
          ("U1 VFD Vevor 125 × 186", "centre x 80, y 203", "x 17,5–142,5, y 110–296", "—", "entraxe à mesurer à réception")]
 cx = [0, 230, 380, 560, 650]
 for i, r in enumerate(drows):
@@ -293,9 +295,9 @@ s.lines(NX, NY + 22, [
     "• Surface occupée ≈ 180 000 mm² sur 292 500 : ≈ 38 % libres, surtout entre les rails (air, câblage).",
     "• Profondeur : ≈ 215–220 mm devant la plaque. VFD 126 → ≈ 95 mm devant lui :",
     "  aucun appareil sur la porte (tout est sur le flanc droit). Pi + G3 : ≈ 8 W de plus.",
-    "• VFD : 80 mm libres au-dessus, 240 en dessous ; air de bas en haut. Ventilateur en bas",
+    "• VFD : 75 mm libres au-dessus, 240 en dessous ; air de bas en haut. Ventilateur en bas",
     "  du flanc gauche, sous le VFD ; grille en haut du flanc droit, au-dessus des alims.",
-    "• Alims Mean Well : 40 mm au-dessus, 20 en dessous, montage vertical (entrée 230 V en bas).",
+    "• Alims Mean Well : 40 mm au-dessus (43 réels), 20 en dessous (23 réels), montage vertical (entrée 230 V en bas).",
     "• Séparation : 230 V dans GT2 et GV, très basse tension dans GT1 et à droite ; croiser à 90°.",
     "• PE : bornes PE de X1 + goujon de terre du coffret + tresse de porte.",
     "  Blindages : barrette de terre dans la place libre du rail 3.",

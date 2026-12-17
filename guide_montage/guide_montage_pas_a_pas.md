@@ -381,21 +381,20 @@ Dès que les chaînes sont posées :
 
    | Élément | Axe | Étendue (longueur) | Vis proposées |
    |---|---|---|---|
-   | GT1 goulotte | y 15 | x 0 → 450 (450) | x 25 / 225 / 425 |
+   | GT1 goulotte 35 | y 17,5 | x 0 → 450 (450) | x 25 / 225 / 425 |
    | Rail 1 (G1 G2 F1 K1 G3 B8) | y 140 | x 192 → 448 (256) | x 205 / 320 / 435 |
-   | GT2 goulotte | y 245 | x 190 → 450 (260) | x 215 / 425 |
+   | GT2 goulotte 35 | y 242,5 | x 190 → 450 (260) | x 215 / 425 |
    | Rail 2 (PiBot) | y 335 | x 192 → 448 (256) | x 205 / 320 / 435 |
    | Rail 4 (Pi) | y 450 | x 192 → 448 (256) | x 205 / 320 / 435 |
-   | Rail 3a (X1) | y 560 | x 25 → 155 (130) | x 40 / 140 |
-   | Rail 3b (X3, X2, 6 PE blindages) | y 560 | x 195 → 445 (250) | x 210 / 320 / 430 |
-   | GT3 goulotte | y 635 | x 0 → 450 (450) | x 25 / 225 / 425 |
-   | GV goulotte verticale | x 175 | y 30 → 620 (590), passe entre les rails 3a et 3b jusqu'à GT3 | y 55 / 330 / 600 |
+   | Rail 3 (un seul morceau) : X1 x 28–117, rail nu x 117–195 (passage des câbles), X3 + X2 + 6 PE blindages x 195–432 | y 560 | x 25 → 445 (420) | x 40 / 160 / 430 |
+   | GT3 goulotte 35 | y 632,5 | x 0 → 450 (450) | x 25 / 225 / 425 |
+   | GV goulotte verticale 35 | x 172,5 | x 155 → 190, y 35 → 525 (490), s'arrête au-dessus du rail 3 | y 60 / 280 / 500 |
    | U1 VFD Vevor 125 × 186 × 126 | centre x 80, y 203 | x 17,5 → 142,5, y 110 → 296 | entraxe à mesurer à réception |
 
-   Rails : 1148 mm dans 2 × 1 m (256 + 256 + 256 + 130 | 250). Goulottes : 1750 mm dans 2 × 1 m (GT1 + GT3 | GT2 + GV). Câbles PiBot → machine : sortie gauche du boîtier, GV, GT3, presse-étoupes M16 du fond. Avant de visser GT1 et GT3, repérer les 4 trous de fixation de la plaque et entailler le fond de la goulotte s'ils tombent dessous.
+   Rails : 1188 mm dans 2 × 1 m (420 + 256 + 256 | 256). Goulottes (35 de large) : 1650 mm dans 2 × 1 m (GT1 + GT3 | GT2 + GV). Câbles PiBot → machine : sortie gauche du boîtier, GV, enjambent le rail nu sous la GV, GT3, presse-étoupes M16 du fond. Avant de visser GT1 et GT3, repérer les 4 trous de fixation de la plaque et entailler le fond de la goulotte s'ils tombent dessous.
 2. ☐ **Rail 1** : G1 XDR-240E-36, G2 HDR-60-24, F1 C10, K1 + bloc 022.33, G3 DDR-15G-5, avec butées. Respecter les dégagements des alims (40 mm dessus, 20 mm dessous).
 3. ☐ **Rail 2** : PiBot dans son boîtier (+ carte relais). **Rail 4** : Raspberry Pi sur son support DIN.
-4. ☐ **Rail 3a** : X1 (230 V + PE). **Rail 3b** : X3 (24 V), X2 (36 V), PE blindages, couvercles ; une butée entre chaque groupe (partagée). Gris = L, +24, +36 (repérer les + avec les étiquettes) ; bleus = N, 0 V ; vert-jaune = PE ; 6 bornes PE Degson pour les blindages.
+4. ☐ **Rail 3** : X1 (230 V + PE) à gauche, puis rail nu sous la GV (x 117–195, butée de chaque côté), puis X3 (24 V), X2 (36 V), PE blindages, couvercles ; une butée entre chaque groupe (partagée). Gris = L, +24, +36 (repérer les + avec les étiquettes) ; bleus = N, 0 V ; vert-jaune = PE ; 6 bornes PE Degson pour les blindages.
 5. ☐ **VFD** U1 (Vevor 125 × 186 × 126) dans sa colonne (x 17,5–142,5, y 110–296) : 80 mm libres dessus, ≈ 240 dessous (convection).
 6. ☐ Remettre la plaque dans le coffret (écrous sur les goujons).
 

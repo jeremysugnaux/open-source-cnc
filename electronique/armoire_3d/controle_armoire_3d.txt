@@ -33,13 +33,13 @@ Longueurs de câble modélisées (+10 % de mou, sans les sorties vers la machine
   - UNITRONIC FD CY 4×0,25 (signaux)      4.61 m
   - USB Pi → PiBot                        0.05 m
   - bleu 1,5 (N)                          4.07 m
-  - brun 1,5 (L)                          4.09 m
+  - brun 1,5 (L)                          4.10 m
   - coax antenne                          0.47 m
-  - noir 0,75 (0 V)                       7.29 m
+  - noir 0,75 (0 V)                       7.27 m
   - orange 36 V (+36)                     0.92 m
-  - rouge 0,75 (+24)                      7.55 m
-  - vert-jaune 1,5 (PE)                   2.80 m
+  - rouge 0,75 (+24)                      7.52 m
+  - vert-jaune 1,5 (PE)                   2.81 m
   - ÖLFLEX CHAIN 809 CY 4G1 (broche)      0.57 m
-  - ÖLFLEX FD 810 2×1 (moteurs)           1.58 m
+  - ÖLFLEX FD 810 2×1 (moteurs)           1.57 m
 
 Câbles représentatifs : un fil par liaison principale du schéma rév. F, pas chaque pont de bornier.

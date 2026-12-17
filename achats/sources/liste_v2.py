@@ -123,7 +123,7 @@ DATA = [
   "et FluidNC se met à jour par le Wi-Fi (OTA). Même perçage et même couvercle que X4. Câble intérieur USB-A mâle/mâle 0,5 m. Conrad n° 746647 (6.00, 14 déc)."),
  ("Rail DIN Delock 35 × 7,5 mm acier, 1 m", GALAXUS,
   "https://www.galaxus.ch/fr/s1/product/delock-profile-chapeau-35-x-75-mm-100cm-en-acier-avec-trous-pour-fentes-armoire-serveur-accessoires-12720155",
-  "2", 13.20, "CHF", "Rév. E (700 × 500) : 256 × 3 + 130 + 250 = 1148 mm (rail 3 coupé pour laisser passer la GV), donc 2 rails de 1 m (256 + 256 + 256 + 130 | 250). Dans la même commande Galaxus que la goulotte."),
+  "2", 13.20, "CHF", "Rév. E (700 × 500) : 256 × 3 + 420 = 1188 mm, donc 2 rails de 1 m (420 + 256 + 256 | 256). Dans la même commande Galaxus que la goulotte."),
  ("Port Conrad", CONRAD, "-", "1", 9.95, "CHF", "Une seule commande Conrad pour tout (passée par jéjé dans son propre panier) : coffret, alims, C10, câble broche, cosses, embase C14, cordon, fils, boutons, K1, relais, Q0, ventilateur, grille, AU, presse-étoupes M16, petit matériel de terre, repères. Les câbles de chaîne viendront plus tard (à mesurer)."),
 ]),
 ("Borniers, presse-étoupes, goulotte, sertissage", "", [
@@ -144,7 +144,7 @@ DATA = [
  ("Pince à sertir auto-réglable + 1200 embouts", ALI, "https://de.aliexpress.com/item/1005009515219923.html", "1", 16.15, "CHF",
   "Les embouts se sertissent au bout des fils souples avant de les visser dans un bornier : les brins ne s'écrasent pas et le contact ne se desserre pas."),
  ("Goulotte de câblage à fentes Delock 30 × 40 mm, 1 m", GALAXUS, "https://www.galaxus.ch/fr/s4/product/delock-goulotte-de-cablage-30-x-40-mm-conduite-de-cable-100-cm-goulotte-passe-cables-76473718", "2", 33.80, "CHF",
-  "16.90 CHF le mètre (Galaxus, 6 déc), livraison 11–19 déc. La Delock 30 × 30 (12.30) n'avait plus qu'1 pièce en stock. Plan rév. E : 1750 mm (450 + 260 + 590 + 450), 2 m achetés : GT1 + GT3 dans un mètre, GT2 + GV dans l'autre. 40 mm de haut : OK pour la profondeur."),
+  "16.90 CHF le mètre (Galaxus, 6 déc), livraison 11–19 déc. La Delock 30 × 30 (12.30) n'avait plus qu'1 pièce en stock. Plan rév. E : goulotte reçue = 35 de large ; 1650 mm (450 + 260 + 490 + 450), 2 m achetés : GT1 + GT3 dans un mètre, GT2 + GV dans l'autre. 40 mm de haut : OK pour la profondeur."),
 ]),
 ("Petit matériel d'armoire", "Les petits oublis. Lignes Conrad : prix relevés le 6 déc. Lignes AliExpress / Bauhaus : prix estimés, liens = recherches.", [
  ("Fil HELU H07V-K 2,5 mm² vert-jaune (29146), au mètre", CONRAD, "https://www.conrad.ch/fr/p/1524361.html", "3 m", 4.05, "CHF",
