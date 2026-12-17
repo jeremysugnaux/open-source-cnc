@@ -1,7 +1,7 @@
-# Armoire électrique en 3D (10 déc. 2026)
+# Armoire électrique en 3D (10 déc. 2026, mis à jour le 17 déc. pour le coffret 700 × 500)
 
-Modèle 3D de l'armoire selon le **plan d'implantation rév. D** (coffret Schneider Spacial S3D **NSYS3D6525P**,
-H 600 × L 500 × P 250, plaque ≈ 450 × 550) et le **schéma rév. F**, câbles compris.
+Modèle 3D de l'armoire selon le **plan d'implantation rév. E** (coffret Schneider Spacial S3D **NSYS3D7525P**,
+H 700 × L 500 × P 250, plaque mesurée 450 × 650) et le **schéma rév. F**, câbles compris.
 
 | Fichier | Contenu |
 |---|---|
@@ -49,5 +49,5 @@ Régénérer : `pip install cadquery pyvista` puis `xvfb-run -a python3 electron
 
 - Composants en volumes simplifiés : les STEP constructeur (Schneider, Mean Well, Finder) n'ont pas pu être téléchargés depuis le cloud.
   Le script les utilise automatiquement s'ils sont déposés dans `step_constructeur/`.
-- Cotes du coffret intérieur, de la plaque (≈ 450 × 550), de la plaque passe-câbles (≈ 445 × 130), du VFD, du boîtier PiBot et du boîtier du Pi : estimées.
+- Cotes du coffret intérieur, de la plaque (450 × 650 mesurée), de la plaque passe-câbles (≈ 445 × 130), du VFD, du boîtier PiBot et du boîtier du Pi : estimées.
 - Le tracé des câbles est indicatif (chemins dans les goulottes, pas un plan de câblage) ; les collisions des câbles ne sont pas contrôlées.

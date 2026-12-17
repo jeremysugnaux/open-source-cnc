@@ -2592,7 +2592,7 @@
 <input x="450" y="646" rotation="0" text="UNITRONIC FD CY 4×0,25 blindé" font="Sans Serif,9,-1,5,50,0,0,0,0,0" color="#000000"/>
 <input x="790" y="646" rotation="0" text="Conrad" font="Sans Serif,9,-1,5,50,0,0,0,0,0" color="#000000"/>
 <input x="960" y="646" rotation="0" text="6, 7" font="Sans Serif,9,-1,5,50,0,0,0,0,0" color="#000000"/>
-<input x="40" y="692" rotation="0" text="Coffret : Schneider Spacial S3D NSYS3D6525P 600×500×250 avec plaque (Conrad 2972386). Références et prix : achats/liste_achat_v2.md." font="Sans Serif,8,-1,5,50,0,0,0,0,0" color="#000000"/>
+<input x="40" y="692" rotation="0" text="Coffret : Schneider Spacial S3D NSYS3D7525P 700×500×250 avec plaque 450×650. Références et prix : achats/liste_achat_v2.md." font="Sans Serif,8,-1,5,50,0,0,0,0,0" color="#000000"/>
 </inputs></diagram>
 <collection><category name="import"><names><name lang="fr">Éléments importés</name><name lang="en">Éléments importés</name></names><category name="10_electric"><names><name lang="fr">10_electric</name><name lang="en">10_electric</name></names><category name="10_allpole"><names><name lang="fr">10_allpole</name><name lang="en">10_allpole</name></names><category name="100_folio_referencing"><names><name lang="fr">100_folio_referencing</name><name lang="en">100_folio_referencing</name></names><element name="01coming_arrow.elmt"><definition height="20" version="0.80" width="30" hotspot_x="8" link_type="previous_report" hotspot_y="10" type="element">
     <uuid uuid="{994d5b97-25b5-49aa-93ae-c1857ab866ea}"/>

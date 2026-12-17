@@ -45,7 +45,7 @@ Durée indicative (hobby, soirs et week-ends) : réception 1 soir · mécanique 
 | ☐ | Pour l'armoire : pince à embouts (AliExpress), **pince pour cosses isolées** (≠ pince à embouts), pince à dénuder, multimètre, tournevis isolés, **foret étagé 4–32**, scie sauteuse + lames métal, limes, bombe zinc. | idem § 3 |
 | ☐ | Préparer l'établi de montage : rigide, ≥ 1200 × 1200 mm, accessible des 4 côtés, propre (manuel § 2.2). | manuel § 2.2 |
 | ☐ | Boîtes étiquetées pour la visserie (une par type et longueur). | — |
-| ☐ | Imprimer : tableau des couples (annexe A ci-dessous), schéma rév. F, plan d'implantation rév. D. | `electronique/` (PR #25) |
+| ☐ | Imprimer : tableau des couples (annexe A ci-dessous), schéma rév. F, plan d'implantation rév. E (coffret 700 × 500). | `electronique/` (PR #25) |
 | ☐ | Installer sur le PC : Chrome ou Edge (installateur web FluidNC), QElectroTech (schéma), FreeCAD ou Fusion (CAM). | `achats/checklist_finale.md` § 4 |
 | ☐ | Lire en entier le manuel § 2 (outils, sécurité, notation des serrages) et l'annexe A. Retenir le vocabulaire : *hand-tight* (à la main), *snug* (au contact), *final tighten* (couple final). | manuel § 2.4 |
 
@@ -106,7 +106,7 @@ Pour **chaque** pièce (manuel § 3.2) : géométrie générale, trous / lamages
 
 | ☐ | Contrôle |
 |---|---|
-| ☐ | Coffret **Schneider NSYS3D6525P** 600 × 500 × 250 : porte, joint, clés, **plaque de montage** et **plaque passe-câbles** présentes ; tôle non bosselée. **Mesurer la plaque de montage** (≈ 450 × 550 supposé) et noter la cote réelle. |
+| ☐ | Coffret **Schneider S3D NSYS3D7525P** H 700 × L 500 × P 250 (reçu le 17 déc., remplace le 600 × 500 prévu) : porte, joint, clés, **plaque de montage** et **plaque passe-câbles** présentes ; tôle non bosselée. Plaque de montage mesurée : **450 × 650** ✓ (plan rév. E). |
 | ☐ | Alims Mean Well **XDR-240E-36** et **HDR-60-24**, convertisseur **DDR-15G-5** |
 | ☐ | **K1** Finder 22.32.0.024 + **bloc 022.33** ; boutons XB5AA31 (vert), XB5AA42 (rouge), **sélecteur XB5AD21 + bloc ZBE101** (S3, rév. F) ; Q0 TC-LW26-20 |
 | ☐ | Arrêt d'urgence Pizzato ES AC31003 + **2e bloc NF E2 CF01G2V1** ; noter le taraudage d'entrée du boîtier (M20 ou M16) |
@@ -353,7 +353,7 @@ Dès que les chaînes sont posées :
 
 ⏱ Peut commencer dès réception du colis Conrad, en parallèle de la mécanique.
 
-📄 `electronique/schema_armoire_CNC.png` (rév. F) · `electronique/implantation_armoire_CNC.png` (rév. D) · `electronique/armoire_3d/` (vues 3D, PR #26) · `electronique/qet/armoire_CNC.qet` · `electronique/controle_armoire.md` · `electronique/commande_marche_arret.md` · `electronique/raspberry_pi.md`.
+📄 `electronique/schema_armoire_CNC.png` (rév. F) · `electronique/implantation_armoire_CNC.png` (rév. E, coffret 700 × 500) · `electronique/armoire_3d/` (vues 3D, PR #26) · `electronique/qet/armoire_CNC.qet` · `electronique/controle_armoire.md` · `electronique/commande_marche_arret.md` · `electronique/raspberry_pi.md`.
 
 ### 7.1 Mesurer avant de percer
 
@@ -366,8 +366,8 @@ Dès que les chaînes sont posées :
 
 | ☐ | Où | Quoi | Outil |
 |---|---|---|---|
-| ☐ | Flanc droit | Q0 (Ø 10 + 4 × Ø 4,2 sur carré 48), S2 Arrêt, S1 Marche, **S3 sélecteur** (Ø 22,5 chacun), embase C14 (27,5 × 19,9 à la lime, ajustée juste), traversée **RJ45 X4** (≈ Ø 22, y ≈ 525), grille E2 GV 80 en haut (68 × 68) | foret étagé, scie sauteuse, limes |
-| ☐ | Flanc gauche | Ventilateur E1 LV 80 en bas (68 × 68) | scie sauteuse |
+| ☐ | Flanc droit | Q0 (Ø 10 + 4 × Ø 4,2 sur carré 48), S2 Arrêt, S1 Marche, **S3 sélecteur** (Ø 22,5 chacun), embase C14 (27,5 × 19,9 à la lime, ajustée juste), traversée **RJ45 X4** (≈ Ø 22, y ≈ 580). Hauteurs depuis le haut du coffret, tout à 150 du fond : grille 90, Q0 210, S2 290, S1 345, S3 400, C14 465, (S4 520), X4 580, (X5 635), grille E2 GV 80 en haut (68 × 68) | foret étagé, scie sauteuse, limes |
+| ☐ | Flanc gauche | Ventilateur E1 LV 80 (68 × 68), centre y 450 depuis le haut, à 150 du fond (sous le VFD) | scie sauteuse |
 | ☐ | Toit | Traversée SMA de l'antenne PiBot (Ø 6,5) | foret étagé |
 | ☐ | Plaque passe-câbles (dessous) | 1 × **M20 CEM laiton** (broche, Ø 20,2) + 14 × M16 (Ø 16,2) | foret étagé |
 
@@ -377,12 +377,26 @@ Dès que les chaînes sont posées :
 
 ### 7.3 Équiper la plaque de montage (à plat, sur l'établi)
 
-1. ☐ Couper les **4 rails DIN** (256 + 256 + 256 + 420 selon le plan) et les **goulottes** (GT1, GT2, GV, GT3) ; ébavurer ; percer Ø 4,2 et fixer (M4 + écrous freinés ou autoforeuses).
+1. ☐ Couper les **4 rails DIN** et les **goulottes** ; ébavurer ; percer Ø 4,2 et fixer (M4 + écrous freinés ou autoforeuses). Cotes rév. E (plaque 450 × 650), depuis le **coin haut gauche** de la plaque, x vers la droite, y vers le bas :
+
+   | Élément | Axe | Étendue (longueur) | Vis proposées |
+   |---|---|---|---|
+   | GT1 goulotte | y 15 | x 0 → 450 (450) | x 25 / 225 / 425 |
+   | Rail 1 (G1 G2 F1 K1 G3 B8) | y 140 | x 192 → 448 (256) | x 205 / 320 / 435 |
+   | GT2 goulotte | y 245 | x 190 → 450 (260) | x 215 / 425 |
+   | Rail 2 (PiBot) | y 335 | x 192 → 448 (256) | x 205 / 320 / 435 |
+   | Rail 4 (Pi) | y 450 | x 192 → 448 (256) | x 205 / 320 / 435 |
+   | Rail 3 (borniers) | y 560 | x 25 → 445 (420) | x 40 / 235 / 430 |
+   | GT3 goulotte | y 635 | x 0 → 450 (450) | x 25 / 225 / 425 |
+   | GV goulotte verticale | x 175 | y 30 → 525 (495) | y 55 / 280 / 500 |
+   | U1 VFD (zone) | — | x 15 → 145, y 110 → 285 | entraxe à mesurer à réception |
+
+   Rails : 1188 mm dans 2 × 1 m (420 + 256 + 256 | 256). Goulottes : 1655 mm dans 2 × 1 m (GT1 + GT3 | GT2 + GV). Avant de visser GT1 et GT3, repérer les 4 trous de fixation de la plaque et entailler le fond de la goulotte s'ils tombent dessous.
 2. ☐ **Rail 1** : G1 XDR-240E-36, G2 HDR-60-24, F1 C10, K1 + bloc 022.33, G3 DDR-15G-5, avec butées. Respecter les dégagements des alims (40 mm dessus, 20 mm dessous).
 3. ☐ **Rail 2** : PiBot dans son boîtier (+ carte relais). **Rail 4** : Raspberry Pi sur son support DIN.
 4. ☐ **Rail 3** : borniers X1 (230 V), X3 (24 V), X2 (36 V), PE, couvercles, butées. Gris = L, +24, +36 (repérer les + avec les étiquettes) ; bleus = N, 0 V ; vert-jaune = PE ; 6 bornes PE Degson pour les blindages.
-5. ☐ **VFD** U1 dans sa colonne, 50 mm libres dessus et dessous (convection).
-6. ☐ Remettre la plaque dans le coffret (vis M8 sur les goujons).
+5. ☐ **VFD** U1 dans sa colonne (x 15–145, y 110–285) : 80 mm libres dessus, ≈ 245 dessous (convection).
+6. ☐ Remettre la plaque dans le coffret (écrous sur les goujons).
 
 ---
 
@@ -600,7 +614,7 @@ Graisse lithium ou lithium complexe NLGI 1–2 (SKF LGMT 2, Mobilux EP 1/2, Shel
 | Base alu / plateau + capot | `mecanique/base_alu/`, `mecanique/plateau_capot/` | PR #17, #18–#20 |
 | Pendant | `electronique/pendant/` | PR #21, #22 |
 | Raspberry Pi + coffret 600 × 500 | `electronique/raspberry_pi.md`, implantation rév. C | PR #24 |
-| Marche / Arrêt / AU / sélecteur broche (rév. F) | `electronique/commande_marche_arret.md`, schéma rév. F, implantation rév. D | PR #25 |
+| Marche / Arrêt / AU / sélecteur broche (rév. F) | `electronique/commande_marche_arret.md`, schéma rév. F, implantation rév. E | PR #25 |
 | Armoire en 3D | `electronique/armoire_3d/` | PR #26 |
 | Palpeur, touchplate | `achats/accessoires_laser_palpeur.md` | PR #13, #23 |
 

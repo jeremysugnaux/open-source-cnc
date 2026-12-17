@@ -1,4 +1,4 @@
-"""Plan d'implantation de l'armoire CNC (rév. D, coffret Schneider Spacial S3D NSYS3D6525P 500 × 600 × 250, H 600 × L 500).
+"""Plan d'implantation de l'armoire CNC (rév. E, coffret Schneider Spacial S3D H 700 × L 500 × P 250, plaque mesurée 450 × 650).
 
 Usage : python3 electronique/sources/implant.py electronique/implantation_armoire_CNC.svg
 """
@@ -6,14 +6,14 @@ import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from svglib import S
 
-W, H = 2300, 1440
+W, H = 2300, 1500
 s = S(W, H)
 RD = "#c62828"; BL = "#1565c0"; GY = "#2e7d32"; OR = "#ef6c00"; PU = "#6a1b9a"; DK = "#333"
 k = 1.25  # px par mm (vues de face et flancs)
 
 s.text(20, 36, "Armoire électrique CNC : plan d'implantation (plaque de montage, flancs, fond)", 24, bold=True)
-s.text(20, 60, "Rév. D du 10 déc. 2026 · coffret Schneider Spacial S3D NSYS3D6525P H 600 × L 500 × P 250 (Conrad 2972386) · "
-       "plaque ≈ 550 × 450 fournie · Raspberry Pi 4 (CNCjs) + alim 5 V · sélecteur broche S3, bloc aux. 022.33 au lieu de KA1 · options 14 déc : S4, K2, X5 (pointillés bleus) · 1 mm = 1,25 px, cotes en mm · remplace la rév. C",
+s.text(20, 60, "Rév. E du 17 déc. 2026 · coffret Schneider Spacial S3D H 700 × L 500 × P 250 (NSYS3D7525P) · "
+       "plaque fournie MESURÉE 450 × 650 · Raspberry Pi 4 (CNCjs) + alim 5 V · sélecteur broche S3, bloc aux. 022.33 · options : S4, K2, X5 (pointillés bleus) · 1 mm = 1,25 px, cotes en mm · remplace la rév. D (600 × 500)",
        14, fill="#555")
 
 # ------------------------------------------------------------------ VUE DE FACE
@@ -24,11 +24,11 @@ def R(x, y, w, h, fill="#fff", stroke=DK, sw=1.3, dash=None):
 def T(x, y, t, size=11, **kw):
     a, b = P(x, y); s.text(a, b, t, size, **kw)
 
-s.text(OX, OY - 70, "Vue de face, porte ouverte (plaque de montage 450 de large × 550 de haut)", 16, bold=True)
-a, b = P(-25, -25); s.rect(a, b, 500 * k, 600 * k, fill="none", stroke="#999", sw=1.5, rx=2, dash="8,5")
-s.text(a + 4, b - 6, "coffret 500 × 600 (extérieur), plaque centrée", 11, fill="#777")
-R(0, 0, 450, 550, fill="#eceff1", stroke=DK, sw=2)
-for (x, y) in ((10, 10), (440, 10), (10, 540), (440, 540)):
+s.text(OX, OY - 70, "Vue de face, porte ouverte (plaque de montage 450 de large × 650 de haut)", 16, bold=True)
+a, b = P(-25, -25); s.rect(a, b, 500 * k, 700 * k, fill="none", stroke="#999", sw=1.5, rx=2, dash="8,5")
+s.text(a + 4, b - 6, "coffret 500 × 700 (extérieur), plaque centrée", 11, fill="#777")
+R(0, 0, 450, 650, fill="#eceff1", stroke=DK, sw=2)
+for (x, y) in ((10, 10), (440, 10), (10, 640), (440, 640)):
     a, b = P(x, y); s.circle(a, b, 4.5 * k, fill="#fff", stroke="#78909c", sw=1.2)
 
 GC = "#cfd8dc"
@@ -41,13 +41,13 @@ def goul(x, y, w, h):
         for xx in range(int(x) + 8, int(x + w) - 4, 12):
             a, b = P(xx, y + 4); s.pl([(a, b), (a, b + (h - 8) * k)], "#90a4ae", 1)
 goul(0, 0, 450, 30)        # GT1
-goul(190, 215, 260, 30)    # GT2
-goul(160, 30, 30, 425)     # GV
-goul(0, 520, 450, 30)      # GT3
+goul(190, 230, 260, 30)    # GT2
+goul(160, 30, 30, 495)     # GV
+goul(0, 620, 450, 30)      # GT3
 T(225, 19, "GT1 : sorties 24 V / 36 V des alims, fils PiBot", 10, anchor="middle", fill=BL, bold=True)
-T(320, 234, "GT2 : 230 V (F1, K1, entrées des alims)", 10, anchor="middle", fill=RD, bold=True)
-T(178, 190, "GV : 230 V vers le VFD (haut), 5 V du Pi (bas)", 10, anchor="middle", fill=RD, bold=True, rot=-90)
-T(225, 539, "GT3 : câbles machine vers le fond (broche à gauche, signaux à droite)", 10, anchor="middle", fill="#455a64", bold=True)
+T(320, 249, "GT2 : 230 V (F1, K1, entrées des alims)", 10, anchor="middle", fill=RD, bold=True)
+T(178, 230, "GV : 230 V vers le VFD (haut), 5 V du Pi (bas)", 10, anchor="middle", fill=RD, bold=True, rot=-90)
+T(225, 639, "GT3 : câbles machine vers le fond (broche à gauche, signaux à droite)", 10, anchor="middle", fill="#455a64", bold=True)
 
 def rail(x, yc, w):
     R(x, yc - 17.5, w, 35, fill="#b0bec5", stroke="#607d8b")
@@ -65,8 +65,8 @@ def terms(x, yc, cols, lab):
     a, b = P((x + xx) / 2, yc + 36); s.text(a, b, lab, 10, anchor="middle", bold=True)
     return xx
 
-# Rail 1 (y axe 132) : butée, G1, G2, F1, K1 + bloc aux. 022.33, G3, B8, butée
-Y1 = 132
+# Rail 1 (y axe 140) : butée, G1, G2, F1, K1 + bloc aux. 022.33, G3, B8, butée
+Y1 = 140
 rail(192, Y1, 256)
 x = stop(195, Y1)
 comp(x, Y1, 40, 124.2, "G1 XDR-240E-36", "#bbdefb", 11); x += 40 + 5
@@ -77,48 +77,48 @@ comp(x, Y1, 9, 84, "", "#ffcc80"); T(x + 4.5, Y1 + 56, "022.33", 8, anchor="midd
 comp(x, Y1, 17.5, 93, "G3 DDR-15G-5", "#b2ebf2", 9); x += 17.5
 comp(x, Y1, 17, 83, "B8 thermostat", "#ffcdd2", 9); x += 17
 x = stop(x, Y1)
-R(x + 3, 95, 446 - x - 3, 75, fill="none", stroke="#999", dash="4,3"); T(x + 6, 135, "libre", 9, fill="#777"); T(x + 6, 147, f"≈ {446 - x:.0f}", 9, fill="#777")
-a, b = P(215, 62); s.text(a, b, "40 libres ↑", 9, anchor="middle", fill=OR, bold=True)
-a, b = P(215, 208); s.text(a, b, "20 ↓", 9, anchor="middle", fill=OR, bold=True)
+R(x + 3, Y1 - 37, 446 - x - 3, 75, fill="none", stroke="#999", dash="4,3"); T(x + 6, Y1 + 3, "libre", 9, fill="#777"); T(x + 6, Y1 + 15, f"≈ {446 - x:.0f}", 9, fill="#777")
+a, b = P(215, 66); s.text(a, b, "48 libres ↑", 9, anchor="middle", fill=OR, bold=True)
+a, b = P(215, 216); s.text(a, b, "20 ↓", 9, anchor="middle", fill=OR, bold=True)
 
-# Rail 2 (y axe 300) : boîtier PiBot
-Y2 = 300
+# Rail 2 (y axe 335) : boîtier PiBot
+Y2 = 335
 rail(192, Y2, 256)
-R(197, 250, 160, 100, fill="#e1bee7", stroke=PU, sw=1.8)
-T(277, 285, "A1 PiBot V5.88 Ultra", 11, anchor="middle", bold=True, fill=PU)
-T(277, 300, "boîtier rail DIN ≈ 160 × 100", 10, anchor="middle"); T(277, 314, "(PCB 146,5 × 87)", 10, anchor="middle")
-T(277, 329, "à mesurer à réception", 9, anchor="middle", fill=RD)
-R(362, 255, 84, 90, fill="none", stroke="#999", dash="4,3"); T(366, 290, "carte relais", 9, fill="#777"); T(366, 302, "PiBot ≈ 70 × 50", 9, fill="#777"); T(366, 314, "+ réserve", 9, fill="#777")
+R(197, 285, 160, 100, fill="#e1bee7", stroke=PU, sw=1.8)
+T(277, 320, "A1 PiBot V5.88 Ultra", 11, anchor="middle", bold=True, fill=PU)
+T(277, 335, "boîtier rail DIN ≈ 160 × 100", 10, anchor="middle"); T(277, 349, "(PCB 146,5 × 87)", 10, anchor="middle")
+T(277, 364, "à mesurer à réception", 9, anchor="middle", fill=RD)
+R(362, 290, 84, 90, fill="none", stroke="#999", dash="4,3"); T(366, 325, "carte relais", 9, fill="#777"); T(366, 337, "PiBot ≈ 70 × 50", 9, fill="#777"); T(366, 349, "+ réserve", 9, fill="#777")
 
-# Rail 4 (y axe 405, nouveau en rév. C) : Raspberry Pi 4 dans son boîtier DIN
-Y4 = 405
+# Rail 4 (y axe 450) : Raspberry Pi 4 dans son boîtier DIN
+Y4 = 450
 rail(192, Y4, 256)
-R(197, 360, 105, 90, fill="#dcedc8", stroke=GY, sw=1.8)
-T(249, 385, "A2 Raspberry Pi 4", 11, anchor="middle", bold=True, fill=GY)
-T(249, 400, "CNCjs, boîtier DIN", 9, anchor="middle"); T(249, 412, "Joy-it RB-CaseP4+07", 9, anchor="middle")
-T(249, 424, "≈ 105 × 90 (estimé)", 9, anchor="middle", fill=RD); T(249, 437, "ports USB/RJ45 →", 9, anchor="middle")
-R(307, 360, 139, 90, fill="none", stroke="#999", dash="4,3"); T(311, 380, "câbles USB + RJ45 du Pi", 9, fill="#777")
-T(311, 393, "puis réserve ≈ 100 × 90", 9, fill="#777"); T(311, 406, "(4e axe, laser, I/O…)", 9, fill="#777")
-R(430, 360, 10, 90, fill="#bbdefb", stroke="#1565c0", dash="4,3"); T(425, 444, "K2", 9, anchor="end", bold=True, fill="#1565c0")
-T(425, 432, "option", 8, anchor="end", fill="#1565c0")
+R(197, 405, 105, 90, fill="#dcedc8", stroke=GY, sw=1.8)
+T(249, 430, "A2 Raspberry Pi 4", 11, anchor="middle", bold=True, fill=GY)
+T(249, 445, "CNCjs, boîtier DIN", 9, anchor="middle"); T(249, 457, "Joy-it RB-CaseP4+07", 9, anchor="middle")
+T(249, 469, "≈ 105 × 90 (estimé)", 9, anchor="middle", fill=RD); T(249, 482, "ports USB/RJ45 →", 9, anchor="middle")
+R(307, 405, 139, 90, fill="none", stroke="#999", dash="4,3"); T(311, 425, "câbles USB + RJ45 du Pi", 9, fill="#777")
+T(311, 438, "puis réserve ≈ 100 × 90", 9, fill="#777"); T(311, 451, "(4e axe, laser, I/O…)", 9, fill="#777")
+R(430, 405, 10, 90, fill="#bbdefb", stroke="#1565c0", dash="4,3"); T(425, 489, "K2", 9, anchor="end", bold=True, fill="#1565c0")
+T(425, 477, "option", 8, anchor="end", fill="#1565c0")
 
-# Rail 3 (y axe 485) : X1 230 V, X3 24 V, X2 36 V
-Y3 = 485
+# Rail 3 (y axe 560) : X1 230 V, X3 24 V, X2 36 V
+Y3 = 560
 rail(25, Y3, 420)
 e = terms(28, Y3, ["#bdbdbd"] * 2 + ["#64b5f6"] * 2 + ["#81c784"] * 9, "X1 230 V + PE")
 e = terms(e + 4, Y3, ["#bdbdbd"] * 10 + ["#64b5f6"] * 10 + ["#81c784"], "X3 24 V")
 e = terms(e + 4, Y3, ["#bdbdbd"] * 5 + ["#64b5f6"] * 5, "X2 36 V")
-R(e + 3, 462, 444 - e - 3, 46, fill="none", stroke="#999", dash="4,3"); T(e + 6, 482, f"libre ≈ {444 - e:.0f}", 9, fill="#777"); T(e + 6, 494, "(barrette PE", 9, fill="#777"); T(e + 6, 504, "blindages)", 9, fill="#777")
+R(e + 3, Y3 - 23, 444 - e - 3, 46, fill="none", stroke="#999", dash="4,3"); T(e + 6, Y3 - 3, f"libre ≈ {444 - e:.0f}", 9, fill="#777"); T(e + 6, Y3 + 9, "(barrette PE", 9, fill="#777"); T(e + 6, Y3 + 19, "blindages)", 9, fill="#777")
 
 # VFD
-R(15, 105, 130, 175, fill="#ffe0b2", stroke=DK, sw=1.8)
-T(80, 170, "U1 VFD", 13, anchor="middle", bold=True); T(80, 187, "Huanyang 2,2 kW", 11, anchor="middle")
-T(80, 202, "≈ 130 × 175", 11, anchor="middle"); T(80, 217, "prof. ≈ 160–175", 11, anchor="middle"); T(80, 232, "(à mesurer)", 10, anchor="middle", fill=RD)
-a, b = P(15, 30); s.add(f'<rect x="{a:.1f}" y="{b:.1f}" width="{130*k:.1f}" height="{75*k:.1f}" fill="{OR}" fill-opacity="0.10" stroke="none"/>')
-a, b = P(15, 280); s.add(f'<rect x="{a:.1f}" y="{b:.1f}" width="{130*k:.1f}" height="{175*k:.1f}" fill="{OR}" fill-opacity="0.10" stroke="none"/>')
-T(80, 63, "air chaud ↑ 75 libres", 10, anchor="middle", fill=OR, bold=True)
-T(80, 340, "air frais ↑ 175 libres", 10, anchor="middle", fill=OR, bold=True)
-T(80, 354, "(ventilateur en face, flanc gauche)", 9, anchor="middle", fill=OR)
+R(15, 110, 130, 175, fill="#ffe0b2", stroke=DK, sw=1.8)
+T(80, 175, "U1 VFD", 13, anchor="middle", bold=True); T(80, 192, "Huanyang 2,2 kW", 11, anchor="middle")
+T(80, 207, "≈ 130 × 175", 11, anchor="middle"); T(80, 222, "prof. ≈ 160–175", 11, anchor="middle"); T(80, 237, "(à mesurer, entraxe des trous aussi)", 10, anchor="middle", fill=RD)
+a, b = P(15, 30); s.add(f'<rect x="{a:.1f}" y="{b:.1f}" width="{130*k:.1f}" height="{80*k:.1f}" fill="{OR}" fill-opacity="0.10" stroke="none"/>')
+a, b = P(15, 285); s.add(f'<rect x="{a:.1f}" y="{b:.1f}" width="{130*k:.1f}" height="{245*k:.1f}" fill="{OR}" fill-opacity="0.10" stroke="none"/>')
+T(80, 66, "air chaud ↑ 80 libres", 10, anchor="middle", fill=OR, bold=True)
+T(80, 400, "air frais ↑ 245 libres", 10, anchor="middle", fill=OR, bold=True)
+T(80, 414, "(ventilateur en face, flanc gauche)", 9, anchor="middle", fill=OR)
 
 def hdim(x1, x2, y, t):
     a, b = P(x1, y); c, d = P(x2, y)
@@ -129,24 +129,49 @@ def vdim(x, y1, y2, t):
     s.pl([(a, b), (c, d)], "#555", 1); s.pl([(a - 5, b), (a + 5, b)], "#555", 1); s.pl([(c - 5, d), (c + 5, d)], "#555", 1)
     s.text(a - 5, (b + d) / 2, t, 11, anchor="middle", fill="#333", rot=-90)
 hdim(0, 450, -40, "450")
-vdim(-50, 0, 550, "550")
-vdim(-28, 0, 105, "105"); vdim(-28, 105, 280, "175"); vdim(-28, 280, 485, "205")
-hdim(0, 15, 570, "15"); hdim(15, 145, 570, "130"); hdim(160, 190, 570, "30"); hdim(195, 357, 570, "162")
+vdim(-50, 0, 650, "650")
+vdim(-28, 0, 110, "110"); vdim(-28, 110, 285, "175"); vdim(-28, 285, 560, "275")
+hdim(0, 15, 670, "15"); hdim(15, 145, 670, "130"); hdim(160, 190, 670, "30"); hdim(195, 357, 670, "162")
 T(470, Y1 + 4, f"← axe rail 1 : y = {Y1}", 11, fill="#455a64")
 T(470, Y2 + 4, f"← axe rail 2 : y = {Y2}", 11, fill="#455a64")
 T(470, Y4 + 4, f"← axe rail 4 : y = {Y4} (Pi)", 11, fill="#455a64")
 T(470, Y3 + 4, f"← axe rail 3 : y = {Y3}", 11, fill="#455a64")
-T(470, 19, "← GT1 : y 0–30", 11, fill="#455a64"); T(470, 234, "← GT2 : y 215–245 (x 190–450)", 11, fill="#455a64")
-T(470, 539, "← GT3 : y 520–550", 11, fill="#455a64"); T(470, 112, "← VFD : y 105–280, x 15–145", 11, fill="#455a64")
-s.lines(OX, OY + 600 * k, [
-    "Cotes depuis le coin haut gauche de la plaque (450 × 550, cote à confirmer à réception), fixée par 4 vis M8 sur les goujons.",
-    "Rails : 256 + 256 + 256 + 420 = 1188 mm : 2 rails Delock 1 m. Goulottes 30 mm : 450 + 260 + 425 + 450 ≈ 1,6 m.",
-    "Rail 1 : G1, G2, F1, K1 + bloc aux. 022.33 clipsé à droite (+ 9 mm de chaque côté), G3 (24 V → 5 V du Pi), B8 thermostat du ventilateur (en haut : air le plus chaud). Rail 4 : Raspberry Pi.",
+T(470, 19, "← GT1 : y 0–30", 11, fill="#455a64"); T(470, 249, "← GT2 : y 230–260 (x 190–450)", 11, fill="#455a64")
+T(470, 639, "← GT3 : y 620–650", 11, fill="#455a64"); T(470, 117, "← VFD : y 110–285, x 15–145", 11, fill="#455a64")
+s.lines(OX, OY + 700 * k, [
+    "Cotes depuis le coin haut gauche de la plaque (450 × 650 mesurée le 17 déc.), fixée par 4 vis sur les goujons :",
+    "laisser leurs trous libres (entailler la goulotte si besoin).",
+    "Rails : 256 + 256 + 256 + 420 = 1188 mm → 2 rails Delock 1 m (420 + 256 + 256 | 256).",
+    "Goulottes 30 : 450 + 260 + 495 + 450 = 1655 mm → 2 × 1 m (GT1 + GT3 | GT2 + GV).",
+    "Rail 1 : G1, G2, F1, K1 + bloc aux. 022.33 clipsé à droite (+ 9 mm de chaque côté), G3 (24 V → 5 V du Pi),",
+    "B8 thermostat du ventilateur (en haut : air le plus chaud). Rail 2 : PiBot. Rail 4 : Raspberry Pi.",
     "Rail 3 : X1 (L, N, 9 PE), X3 (10 × +24, 10 × 0 V, PE), X2 (5 × +36, 5 × 0 V), une butée entre chaque groupe.",
     "Borniers gris = + (L, +24, +36), bleus = N et 0 V, vert-jaune = PE : repérer chaque groupe avec les étiquettes."], 11, lh=15)
 
+
+# ------------------------------------------------------------------ TABLEAU DE PERÇAGE
+DX, DY = 20, OY + 700 * k + 165
+s.text(DX, DY, "Cotes à percer sur la plaque (mm, depuis le coin HAUT GAUCHE, x vers la droite, y vers le bas) · perçage Ø 4,2, vis M4 + écrou freiné", 14, bold=True)
+drows = [("Élément", "Axe", "Étendue", "Longueur", "Vis proposées"),
+         ("GT1 goulotte 30", "y 15", "x 0 → 450", "450", "x 25 / 225 / 425"),
+         ("Rail 1 : G1 G2 F1 K1 G3 B8", f"y {Y1}", "x 192 → 448", "256", "x 205 / 320 / 435"),
+         ("GT2 goulotte 30", "y 245", "x 190 → 450", "260", "x 215 / 425"),
+         ("Rail 2 : PiBot", f"y {Y2}", "x 192 → 448", "256", "x 205 / 320 / 435"),
+         ("Rail 4 : Raspberry Pi", f"y {Y4}", "x 192 → 448", "256", "x 205 / 320 / 435"),
+         ("Rail 3 : borniers X1 X3 X2", f"y {Y3}", "x 25 → 445", "420", "x 40 / 235 / 430"),
+         ("GT3 goulotte 30", "y 635", "x 0 → 450", "450", "x 25 / 225 / 425"),
+         ("GV goulotte verticale 30", "x 175", "y 30 → 525", "495", "y 55 / 280 / 500"),
+         ("U1 VFD (zone)", "centre x 80, y 197", "x 15–145, y 110–285", "—", "entraxe à mesurer à réception")]
+cx = [0, 230, 380, 560, 650]
+for i, r in enumerate(drows):
+    y = DY + 24 + i * 19
+    if i % 2 == 1: s.rect(DX - 4, y - 14, 860, 19, fill="#f5f5f5", stroke="none", sw=0, rx=0)
+    for j, c in enumerate(r):
+        s.text(DX + cx[j], y, c, 11, bold=(i == 0 or j == 0), fill=("#333" if i else "#455a64"))
+s.text(DX, DY + 24 + len(drows) * 19 + 4, "Vis à ≈ 15–25 mm des bouts puis tous les ≈ 100–200 mm. Vérifier d'abord la position des 4 trous de fixation de la plaque.", 11, fill="#555", italic=True)
+
 # ------------------------------------------------------------------ FLANCS
-FW, FH = 250, 600
+FW, FH = 250, 700
 def flank(X0, Y0, title, front_left):
     s.text(X0, Y0 - 40, title, 16, bold=True)
     a, b = X0, Y0; s.rect(a, b, FW * k, FH * k, fill="#f5f5f5", stroke=DK, sw=2, rx=2)
@@ -161,39 +186,39 @@ def flank(X0, Y0, title, front_left):
 # Flanc GAUCHE : ventilateur en bas
 LX, LY = 900, 170
 F = flank(LX, LY, "Flanc GAUCHE (vu de l'extérieur)", False)
-a, b = F(150, 400); s.rect(a - 40 * k, b - 40 * k, 80 * k, 80 * k, fill="#e0e0e0", stroke=DK, sw=1.5); s.circle(a, b, 34 * k, fill="#fff", stroke="#777")
+a, b = F(150, 450); s.rect(a - 40 * k, b - 40 * k, 80 * k, 80 * k, fill="#e0e0e0", stroke=DK, sw=1.5); s.circle(a, b, 34 * k, fill="#fff", stroke="#777")
 s.text(a, b - 48 * k, "E1 ventilateur Elmeko LV 80", 12, anchor="middle", bold=True)
-s.text(a, b + 40 * k + 16, "découpe 68 × 68, centre y 400, à 150 du fond", 10, anchor="middle", fill="#555")
+s.text(a, b + 40 * k + 16, "découpe 68 × 68, centre y 450, à 150 du fond", 10, anchor="middle", fill="#555")
 s.text(a, b + 40 * k + 30, "souffle vers l'intérieur, sous le VFD", 10, anchor="middle", fill=OR)
-s.lines(LX, LY + FH * k + 25, ["Cotes : y depuis le haut du coffret,", "distance depuis la paroi du FOND.", "Profondeur dans le coffret : 40,5 mm,",
-                               "passe à côté des borniers (x ≥ 25 sur la plaque).", "Rien d'autre sur ce flanc."], 11, lh=15)
+s.lines(LX + 12, LY + 40, ["Cotes : y depuis le haut du coffret,", "distance depuis la paroi du FOND.", "Profondeur dans le coffret : 40,5 mm,",
+                               "sous le VFD, au-dessus des borniers (plaque y 425).", "Rien d'autre sur ce flanc."], 11, lh=15)
 
 # Flanc DROIT : grille en haut, Q0, boutons, embase C14
 RX, RY = 1240, 170
 F = flank(RX, RY, "Flanc DROIT (vu de l'extérieur)", True)
-a, b = F(150, 80); s.rect(a - 40 * k, b - 40 * k, 80 * k, 80 * k, fill="#e0e0e0", stroke=DK, sw=1.5)
+a, b = F(150, 90); s.rect(a - 40 * k, b - 40 * k, 80 * k, 80 * k, fill="#e0e0e0", stroke=DK, sw=1.5)
 for i in range(6):
     s.pl([(a - 34 * k, b - 30 * k + i * 12 * k), (a + 34 * k, b - 30 * k + i * 12 * k)], "#777", 1.5)
-s.text(a + 46 * k, b - 4, "E2 grille GV 80", 12, bold=True); s.text(a + 46 * k, b + 11, "découpe 68 × 68", 10, fill="#555"); s.text(a + 46 * k, b + 24, "y 80, 150 du fond", 10, fill="#555")
-a, b = F(150, 200); s.rect(a - 32.5 * k, b - 32.5 * k, 65 * k, 65 * k, fill="#ffeb3b", stroke=DK, sw=1.8, rx=3)
+s.text(a + 46 * k, b - 4, "E2 grille GV 80", 12, bold=True); s.text(a + 46 * k, b + 11, "découpe 68 × 68", 10, fill="#555"); s.text(a + 46 * k, b + 24, "y 90, 150 du fond", 10, fill="#555")
+a, b = F(150, 210); s.rect(a - 32.5 * k, b - 32.5 * k, 65 * k, 65 * k, fill="#ffeb3b", stroke=DK, sw=1.8, rx=3)
 s.circle(a, b, 18 * k, fill=RD, stroke=DK); s.pl([(a - 16 * k, b), (a + 16 * k, b)], "#fff", 4)
-s.text(a + 40 * k, b - 4, "Q0", 13, bold=True); s.text(a + 40 * k, b + 11, "Ø 10 + 4 × Ø 4,2", 10, fill="#555"); s.text(a + 40 * k, b + 24, "carré 48 × 48, y 200", 10, fill="#555")
-for (yy, c, lab) in ((280, "#e53935", "S2 Arrêt"), (330, "#43a047", "S1 Marche"), (380, "#212121", "S3 Broche")):
+s.text(a + 40 * k, b - 4, "Q0", 13, bold=True); s.text(a + 40 * k, b + 11, "Ø 10 + 4 × Ø 4,2", 10, fill="#555"); s.text(a + 40 * k, b + 24, "carré 48 × 48, y 210", 10, fill="#555")
+for (yy, c, lab) in ((290, "#e53935", "S2 Arrêt"), (345, "#43a047", "S1 Marche"), (400, "#212121", "S3 Broche")):
     a, b = F(150, yy); s.circle(a, b, 15 * k, fill=c, stroke=DK, sw=1.8)
     if lab.startswith("S3"):
         s.rect(a - 3 * k, b - 12 * k, 6 * k, 24 * k, fill="#bdbdbd", stroke="#111", sw=1, rx=2)
     s.text(a + 24 * k, b - 2, lab, 12, bold=True); s.text(a + 24 * k, b + 13, f"Ø 22,5 · y {yy}", 10, fill="#555")
     if lab.startswith("S3"):
         s.text(a + 24 * k, b + 26, "sélecteur usinage / outil", 10, fill="#555")
-a, b = F(150, 440); s.rect(a - 15.5 * k, b - 12 * k, 31 * k, 24 * k, fill="#424242", stroke=DK, sw=1.5, rx=2)
+a, b = F(150, 465); s.rect(a - 15.5 * k, b - 12 * k, 31 * k, 24 * k, fill="#424242", stroke=DK, sw=1.5, rx=2)
 s.rect(a - 9 * k, b - 6 * k, 18 * k, 12 * k, fill="#9e9e9e", stroke="#222", sw=1, rx=1)
-s.text(a + 24 * k, b - 2, "X0 embase C14", 12, bold=True, fill=RD); s.text(a + 24 * k, b + 13, "découpe 27,5 × 19,9", 10, fill="#555"); s.text(a + 24 * k, b + 26, "à encliqueter, y 440", 10, fill="#555")
+s.text(a + 24 * k, b - 2, "X0 embase C14", 12, bold=True, fill=RD); s.text(a + 24 * k, b + 13, "découpe 27,5 × 19,9", 10, fill="#555"); s.text(a + 24 * k, b + 26, "à encliqueter, y 465", 10, fill="#555")
 # S4 (option) : poussoir lumineux « Arrêt Pi », sous S3 et C14
-a, b = F(150, 482); s.circle(a, b, 15 * k, fill="#1e88e5", stroke=DK, sw=1.8); s.circle(a, b, 7 * k, fill="#bbdefb", stroke="#0d47a1")
-s.text(a + 24 * k, b - 2, "S4 Arrêt Pi", 12, bold=True, fill="#1565c0"); s.text(a + 24 * k, b + 13, "option · XB5AW36B5 · y 482", 10, fill="#555")
+a, b = F(150, 520); s.circle(a, b, 15 * k, fill="#1e88e5", stroke=DK, sw=1.8); s.circle(a, b, 7 * k, fill="#bbdefb", stroke="#0d47a1")
+s.text(a + 24 * k, b - 2, "S4 Arrêt Pi", 12, bold=True, fill="#1565c0"); s.text(a + 24 * k, b + 13, "option · XB5AW36B5 · y 520", 10, fill="#555")
 # X4 / X5 : traversées Neutrik format D (trou Ø 24 + 2 × M3), couvercle SCDX
-for (yy, lab, sub, opt) in ((525, "X4 RJ45", "Neutrik NE8FDX-P6 · y 525", False),
-                            (565, "X5 USB (option)", "Neutrik NAUSB-W · y 565", True)):
+for (yy, lab, sub, opt) in ((580, "X4 RJ45", "Neutrik NE8FDX-P6 · y 580", False),
+                            (635, "X5 USB (option)", "Neutrik NAUSB-W · y 635", True)):
     a, b = F(150, yy); s.rect(a - 13 * k, b - 15.5 * k, 26 * k, 31 * k, fill="#cfd8dc", stroke=DK, sw=1.5, rx=3, dash="4,3" if opt else None)
     s.circle(a, b, 12 * k, fill="#eceff1", stroke="#222"); s.rect(a - 6 * k, b - 5 * k, 12 * k, 10 * k, fill="#555", stroke="#222", sw=1, rx=1)
     s.text(a + 24 * k, b - 2, lab, 12, bold=True, fill="#1565c0" if opt else GY); s.text(a + 24 * k, b + 13, sub, 10, fill="#555")
@@ -234,8 +259,8 @@ s.text(GPX, GPY + 130 * gk + 200, "car le coffret acier bloque le Wi-Fi. Le Pi n
 # ------------------------------------------------------------------ TABLEAU
 TX, TY = 1600, 720
 s.text(TX, TY, "Dimensions utilisées (L × H × P, mm)", 15, bold=True)
-rows = [("Coffret NSYS3D6525P", "L 500 × H 600 × P 250", "Conrad / Schneider ✓"),
-        ("Plaque fournie (NSYMM65)", "≈ L 450 × H 550", "série S3D, à mesurer"),
+rows = [("Coffret S3D NSYS3D7525P", "L 500 × H 700 × P 250", "reçu ✓"),
+        ("Plaque fournie", "L 450 × H 650", "mesurée par jéjé ✓"),
         ("G1 XDR-240E-36", "40 × 124,2 × 116", "fiche Mean Well ✓"),
         ("G2 HDR-60-24", "52,5 × 90 × 54,5", "Conrad + manuel ✓"),
         ("K1 Finder 22.32", "17,5 × 84 × 60,8", "Conrad + notice ✓"),
@@ -245,7 +270,7 @@ rows = [("Coffret NSYS3D6525P", "L 500 × H 600 × P 250", "Conrad / Schneider �
         ("A1 PiBot boîtier DIN", "≈ 160 × 100 × 45", "estimé, à mesurer"),
         ("A2 Pi 4 + boîtier DIN", "≈ 105 × 90 × 60 (Pi 85 × 56)", "boîtier estimé, à mesurer"),
         ("G3 DDR-15G-5", "17,5 × 93 × 56", "catalogue Mean Well ✓"),
-        ("B8 thermostat TC-NTL42-F01-NO", "17 × 83 × 48", "fiche Conrad ✓"),
+        ("B8 TC-NTL42-F01-NO", "17 × 83 × 48", "fiche Conrad ✓"),
         ("U1 VFD Huanyang 2,2 kW", "≈ 130 × 175 × 160–175", "estimé, à mesurer"),
         ("Q0 TC-LW26-20", "65 × 65, corps 43 × 44", "fiche ✓"),
         ("X0 embase C14", "31 × 24, découpe 27,5 × 19,9", "fiche ✓"),
@@ -260,15 +285,15 @@ s.text(TX, TY + 24 + len(rows) * 19 + 6, "✓ = lu sur une fiche technique. Le r
 NX, NY = 1600, 1095
 s.text(NX, NY, "Place, chaleur, règles", 15, bold=True)
 s.lines(NX, NY + 22, [
-    "• Surface occupée ≈ 177 000 mm² sur 247 500 : ≈ 28 % libres (rail 4, carte relais, rails 1 et 3).",
+    "• Surface occupée ≈ 180 000 mm² sur 292 500 : ≈ 38 % libres, surtout entre les rails (air, câblage).",
     "• Profondeur : ≈ 215–220 mm devant la plaque. VFD ≈ 160–175 → 40–50 mm devant lui :",
     "  aucun appareil sur la porte (tout est sur le flanc droit). Pi + G3 : ≈ 8 W de plus.",
-    "• VFD : 75 mm libres au-dessus, 175 en dessous ; air de bas en haut. Ventilateur en bas",
+    "• VFD : 80 mm libres au-dessus, 245 en dessous ; air de bas en haut. Ventilateur en bas",
     "  du flanc gauche, sous le VFD ; grille en haut du flanc droit, au-dessus des alims.",
     "• Alims Mean Well : 40 mm au-dessus, 20 en dessous, montage vertical (entrée 230 V en bas).",
     "• Séparation : 230 V dans GT2 et GV, très basse tension dans GT1 et à droite ; croiser à 90°.",
     "• PE : bornes PE de X1 + goujon de terre du coffret + tresse de porte.",
     "  Blindages : barrette de terre dans la place libre du rail 3.",
     "• Tout le 230 V à faire contrôler par un électricien avant la mise sous tension."], 12, lh=17)
-s.text(20, H - 15, "Plan de principe à l'échelle, non certifié. Repères identiques au schéma électrique (schema_armoire_CNC rév. F) ; A2, G3, X4 ajoutés en rév. C (voir raspberry_pi.md) ; S3 et 022.33 en rév. D.", 11, fill="#777", italic=True)
+s.text(20, H - 15, "Plan de principe à l'échelle, non certifié. Repères identiques au schéma électrique (schema_armoire_CNC rév. F). Rév. E : coffret 700 × 500, mêmes appareils que la rév. D, rails et goulottes répartis sur 650 de haut.", 11, fill="#777", italic=True)
 s.save(sys.argv[1])

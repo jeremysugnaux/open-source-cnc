@@ -40,12 +40,12 @@ DATA = [
   "« CHAIN » = prévu pour plier des millions de fois dans une chaîne. 5 m × 4.60 CHF (longueur choisie par jéjé), Conrad n° 609489 (revérifié 6 déc : 110 m en stock, rayon de courbure en mouvement 10 × Ø). Connecteur GX16 pour débrancher la broche : déconseillé, les GX16-5 Conrad (TRU TC-13895608, n° 3473902, 3.35 CHF) sont donnés pour 5 A / 125 V et fils de 0,82 mm² max, trop peu pour une broche 2,2 kW en 230 V."),
 ]),
 ("Armoire électrique", "", [
- ("Coffret Schneider Spacial S3D NSYS3D6525P H 600 × L 500 × P 250 mm, acier, IP66, porte pleine, plaque de montage et plaque passe-câbles fournies", CONRAD,
+ ("Coffret Schneider Spacial S3D NSYS3D7525P H 700 × L 500 × P 250 mm, acier, IP66, porte pleine, plaque de montage et plaque passe-câbles fournies", CONRAD,
   "https://www.conrad.ch/fr/p/2972386.html", "1", 135.95, "CHF",
-  "Choisi par jéjé le 10 déc pour loger le Raspberry Pi (remplace le 500 × 500 NSYS3D5525P, n° 2972338, 125.95, choisi le 6 déc). Porte pleine. Conrad n° 2972386, livr. 12 janv., pas de majoration encombrant dans le bloc d'achat. "
-  "Plaque ≈ 450 × 550 (série S3D, à mesurer), fixée par 4 vis M8 sur les goujons : rien à percer pour la fixer. "
+  "Reçu le 17 déc. : jéjé a finalement pris le 700 × 500 (au lieu du 600 × 500 NSYS3D6525P, Conrad 2972386, 135.95, choisi le 10 déc ; prix et fournisseur du 700 × 500 à reporter ici, le prix affiché est encore celui du 6525P). Porte pleine. "
+  "Plaque fournie mesurée 450 × 650, fixée sur les goujons : rien à percer pour la fixer. "
   "Plaque passe-câbles en bas (≈ 445 × 130, à mesurer) : on y perce les 14 M16 + 1 M20. "
-  "Remplace la Tibox 500 × 400 + plaque Rittal (trop justes : 43 borniers). Plan : electronique/implantation_armoire_CNC (rév. C) et electronique/raspberry_pi.md."),
+  "Remplace la Tibox 500 × 400 + plaque Rittal (trop justes : 43 borniers). Plan : electronique/implantation_armoire_CNC (rév. E, 700 × 500) et electronique/raspberry_pi.md."),
  ("Arrêt d'urgence en boîtier Pizzato ES AC31003 (1 NF, déverrouillage par rotation, IP67)", CONRAD,
   "https://www.conrad.ch/fr/p/pizzato-elettrica-es-ac31003-arret-d-urgence-en-boitier-250-v-ac-6-a-1-nf-r-ip67-1-set-701404.html",
   "1", 26.95, "CHF",
@@ -123,7 +123,7 @@ DATA = [
   "et FluidNC se met à jour par le Wi-Fi (OTA). Même perçage et même couvercle que X4. Câble intérieur USB-A mâle/mâle 0,5 m. Conrad n° 746647 (6.00, 14 déc)."),
  ("Rail DIN Delock 35 × 7,5 mm acier, 1 m", GALAXUS,
   "https://www.galaxus.ch/fr/s1/product/delock-profile-chapeau-35-x-75-mm-100cm-en-acier-avec-trous-pour-fentes-armoire-serveur-accessoires-12720155",
-  "2", 13.20, "CHF", "Rév. C (600 × 500) : 4 rails, 256 + 256 + 256 + 420 = 1188 mm, donc 2 rails de 1 m. Dans la même commande Galaxus que la goulotte."),
+  "2", 13.20, "CHF", "Rév. E (700 × 500) : 4 rails, 256 + 256 + 256 + 420 = 1188 mm, donc 2 rails de 1 m (420 + 256 + 256 | 256). Dans la même commande Galaxus que la goulotte."),
  ("Port Conrad", CONRAD, "-", "1", 9.95, "CHF", "Une seule commande Conrad pour tout (passée par jéjé dans son propre panier) : coffret, alims, C10, câble broche, cosses, embase C14, cordon, fils, boutons, K1, relais, Q0, ventilateur, grille, AU, presse-étoupes M16, petit matériel de terre, repères. Les câbles de chaîne viendront plus tard (à mesurer)."),
 ]),
 ("Borniers, presse-étoupes, goulotte, sertissage", "", [
@@ -144,7 +144,7 @@ DATA = [
  ("Pince à sertir auto-réglable + 1200 embouts", ALI, "https://de.aliexpress.com/item/1005009515219923.html", "1", 16.15, "CHF",
   "Les embouts se sertissent au bout des fils souples avant de les visser dans un bornier : les brins ne s'écrasent pas et le contact ne se desserre pas."),
  ("Goulotte de câblage à fentes Delock 30 × 40 mm, 1 m", GALAXUS, "https://www.galaxus.ch/fr/s4/product/delock-goulotte-de-cablage-30-x-40-mm-conduite-de-cable-100-cm-goulotte-passe-cables-76473718", "2", 33.80, "CHF",
-  "16.90 CHF le mètre (Galaxus, 6 déc), livraison 11–19 déc. La Delock 30 × 30 (12.30) n'avait plus qu'1 pièce en stock. Plan rév. C : ≈ 1,6 m (450 + 260 + 425 + 450), 2 m achetés. 40 mm de haut : OK pour la profondeur."),
+  "16.90 CHF le mètre (Galaxus, 6 déc), livraison 11–19 déc. La Delock 30 × 30 (12.30) n'avait plus qu'1 pièce en stock. Plan rév. E : 1655 mm (450 + 260 + 495 + 450), 2 m achetés : GT1 + GT3 dans un mètre, GT2 + GV dans l'autre. 40 mm de haut : OK pour la profondeur."),
 ]),
 ("Petit matériel d'armoire", "Les petits oublis. Lignes Conrad : prix relevés le 6 déc. Lignes AliExpress / Bauhaus : prix estimés, liens = recherches.", [
  ("Fil HELU H07V-K 2,5 mm² vert-jaune (29146), au mètre", CONRAD, "https://www.conrad.ch/fr/p/1524361.html", "3 m", 4.05, "CHF",
