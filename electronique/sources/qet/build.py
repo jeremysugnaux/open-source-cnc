@@ -110,7 +110,7 @@ LAMP = std(A + "380_signaling_operating/11_optical_signaling/lampe2.elmt")
 RES = std(A + "395_electronics_semiconductors/01_resistors/resistance.elmt")
 
 P = Project("Armoire électrique CNC Teys Cocset")
-INFO = dict(author="jéjé (généré par Claude)", date="20261214", filename="armoire_CNC.qet",
+INFO = dict(author="J.Sugnaux", date="20261214", filename="armoire_CNC.qet",
             plant="CNC Teys Cocset", locmach="Armoire électrique", indexrev="F")
 
 f1 = P.folio("Page de garde, sommaire, points à vérifier")
