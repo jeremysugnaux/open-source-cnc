@@ -42,11 +42,11 @@ def goul(x, y, w, h):
             a, b = P(xx, y + 4); s.pl([(a, b), (a, b + (h - 8) * k)], "#90a4ae", 1)
 goul(0, 0, 450, 30)        # GT1
 goul(190, 230, 260, 30)    # GT2
-goul(160, 30, 30, 495)     # GV
+goul(160, 30, 30, 590)     # GV (jusqu'à GT3, passe entre les deux rails 3)
 goul(0, 620, 450, 30)      # GT3
 T(225, 19, "GT1 : sorties 24 V / 36 V des alims, fils PiBot", 10, anchor="middle", fill=BL, bold=True)
 T(320, 249, "GT2 : 230 V (F1, K1, entrées des alims)", 10, anchor="middle", fill=RD, bold=True)
-T(178, 230, "GV : 230 V vers le VFD (haut), 5 V du Pi (bas)", 10, anchor="middle", fill=RD, bold=True, rot=-90)
+T(178, 300, "GV : 230 V vers le VFD et X1 · câbles PiBot vers GT3", 10, anchor="middle", fill=RD, bold=True, rot=-90)
 T(225, 639, "GT3 : câbles machine vers le fond (broche à gauche, signaux à droite)", 10, anchor="middle", fill="#455a64", bold=True)
 
 def rail(x, yc, w):
@@ -104,11 +104,14 @@ T(425, 477, "option", 8, anchor="end", fill="#1565c0")
 
 # Rail 3 (y axe 560) : X1 230 V, X3 24 V, X2 36 V
 Y3 = 560
-rail(25, Y3, 420)
-e = terms(28, Y3, ["#bdbdbd"] * 2 + ["#64b5f6"] * 2 + ["#81c784"] * 9, "X1 230 V + PE")
-e = terms(e + 4, Y3, ["#bdbdbd"] * 10 + ["#64b5f6"] * 10 + ["#81c784"], "X3 24 V")
-e = terms(e + 4, Y3, ["#bdbdbd"] * 5 + ["#64b5f6"] * 5, "X2 36 V")
-R(e + 3, Y3 - 23, 444 - e - 3, 46, fill="none", stroke="#999", dash="4,3"); T(e + 6, Y3 - 3, f"libre ≈ {444 - e:.0f}", 9, fill="#777"); T(e + 6, Y3 + 9, "(barrette PE", 9, fill="#777"); T(e + 6, Y3 + 19, "blindages)", 9, fill="#777")
+rail(25, Y3, 130)    # rail 3a (gauche de la GV)
+rail(195, Y3, 250)   # rail 3b (droite de la GV)
+e = terms(30, Y3, ["#bdbdbd"] * 2 + ["#64b5f6"] * 2 + ["#81c784"] * 9, "X1 230 V + PE")
+R(e + 2, Y3 - 23, 153 - e, 46, fill="none", stroke="#999", dash="4,3"); T(e + 4, Y3 - 3, f"libre", 9, fill="#777"); T(e + 4, Y3 + 9, f"≈ {155 - e:.0f}", 9, fill="#777")
+e = terms(198, Y3, ["#bdbdbd"] * 10 + ["#64b5f6"] * 10 + ["#81c784"], "X3 24 V")
+e = terms(e - 9.5, Y3, ["#bdbdbd"] * 5 + ["#64b5f6"] * 5, "X2 36 V")   # butée partagée entre groupes
+e = terms(e - 9.5, Y3, ["#81c784"] * 6, "PE blind.")
+T(e + 2, Y3 + 4, f"{445 - e:.0f} libres", 8, fill="#777")
 
 # VFD
 R(15, 110, 130, 175, fill="#ffe0b2", stroke=DK, sw=1.8)
@@ -141,11 +144,12 @@ T(470, 639, "← GT3 : y 620–650", 11, fill="#455a64"); T(470, 117, "← VFD :
 s.lines(OX, OY + 700 * k, [
     "Cotes depuis le coin haut gauche de la plaque (450 × 650 mesurée le 17 déc.), fixée par 4 vis sur les goujons :",
     "laisser leurs trous libres (entailler la goulotte si besoin).",
-    "Rails : 256 + 256 + 256 + 420 = 1188 mm → 2 rails Delock 1 m (420 + 256 + 256 | 256).",
-    "Goulottes 30 : 450 + 260 + 495 + 450 = 1655 mm → 2 × 1 m (GT1 + GT3 | GT2 + GV).",
+    "Rails : 256 × 3 + 130 + 250 = 1148 mm → 2 rails Delock 1 m (256 + 256 + 256 + 130 | 250). Rail 3 coupé en deux : la GV passe entre.",
+    "Goulottes 30 : 450 + 260 + 590 + 450 = 1750 mm → 2 × 1 m (GT1 + GT3 | GT2 + GV).",
     "Rail 1 : G1, G2, F1, K1 + bloc aux. 022.33 clipsé à droite (+ 9 mm de chaque côté), G3 (24 V → 5 V du Pi),",
     "B8 thermostat du ventilateur (en haut : air le plus chaud). Rail 2 : PiBot. Rail 4 : Raspberry Pi.",
-    "Rail 3 : X1 (L, N, 9 PE), X3 (10 × +24, 10 × 0 V, PE), X2 (5 × +36, 5 × 0 V), une butée entre chaque groupe.",
+    "Rail 3a : X1 (L, N, 9 PE). Rail 3b : X3 (10 × +24, 10 × 0 V, PE), X2 (5 × +36, 5 × 0 V), 6 PE blindages ; une butée partagée entre groupes.",
+    "Câbles PiBot → machine : sortie gauche du boîtier → GV → GT3 → presse-étoupes M16 du fond (signaux à droite de GT3).",
     "Borniers gris = + (L, +24, +36), bleus = N et 0 V, vert-jaune = PE : repérer chaque groupe avec les étiquettes."], 11, lh=15)
 
 
@@ -158,9 +162,10 @@ drows = [("Élément", "Axe", "Étendue", "Longueur", "Vis proposées"),
          ("GT2 goulotte 30", "y 245", "x 190 → 450", "260", "x 215 / 425"),
          ("Rail 2 : PiBot", f"y {Y2}", "x 192 → 448", "256", "x 205 / 320 / 435"),
          ("Rail 4 : Raspberry Pi", f"y {Y4}", "x 192 → 448", "256", "x 205 / 320 / 435"),
-         ("Rail 3 : borniers X1 X3 X2", f"y {Y3}", "x 25 → 445", "420", "x 40 / 235 / 430"),
+         ("Rail 3a : borniers X1", f"y {Y3}", "x 25 → 155", "130", "x 40 / 140"),
+         ("Rail 3b : X3, X2, PE blindages", f"y {Y3}", "x 195 → 445", "250", "x 210 / 320 / 430"),
          ("GT3 goulotte 30", "y 635", "x 0 → 450", "450", "x 25 / 225 / 425"),
-         ("GV goulotte verticale 30", "x 175", "y 30 → 525", "495", "y 55 / 280 / 500"),
+         ("GV goulotte verticale 30", "x 175", "y 30 → 620", "590", "y 55 / 330 / 600"),
          ("U1 VFD (zone)", "centre x 80, y 197", "x 15–145, y 110–285", "—", "entraxe à mesurer à réception")]
 cx = [0, 230, 380, 560, 650]
 for i, r in enumerate(drows):
@@ -266,7 +271,7 @@ rows = [("Coffret S3D NSYS3D7525P", "L 500 × H 700 × P 250", "reçu ✓"),
         ("K1 Finder 22.32", "17,5 × 84 × 60,8", "Conrad + notice ✓"),
         ("Bloc aux. Finder 022.33", "≈ 9 × 84, clipsé sur K1", "largeur à vérifier"),
         ("F1 C10 1P+N", "18 ou 36 × ≈ 85", "modèle pas choisi (36 réservés)"),
-        ("Borniers PT2.5", "5,2 × 48,5 (43 + butées)", "estimé, clones"),
+        ("Borniers PT2.5", "5,2 × 48,5 (44 + 6 PE + butées)", "estimé, clones"),
         ("A1 PiBot boîtier DIN", "≈ 160 × 100 × 45", "estimé, à mesurer"),
         ("A2 Pi 4 + boîtier DIN", "≈ 105 × 90 × 60 (Pi 85 × 56)", "boîtier estimé, à mesurer"),
         ("G3 DDR-15G-5", "17,5 × 93 × 56", "catalogue Mean Well ✓"),

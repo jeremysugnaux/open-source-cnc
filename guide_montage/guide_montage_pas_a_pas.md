@@ -386,15 +386,16 @@ Dès que les chaînes sont posées :
    | GT2 goulotte | y 245 | x 190 → 450 (260) | x 215 / 425 |
    | Rail 2 (PiBot) | y 335 | x 192 → 448 (256) | x 205 / 320 / 435 |
    | Rail 4 (Pi) | y 450 | x 192 → 448 (256) | x 205 / 320 / 435 |
-   | Rail 3 (borniers) | y 560 | x 25 → 445 (420) | x 40 / 235 / 430 |
+   | Rail 3a (X1) | y 560 | x 25 → 155 (130) | x 40 / 140 |
+   | Rail 3b (X3, X2, 6 PE blindages) | y 560 | x 195 → 445 (250) | x 210 / 320 / 430 |
    | GT3 goulotte | y 635 | x 0 → 450 (450) | x 25 / 225 / 425 |
-   | GV goulotte verticale | x 175 | y 30 → 525 (495) | y 55 / 280 / 500 |
+   | GV goulotte verticale | x 175 | y 30 → 620 (590), passe entre les rails 3a et 3b jusqu'à GT3 | y 55 / 330 / 600 |
    | U1 VFD (zone) | — | x 15 → 145, y 110 → 285 | entraxe à mesurer à réception |
 
-   Rails : 1188 mm dans 2 × 1 m (420 + 256 + 256 | 256). Goulottes : 1655 mm dans 2 × 1 m (GT1 + GT3 | GT2 + GV). Avant de visser GT1 et GT3, repérer les 4 trous de fixation de la plaque et entailler le fond de la goulotte s'ils tombent dessous.
+   Rails : 1148 mm dans 2 × 1 m (256 + 256 + 256 + 130 | 250). Goulottes : 1750 mm dans 2 × 1 m (GT1 + GT3 | GT2 + GV). Câbles PiBot → machine : sortie gauche du boîtier, GV, GT3, presse-étoupes M16 du fond. Avant de visser GT1 et GT3, repérer les 4 trous de fixation de la plaque et entailler le fond de la goulotte s'ils tombent dessous.
 2. ☐ **Rail 1** : G1 XDR-240E-36, G2 HDR-60-24, F1 C10, K1 + bloc 022.33, G3 DDR-15G-5, avec butées. Respecter les dégagements des alims (40 mm dessus, 20 mm dessous).
 3. ☐ **Rail 2** : PiBot dans son boîtier (+ carte relais). **Rail 4** : Raspberry Pi sur son support DIN.
-4. ☐ **Rail 3** : borniers X1 (230 V), X3 (24 V), X2 (36 V), PE, couvercles, butées. Gris = L, +24, +36 (repérer les + avec les étiquettes) ; bleus = N, 0 V ; vert-jaune = PE ; 6 bornes PE Degson pour les blindages.
+4. ☐ **Rail 3a** : X1 (230 V + PE). **Rail 3b** : X3 (24 V), X2 (36 V), PE blindages, couvercles ; une butée entre chaque groupe (partagée). Gris = L, +24, +36 (repérer les + avec les étiquettes) ; bleus = N, 0 V ; vert-jaune = PE ; 6 bornes PE Degson pour les blindages.
 5. ☐ **VFD** U1 dans sa colonne (x 15–145, y 110–285) : 80 mm libres dessus, ≈ 245 dessous (convection).
 6. ☐ Remettre la plaque dans le coffret (écrous sur les goujons).
 

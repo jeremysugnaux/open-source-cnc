@@ -165,8 +165,8 @@ def porte(angle):
 
 
 # ------------------------------------------------------------------ plaque, rails, goulottes
-GOUL = [("GT1", 0, 450, 0, 30), ("GT2", 190, 450, 215, 245), ("GV", 160, 190, A(30), A(525)), ("GT3", 0, 450, 520, 550)]
-RAILS = [("rail 1", 192, 256, 132), ("rail 2", 192, 256, 300), ("rail 4", 192, 256, 405), ("rail 3", 25, 420, 485)]
+GOUL = [("GT1", 0, 450, 0, 30), ("GT2", 190, 450, 215, 245), ("GV", 160, 190, A(30), A(620)), ("GT3", 0, 450, 520, 550)]
+RAILS = [("rail 1", 192, 256, 132), ("rail 2", 192, 256, 300), ("rail 4", 192, 256, 405), ("rail 3a", 25, 130, 485), ("rail 3b", 195, 250, 485)]
 
 
 def plaque_rails_goulottes():
@@ -273,12 +273,13 @@ def composants():
         return px
     GR, BLU, VJ = "#9e9e9e", "#1e88e5", "#c0ca33"
     global X1_0, X3_0, X2_0
-    X1_0 = 28
-    e = borniers(28, [GR] * 2 + [BLU] * 2 + [VJ] * 9, "X1 230 V + PE")
-    X3_0 = e + 4
-    e = borniers(e + 4, [GR] * 10 + [BLU] * 10 + [VJ], "X3 24 V")
-    X2_0 = e + 4
-    borniers(e + 4, [GR] * 5 + [BLU] * 5, "X2 36 V")
+    X1_0 = 30                       # rail 3a, à gauche de la GV
+    borniers(30, [GR] * 2 + [BLU] * 2 + [VJ] * 9, "X1 230 V + PE")
+    X3_0 = 198                      # rail 3b, à droite de la GV ; butées partagées entre groupes
+    e = borniers(198, [GR] * 10 + [BLU] * 10 + [VJ], "X3 24 V")
+    X2_0 = e - 9.5
+    e = borniers(e - 9.5, [GR] * 5 + [BLU] * 5, "X2 36 V")
+    borniers(e - 9.5, [VJ] * 6, "PE blindages")
 
     # ---- U1 VFD Huanyang 2,2 kW ≈ 130 × 175 × 170 (?) vissé sur la plaque
     u1 = pboite(15, 145, A(110), A(285), PF, PF + 170)
@@ -473,8 +474,8 @@ def cables():
     # PiBot → moteurs (4 UNITRONIC, sortie en bas du boîtier) et X2 → moteurs (4 ÖLFLEX FD 810), par GT3
     for i in range(4):
         gx2 = GP_X0 + 225 + i * 30
-        cable("UNITRONIC FD CY 4×0,25 (signaux)", (X(300 + i * 12), Y(352), RF + 30),
-              [(X(318 + i * 9), Y(458), RF + 60), (X(318 + i * 9), Y(512), RF + 60), G(318 + i * 9, 535)], (gx2, -30, GP_Z0 + 40))
+        cable("UNITRONIC FD CY 4×0,25 (signaux)", (X(199), Y(330 + i * 4), RF + 30),
+              [G(178, 330 + i * 4), G(178, 535), G(318 + i * 9, 535)], (gx2, -30, GP_Z0 + 40))
         gx3 = GP_X0 + 90 + i * 30
         cable("ÖLFLEX FD 810 2×1 (moteurs)", X2(i, "bas"), [G(X2_0 + 12 + i * 5, 535), G(gx3 - PL_X0, 535)], (gx3, -30, GP_Z0 + 40))
     # capteurs B1…B6 et AU : X3 (côté machine) → GT3 → presse-étoupes de devant (UNITRONIC)

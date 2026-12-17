@@ -71,7 +71,7 @@
 <polyline points="607.5,462.5 607.5,490.0" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
 <polyline points="622.5,462.5 622.5,490.0" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
 <polyline points="637.5,462.5 637.5,490.0" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
-<rect x="290.0" y="207.5" width="37.5" height="618.8" rx="1" fill="#cfd8dc" stroke="#78909c" stroke-width="1.3"/>
+<rect x="290.0" y="207.5" width="37.5" height="737.5" rx="1" fill="#cfd8dc" stroke="#78909c" stroke-width="1.3"/>
 <polyline points="295.0,217.5 322.5,217.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
 <polyline points="295.0,232.5 322.5,232.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
 <polyline points="295.0,247.5 322.5,247.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
@@ -113,6 +113,14 @@
 <polyline points="295.0,787.5 322.5,787.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
 <polyline points="295.0,802.5 322.5,802.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
 <polyline points="295.0,817.5 322.5,817.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="295.0,832.5 322.5,832.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="295.0,847.5 322.5,847.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="295.0,862.5 322.5,862.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="295.0,877.5 322.5,877.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="295.0,892.5 322.5,892.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="295.0,907.5 322.5,907.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="295.0,922.5 322.5,922.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="295.0,937.5 322.5,937.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
 <rect x="90.0" y="945.0" width="562.5" height="37.5" rx="1" fill="#cfd8dc" stroke="#78909c" stroke-width="1.3"/>
 <polyline points="100.0,950.0 100.0,977.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
 <polyline points="115.0,950.0 115.0,977.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
@@ -153,7 +161,7 @@
 <polyline points="640.0,950.0 640.0,977.5" fill="none" stroke="#90a4ae" stroke-width="1" stroke-linejoin="round"/>
 <text x="371.2" y="193.8" font-size="10" text-anchor="middle" font-weight="bold" fill="#1565c0">GT1 : sorties 24 V / 36 V des alims, fils PiBot</text>
 <text x="490.0" y="481.2" font-size="10" text-anchor="middle" font-weight="bold" fill="#c62828">GT2 : 230 V (F1, K1, entrées des alims)</text>
-<text x="312.5" y="457.5" font-size="10" text-anchor="middle" font-weight="bold" fill="#c62828" transform="rotate(-90 312.5 457.5)">GV : 230 V vers le VFD (haut), 5 V du Pi (bas)</text>
+<text x="312.5" y="545.0" font-size="10" text-anchor="middle" font-weight="bold" fill="#c62828" transform="rotate(-90 312.5 545.0)">GV : 230 V vers le VFD et X1 · câbles PiBot vers GT3</text>
 <text x="371.2" y="968.8" font-size="10" text-anchor="middle" font-weight="bold" fill="#455a64">GT3 : câbles machine vers le fond (broche à gauche, signaux à droite)</text>
 <rect x="330.0" y="323.1" width="320.0" height="43.8" rx="1" fill="#b0bec5" stroke="#607d8b" stroke-width="1.3"/>
 <rect x="333.8" y="315.0" width="11.9" height="60.0" rx="1" fill="#546e7a" stroke="#333" stroke-width="1.3"/>
@@ -202,67 +210,78 @@
 <rect x="627.5" y="676.2" width="12.5" height="112.5" rx="1" fill="#bbdefb" stroke="#1565c0" stroke-width="1.3" stroke-dasharray="4,3"/>
 <text x="621.2" y="781.2" font-size="9" text-anchor="end" font-weight="bold" fill="#1565c0">K2</text>
 <text x="621.2" y="766.2" font-size="8" text-anchor="end" font-weight="normal" fill="#1565c0">option</text>
-<rect x="121.2" y="848.1" width="525.0" height="43.8" rx="1" fill="#b0bec5" stroke="#607d8b" stroke-width="1.3"/>
-<rect x="125.0" y="840.0" width="11.9" height="60.0" rx="1" fill="#546e7a" stroke="#333" stroke-width="1.3"/>
-<rect x="136.9" y="839.7" width="6.5" height="60.6" rx="1" fill="#bdbdbd" stroke="#444" stroke-width="0.6"/>
-<rect x="143.4" y="839.7" width="6.5" height="60.6" rx="1" fill="#bdbdbd" stroke="#444" stroke-width="0.6"/>
-<rect x="149.9" y="839.7" width="6.5" height="60.6" rx="1" fill="#64b5f6" stroke="#444" stroke-width="0.6"/>
-<rect x="156.4" y="839.7" width="6.5" height="60.6" rx="1" fill="#64b5f6" stroke="#444" stroke-width="0.6"/>
-<rect x="162.9" y="839.7" width="6.5" height="60.6" rx="1" fill="#81c784" stroke="#444" stroke-width="0.6"/>
-<rect x="169.4" y="839.7" width="6.5" height="60.6" rx="1" fill="#81c784" stroke="#444" stroke-width="0.6"/>
-<rect x="175.9" y="839.7" width="6.5" height="60.6" rx="1" fill="#81c784" stroke="#444" stroke-width="0.6"/>
-<rect x="182.4" y="839.7" width="6.5" height="60.6" rx="1" fill="#81c784" stroke="#444" stroke-width="0.6"/>
-<rect x="188.9" y="839.7" width="6.5" height="60.6" rx="1" fill="#81c784" stroke="#444" stroke-width="0.6"/>
-<rect x="195.4" y="839.7" width="6.5" height="60.6" rx="1" fill="#81c784" stroke="#444" stroke-width="0.6"/>
-<rect x="201.9" y="839.7" width="6.5" height="60.6" rx="1" fill="#81c784" stroke="#444" stroke-width="0.6"/>
-<rect x="208.4" y="839.7" width="6.5" height="60.6" rx="1" fill="#81c784" stroke="#444" stroke-width="0.6"/>
-<rect x="214.9" y="839.7" width="6.5" height="60.6" rx="1" fill="#81c784" stroke="#444" stroke-width="0.6"/>
-<rect x="221.4" y="840.0" width="2.8" height="60.0" rx="1" fill="#90a4ae" stroke="#333" stroke-width="0.6"/>
-<rect x="224.1" y="840.0" width="11.9" height="60.0" rx="1" fill="#546e7a" stroke="#333" stroke-width="1.3"/>
-<text x="180.5" y="915.0" font-size="10" text-anchor="middle" font-weight="bold" fill="#222">X1 230 V + PE</text>
-<rect x="241.0" y="840.0" width="11.9" height="60.0" rx="1" fill="#546e7a" stroke="#333" stroke-width="1.3"/>
-<rect x="252.9" y="839.7" width="6.5" height="60.6" rx="1" fill="#bdbdbd" stroke="#444" stroke-width="0.6"/>
-<rect x="259.4" y="839.7" width="6.5" height="60.6" rx="1" fill="#bdbdbd" stroke="#444" stroke-width="0.6"/>
-<rect x="265.9" y="839.7" width="6.5" height="60.6" rx="1" fill="#bdbdbd" stroke="#444" stroke-width="0.6"/>
-<rect x="272.4" y="839.7" width="6.5" height="60.6" rx="1" fill="#bdbdbd" stroke="#444" stroke-width="0.6"/>
-<rect x="278.9" y="839.7" width="6.5" height="60.6" rx="1" fill="#bdbdbd" stroke="#444" stroke-width="0.6"/>
-<rect x="285.4" y="839.7" width="6.5" height="60.6" rx="1" fill="#bdbdbd" stroke="#444" stroke-width="0.6"/>
-<rect x="291.9" y="839.7" width="6.5" height="60.6" rx="1" fill="#bdbdbd" stroke="#444" stroke-width="0.6"/>
-<rect x="298.4" y="839.7" width="6.5" height="60.6" rx="1" fill="#bdbdbd" stroke="#444" stroke-width="0.6"/>
-<rect x="304.9" y="839.7" width="6.5" height="60.6" rx="1" fill="#bdbdbd" stroke="#444" stroke-width="0.6"/>
-<rect x="311.4" y="839.7" width="6.5" height="60.6" rx="1" fill="#bdbdbd" stroke="#444" stroke-width="0.6"/>
-<rect x="317.9" y="839.7" width="6.5" height="60.6" rx="1" fill="#64b5f6" stroke="#444" stroke-width="0.6"/>
-<rect x="324.4" y="839.7" width="6.5" height="60.6" rx="1" fill="#64b5f6" stroke="#444" stroke-width="0.6"/>
-<rect x="330.9" y="839.7" width="6.5" height="60.6" rx="1" fill="#64b5f6" stroke="#444" stroke-width="0.6"/>
-<rect x="337.4" y="839.7" width="6.5" height="60.6" rx="1" fill="#64b5f6" stroke="#444" stroke-width="0.6"/>
-<rect x="343.9" y="839.7" width="6.5" height="60.6" rx="1" fill="#64b5f6" stroke="#444" stroke-width="0.6"/>
-<rect x="350.4" y="839.7" width="6.5" height="60.6" rx="1" fill="#64b5f6" stroke="#444" stroke-width="0.6"/>
-<rect x="356.9" y="839.7" width="6.5" height="60.6" rx="1" fill="#64b5f6" stroke="#444" stroke-width="0.6"/>
-<rect x="363.4" y="839.7" width="6.5" height="60.6" rx="1" fill="#64b5f6" stroke="#444" stroke-width="0.6"/>
-<rect x="369.9" y="839.7" width="6.5" height="60.6" rx="1" fill="#64b5f6" stroke="#444" stroke-width="0.6"/>
-<rect x="376.4" y="839.7" width="6.5" height="60.6" rx="1" fill="#64b5f6" stroke="#444" stroke-width="0.6"/>
-<rect x="382.9" y="839.7" width="6.5" height="60.6" rx="1" fill="#81c784" stroke="#444" stroke-width="0.6"/>
-<rect x="389.4" y="840.0" width="2.8" height="60.0" rx="1" fill="#90a4ae" stroke="#333" stroke-width="0.6"/>
-<rect x="392.1" y="840.0" width="11.9" height="60.0" rx="1" fill="#546e7a" stroke="#333" stroke-width="1.3"/>
-<text x="322.5" y="915.0" font-size="10" text-anchor="middle" font-weight="bold" fill="#222">X3 24 V</text>
-<rect x="409.0" y="840.0" width="11.9" height="60.0" rx="1" fill="#546e7a" stroke="#333" stroke-width="1.3"/>
-<rect x="420.9" y="839.7" width="6.5" height="60.6" rx="1" fill="#bdbdbd" stroke="#444" stroke-width="0.6"/>
-<rect x="427.4" y="839.7" width="6.5" height="60.6" rx="1" fill="#bdbdbd" stroke="#444" stroke-width="0.6"/>
-<rect x="433.9" y="839.7" width="6.5" height="60.6" rx="1" fill="#bdbdbd" stroke="#444" stroke-width="0.6"/>
-<rect x="440.4" y="839.7" width="6.5" height="60.6" rx="1" fill="#bdbdbd" stroke="#444" stroke-width="0.6"/>
-<rect x="446.9" y="839.7" width="6.5" height="60.6" rx="1" fill="#bdbdbd" stroke="#444" stroke-width="0.6"/>
+<rect x="121.2" y="848.1" width="162.5" height="43.8" rx="1" fill="#b0bec5" stroke="#607d8b" stroke-width="1.3"/>
+<rect x="333.8" y="848.1" width="312.5" height="43.8" rx="1" fill="#b0bec5" stroke="#607d8b" stroke-width="1.3"/>
+<rect x="127.5" y="840.0" width="11.9" height="60.0" rx="1" fill="#546e7a" stroke="#333" stroke-width="1.3"/>
+<rect x="139.4" y="839.7" width="6.5" height="60.6" rx="1" fill="#bdbdbd" stroke="#444" stroke-width="0.6"/>
+<rect x="145.9" y="839.7" width="6.5" height="60.6" rx="1" fill="#bdbdbd" stroke="#444" stroke-width="0.6"/>
+<rect x="152.4" y="839.7" width="6.5" height="60.6" rx="1" fill="#64b5f6" stroke="#444" stroke-width="0.6"/>
+<rect x="158.9" y="839.7" width="6.5" height="60.6" rx="1" fill="#64b5f6" stroke="#444" stroke-width="0.6"/>
+<rect x="165.4" y="839.7" width="6.5" height="60.6" rx="1" fill="#81c784" stroke="#444" stroke-width="0.6"/>
+<rect x="171.9" y="839.7" width="6.5" height="60.6" rx="1" fill="#81c784" stroke="#444" stroke-width="0.6"/>
+<rect x="178.4" y="839.7" width="6.5" height="60.6" rx="1" fill="#81c784" stroke="#444" stroke-width="0.6"/>
+<rect x="184.9" y="839.7" width="6.5" height="60.6" rx="1" fill="#81c784" stroke="#444" stroke-width="0.6"/>
+<rect x="191.4" y="839.7" width="6.5" height="60.6" rx="1" fill="#81c784" stroke="#444" stroke-width="0.6"/>
+<rect x="197.9" y="839.7" width="6.5" height="60.6" rx="1" fill="#81c784" stroke="#444" stroke-width="0.6"/>
+<rect x="204.4" y="839.7" width="6.5" height="60.6" rx="1" fill="#81c784" stroke="#444" stroke-width="0.6"/>
+<rect x="210.9" y="839.7" width="6.5" height="60.6" rx="1" fill="#81c784" stroke="#444" stroke-width="0.6"/>
+<rect x="217.4" y="839.7" width="6.5" height="60.6" rx="1" fill="#81c784" stroke="#444" stroke-width="0.6"/>
+<rect x="223.9" y="840.0" width="2.8" height="60.0" rx="1" fill="#90a4ae" stroke="#333" stroke-width="0.6"/>
+<rect x="226.6" y="840.0" width="11.9" height="60.0" rx="1" fill="#546e7a" stroke="#333" stroke-width="1.3"/>
+<text x="183.0" y="915.0" font-size="10" text-anchor="middle" font-weight="bold" fill="#222">X1 230 V + PE</text>
+<rect x="241.0" y="841.2" width="42.7" height="57.5" rx="1" fill="none" stroke="#999" stroke-width="1.3" stroke-dasharray="4,3"/>
+<text x="243.5" y="866.2" font-size="9" text-anchor="start" font-weight="normal" fill="#777">libre</text>
+<text x="243.5" y="881.2" font-size="9" text-anchor="start" font-weight="normal" fill="#777">≈ 36</text>
+<rect x="337.5" y="840.0" width="11.9" height="60.0" rx="1" fill="#546e7a" stroke="#333" stroke-width="1.3"/>
+<rect x="349.4" y="839.7" width="6.5" height="60.6" rx="1" fill="#bdbdbd" stroke="#444" stroke-width="0.6"/>
+<rect x="355.9" y="839.7" width="6.5" height="60.6" rx="1" fill="#bdbdbd" stroke="#444" stroke-width="0.6"/>
+<rect x="362.4" y="839.7" width="6.5" height="60.6" rx="1" fill="#bdbdbd" stroke="#444" stroke-width="0.6"/>
+<rect x="368.9" y="839.7" width="6.5" height="60.6" rx="1" fill="#bdbdbd" stroke="#444" stroke-width="0.6"/>
+<rect x="375.4" y="839.7" width="6.5" height="60.6" rx="1" fill="#bdbdbd" stroke="#444" stroke-width="0.6"/>
+<rect x="381.9" y="839.7" width="6.5" height="60.6" rx="1" fill="#bdbdbd" stroke="#444" stroke-width="0.6"/>
+<rect x="388.4" y="839.7" width="6.5" height="60.6" rx="1" fill="#bdbdbd" stroke="#444" stroke-width="0.6"/>
+<rect x="394.9" y="839.7" width="6.5" height="60.6" rx="1" fill="#bdbdbd" stroke="#444" stroke-width="0.6"/>
+<rect x="401.4" y="839.7" width="6.5" height="60.6" rx="1" fill="#bdbdbd" stroke="#444" stroke-width="0.6"/>
+<rect x="407.9" y="839.7" width="6.5" height="60.6" rx="1" fill="#bdbdbd" stroke="#444" stroke-width="0.6"/>
+<rect x="414.4" y="839.7" width="6.5" height="60.6" rx="1" fill="#64b5f6" stroke="#444" stroke-width="0.6"/>
+<rect x="420.9" y="839.7" width="6.5" height="60.6" rx="1" fill="#64b5f6" stroke="#444" stroke-width="0.6"/>
+<rect x="427.4" y="839.7" width="6.5" height="60.6" rx="1" fill="#64b5f6" stroke="#444" stroke-width="0.6"/>
+<rect x="433.9" y="839.7" width="6.5" height="60.6" rx="1" fill="#64b5f6" stroke="#444" stroke-width="0.6"/>
+<rect x="440.4" y="839.7" width="6.5" height="60.6" rx="1" fill="#64b5f6" stroke="#444" stroke-width="0.6"/>
+<rect x="446.9" y="839.7" width="6.5" height="60.6" rx="1" fill="#64b5f6" stroke="#444" stroke-width="0.6"/>
 <rect x="453.4" y="839.7" width="6.5" height="60.6" rx="1" fill="#64b5f6" stroke="#444" stroke-width="0.6"/>
 <rect x="459.9" y="839.7" width="6.5" height="60.6" rx="1" fill="#64b5f6" stroke="#444" stroke-width="0.6"/>
 <rect x="466.4" y="839.7" width="6.5" height="60.6" rx="1" fill="#64b5f6" stroke="#444" stroke-width="0.6"/>
 <rect x="472.9" y="839.7" width="6.5" height="60.6" rx="1" fill="#64b5f6" stroke="#444" stroke-width="0.6"/>
-<rect x="479.4" y="839.7" width="6.5" height="60.6" rx="1" fill="#64b5f6" stroke="#444" stroke-width="0.6"/>
+<rect x="479.4" y="839.7" width="6.5" height="60.6" rx="1" fill="#81c784" stroke="#444" stroke-width="0.6"/>
 <rect x="485.9" y="840.0" width="2.8" height="60.0" rx="1" fill="#90a4ae" stroke="#333" stroke-width="0.6"/>
 <rect x="488.6" y="840.0" width="11.9" height="60.0" rx="1" fill="#546e7a" stroke="#333" stroke-width="1.3"/>
-<text x="454.7" y="915.0" font-size="10" text-anchor="middle" font-weight="bold" fill="#222">X2 36 V</text>
-<rect x="504.2" y="841.2" width="140.8" height="57.5" rx="1" fill="none" stroke="#999" stroke-width="1.3" stroke-dasharray="4,3"/>
-<text x="508.0" y="866.2" font-size="9" text-anchor="start" font-weight="normal" fill="#777">libre ≈ 116</text>
-<text x="508.0" y="881.2" font-size="9" text-anchor="start" font-weight="normal" fill="#777">(barrette PE</text>
-<text x="508.0" y="893.8" font-size="9" text-anchor="start" font-weight="normal" fill="#777">blindages)</text>
+<text x="419.0" y="915.0" font-size="10" text-anchor="middle" font-weight="bold" fill="#222">X3 24 V</text>
+<rect x="488.6" y="840.0" width="11.9" height="60.0" rx="1" fill="#546e7a" stroke="#333" stroke-width="1.3"/>
+<rect x="500.5" y="839.7" width="6.5" height="60.6" rx="1" fill="#bdbdbd" stroke="#444" stroke-width="0.6"/>
+<rect x="507.0" y="839.7" width="6.5" height="60.6" rx="1" fill="#bdbdbd" stroke="#444" stroke-width="0.6"/>
+<rect x="513.5" y="839.7" width="6.5" height="60.6" rx="1" fill="#bdbdbd" stroke="#444" stroke-width="0.6"/>
+<rect x="520.0" y="839.7" width="6.5" height="60.6" rx="1" fill="#bdbdbd" stroke="#444" stroke-width="0.6"/>
+<rect x="526.5" y="839.7" width="6.5" height="60.6" rx="1" fill="#bdbdbd" stroke="#444" stroke-width="0.6"/>
+<rect x="533.0" y="839.7" width="6.5" height="60.6" rx="1" fill="#64b5f6" stroke="#444" stroke-width="0.6"/>
+<rect x="539.5" y="839.7" width="6.5" height="60.6" rx="1" fill="#64b5f6" stroke="#444" stroke-width="0.6"/>
+<rect x="546.0" y="839.7" width="6.5" height="60.6" rx="1" fill="#64b5f6" stroke="#444" stroke-width="0.6"/>
+<rect x="552.5" y="839.7" width="6.5" height="60.6" rx="1" fill="#64b5f6" stroke="#444" stroke-width="0.6"/>
+<rect x="559.0" y="839.7" width="6.5" height="60.6" rx="1" fill="#64b5f6" stroke="#444" stroke-width="0.6"/>
+<rect x="565.5" y="840.0" width="2.8" height="60.0" rx="1" fill="#90a4ae" stroke="#333" stroke-width="0.6"/>
+<rect x="568.2" y="840.0" width="11.9" height="60.0" rx="1" fill="#546e7a" stroke="#333" stroke-width="1.3"/>
+<text x="534.4" y="915.0" font-size="10" text-anchor="middle" font-weight="bold" fill="#222">X2 36 V</text>
+<rect x="568.2" y="840.0" width="11.9" height="60.0" rx="1" fill="#546e7a" stroke="#333" stroke-width="1.3"/>
+<rect x="580.1" y="839.7" width="6.5" height="60.6" rx="1" fill="#81c784" stroke="#444" stroke-width="0.6"/>
+<rect x="586.6" y="839.7" width="6.5" height="60.6" rx="1" fill="#81c784" stroke="#444" stroke-width="0.6"/>
+<rect x="593.1" y="839.7" width="6.5" height="60.6" rx="1" fill="#81c784" stroke="#444" stroke-width="0.6"/>
+<rect x="599.6" y="839.7" width="6.5" height="60.6" rx="1" fill="#81c784" stroke="#444" stroke-width="0.6"/>
+<rect x="606.1" y="839.7" width="6.5" height="60.6" rx="1" fill="#81c784" stroke="#444" stroke-width="0.6"/>
+<rect x="612.6" y="839.7" width="6.5" height="60.6" rx="1" fill="#81c784" stroke="#444" stroke-width="0.6"/>
+<rect x="619.1" y="840.0" width="2.8" height="60.0" rx="1" fill="#90a4ae" stroke="#333" stroke-width="0.6"/>
+<rect x="621.9" y="840.0" width="11.9" height="60.0" rx="1" fill="#546e7a" stroke="#333" stroke-width="1.3"/>
+<text x="601.0" y="915.0" font-size="10" text-anchor="middle" font-weight="bold" fill="#222">PE blind.</text>
+<text x="636.2" y="875.0" font-size="8" text-anchor="start" font-weight="normal" fill="#777">10 libres</text>
 <rect x="108.8" y="307.5" width="162.5" height="218.8" rx="1" fill="#ffe0b2" stroke="#333" stroke-width="1.8"/>
 <text x="190.0" y="388.8" font-size="13" text-anchor="middle" font-weight="bold" fill="#222">U1 VFD</text>
 <text x="190.0" y="410.0" font-size="11" text-anchor="middle" font-weight="normal" fill="#222">Huanyang 2,2 kW</text>
@@ -320,12 +339,13 @@
 <text x="677.5" y="316.2" font-size="11" text-anchor="start" font-weight="normal" fill="#455a64">← VFD : y 110–285, x 15–145</text>
 <text x="90.0" y="1045.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">Cotes depuis le coin haut gauche de la plaque (450 × 650 mesurée le 17 déc.), fixée par 4 vis sur les goujons :</text>
 <text x="90.0" y="1060.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">laisser leurs trous libres (entailler la goulotte si besoin).</text>
-<text x="90.0" y="1075.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">Rails : 256 + 256 + 256 + 420 = 1188 mm → 2 rails Delock 1 m (420 + 256 + 256 | 256).</text>
-<text x="90.0" y="1090.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">Goulottes 30 : 450 + 260 + 495 + 450 = 1655 mm → 2 × 1 m (GT1 + GT3 | GT2 + GV).</text>
+<text x="90.0" y="1075.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">Rails : 256 × 3 + 130 + 250 = 1148 mm → 2 rails Delock 1 m (256 + 256 + 256 + 130 | 250). Rail 3 coupé en deux : la GV passe entre.</text>
+<text x="90.0" y="1090.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">Goulottes 30 : 450 + 260 + 590 + 450 = 1750 mm → 2 × 1 m (GT1 + GT3 | GT2 + GV).</text>
 <text x="90.0" y="1105.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">Rail 1 : G1, G2, F1, K1 + bloc aux. 022.33 clipsé à droite (+ 9 mm de chaque côté), G3 (24 V → 5 V du Pi),</text>
 <text x="90.0" y="1120.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">B8 thermostat du ventilateur (en haut : air le plus chaud). Rail 2 : PiBot. Rail 4 : Raspberry Pi.</text>
-<text x="90.0" y="1135.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">Rail 3 : X1 (L, N, 9 PE), X3 (10 × +24, 10 × 0 V, PE), X2 (5 × +36, 5 × 0 V), une butée entre chaque groupe.</text>
-<text x="90.0" y="1150.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">Borniers gris = + (L, +24, +36), bleus = N et 0 V, vert-jaune = PE : repérer chaque groupe avec les étiquettes.</text>
+<text x="90.0" y="1135.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">Rail 3a : X1 (L, N, 9 PE). Rail 3b : X3 (10 × +24, 10 × 0 V, PE), X2 (5 × +36, 5 × 0 V), 6 PE blindages ; une butée partagée entre groupes.</text>
+<text x="90.0" y="1150.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">Câbles PiBot → machine : sortie gauche du boîtier → GV → GT3 → presse-étoupes M16 du fond (signaux à droite de GT3).</text>
+<text x="90.0" y="1165.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">Borniers gris = + (L, +24, +36), bleus = N et 0 V, vert-jaune = PE : repérer chaque groupe avec les étiquettes.</text>
 <text x="20.0" y="1210.0" font-size="14" text-anchor="start" font-weight="bold" fill="#222">Cotes à percer sur la plaque (mm, depuis le coin HAUT GAUCHE, x vers la droite, y vers le bas) · perçage Ø 4,2, vis M4 + écrou freiné</text>
 <text x="20.0" y="1234.0" font-size="11" text-anchor="start" font-weight="bold" fill="#455a64">Élément</text>
 <text x="250.0" y="1234.0" font-size="11" text-anchor="start" font-weight="bold" fill="#455a64">Axe</text>
@@ -360,29 +380,34 @@
 <text x="400.0" y="1329.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">x 192 → 448</text>
 <text x="580.0" y="1329.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">256</text>
 <text x="670.0" y="1329.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">x 205 / 320 / 435</text>
-<text x="20.0" y="1348.0" font-size="11" text-anchor="start" font-weight="bold" fill="#333">Rail 3 : borniers X1 X3 X2</text>
+<text x="20.0" y="1348.0" font-size="11" text-anchor="start" font-weight="bold" fill="#333">Rail 3a : borniers X1</text>
 <text x="250.0" y="1348.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">y 560</text>
-<text x="400.0" y="1348.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">x 25 → 445</text>
-<text x="580.0" y="1348.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">420</text>
-<text x="670.0" y="1348.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">x 40 / 235 / 430</text>
+<text x="400.0" y="1348.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">x 25 → 155</text>
+<text x="580.0" y="1348.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">130</text>
+<text x="670.0" y="1348.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">x 40 / 140</text>
 <rect x="16.0" y="1353.0" width="860.0" height="19.0" rx="0" fill="#f5f5f5" stroke="none" stroke-width="0"/>
-<text x="20.0" y="1367.0" font-size="11" text-anchor="start" font-weight="bold" fill="#333">GT3 goulotte 30</text>
-<text x="250.0" y="1367.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">y 635</text>
-<text x="400.0" y="1367.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">x 0 → 450</text>
-<text x="580.0" y="1367.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">450</text>
-<text x="670.0" y="1367.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">x 25 / 225 / 425</text>
-<text x="20.0" y="1386.0" font-size="11" text-anchor="start" font-weight="bold" fill="#333">GV goulotte verticale 30</text>
-<text x="250.0" y="1386.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">x 175</text>
-<text x="400.0" y="1386.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">y 30 → 525</text>
-<text x="580.0" y="1386.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">495</text>
-<text x="670.0" y="1386.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">y 55 / 280 / 500</text>
+<text x="20.0" y="1367.0" font-size="11" text-anchor="start" font-weight="bold" fill="#333">Rail 3b : X3, X2, PE blindages</text>
+<text x="250.0" y="1367.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">y 560</text>
+<text x="400.0" y="1367.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">x 195 → 445</text>
+<text x="580.0" y="1367.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">250</text>
+<text x="670.0" y="1367.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">x 210 / 320 / 430</text>
+<text x="20.0" y="1386.0" font-size="11" text-anchor="start" font-weight="bold" fill="#333">GT3 goulotte 30</text>
+<text x="250.0" y="1386.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">y 635</text>
+<text x="400.0" y="1386.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">x 0 → 450</text>
+<text x="580.0" y="1386.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">450</text>
+<text x="670.0" y="1386.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">x 25 / 225 / 425</text>
 <rect x="16.0" y="1391.0" width="860.0" height="19.0" rx="0" fill="#f5f5f5" stroke="none" stroke-width="0"/>
-<text x="20.0" y="1405.0" font-size="11" text-anchor="start" font-weight="bold" fill="#333">U1 VFD (zone)</text>
-<text x="250.0" y="1405.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">centre x 80, y 197</text>
-<text x="400.0" y="1405.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">x 15–145, y 110–285</text>
-<text x="580.0" y="1405.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">—</text>
-<text x="670.0" y="1405.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">entraxe à mesurer à réception</text>
-<text x="20.0" y="1428.0" font-size="11" text-anchor="start" font-weight="normal" fill="#555" font-style="italic">Vis à ≈ 15–25 mm des bouts puis tous les ≈ 100–200 mm. Vérifier d'abord la position des 4 trous de fixation de la plaque.</text>
+<text x="20.0" y="1405.0" font-size="11" text-anchor="start" font-weight="bold" fill="#333">GV goulotte verticale 30</text>
+<text x="250.0" y="1405.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">x 175</text>
+<text x="400.0" y="1405.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">y 30 → 620</text>
+<text x="580.0" y="1405.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">590</text>
+<text x="670.0" y="1405.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">y 55 / 330 / 600</text>
+<text x="20.0" y="1424.0" font-size="11" text-anchor="start" font-weight="bold" fill="#333">U1 VFD (zone)</text>
+<text x="250.0" y="1424.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">centre x 80, y 197</text>
+<text x="400.0" y="1424.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">x 15–145, y 110–285</text>
+<text x="580.0" y="1424.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">—</text>
+<text x="670.0" y="1424.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">entraxe à mesurer à réception</text>
+<text x="20.0" y="1447.0" font-size="11" text-anchor="start" font-weight="normal" fill="#555" font-style="italic">Vis à ≈ 15–25 mm des bouts puis tous les ≈ 100–200 mm. Vérifier d'abord la position des 4 trous de fixation de la plaque.</text>
 <text x="900.0" y="130.0" font-size="16" text-anchor="start" font-weight="bold" fill="#222">Flanc GAUCHE (vu de l'extérieur)</text>
 <rect x="900.0" y="170.0" width="312.5" height="875.0" rx="2" fill="#f5f5f5" stroke="#333" stroke-width="2"/>
 <text x="904.0" y="164.0" font-size="11" text-anchor="start" font-weight="normal" fill="#555">← fond</text>
@@ -530,7 +555,7 @@
 <text x="1770.0" y="858.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">18 ou 36 × ≈ 85</text>
 <text x="1980.0" y="858.0" font-size="11" text-anchor="start" font-weight="normal" fill="#c62828">modèle pas choisi (36 réservés)</text>
 <text x="1600.0" y="877.0" font-size="11" text-anchor="start" font-weight="bold" fill="#222">Borniers PT2.5</text>
-<text x="1770.0" y="877.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">5,2 × 48,5 (43 + butées)</text>
+<text x="1770.0" y="877.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">5,2 × 48,5 (44 + 6 PE + butées)</text>
 <text x="1980.0" y="877.0" font-size="11" text-anchor="start" font-weight="normal" fill="#c62828">estimé, clones</text>
 <rect x="1596.0" y="882.0" width="690.0" height="19.0" rx="0" fill="#f5f5f5" stroke="none" stroke-width="0"/>
 <text x="1600.0" y="896.0" font-size="11" text-anchor="start" font-weight="bold" fill="#222">A1 PiBot boîtier DIN</text>
