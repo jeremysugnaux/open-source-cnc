@@ -114,13 +114,13 @@ e = terms(e - 9.5, Y3, ["#81c784"] * 6, "PE blind.")
 T(e + 2, Y3 + 4, f"{445 - e:.0f} libres", 8, fill="#777")
 
 # VFD
-R(15, 110, 130, 175, fill="#ffe0b2", stroke=DK, sw=1.8)
-T(80, 175, "U1 VFD", 13, anchor="middle", bold=True); T(80, 192, "Huanyang 2,2 kW", 11, anchor="middle")
-T(80, 207, "≈ 130 × 175", 11, anchor="middle"); T(80, 222, "prof. ≈ 160–175", 11, anchor="middle"); T(80, 237, "(à mesurer, entraxe des trous aussi)", 10, anchor="middle", fill=RD)
+R(17.5, 110, 125, 186, fill="#ffe0b2", stroke=DK, sw=1.8)
+T(80, 175, "U1 VFD", 13, anchor="middle", bold=True); T(80, 192, "Vevor 2,2 kW", 11, anchor="middle")
+T(80, 207, "125 × 186", 11, anchor="middle"); T(80, 222, "prof. 126 (vendeur)", 11, anchor="middle"); T(80, 237, "entraxe des trous : à mesurer", 10, anchor="middle", fill=RD)
 a, b = P(15, 30); s.add(f'<rect x="{a:.1f}" y="{b:.1f}" width="{130*k:.1f}" height="{80*k:.1f}" fill="{OR}" fill-opacity="0.10" stroke="none"/>')
-a, b = P(15, 285); s.add(f'<rect x="{a:.1f}" y="{b:.1f}" width="{130*k:.1f}" height="{245*k:.1f}" fill="{OR}" fill-opacity="0.10" stroke="none"/>')
+a, b = P(15, 296); s.add(f'<rect x="{a:.1f}" y="{b:.1f}" width="{130*k:.1f}" height="{234*k:.1f}" fill="{OR}" fill-opacity="0.10" stroke="none"/>')
 T(80, 66, "air chaud ↑ 80 libres", 10, anchor="middle", fill=OR, bold=True)
-T(80, 400, "air frais ↑ 245 libres", 10, anchor="middle", fill=OR, bold=True)
+T(80, 405, "air frais ↑ 240 libres", 10, anchor="middle", fill=OR, bold=True)
 T(80, 414, "(ventilateur en face, flanc gauche)", 9, anchor="middle", fill=OR)
 
 def hdim(x1, x2, y, t):
@@ -133,14 +133,14 @@ def vdim(x, y1, y2, t):
     s.text(a - 5, (b + d) / 2, t, 11, anchor="middle", fill="#333", rot=-90)
 hdim(0, 450, -40, "450")
 vdim(-50, 0, 650, "650")
-vdim(-28, 0, 110, "110"); vdim(-28, 110, 285, "175"); vdim(-28, 285, 560, "275")
+vdim(-28, 0, 110, "110"); vdim(-28, 110, 296, "186"); vdim(-28, 296, 560, "264")
 hdim(0, 15, 670, "15"); hdim(15, 145, 670, "130"); hdim(160, 190, 670, "30"); hdim(195, 357, 670, "162")
 T(470, Y1 + 4, f"← axe rail 1 : y = {Y1}", 11, fill="#455a64")
 T(470, Y2 + 4, f"← axe rail 2 : y = {Y2}", 11, fill="#455a64")
 T(470, Y4 + 4, f"← axe rail 4 : y = {Y4} (Pi)", 11, fill="#455a64")
 T(470, Y3 + 4, f"← axe rail 3 : y = {Y3}", 11, fill="#455a64")
 T(470, 19, "← GT1 : y 0–30", 11, fill="#455a64"); T(470, 249, "← GT2 : y 230–260 (x 190–450)", 11, fill="#455a64")
-T(470, 639, "← GT3 : y 620–650", 11, fill="#455a64"); T(470, 117, "← VFD : y 110–285, x 15–145", 11, fill="#455a64")
+T(470, 639, "← GT3 : y 620–650", 11, fill="#455a64"); T(470, 117, "← VFD : y 110–296, x 17,5–142,5", 11, fill="#455a64")
 s.lines(OX, OY + 700 * k, [
     "Cotes depuis le coin haut gauche de la plaque (450 × 650 mesurée le 17 déc.), fixée par 4 vis sur les goujons :",
     "laisser leurs trous libres (entailler la goulotte si besoin).",
@@ -166,7 +166,7 @@ drows = [("Élément", "Axe", "Étendue", "Longueur", "Vis proposées"),
          ("Rail 3b : X3, X2, PE blindages", f"y {Y3}", "x 195 → 445", "250", "x 210 / 320 / 430"),
          ("GT3 goulotte 30", "y 635", "x 0 → 450", "450", "x 25 / 225 / 425"),
          ("GV goulotte verticale 30", "x 175", "y 30 → 620", "590", "y 55 / 330 / 600"),
-         ("U1 VFD (zone)", "centre x 80, y 197", "x 15–145, y 110–285", "—", "entraxe à mesurer à réception")]
+         ("U1 VFD Vevor 125 × 186", "centre x 80, y 203", "x 17,5–142,5, y 110–296", "—", "entraxe à mesurer à réception")]
 cx = [0, 230, 380, 560, 650]
 for i, r in enumerate(drows):
     y = DY + 24 + i * 19
@@ -276,7 +276,7 @@ rows = [("Coffret S3D NSYS3D7525P", "L 500 × H 700 × P 250", "reçu ✓"),
         ("A2 Pi 4 + boîtier DIN", "≈ 105 × 90 × 60 (Pi 85 × 56)", "boîtier estimé, à mesurer"),
         ("G3 DDR-15G-5", "17,5 × 93 × 56", "catalogue Mean Well ✓"),
         ("B8 TC-NTL42-F01-NO", "17 × 83 × 48", "fiche Conrad ✓"),
-        ("U1 VFD Huanyang 2,2 kW", "≈ 130 × 175 × 160–175", "estimé, à mesurer"),
+        ("U1 VFD Vevor 2,2 kW", "125 × 186 × 126", "photo vendeur, trous à mesurer"),
         ("Q0 TC-LW26-20", "65 × 65, corps 43 × 44", "fiche ✓"),
         ("X0 embase C14", "31 × 24, découpe 27,5 × 19,9", "fiche ✓"),
         ("E1 LV 80 / E2 GV 80", "80 × 80, découpe 68 × 68", "fiche Elmeko ✓")]
@@ -291,9 +291,9 @@ NX, NY = 1600, 1095
 s.text(NX, NY, "Place, chaleur, règles", 15, bold=True)
 s.lines(NX, NY + 22, [
     "• Surface occupée ≈ 180 000 mm² sur 292 500 : ≈ 38 % libres, surtout entre les rails (air, câblage).",
-    "• Profondeur : ≈ 215–220 mm devant la plaque. VFD ≈ 160–175 → 40–50 mm devant lui :",
+    "• Profondeur : ≈ 215–220 mm devant la plaque. VFD 126 → ≈ 95 mm devant lui :",
     "  aucun appareil sur la porte (tout est sur le flanc droit). Pi + G3 : ≈ 8 W de plus.",
-    "• VFD : 80 mm libres au-dessus, 245 en dessous ; air de bas en haut. Ventilateur en bas",
+    "• VFD : 80 mm libres au-dessus, 240 en dessous ; air de bas en haut. Ventilateur en bas",
     "  du flanc gauche, sous le VFD ; grille en haut du flanc droit, au-dessus des alims.",
     "• Alims Mean Well : 40 mm au-dessus, 20 en dessous, montage vertical (entrée 230 V en bas).",
     "• Séparation : 230 V dans GT2 et GV, très basse tension dans GT1 et à droite ; croiser à 90°.",

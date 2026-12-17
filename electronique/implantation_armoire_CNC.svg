@@ -282,16 +282,16 @@
 <rect x="621.9" y="840.0" width="11.9" height="60.0" rx="1" fill="#546e7a" stroke="#333" stroke-width="1.3"/>
 <text x="601.0" y="915.0" font-size="10" text-anchor="middle" font-weight="bold" fill="#222">PE blind.</text>
 <text x="636.2" y="875.0" font-size="8" text-anchor="start" font-weight="normal" fill="#777">10 libres</text>
-<rect x="108.8" y="307.5" width="162.5" height="218.8" rx="1" fill="#ffe0b2" stroke="#333" stroke-width="1.8"/>
+<rect x="111.9" y="307.5" width="156.2" height="232.5" rx="1" fill="#ffe0b2" stroke="#333" stroke-width="1.8"/>
 <text x="190.0" y="388.8" font-size="13" text-anchor="middle" font-weight="bold" fill="#222">U1 VFD</text>
-<text x="190.0" y="410.0" font-size="11" text-anchor="middle" font-weight="normal" fill="#222">Huanyang 2,2 kW</text>
-<text x="190.0" y="428.8" font-size="11" text-anchor="middle" font-weight="normal" fill="#222">≈ 130 × 175</text>
-<text x="190.0" y="447.5" font-size="11" text-anchor="middle" font-weight="normal" fill="#222">prof. ≈ 160–175</text>
-<text x="190.0" y="466.2" font-size="10" text-anchor="middle" font-weight="normal" fill="#c62828">(à mesurer, entraxe des trous aussi)</text>
+<text x="190.0" y="410.0" font-size="11" text-anchor="middle" font-weight="normal" fill="#222">Vevor 2,2 kW</text>
+<text x="190.0" y="428.8" font-size="11" text-anchor="middle" font-weight="normal" fill="#222">125 × 186</text>
+<text x="190.0" y="447.5" font-size="11" text-anchor="middle" font-weight="normal" fill="#222">prof. 126 (vendeur)</text>
+<text x="190.0" y="466.2" font-size="10" text-anchor="middle" font-weight="normal" fill="#c62828">entraxe des trous : à mesurer</text>
 <rect x="108.8" y="207.5" width="162.5" height="100.0" fill="#ef6c00" fill-opacity="0.10" stroke="none"/>
-<rect x="108.8" y="526.2" width="162.5" height="306.2" fill="#ef6c00" fill-opacity="0.10" stroke="none"/>
+<rect x="108.8" y="540.0" width="162.5" height="292.5" fill="#ef6c00" fill-opacity="0.10" stroke="none"/>
 <text x="190.0" y="252.5" font-size="10" text-anchor="middle" font-weight="bold" fill="#ef6c00">air chaud ↑ 80 libres</text>
-<text x="190.0" y="670.0" font-size="10" text-anchor="middle" font-weight="bold" fill="#ef6c00">air frais ↑ 245 libres</text>
+<text x="190.0" y="676.2" font-size="10" text-anchor="middle" font-weight="bold" fill="#ef6c00">air frais ↑ 240 libres</text>
 <text x="190.0" y="687.5" font-size="9" text-anchor="middle" font-weight="normal" fill="#ef6c00">(ventilateur en face, flanc gauche)</text>
 <polyline points="90.0,120.0 652.5,120.0" fill="none" stroke="#555" stroke-width="1" stroke-linejoin="round"/>
 <polyline points="90.0,115.0 90.0,125.0" fill="none" stroke="#555" stroke-width="1" stroke-linejoin="round"/>
@@ -305,14 +305,14 @@
 <polyline points="50.0,170.0 60.0,170.0" fill="none" stroke="#555" stroke-width="1" stroke-linejoin="round"/>
 <polyline points="50.0,307.5 60.0,307.5" fill="none" stroke="#555" stroke-width="1" stroke-linejoin="round"/>
 <text x="50.0" y="238.8" font-size="11" text-anchor="middle" font-weight="normal" fill="#333" transform="rotate(-90 50.0 238.8)">110</text>
-<polyline points="55.0,307.5 55.0,526.2" fill="none" stroke="#555" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="55.0,307.5 55.0,540.0" fill="none" stroke="#555" stroke-width="1" stroke-linejoin="round"/>
 <polyline points="50.0,307.5 60.0,307.5" fill="none" stroke="#555" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="50.0,526.2 60.0,526.2" fill="none" stroke="#555" stroke-width="1" stroke-linejoin="round"/>
-<text x="50.0" y="416.9" font-size="11" text-anchor="middle" font-weight="normal" fill="#333" transform="rotate(-90 50.0 416.9)">175</text>
-<polyline points="55.0,526.2 55.0,870.0" fill="none" stroke="#555" stroke-width="1" stroke-linejoin="round"/>
-<polyline points="50.0,526.2 60.0,526.2" fill="none" stroke="#555" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="50.0,540.0 60.0,540.0" fill="none" stroke="#555" stroke-width="1" stroke-linejoin="round"/>
+<text x="50.0" y="423.8" font-size="11" text-anchor="middle" font-weight="normal" fill="#333" transform="rotate(-90 50.0 423.8)">186</text>
+<polyline points="55.0,540.0 55.0,870.0" fill="none" stroke="#555" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="50.0,540.0 60.0,540.0" fill="none" stroke="#555" stroke-width="1" stroke-linejoin="round"/>
 <polyline points="50.0,870.0 60.0,870.0" fill="none" stroke="#555" stroke-width="1" stroke-linejoin="round"/>
-<text x="50.0" y="698.1" font-size="11" text-anchor="middle" font-weight="normal" fill="#333" transform="rotate(-90 50.0 698.1)">275</text>
+<text x="50.0" y="705.0" font-size="11" text-anchor="middle" font-weight="normal" fill="#333" transform="rotate(-90 50.0 705.0)">264</text>
 <polyline points="90.0,1007.5 108.8,1007.5" fill="none" stroke="#555" stroke-width="1" stroke-linejoin="round"/>
 <polyline points="90.0,1002.5 90.0,1012.5" fill="none" stroke="#555" stroke-width="1" stroke-linejoin="round"/>
 <polyline points="108.8,1002.5 108.8,1012.5" fill="none" stroke="#555" stroke-width="1" stroke-linejoin="round"/>
@@ -336,7 +336,7 @@
 <text x="677.5" y="193.8" font-size="11" text-anchor="start" font-weight="normal" fill="#455a64">← GT1 : y 0–30</text>
 <text x="677.5" y="481.2" font-size="11" text-anchor="start" font-weight="normal" fill="#455a64">← GT2 : y 230–260 (x 190–450)</text>
 <text x="677.5" y="968.8" font-size="11" text-anchor="start" font-weight="normal" fill="#455a64">← GT3 : y 620–650</text>
-<text x="677.5" y="316.2" font-size="11" text-anchor="start" font-weight="normal" fill="#455a64">← VFD : y 110–285, x 15–145</text>
+<text x="677.5" y="316.2" font-size="11" text-anchor="start" font-weight="normal" fill="#455a64">← VFD : y 110–296, x 17,5–142,5</text>
 <text x="90.0" y="1045.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">Cotes depuis le coin haut gauche de la plaque (450 × 650 mesurée le 17 déc.), fixée par 4 vis sur les goujons :</text>
 <text x="90.0" y="1060.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">laisser leurs trous libres (entailler la goulotte si besoin).</text>
 <text x="90.0" y="1075.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">Rails : 256 × 3 + 130 + 250 = 1148 mm → 2 rails Delock 1 m (256 + 256 + 256 + 130 | 250). Rail 3 coupé en deux : la GV passe entre.</text>
@@ -402,9 +402,9 @@
 <text x="400.0" y="1405.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">y 30 → 620</text>
 <text x="580.0" y="1405.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">590</text>
 <text x="670.0" y="1405.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">y 55 / 330 / 600</text>
-<text x="20.0" y="1424.0" font-size="11" text-anchor="start" font-weight="bold" fill="#333">U1 VFD (zone)</text>
-<text x="250.0" y="1424.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">centre x 80, y 197</text>
-<text x="400.0" y="1424.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">x 15–145, y 110–285</text>
+<text x="20.0" y="1424.0" font-size="11" text-anchor="start" font-weight="bold" fill="#333">U1 VFD Vevor 125 × 186</text>
+<text x="250.0" y="1424.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">centre x 80, y 203</text>
+<text x="400.0" y="1424.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">x 17,5–142,5, y 110–296</text>
 <text x="580.0" y="1424.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">—</text>
 <text x="670.0" y="1424.0" font-size="11" text-anchor="start" font-weight="normal" fill="#333">entraxe à mesurer à réception</text>
 <text x="20.0" y="1447.0" font-size="11" text-anchor="start" font-weight="normal" fill="#555" font-style="italic">Vis à ≈ 15–25 mm des bouts puis tous les ≈ 100–200 mm. Vérifier d'abord la position des 4 trous de fixation de la plaque.</text>
@@ -572,9 +572,9 @@
 <text x="1770.0" y="953.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">17 × 83 × 48</text>
 <text x="1980.0" y="953.0" font-size="11" text-anchor="start" font-weight="normal" fill="#2e7d32">fiche Conrad ✓</text>
 <rect x="1596.0" y="958.0" width="690.0" height="19.0" rx="0" fill="#f5f5f5" stroke="none" stroke-width="0"/>
-<text x="1600.0" y="972.0" font-size="11" text-anchor="start" font-weight="bold" fill="#222">U1 VFD Huanyang 2,2 kW</text>
-<text x="1770.0" y="972.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">≈ 130 × 175 × 160–175</text>
-<text x="1980.0" y="972.0" font-size="11" text-anchor="start" font-weight="normal" fill="#c62828">estimé, à mesurer</text>
+<text x="1600.0" y="972.0" font-size="11" text-anchor="start" font-weight="bold" fill="#222">U1 VFD Vevor 2,2 kW</text>
+<text x="1770.0" y="972.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">125 × 186 × 126</text>
+<text x="1980.0" y="972.0" font-size="11" text-anchor="start" font-weight="normal" fill="#c62828">photo vendeur, trous à mesurer</text>
 <text x="1600.0" y="991.0" font-size="11" text-anchor="start" font-weight="bold" fill="#222">Q0 TC-LW26-20</text>
 <text x="1770.0" y="991.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">65 × 65, corps 43 × 44</text>
 <text x="1980.0" y="991.0" font-size="11" text-anchor="start" font-weight="normal" fill="#2e7d32">fiche ✓</text>
@@ -588,9 +588,9 @@
 <text x="1600.0" y="1054.0" font-size="11" text-anchor="start" font-weight="normal" fill="#555" font-style="italic">✓ = lu sur une fiche technique. Le reste : mesurer à réception avant de percer. Détails : dimensions_composants.md.</text>
 <text x="1600.0" y="1095.0" font-size="15" text-anchor="start" font-weight="bold" fill="#222">Place, chaleur, règles</text>
 <text x="1600.0" y="1117.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">• Surface occupée ≈ 180 000 mm² sur 292 500 : ≈ 38 % libres, surtout entre les rails (air, câblage).</text>
-<text x="1600.0" y="1134.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">• Profondeur : ≈ 215–220 mm devant la plaque. VFD ≈ 160–175 → 40–50 mm devant lui :</text>
+<text x="1600.0" y="1134.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">• Profondeur : ≈ 215–220 mm devant la plaque. VFD 126 → ≈ 95 mm devant lui :</text>
 <text x="1600.0" y="1151.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">  aucun appareil sur la porte (tout est sur le flanc droit). Pi + G3 : ≈ 8 W de plus.</text>
-<text x="1600.0" y="1168.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">• VFD : 80 mm libres au-dessus, 245 en dessous ; air de bas en haut. Ventilateur en bas</text>
+<text x="1600.0" y="1168.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">• VFD : 80 mm libres au-dessus, 240 en dessous ; air de bas en haut. Ventilateur en bas</text>
 <text x="1600.0" y="1185.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">  du flanc gauche, sous le VFD ; grille en haut du flanc droit, au-dessus des alims.</text>
 <text x="1600.0" y="1202.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">• Alims Mean Well : 40 mm au-dessus, 20 en dessous, montage vertical (entrée 230 V en bas).</text>
 <text x="1600.0" y="1219.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">• Séparation : 230 V dans GT2 et GV, très basse tension dans GT1 et à droite ; croiser à 90°.</text>

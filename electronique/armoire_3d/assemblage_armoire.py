@@ -281,13 +281,13 @@ def composants():
     e = borniers(e - 9.5, [GR] * 5 + [BLU] * 5, "X2 36 V")
     borniers(e - 9.5, [VJ] * 6, "PE blindages")
 
-    # ---- U1 VFD Huanyang 2,2 kW ≈ 130 × 175 × 170 (?) vissé sur la plaque
-    u1 = pboite(15, 145, A(110), A(285), PF, PF + 170)
-    ajoute(COMP, "U1 VFD Huanyang 2,2 kW", u1, "#455a64", ecl=(0, 0, 420), etiq=((X(80), Y(A(175)), PF + 172), "U1 VFD"))
-    ajoute(COMP, "U1 VFD Huanyang 2,2 kW", pboite(30, 130, A(125), A(205), PF + 170, PF + 172), "#263238")     # clavier
-    ajoute(COMP, "U1 VFD Huanyang 2,2 kW", pboite(45, 115, A(135), A(155), PF + 172, PF + 173), "#ef5350")     # afficheur
+    # ---- U1 VFD Vevor 2,2 kW ≈ 130 × 175 × 170 (?) vissé sur la plaque
+    u1 = pboite(17.5, 142.5, A(110), A(296), PF, PF + 126)   # Vevor 2,2 kW : 125 × 186 × 126 (photo vendeur)
+    ajoute(COMP, "U1 VFD Vevor 2,2 kW", u1, "#455a64", ecl=(0, 0, 420), etiq=((X(80), Y(A(175)), PF + 128), "U1 VFD"))
+    ajoute(COMP, "U1 VFD Vevor 2,2 kW", pboite(30, 130, A(125), A(205), PF + 126, PF + 128), "#263238")     # clavier
+    ajoute(COMP, "U1 VFD Vevor 2,2 kW", pboite(45, 115, A(135), A(155), PF + 128, PF + 129), "#ef5350")     # afficheur
     for i in range(6):   # ailettes visibles sur le côté
-        ajoute(COMP, "U1 VFD Huanyang 2,2 kW", pboite(15 - 0.01, 15.01, A(235 + i * 7), A(238 + i * 7), PF + 20, PF + 150), "#263238")
+        ajoute(COMP, "U1 VFD Vevor 2,2 kW", pboite(17.5 - 0.01, 17.51, A(235 + i * 7), A(238 + i * 7), PF + 20, PF + 110), "#263238")
 
     # ---- flanc gauche : E1 ventilateur Elmeko LV 80 (80 × 80, 40,5 dedans ✓)
     yv = H - 450
@@ -443,13 +443,13 @@ def cables():
     # K1 (bas, L'/N') → G1 (entrée en bas) et → VFD R/S (en bas du VFD)
     for t, dx, gx in ((BR, 4, 10), (BL, 13, 30)):
         cable(t, bas(K1x + dx), [G(K1x + dx, 230), G(G1x + gx, 230)], (X(G1x + gx), Y(Y1 + 55), RF + 105))
-        cable(t, bas(K1x + dx), [G(K1x + dx, 230), G(175, 230), G(175, A(300))], (X(60 + gx), Y(A(280)), PF + 150))
+        cable(t, bas(K1x + dx), [G(K1x + dx, 230), G(175, 230), G(175, A(300))], (X(60 + gx), Y(A(290)), PF + 100))
     cable(VJ, X1(6), [G(175, 452), G(175, 230), G(G1x + 20, 230)], (X(G1x + 20), Y(Y1 + 55), RF + 105))
-    cable(VJ, X1(7), [G(175, 452), G(175, A(300))], (X(110), Y(A(280)), PF + 150))
+    cable(VJ, X1(7), [G(175, 452), G(175, A(300))], (X(110), Y(A(290)), PF + 100))
     # VFD U/V/W/PE → broche : ÖLFLEX CHAIN 809 CY par la gauche de la plaque, GT3, presse-étoupe M20
     gx, gz = GP_X0 + 40, GP_Z0 + 40
-    cable("ÖLFLEX CHAIN 809 CY 4G1 (broche)", (X(40), Y(A(280)), PF + 120),
-          [(X(8), Y(A(297)), PF + 60), (X(8), Y(530), PF + 40), (X(30), Y(535), PF + 15)],
+    cable("ÖLFLEX CHAIN 809 CY 4G1 (broche)", (X(40), Y(A(290)), PF + 100),
+          [(X(8), Y(A(305)), PF + 60), (X(8), Y(530), PF + 40), (X(30), Y(535), PF + 15)],
           (gx, -30, gz))
     # --- TBT : G2 (+V/−V en haut) → GT1 → GV → X3 ; G1 (+36/0 V en haut) → X2
     for t, dx, i in ((RO, 10, 0), (NO, 30, 10)):
@@ -470,7 +470,7 @@ def cables():
     for t, i, dz in ((RO, 9, -6), (NO, 19, 6)):
         cable(t, X3(i, "bas"), [G(80 + dz, 535), G(4, 535), (12, H - 520, PF + 40), (12, H - 450, Z_FLANC + dz)], (42, H - 450 - 20, Z_FLANC + dz))
     # PiBot → VFD (W1 : FOR, DCM, VI, ACM) : UNITRONIC FD CY ≤ 1 m
-    cable("UNITRONIC FD CY 4×0,25 (signaux)", (X(199), Y(270), RF + 30), [G(175, 270), G(175, A(125))], (X(144), Y(A(123)), PF + 150))
+    cable("UNITRONIC FD CY 4×0,25 (signaux)", (X(199), Y(270), RF + 30), [G(175, 270), G(175, A(125))], (X(142), Y(A(123)), PF + 100))
     # PiBot → moteurs (4 UNITRONIC, sortie en bas du boîtier) et X2 → moteurs (4 ÖLFLEX FD 810), par GT3
     for i in range(4):
         gx2 = GP_X0 + 225 + i * 30
@@ -526,9 +526,9 @@ def degagements():
         ("G2 : 40 au-dessus", 249.5, 302, Y1 - 45 - 40, Y1 - 45, RF, RF + 54.5, "Mean Well HDR"),
         ("G2 : 20 en dessous", 249.5, 302, Y1 + 45, Y1 + 45 + 20, RF, RF + 54.5, "Mean Well HDR"),
         ("G1/G2 : 5 entre eux", 244.5, 249.5, Y1 - 45, Y1 + 45, RF, RF + 54.5, "Mean Well"),
-        ("U1 VFD : 50 au-dessus", 15, 145, A(60), A(110), PF, PF + 170, "choix de jéjé (5 cm)"),
-        ("U1 VFD : 50 en dessous", 15, 145, A(285), A(335), PF, PF + 170, "choix de jéjé (5 cm)"),
-        ("U1 VFD : 40 devant (air, câbles)", 15, 145, A(110), A(285), PF + 173.5, PF + 213, "accès au clavier"),
+        ("U1 VFD : 50 au-dessus", 17.5, 142.5, A(60), A(110), PF, PF + 126, "choix de jéjé (5 cm)"),
+        ("U1 VFD : 50 en dessous", 17.5, 142.5, A(296), A(346), PF, PF + 126, "choix de jéjé (5 cm)"),
+        ("U1 VFD : 40 devant (air, câbles)", 17.5, 142.5, A(110), A(296), PF + 129.5, PF + 169.5, "accès au clavier"),
     ]
     return [(n, pboite(a, b, c, d, e, f), r) for (n, a, b, c, d, e, f, r) in zones]
 
