@@ -108,7 +108,7 @@ Il faut QElectroTech installé (la collection est lue dans `/usr/share/qelectrot
 Nouveau folio 10 « Raspberry Pi A2 » : le Pi quitte le folio 4. G3 y arrive par deux renvois, +5 V et 0 V. La nomenclature passe au folio 11.
 Dessiné en pointillés, à monter plus tard :
 - **S4** : bouton « Arrêt Pi », XB5AW36B5. Son contact est entre GPIO3 et GND, sur le circuit 3,3 V. **H4** est la LED 24 V intégrée au bouton.
-- **K2** : relais statique slim OMCH SSR-41FDD (AliExpress, ≈ 7 CHF), commandé par GPIO17. Le Crydom DRA1-MPDCD3 (Conrad, 77.95) reste l'alternative. **R1** (2,2 kΩ 1 W) n'est à ajouter que si la LED luit faiblement quand K2 est ouvert.
+- **K2** : relais statique slim LCTC SSR-41FDD sur socle rail DIN 41F-1Z-DD (AliExpress 1005008875081250, ≈ 3–7 CHF ; bornes A3+/A4− commande, A2+/A1− sortie), commandé par GPIO17. Le Crydom DRA1-MPDCD3 (Conrad, 77.95) reste l'alternative. **R1** (2,2 kΩ 1 W) n'est à ajouter que si la LED luit faiblement quand K2 est ouvert.
 - **X3:21 / X3:22** : 2 bornes en plus.
 - **X5** : traversée USB vers le Pi.
 

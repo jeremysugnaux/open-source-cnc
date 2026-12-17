@@ -112,9 +112,9 @@ DATA = [
  ("Option : poussoir lumineux Schneider XB5AW36B5 (S4), bleu, LED 24 V, 1 NO + 1 NF, Ø 22 mm", CONRAD, "https://www.conrad.ch/fr/search.html?search=1982312", "1", 27.95, "CHF",
   "À monter plus tard. Bouton « Arrêt Pi » : appui 3 s = arrêt propre du Raspberry Pi, appui court quand le Pi est arrêté = redémarrage (contact NO entre GPIO3 / broche 5 et GND / broche 6, jamais de 24 V). "
   "La LED 24 V montre l'état du Pi (lent = démarrage, fixe = prêt, rapide = arrêt en cours, éteinte = arrêté), commandée par K2. Flanc droit, sous S3. Conrad n° 1982312 (27.95, 14 déc). Voir electronique/raspberry_pi/."),
- ("Option : relais statique slim OMCH SSR-41FDD (K2) sur socle rail DIN, commande 3–32 V DC, sortie DC 6 A", ALI, "https://www.aliexpress.com/item/1005010449854749.html", "1", 6.95, "CHF",
+ ("Option : relais statique slim LCTC SSR-41FDD + socle rail DIN 41F-1Z-DD (K2), commande 3–32 V DC, sortie DC 6 A", ALI, "https://www.aliexpress.com/item/1005008875081250.html", "1", 6.95, "CHF",
   "À monter plus tard, avec S4. Interface 3,3 V → 24 V : le GPIO17 du Pi commande la LED 24 V du bouton sans jamais mettre de 24 V sur le Pi. "
-  "Choisir la variante 41FDD (commande DC, sortie DC) AVEC socle rail DIN, pas 41FDA (sortie AC) ni le relais nu à souder. Sortie marquée « 2+ 1− » : +24 sur la borne 2. Prix de la recherche AliExpress du 14 déc, à confirmer sur la fiche. "
+  "Annonce LCTC dont la photo montre le relais enfiché dans son socle noir 41F-1Z-DD sur rail DIN (bornes A3+/A4− commande, A2+/A1− sortie). Choisir la variante SSR-41FDD + socle, pas 41FDA (sortie AC) ni le relais nu. Prix dès 0.97 dans la recherche du 17 déc, environ 3–7 CHF avec socle : à lire sur la fiche (prix de la ligne = estimation). Remplace l annonce OMCH 1005010449854749, dont la photo ne montrait pas de socle. "
   "Alternative de marque, livrée vite : Crydom DRA1-MPDCD3, Conrad n° 505355, 77.95 CHF (avec elle, R1 obligatoire, 20 mA mini)."),
  ("Option : résistance 2,2 kΩ 1 W (R1, seulement si la LED luit faiblement K2 ouvert)", CONRAD, "https://www.conrad.ch/fr/search.html?search=r%C3%A9sistance%202.2%20kOhm%201%20W", "1", None, "CHF",
   "En parallèle sur la LED de S4 : absorbe le petit courant de fuite du relais statique. À ajouter seulement si besoin (≈ 0.50 CHF)."),
