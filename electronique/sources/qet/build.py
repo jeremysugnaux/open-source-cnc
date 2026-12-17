@@ -104,7 +104,7 @@ X4 = custom("X4_traversee_RJ45", "Traversée RJ45", 70, 40, [(-45, 0, "w", "int.
 X5 = custom("X5_traversee_USB", "Traversée USB (option)", 70, 40, [(-45, 0, "w", "int.", 1)],
             T(-8, -4, "USB-A", 8, True) + T(-8, 8, "flanc droit", 7))
 K2 = custom("K2_SSR-41FDD", "Relais statique OMCH SSR-41FDD", 160, 90,
-            [(-100, -20, "w", "3 (+)", 1), (-100, 20, "w", "4 (−)", 1), (100, -20, "e", "1 (+)", 1), (100, 20, "e", "2 (−)", 1)],
+            [(-100, -20, "w", "3 (+)", 1), (-100, 20, "w", "4 (−)", 1), (100, -20, "e", "2 (+)", 1), (100, 20, "e", "1 (−)", 1)],
             T(-40, -30, "OMCH SSR-41FDD", 7, True) + T(-40, -4, "cde 3–32 V DC", 7) + T(-40, 8, "sortie DC 6 A", 7) + T(-40, 20, "slim rail DIN", 7))
 LAMP = std(A + "380_signaling_operating/11_optical_signaling/lampe2.elmt")
 RES = std(A + "395_electronics_semiconductors/01_resistors/resistance.elmt")
@@ -452,7 +452,7 @@ rows8 = [
     ("X3", "13", "0V", "X3:11", "A1 GND, pont X3:14…19", "5"),
     ("X3", "14…19", "0V", "pont", "B1…B6 bleu", "5"),
     ("X3", "20", "0V", "pont", "E1 ventilateur − · G3 −Vin", "3"),
-    ("X3", "21", "+24", "fil depuis X3:10", "OPTION : K2 1 (+), LED S4", "9"),
+    ("X3", "21", "+24", "fil depuis X3:10", "OPTION : K2 2 (+), LED S4", "9"),
     ("X3", "22", "0V", "fil depuis X3:20", "OPTION : LED S4 (H4) (+ R1)", "9"),
 ]
 cols8 = [40, 120, 190, 280, 420, 700]
@@ -497,10 +497,10 @@ x321 = borne(fpi, 760, 460, "X3:21", lp=(8, -14))
 fpi.text(772, 476, "+24 : pont par fil depuis X3:10 (folio 4)", 7)
 x322 = borne(fpi, 1000, 690, "X3:22", lp=(8, -14))
 fpi.text(1012, 696, "0 V : pont par fil depuis X3:20", 7)
-fpi.wire(x321.t(1), k2.t("1 (+)"), "+24", RD, dash=True)
+fpi.wire(x321.t(1), k2.t("2 (+)"), "+24", RD, dash=True)
 h4 = fpi.add(LAMP, 860, 630, "H4", lpos=(-40, -10), texts=[(-110, 40, "LED 24 V du bouton S4 (X1-X2)")])
 r1 = fpi.add(RES, 940, 630, "R1", lpos=(14, -10), texts=[(14, 4, "2,2 kΩ 1 W"), (14, 16, "si besoin")])
-fpi.wire(k2.t("2 (−)"), h4.t(0), "S4L", RD, dash=True)
+fpi.wire(k2.t("1 (−)"), h4.t(0), "S4L", RD, dash=True)
 fpi.wire(h4.t(0), r1.t(0), "", RD, dash=True)
 fpi.wire(h4.t(1), x322.t(0), "0V", DB, dash=True)
 fpi.wire(r1.t(1), x322.t(0), "", DB, dash=True)

@@ -114,7 +114,7 @@ DATA = [
   "La LED 24 V montre l'état du Pi (lent = démarrage, fixe = prêt, rapide = arrêt en cours, éteinte = arrêté), commandée par K2. Flanc droit, sous S3. Conrad n° 1982312 (27.95, 14 déc). Voir electronique/raspberry_pi/."),
  ("Option : relais statique slim OMCH SSR-41FDD (K2) sur socle rail DIN, commande 3–32 V DC, sortie DC 6 A", ALI, "https://www.aliexpress.com/item/1005010449854749.html", "1", 6.95, "CHF",
   "À monter plus tard, avec S4. Interface 3,3 V → 24 V : le GPIO17 du Pi commande la LED 24 V du bouton sans jamais mettre de 24 V sur le Pi. "
-  "Choisir la variante 41FDD (commande DC, sortie DC), pas 41FDA (sortie AC). Prix de la recherche AliExpress du 14 déc, à confirmer sur la fiche. "
+  "Choisir la variante 41FDD (commande DC, sortie DC) AVEC socle rail DIN, pas 41FDA (sortie AC) ni le relais nu à souder. Sortie marquée « 2+ 1− » : +24 sur la borne 2. Prix de la recherche AliExpress du 14 déc, à confirmer sur la fiche. "
   "Alternative de marque, livrée vite : Crydom DRA1-MPDCD3, Conrad n° 505355, 77.95 CHF (avec elle, R1 obligatoire, 20 mA mini)."),
  ("Option : résistance 2,2 kΩ 1 W (R1, seulement si la LED luit faiblement K2 ouvert)", CONRAD, "https://www.conrad.ch/fr/search.html?search=r%C3%A9sistance%202.2%20kOhm%201%20W", "1", None, "CHF",
   "En parallèle sur la LED de S4 : absorbe le petit courant de fuite du relais statique. À ajouter seulement si besoin (≈ 0.50 CHF)."),
