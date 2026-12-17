@@ -103,9 +103,9 @@ X4 = custom("X4_traversee_RJ45", "Traversée RJ45", 70, 40, [(-45, 0, "w", "int.
             T(-8, -4, "RJ45", 8, True) + T(-8, 8, "flanc droit", 7))
 X5 = custom("X5_traversee_USB", "Traversée USB (option)", 70, 40, [(-45, 0, "w", "int.", 1)],
             T(-8, -4, "USB-A", 8, True) + T(-8, 8, "flanc droit", 7))
-K2 = custom("K2_SSR-41FDD", "Relais statique OMCH SSR-41FDD", 160, 90,
-            [(-100, -20, "w", "3 (+)", 1), (-100, 20, "w", "4 (−)", 1), (100, -20, "e", "2 (+)", 1), (100, 20, "e", "1 (−)", 1)],
-            T(-40, -30, "OMCH SSR-41FDD", 7, True) + T(-40, -4, "cde 3–32 V DC", 7) + T(-40, 8, "sortie DC 6 A", 7) + T(-40, 20, "slim rail DIN", 7))
+K2 = custom("K2_SSR-41FDD", "Relais statique LCTC SSR-41FDD", 160, 90,
+            [(-100, -20, "w", "A3+", 1), (-100, 20, "w", "A4−", 1), (100, -20, "e", "A2+", 1), (100, 20, "e", "A1−", 1)],
+            T(-40, -30, "LCTC SSR-41FDD", 7, True) + T(-40, -4, "cde 3–32 V DC", 7) + T(-40, 8, "sortie DC 6 A", 7) + T(-40, 20, "socle 41F-1Z-DD", 7))
 LAMP = std(A + "380_signaling_operating/11_optical_signaling/lampe2.elmt")
 RES = std(A + "395_electronics_semiconductors/01_resistors/resistance.elmt")
 
@@ -452,7 +452,7 @@ rows8 = [
     ("X3", "13", "0V", "X3:11", "A1 GND, pont X3:14…19", "5"),
     ("X3", "14…19", "0V", "pont", "B1…B6 bleu", "5"),
     ("X3", "20", "0V", "pont", "E1 ventilateur − · G3 −Vin", "3"),
-    ("X3", "21", "+24", "fil depuis X3:10", "OPTION : K2 2 (+), LED S4", "9"),
+    ("X3", "21", "+24", "fil depuis X3:10", "OPTION : K2 A2+, LED S4", "9"),
     ("X3", "22", "0V", "fil depuis X3:20", "OPTION : LED S4 (H4) (+ R1)", "9"),
 ]
 cols8 = [40, 120, 190, 280, 420, 700]
@@ -491,16 +491,16 @@ fpi.wire(a2.t("GPIO3 (5)"), s4.t(0), "", BK, dash=True)
 fpi.wire(s4.t(1), a2.t("GND (6)"), "", BK, dash=True)
 # K2 : relais statique 3,3 V → 24 V pour la LED H4 du bouton S4
 k2 = fpi.add(K2, 600, 560, "K2", lpos=(-80, -62))
-fpi.wire(a2.t("GPIO17 (11)"), k2.t("3 (+)"), "", BK, dash=True)
-fpi.wire(a2.t("GND (9)"), k2.t("4 (−)"), "", BK, dash=True)
+fpi.wire(a2.t("GPIO17 (11)"), k2.t("A3+"), "", BK, dash=True)
+fpi.wire(a2.t("GND (9)"), k2.t("A4−"), "", BK, dash=True)
 x321 = borne(fpi, 760, 460, "X3:21", lp=(8, -14))
 fpi.text(772, 476, "+24 : pont par fil depuis X3:10 (folio 4)", 7)
 x322 = borne(fpi, 1000, 690, "X3:22", lp=(8, -14))
 fpi.text(1012, 696, "0 V : pont par fil depuis X3:20", 7)
-fpi.wire(x321.t(1), k2.t("2 (+)"), "+24", RD, dash=True)
+fpi.wire(x321.t(1), k2.t("A2+"), "+24", RD, dash=True)
 h4 = fpi.add(LAMP, 860, 630, "H4", lpos=(-40, -10), texts=[(-110, 40, "LED 24 V du bouton S4 (X1-X2)")])
 r1 = fpi.add(RES, 940, 630, "R1", lpos=(14, -10), texts=[(14, 4, "2,2 kΩ 1 W"), (14, 16, "si besoin")])
-fpi.wire(k2.t("1 (−)"), h4.t(0), "S4L", RD, dash=True)
+fpi.wire(k2.t("A1−"), h4.t(0), "S4L", RD, dash=True)
 fpi.wire(h4.t(0), r1.t(0), "", RD, dash=True)
 fpi.wire(h4.t(1), x322.t(0), "0V", DB, dash=True)
 fpi.wire(r1.t(1), x322.t(0), "", DB, dash=True)
@@ -547,7 +547,7 @@ rows9 = [
     ("X3", "20 (+2)", "Bornier 24 V (X3:21/22 en option)", "PT2.5", "AliExpress", "3, 5, 8, 9"),
     ("X4", "1", "Traversée RJ45 Cat6 + patch 0,5 m", "Neutrik NE8FDX-P6 · Digitus DK-1632-A-005S", "Conrad 1419447, 3409838", "9"),
     ("S4/H4", "1", "OPTION : poussoir lumineux « Arrêt Pi », LED 24 V", "Schneider XB5AW36B5 (bleu, 1 NO + 1 NF)", "Conrad 1982312", "9"),
-    ("K2", "1", "OPTION : relais statique 3,3 V → 24 V (LED de S4)", "OMCH SSR-41FDD (alt. Crydom DRA1-MPDCD3)", "AliExpress", "9"),
+    ("K2", "1", "OPTION : relais statique 3,3 V → 24 V (LED de S4)", "LCTC SSR-41FDD (alt. Crydom DRA1-MPDCD3)", "AliExpress", "9"),
     ("R1", "1", "OPTION : résistance de fuite de K2, si besoin", "2,2 kΩ 1 W", "Conrad", "9"),
     ("X5", "1", "OPTION : traversée USB-A (vers un USB du Pi)", "Neutrik NAUSB-W", "Conrad 746647", "9"),
     ("W1", "1", "Câble commande variateur U1, ≤ 1 m", "UNITRONIC FD CY 4×0,25 blindé", "Conrad", "5, 7"),
