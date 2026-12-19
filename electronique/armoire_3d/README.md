@@ -1,7 +1,7 @@
-# Armoire électrique en 3D (10 déc. 2026)
+# Armoire électrique en 3D (10 déc. 2026, mis à jour le 17 déc. pour le coffret 700 × 500)
 
-Modèle 3D de l'armoire selon le **plan d'implantation rév. D** (coffret Schneider Spacial S3D **NSYS3D6525P**,
-H 600 × L 500 × P 250, plaque ≈ 450 × 550) et le **schéma rév. F**, câbles compris.
+Modèle 3D de l'armoire selon le **plan d'implantation rév. E** (coffret Schneider Spacial S3D **NSYS3D7525P**,
+H 700 × L 500 × P 250, plaque mesurée 450 × 650) et le **schéma rév. F**, câbles compris.
 
 | Fichier | Contenu |
 |---|---|
@@ -21,11 +21,11 @@ Régénérer : `pip install cadquery pyvista` puis `xvfb-run -a python3 electron
 ## Ce qui est modélisé
 
 - **Coffret** acier 1,5 mm, porte à charnières à gauche avec joint, goujons M8, découpes des flancs et du toit, plaque passe-câbles.
-- **Plaque de montage**, 4 **rails DIN** 35 × 7,5 (profil chapeau), 4 **goulottes** 30 × 30 à fentes + couvercles (GT1, GT2, GV, GT3).
+- **Plaque de montage**, 4 **rails DIN** 35 × 7,5 (profil chapeau), 4 **goulottes** 35 de large à fentes + couvercles (GT1, GT2, GV, GT3).
 - **Rail 1** : butées, G1 XDR-240E-36 (40 × 124,2 × 116 ✓), G2 HDR-60-24 (52,5 × 90 × 54,5 ✓), F1 C10 1P+N (36 × 85 × 70, estimé), K1 Finder 22.32 (17,5 × 84 × 60,8 ✓) + bloc 022.33, G3 DDR-15G-5 (17,5 × 93 × 56 ✓).
 - **Rail 2** : PiBot dans son boîtier (≈ 160 × 100 × 45, estimé). **Rail 4** : Raspberry Pi 4 en boîtier DIN (≈ 105 × 90 × 60, estimé).
-- **Rail 3** : borniers X1 (13), X3 (21), X2 (10) en 5,2 mm, couleurs gris / bleu / vert-jaune, plaques d'extrémité et butées.
-- **U1 VFD** Huanyang 2,2 kW ≈ 130 × 175 × 170 (estimé), clavier et afficheur.
+- **Rail 3** d'un seul morceau : X1 (13) à gauche, rail nu sous la GV (passage des câbles vers GT3), puis X3 (21), X2 (10) et 6 PE blindages, en 5,2 mm, couleurs gris / bleu / vert-jaune, plaques d'extrémité et butées.
+- **U1 VFD** Vevor 2,2 kW 125 × 186 × 126 (photo vendeur, entraxe des trous à mesurer), clavier et afficheur.
 - **Flancs** : E1 ventilateur LV 80 (gauche), E2 grille GV 80, Q0, S2, S1, S3, X0 embase C14, X4 RJ45 (droit), tous à 150 du fond. **Toit** : antenne Wi-Fi SMA.
 - **Presse-étoupes** : M20 laiton (broche) + 14 × M16. **S0 AU Pizzato** : déporté sur la machine, posé à côté du coffret pour l'échelle.
 - **Câbles** (tubes au diamètre réel) : brun / bleu / vert-jaune 1,5 mm² (230 V), rouge / noir 0,75 mm² (24 V), orange (+36 V),
@@ -49,5 +49,5 @@ Régénérer : `pip install cadquery pyvista` puis `xvfb-run -a python3 electron
 
 - Composants en volumes simplifiés : les STEP constructeur (Schneider, Mean Well, Finder) n'ont pas pu être téléchargés depuis le cloud.
   Le script les utilise automatiquement s'ils sont déposés dans `step_constructeur/`.
-- Cotes du coffret intérieur, de la plaque (≈ 450 × 550), de la plaque passe-câbles (≈ 445 × 130), du VFD, du boîtier PiBot et du boîtier du Pi : estimées.
+- Cotes du coffret intérieur, de la plaque (450 × 650 mesurée), de la plaque passe-câbles (≈ 445 × 130), du VFD, du boîtier PiBot et du boîtier du Pi : estimées.
 - Le tracé des câbles est indicatif (chemins dans les goulottes, pas un plan de câblage) ; les collisions des câbles ne sont pas contrôlées.

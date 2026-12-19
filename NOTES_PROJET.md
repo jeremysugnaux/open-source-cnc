@@ -16,7 +16,7 @@ Journal des choix faits pendant la préparation de la machine (déc. 2026). À r
 - Contrôleur PiBot V5.88 Ultra (FluidNC, ESP32-S3, 10 entrées isolées, 0–10 V + RS485). 4 moteurs Leadshine iCL57-23 (driver intégré, 20–50 V). Raspberry Pi 4 + CNCjs dans l'armoire (A2, alim 5 V DDR-15G-5 = G3).
 - Alim moteurs Mean Well XDR-240E-36 (G1, après K1), alim 24 V HDR-60-24 (G2, avant K1 : PiBot, Pi, capteurs toujours sous tension).
 - Broche 2,2 kW air + VFD Huanyang (option broche ronde Ø80 à eau : `mecanique/broche_ronde/`), câble Lapp ÖLFLEX CHAIN 809 CY 4G1.
-- Coffret Schneider Spacial S3D 600 × 500 × 250 (plan d'implantation rév. D). Arrivée par embase C14.
+- Coffret Schneider Spacial S3D H 700 × L 500 × P 250, plaque 450 × 650 (plan d'implantation rév. E, 17 déc.). Arrivée par embase C14.
 - Commandes sur le flanc droit : Q0 (TC-LW26-20), Marche XB5AA31, Arrêt XB5AA42 (= fin de séance), sélecteur broche S3 XB5AD21 + ZBE101 (S3-1 dans le circuit de commande, S3-2 → IN9 `safety_door_pin`). AU Pizzato 2 NF déporté.
 - K1 Finder 22.32.0.024.4320 + bloc auxiliaire Finder 022.33 (13-14 auto-maintien, 23-24 en série avec S0 21-22 → IN8). Le relais KA1 (38.51) a été retiré.
 - F1 = ABB SN201-C10 1P+N, pas de FI dans l'armoire (FI 30 mA de l'installation ; type F/B si le VFD le fait déclencher).
