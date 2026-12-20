@@ -72,13 +72,14 @@ Testé avec QElectroTech 0.90 (Linux) le 14 décembre 2026 : le fichier s'ouvre 
 | 1 | Page de garde, sommaire, points à vérifier, sécurité |
 | 2 | **Synthèse** : vue d'ensemble de toute l'armoire sur une page (blocs et liaisons : 230 V, alims, AU/K1, PiBot, moteurs, broche) |
 | 3 | Puissance 230 V : embase C14 (X0), Q0, F1, bornier X1, contacteur K1, terre PE1…PE9 |
-| 4 | Alimentations G2 24 V (avant K1) et G1 36 V (après K1), bornier X3, ventilateur E1, convertisseur G3 24 → 5 V, Raspberry Pi A2, traversée RJ45 X4 |
+| 4 | Alimentations G2 24 V (avant K1) et G1 36 V (après K1), bornier X3, ventilateur E1 |
 | 5 | Commande 24 V : arrêt d'urgence S0 (11-12), Arrêt S2, Marche S1, auto-maintien par le bloc 022.33 de K1 (13-14), bobine K1 ; S0 21-22 + K1 23-24 vers la PiBot |
 | 6 | PiBot A1 : alimentation et entrées, capteurs B1…B6, palpeur B7, entrée AU ; **sortie broche** (RELAIS NO/COM, 0-10V, GND) avec renvois vers U1 au folio 8 |
 | 7 | PiBot A1 : sorties drivers, moteurs M2…M5 (iCL57-23), bornier X2 |
 | 8 | Variateur U1, broche M1 ; commande FOR, DCM, VI, ACM arrivant de la PiBot (renvois du folio 6, câble W1) |
 | 9 | Liste des bornes X1, X2, X3 |
-| 10 | Nomenclature |
+| 10 | Mini PC A2, alim 12 V G4, traversées X4 / X5 / X6 ; options S4, K2, H4, V1, R1 (rév. G) |
+| 11 | Nomenclature |
 
 Les renvois entre folios (petites flèches) sont liés : QElectroTech affiche le folio et la case de l'autre bout (ex. « 3-B2 »). La bobine K1 est liée à ses contacts (pôles et bloc 022.33) (références croisées).
 
@@ -113,3 +114,13 @@ Dessiné en pointillés, à monter plus tard :
 - **X5** : traversée USB vers le Pi.
 
 X4 (RJ45 Neutrik NE8FDX-P6) est ferme. Script et installation de la LED d'état : `electronique/raspberry_pi/`.
+
+## Rév. G du 20 déc. 2026 : mini PC à la place du Raspberry Pi
+
+Le Raspberry Pi A2 et son convertisseur G3 (DDR-15G-5) sont **retirés**. A2 devient un mini PC sans ventilateur **Shuttle DL40N** (Intel N150), qui fait tourner le serveur de l'interface (`interface/`) et l'écran tactile 27". Détail, BIOS et installation : `../mini_pc/LISEZMOI.md`.
+
+- **Folio 3** : deux bornes de plus, **X1:L3 / X1:N3** (pont depuis L2 / N2, donc AVANT K1) et **X1:PE9** (qui était en réserve) vers **G4**. X1 passe de 13 à 15 bornes. Le PC reste allumé pendant un AU, comme la PiBot.
+- **Folio 4** : G3 et ses renvois supprimés. X3:10 / X3:20 n'alimentent plus que le ventilateur E1.
+- **Folio 10** : **G4** Mean Well HDR-60-12 (230 V → 12 V, 54 W, réglée à 12,0 V) → cordon DC 5,5/2,5 → A2. USB1 → PiBot A1 (port CP2102), LAN1 → X4, HDMI → **X6** (nouvelle traversée Neutrik NAHDMI-W), USB2 → X5 (tactile de l'écran, n'est plus une option). LAN2 et USB3 en réserve.
+- **S4 / K2 (options)** : le mini PC n'a pas de GPIO. Le bouton passe par le **port série COM1** du DL40N (SUB-D 9, ±12 V RS232) : contact NO de S4 entre **DTR (4)** et **DSR (6)** ; **RTS (7)** commande K2 à travers la diode **V1** (1N4148), qui bloque la tension négative au repos ; GND (5) → A4− de K2. Le reste (K2, H4, R1, X3:21/22) ne change pas. Dans le câble du pupitre, les fils « GPIO3 » et « GND Pi » deviennent « DTR » et « DSR » ; le fil vers K2 reste dans l'armoire.
+- Synthèse et nomenclature mises à jour. Les aperçus `apercu/` et le PDF sont régénérés (PDF = images des folios). `../schema_armoire_CNC.svg` (rév. F) n'est pas mis à jour : le `.qet` reste la référence.

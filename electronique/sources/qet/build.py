@@ -90,18 +90,21 @@ def icl57(name):
 
 ICL = icl57("M")
 
-G3 = custom("G3_DDR-15G-5", "Mean Well DDR-15G-5 (24 V → 5 V)", 120, 70,
-            [(-70, -15, "w", "-Vin", 1), (-70, 15, "w", "+Vin", 1), (70, -15, "e", "+5V", 1), (70, 15, "e", "0V", 1)],
-            T(-35, -24, "DDR-15G-5", 8, True) + T(-35, -2, "9–36 V → 5 V", 7) + T(-35, 10, "3 A, isolé", 7))
-A2 = custom("A2_Raspberry_Pi_v2", "Raspberry Pi 4 (CNCjs)", 240, 160,
-            [(-140, -40, "w", "5V", 1), (-140, -10, "w", "GND", 1),
-             (140, -50, "e", "USB1", 1), (140, -20, "e", "ETH", 1), (140, 60, "e", "USB2", 1),
-             (-90, 100, "s", "GPIO3 (5)", 1), (-60, 100, "s", "GND (6)", 1), (30, 100, "s", "GND (9)", 1), (60, 100, "s", "GPIO17 (11)", 1)],
-            T(-60, -50, "Raspberry Pi 4 B", 9, True) + T(-60, -34, "CNCjs, support DIN", 7)
-            + T(-60, -18, "(n°) = broche du connecteur 40 pts", 7))
+G4 = alim("G4_HDR-60-12", "Mean Well HDR-60-12", "12 V 4,5 A 54 W")
+A2 = custom("A2_mini_PC_DL40N", "Mini PC Shuttle DL40N (serveur interface)", 260, 200,
+            [(-150, -60, "w", "DC 12V", 1), (-150, -30, "w", "DC 0V", 1),
+             (150, -80, "e", "USB1", 1), (150, -55, "e", "LAN1", 1), (150, -30, "e", "LAN2", 1),
+             (150, 0, "e", "HDMI", 1), (150, 25, "e", "USB2", 1), (150, 60, "e", "USB3", 1),
+             (-90, 120, "s", "DTR (4)", 1), (-60, 120, "s", "DSR (6)", 1), (30, 120, "s", "GND (5)", 1), (60, 120, "s", "RTS (7)", 1)],
+            T(-90, -70, "Shuttle DL40N (N150)", 9, True) + T(-90, -54, "sans ventilateur · Debian", 7)
+            + T(-90, -42, "DC 5,5/2,5 : 12 V ±5 % ou 19 V", 7)
+            + T(-90, 50, "COM1 RS232 : (n°) = broche SUB-D 9", 7))
 X4 = custom("X4_traversee_RJ45", "Traversée RJ45", 70, 40, [(-45, 0, "w", "int.", 1)],
             T(-8, -4, "RJ45", 8, True) + T(-8, 8, "flanc droit", 7))
-X5 = custom("X5_traversee_USB", "Traversée USB (option)", 70, 40, [(-45, 0, "w", "int.", 1)],
+X6 = custom("X6_traversee_HDMI", "Traversée HDMI", 70, 40, [(-45, 0, "w", "int.", 1)],
+            T(-8, -4, "HDMI", 8, True) + T(-8, 8, "flanc droit", 7))
+DIODE = std(A + "395_electronics_semiconductors/11_diodes/diode.elmt")
+X5 = custom("X5_traversee_USB", "Traversée USB (tactile)", 70, 40, [(-45, 0, "w", "int.", 1)],
             T(-8, -4, "USB-A", 8, True) + T(-8, 8, "flanc droit", 7))
 K2 = custom("K2_SSR-41FDD", "Relais statique LCTC SSR-41FDD", 160, 90,
             [(-100, -20, "w", "A3+", 1), (-100, 20, "w", "A4−", 1), (100, -20, "e", "A2+", 1), (100, 20, "e", "A1−", 1)],
@@ -110,19 +113,19 @@ LAMP = std(A + "380_signaling_operating/11_optical_signaling/lampe2.elmt")
 RES = std(A + "395_electronics_semiconductors/01_resistors/resistance.elmt")
 
 P = Project("Armoire électrique CNC Teys Cocset")
-INFO = dict(author="jéjé (généré par Claude)", date="20261214", filename="armoire_CNC.qet",
-            plant="CNC Teys Cocset", locmach="Armoire électrique", indexrev="F")
+INFO = dict(author="jéjé (généré par Claude)", date="20261220", filename="armoire_CNC.qet",
+            plant="CNC Teys Cocset", locmach="Armoire électrique", indexrev="G")
 
 f1 = P.folio("Page de garde, sommaire, points à vérifier")
 f0 = P.folio("Synthèse : vue d'ensemble de l'armoire", cols=26, rows=11)
 f2 = P.folio("Puissance 230 V : arrivée, Q0, F1, K1, terre")
-f3 = P.folio("Alimentations 24 V (G2), 36 V (G1), 5 V (G3), Raspberry Pi, ventilateur")
+f3 = P.folio("Alimentations 24 V (G2), 36 V (G1), ventilateur")
 f4 = P.folio("Commande 24 V : arrêt d'urgence, Arrêt, Marche, K1 (auto-maintien 022.33)")
 f5 = P.folio("PiBot : alimentation, entrées (capteurs, palpeur, AU, porte S3), sortie broche")
 f6 = P.folio("Moteurs pas à pas iCL57-23 (X, Y1, Y2, Z)")
 f7 = P.folio("Broche 2,2 kW, variateur U1, verrou broche S3")
 f8 = P.folio("Borniers X1, X2, X3")
-fpi = P.folio("Raspberry Pi A2 : bouton d'arrêt S4 lumineux, LED d'état, ports X4 / X5")
+fpi = P.folio("Mini PC A2 : alim 12 V (G4), PiBot, écran, réseau X4, bouton S4 (COM1)")
 f9 = P.folio("Nomenclature")
 
 
@@ -166,6 +169,14 @@ f2.wire(f1d.t(2), x1l1.t(0), "L", BR)
 f2.wire(f1d.t(3), x1n1.t(0), "N", BL)
 f2.wire(x1l1.t(0), x1l2.t(0), "L", BR)
 f2.wire(x1n1.t(1), x1n2.t(1), "N", BL)
+x1l3 = borne(f2, 500, 500, "X1:L3")
+x1n3 = borne(f2, 545, 500, "X1:N3")
+f2.wire(x1l2.t(0), x1l3.t(0), "L", BR)
+f2.wire(x1n2.t(1), x1n3.t(1), "N", BL)
+gL4, cL4 = report(f2, 500, 600, fpi, 105, 110, "L → G4")
+gN4, cN4 = report(f2, 545, 600, fpi, 135, 110, "N → G4")
+f2.wire(x1l3.t(1), gL4.t(0), "L", BR)
+f2.wire(x1n3.t(1), gN4.t(0), "N", BL)
 k1p = f2.add(KPUI, 150, 590, "", lpos=(-70, -10),
              texts=[(15, -12, "Finder 22.32.0.024.4320"), (15, -1, "2 NO 25 A, bobine au folio 5")])
 f2.text(52, 576, "K1", 9, True); f2.text(72, 578, "(5-G2)", 7)
@@ -200,18 +211,19 @@ for i, t1, t2 in ((4, "plaque", "(goujon)"), (5, "porte", "(tresse)"), (6, "châ
     f2.wire(pe[i].t(1), t.t(0), "PE", GN, "2,5 mm²" if i == 6 else "")
 g, cPE8 = report(f2, 1025, 400, f3, 330, 470, "PE ↔ 0 V", ob=3, tb=(10, 6))
 f2.wire(pe[7].t(1), g.t(0), "PE", GN)
+g, cPE9 = report(f2, 1100, 400, fpi, 165, 110, "PE → G4"); f2.wire(pe[8].t(1), g.t(0), "PE", GN)
 f2.text(520, 190, "Terre (PE) : bornier X1:PE1…PE9, vert-jaune 1,5 mm² (2,5 mm² vers le châssis)", 9, True)
 f2.text(520, 206, "PE1 arrivée · PE2 G2 · PE3 G1 · PE4 U1 + blindage broche · PE5 plaque de montage", 8)
-f2.text(520, 220, "PE6 porte · PE7 châssis · PE8 0 V 24 V (PELV, un seul point) · PE9 réserve · barrette PE à part pour les blindages", 8)
-f2.text(560, 540, "Notes", 9, True)
+f2.text(520, 220, "PE6 porte · PE7 châssis · PE8 0 V 24 V (PELV, un seul point) · PE9 G4 (12 V du mini PC) · barrette PE à part pour les blindages", 8)
+f2.text(600, 540, "Notes", 9, True)
 for k, s in enumerate([
         "• Fil 230 V : 1,5 mm², brun L, bleu N, vert-jaune PE. Le 230 V a sa propre goulotte.",
-        "• G2 (24 V) est branchée AVANT K1 : la PiBot et les capteurs restent alimentés pendant un AU.",
+        "• G2 (24 V) et G4 (12 V mini PC) sont branchées AVANT K1 : PiBot, capteurs et PC restent alimentés pendant un AU.",
         "• G1 (36 V moteurs) et le variateur U1 sont APRÈS K1 : coupés par l'AU et par Arrêt.",
         "• K1 : 2 fils par borne de sortie (embouts doubles).",
         "• Pas de FI dans l'armoire : la prise doit être protégée par le FI 30 mA de la maison.",
         "• Tout le 230 V doit être contrôlé par un électricien avant la 1re mise sous tension (OIBT)."]):
-    f2.text(560, 560 + 16 * k, s, 8)
+    f2.text(600, 560 + 16 * k, s, 8)
 
 # =============================================================== F3 ALIMENTATIONS
 g2 = f3.add(G2, 220, 260, "G2", lpos=(-75, -55))
@@ -223,7 +235,7 @@ f3.wire(cL1.t(0), g1.t("L"), "L'", BR)
 f3.wire(cN1.t(0), g1.t("N"), "N'", BL)
 f3.wire(cPE3.t(0), g1.t("PE"), "PE", GN)
 # X3 côté alim : +24 à gauche (X3:10, 1, 2), 0 V à droite (X3:11, 12, 20) ; renvois en dessous ;
-# « échelle » E1/G3 tout en bas entre X3:10 et X3:20 : aucun croisement entre +24 et 0 V.
+# « échelle » E1 tout en bas entre X3:10 et X3:20 : aucun croisement entre +24 et 0 V.
 x3 = {}
 for n, x in ((10, 100), (1, 160), (2, 220), (11, 300), (12, 360), (20, 420)):
     x3[n] = borne(f3, x, 400, "X3:%d" % n)
@@ -254,24 +266,14 @@ g, c36 = report(f3, 835, 400, f6, 60, 470, "+36 V moteurs")
 f3.wire(g1.t("+V"), g.t(0), "+36", OR, "FD 810 2×1")
 g, c036 = report(f3, 865, 400, f6, 100, 470, "0 V 36 V")
 f3.wire(g1.t("-V"), g.t(0), "0V36", BK, "FD 810 2×1")
-# Raspberry Pi A2 (CNCjs) : G3 24 V → 5 V sur X3:10 / X3:20 (avec E1), USB vers A1, Ethernet vers X4
-g3 = f3.add(G3, 560, 665, "G3", lpos=(-60, -55))
-f3.wire(x3[10].t(1), g3.t("+Vin"), "+24", RD, "0,75 mm²")
-f3.wire(x3[20].t(1), g3.t("-Vin"), "0V", DB, "0,75 mm²")
-g, c5 = report(f3, 700, 650, fpi, 120, 90, "+5 V Pi A2", oa=0)
-f3.wire(g3.t("+5V"), g.t(0), "+5", RD, "0,75 mm²")
-g, c05 = report(f3, 700, 680, fpi, 80, 90, "0 V Pi A2", oa=0)
-f3.wire(g3.t("0V"), g.t(0), "0V5", DB, "0,75 mm²")
-gUSB, cUSB = report(fpi, 620, 200, f5, 220, 70, "USB A2 → A1", oa=3)
-f3.text(800, 660, "Raspberry Pi A2, bouton S4, ports X4 / X5 :", 8, True)
-f3.text(800, 674, "folio 10 (renvois ci-contre).", 8)
+gUSB, cUSB = report(fpi, 640, 220, f5, 220, 70, "USB A2 → A1", oa=3)
 f3.text(540, 490, "X3 : bornier 24 V (gris repéré = +24, bleu = 0 V, ponts FBS)", 9, True)
 for k, s in enumerate([
         "+24 : X3:1…10 · 0 V : X3:11…20 · fil H05V-K 0,75 mm² rouge (+24) / noir (0 V)",
         "X3:3…9 et X3:13…19 sont dessinés au folio 6 (PiBot et capteurs).",
-        "X3:10 / X3:20 : ventilateur E1 (via thermostat B8, NO, réglé ≈ 35 °C) + G3 (embouts doubles).",
+        "X3:10 / X3:20 : ventilateur E1 (via thermostat B8, NO, réglé ≈ 35 °C).",
         "0 V 24 V relié au PE en un seul point (X3:11 → X1:PE8) : TBTP/PELV.",
-        "0 V 36 V (G1) et 0 V 5 V (G3, isolé) : PAS reliés au PE.",
+        "0 V 36 V (G1) : PAS relié au PE. Mini PC A2 et son alim 12 V G4 : folio 10.",
         "G1 → X2 : FD 810 2×1. Régler G1 à 36 V à vide avant de brancher les moteurs."]):
     f3.text(540, 506 + 15 * k, s, 8)
 
@@ -426,9 +428,11 @@ f7.text(560, 528, "Couper Q0 et attendre 5 min (condensateurs du variateur) avan
 rows8 = [
     ("Bornier", "Borne", "Potentiel", "Origine", "Destination", "Folio"),
     ("X1", "L1", "L", "F1", "K1 (pôle 1) · pont vers L2", "2"),
-    ("X1", "L2", "L", "pont L1", "G2 L (avant K1)", "2→3"),
+    ("X1", "L2", "L", "pont L1", "G2 L (avant K1) · pont vers L3", "2→3"),
     ("X1", "N1", "N", "F1", "K1 (pôle 2) · pont vers N2", "2"),
-    ("X1", "N2", "N", "pont N1", "G2 N (avant K1)", "2→3"),
+    ("X1", "N2", "N", "pont N1", "G2 N (avant K1) · pont vers N3", "2→3"),
+    ("X1", "L3", "L", "pont L2", "G4 L (alim 12 V mini PC)", "2→9"),
+    ("X1", "N3", "N", "pont N2", "G4 N (alim 12 V mini PC)", "2→9"),
     ("X1", "PE1", "PE", "embase C14", "barre PE", "2"),
     ("X1", "PE2", "PE", "barre PE", "G2", "2→3"),
     ("X1", "PE3", "PE", "barre PE", "G1", "2→3"),
@@ -437,7 +441,7 @@ rows8 = [
     ("X1", "PE6", "PE", "barre PE", "porte (tresse)", "2"),
     ("X1", "PE7", "PE", "barre PE", "châssis machine 2,5 mm²", "2"),
     ("X1", "PE8", "PE", "barre PE", "0 V 24 V (X3:11)", "2→3"),
-    ("X1", "PE9", "PE", "barre PE", "réserve", "2"),
+    ("X1", "PE9", "PE", "barre PE", "G4 (alim 12 V mini PC)", "2→9"),
     ("X2", "1", "+36", "G1 +V", "pont X2:2…5", "3→6"),
     ("X2", "2…5", "+36", "pont", "M2…M5 +V", "6"),
     ("X2", "6", "0V36", "G1 −V", "pont X2:7…10", "3→6"),
@@ -446,12 +450,12 @@ rows8 = [
     ("X3", "2", "+24", "pont", "S0 (circuit de commande)", "3→4"),
     ("X3", "3", "+24", "X3:1", "A1 +24 V, pont X3:4…9", "5"),
     ("X3", "4…9", "+24", "pont", "B1…B6 brun", "5"),
-    ("X3", "10", "+24", "pont", "B8 → E1 ventilateur + · G3 +Vin", "3"),
+    ("X3", "10", "+24", "pont", "B8 → E1 ventilateur +", "3"),
     ("X3", "11", "0V", "G2 −V", "A1 GND (via X3:13), X1:PE8", "3"),
     ("X3", "12", "0V", "pont", "bobine K1 (A2)", "3→4"),
     ("X3", "13", "0V", "X3:11", "A1 GND, pont X3:14…19", "5"),
     ("X3", "14…19", "0V", "pont", "B1…B6 bleu", "5"),
-    ("X3", "20", "0V", "pont", "E1 ventilateur − · G3 −Vin", "3"),
+    ("X3", "20", "0V", "pont", "E1 ventilateur −", "3"),
     ("X3", "21", "+24", "fil depuis X3:10", "OPTION : K2 A2+, LED S4", "9"),
     ("X3", "22", "0V", "fil depuis X3:20", "OPTION : LED S4 (H4) (+ R1)", "9"),
 ]
@@ -468,55 +472,65 @@ for k, s in enumerate([
         "Embouts sertis sur tous les fils souples.",
         "Repérer chaque fil aux deux bouts (n° de potentiel).",
         "",
-        "X1 13 + X2 10 + X3 20 bornes (+ X3:21/22 en option, folio 10).",
-        "X4 / X5 : traversées RJ45 / USB du flanc (folio 10).",
+        "X1 15 + X2 10 + X3 20 bornes (+ X3:21/22 en option, folio 10).",
+        "X4 / X5 / X6 : traversées RJ45 / USB / HDMI du flanc (folio 10).",
         "Pas de borniers rouges : repérer les + avec les étiquettes."]):
     f8.text(760, 82 + 16 * k, s, 8)
 
-# =============================================================== F10 RASPBERRY PI A2 (+ options S4, K2, X5)
-fpi.text(180, 50, "Raspberry Pi A2 (CNCjs) : alimentation 5 V, liaison PiBot, Ethernet X4", 11, True)
-fpi.text(180, 66, "En pointillés : OPTION à monter plus tard (S4, H4, K2, X5 ; R1 seulement si besoin).", 9, color="#1565c0")
-a2 = fpi.add(A2, 400, 300, "A2", lpos=(-120, -100))
-fpi.wire(c5.t(0), a2.t("5V"), "+5", RD, "0,75 mm²")
-fpi.wire(c05.t(0), a2.t("GND"), "0V5", DB, "0,75 mm²")
-fpi.wire(a2.t("USB1"), gUSB.t(0), "USB", VI, "câble USB")
-x4 = fpi.add(X4, 800, 280, "X4", lpos=(-35, -40), texts=[(-35, 30, "Neutrik NE8FDX-P6")])
-fpi.wire(a2.t("ETH"), x4.t("int."), "ETH", VI, "patch 0,5 m")
-x5 = fpi.add(X5, 960, 360, "X5", lpos=(-35, -40), texts=[(-35, 30, "NAUSB-W (option)")])
-fpi.wire(a2.t("USB2"), x5.t("int."), "USB2", VI, "USB-A m/m 0,5 m", dash=True)
-# S4 : contact NO du poussoir lumineux entre GPIO3 et GND (3,3 V)
-s4 = fpi.add(BP_NO, 310, 500, "S4", lpos=(-60, -10),
-             texts=[(-190, 8, "Arrêt Pi : XB5AW36B5, NO 13-14"), (-190, 20, "3 s = arrêt · court = réveil")])
-fpi.wire(a2.t("GPIO3 (5)"), s4.t(0), "", BK, dash=True)
-fpi.wire(s4.t(1), a2.t("GND (6)"), "", BK, dash=True)
-# K2 : relais statique 3,3 V → 24 V pour la LED H4 du bouton S4
-k2 = fpi.add(K2, 600, 560, "K2", lpos=(-80, -62))
-fpi.wire(a2.t("GPIO17 (11)"), k2.t("A3+"), "", BK, dash=True)
-fpi.wire(a2.t("GND (9)"), k2.t("A4−"), "", BK, dash=True)
-x321 = borne(fpi, 760, 460, "X3:21", lp=(8, -14))
-fpi.text(772, 476, "+24 : pont par fil depuis X3:10 (folio 4)", 7)
-x322 = borne(fpi, 1000, 690, "X3:22", lp=(8, -14))
-fpi.text(1012, 696, "0 V : pont par fil depuis X3:20", 7)
+# =============================================================== F10 MINI PC A2 (+ options S4, K2)
+fpi.text(180, 50, "Mini PC A2 (serveur de l'interface) : alim 12 V G4, liaison PiBot, écran tactile, Ethernet X4", 11, True)
+fpi.text(180, 66, "En pointillés : OPTION à monter plus tard (S4, H4, K2, V1 ; R1 seulement si besoin).", 9, color="#1565c0")
+g4 = fpi.add(G4, 150, 190, "G4", lpos=(-75, -55))
+fpi.wire(cL4.t(0), g4.t("L"), "L", BR)
+fpi.wire(cN4.t(0), g4.t("N"), "N", BL)
+fpi.wire(cPE9.t(0), g4.t("PE"), "PE", GN)
+a2 = fpi.add(A2, 420, 340, "A2", lpos=(-130, -120))
+fpi.wire(g4.t("+V"), a2.t("DC 12V"), "+12", RD, "cordon DC 5,5/2,5")
+fpi.wire(g4.t("-V"), a2.t("DC 0V"), "0V12", DB, "cordon DC 5,5/2,5")
+fpi.wire(a2.t("USB1"), gUSB.t(0), "USB", VI, "USB-A → USB-C (CP2102)")
+x4 = fpi.add(X4, 820, 270, "X4", lpos=(-35, -40), texts=[(-35, 30, "Neutrik NE8FDX-P6")])
+fpi.wire(a2.t("LAN1"), x4.t("int."), "ETH", VI, "patch 0,5 m")
+x6 = fpi.add(X6, 820, 365, "X6", lpos=(-35, -40), texts=[(-35, 30, "Neutrik NAHDMI-W")])
+fpi.wire(a2.t("HDMI"), x6.t("int."), "HDMI", VI, "HDMI 0,5 m")
+x5 = fpi.add(X5, 820, 460, "X5", lpos=(-35, -40), texts=[(-35, 30, "Neutrik NAUSB-W")])
+fpi.wire(a2.t("USB2"), x5.t("int."), "USB2", VI, "USB-A m/m 0,5 m")
+fpi.text(930, 440, "Dehors : écran tactile 27\" (HDMI + USB tactile, 2–3 m),", 7)
+fpi.text(930, 451, "laptop sur X4. LAN2 et USB3 : réserve.", 7)
+# S4 : contact NO du poussoir entre DTR (sortie) et DSR (entrée) du port COM1
+s4 = fpi.add(BP_NO, 330, 560, "S4", lpos=(-60, -10),
+             texts=[(-200, 8, "Arrêt PC : XB5AW36B5 ou LA38, NO"), (-200, 20, "appui 3 s = arrêt propre (script)")])
+fpi.wire(a2.t("DTR (4)"), s4.t(0), "", BK, dash=True)
+fpi.wire(s4.t(1), a2.t("DSR (6)"), "", BK, dash=True)
+# K2 : relais statique commandé par RTS (±RS232) via V1 → LED H4 24 V
+v1 = fpi.add(DIODE, 480, 600, "V1", lpos=(10, -18), texts=[(10, 14, "1N4148")])
+k2 = fpi.add(K2, 640, 620, "K2", lpos=(-80, -62))
+fpi.wire(a2.t("RTS (7)"), v1.t(0), "", BK, dash=True)
+fpi.wire(v1.t(1), k2.t("A3+"), "", BK, dash=True)
+fpi.wire(a2.t("GND (5)"), k2.t("A4−"), "", BK, dash=True)
+x321 = borne(fpi, 800, 520, "X3:21", lp=(8, -14))
+fpi.text(812, 536, "+24 : pont par fil depuis X3:10 (folio 4)", 7)
+x322 = borne(fpi, 1040, 700, "X3:22", lp=(8, -14))
+fpi.text(1052, 706, "0 V : pont par fil depuis X3:20", 7)
 fpi.wire(x321.t(1), k2.t("A2+"), "+24", RD, dash=True)
-h4 = fpi.add(LAMP, 860, 630, "H4", lpos=(-40, -10), texts=[(-110, 40, "LED 24 V du bouton S4 (X1-X2)")])
-r1 = fpi.add(RES, 940, 630, "R1", lpos=(14, -10), texts=[(14, 4, "2,2 kΩ 1 W"), (14, 16, "si besoin")])
+h4 = fpi.add(LAMP, 900, 680, "H4", lpos=(-40, -10), texts=[(-110, 40, "LED 24 V du bouton S4 (X1-X2)")])
+r1 = fpi.add(RES, 980, 680, "R1", lpos=(14, -10), texts=[(14, 4, "2,2 kΩ 1 W"), (14, 16, "si besoin")])
 fpi.wire(k2.t("A1−"), h4.t(0), "S4L", RD, dash=True)
 fpi.wire(h4.t(0), r1.t(0), "", RD, dash=True)
 fpi.wire(h4.t(1), x322.t(0), "0V", DB, dash=True)
 fpi.wire(r1.t(1), x322.t(0), "", DB, dash=True)
 for k, line in enumerate([
-        "S4 : poussoir lumineux Schneider XB5AW36B5 (bleu), LED 24 V intégrée = H4.",
-        "Contact NO entre GPIO3 (broche 5) et GND (broche 6) : 3,3 V, jamais de 24 V.",
-        "config.txt : dtoverlay=gpio-shutdown,debounce=3000 (appui 3 s = arrêt).",
-        "Pi arrêté (alimenté) : appui court sur S4 = redémarrage.",
-        "K2 : SSR-41FDD (AliExpress), cde 3–32 V DC (3,3 V OK) ; alt. Crydom DRA1-MPDCD3.",
-        "GPIO17 (broche 11) : LED d'état, service pi-led (electronique/raspberry_pi/).",
-        "lent = démarrage · fixe = prêt · rapide = arrêt en cours · éteint = arrêté.",
+        "A2 : Shuttle DL40N (N150, sans ventilo), 8 Go DDR5 + SSD M.2, Debian.",
+        "BIOS : Power-on after power fail = On, ou retirer le cavalier JP1.",
+        "G4 : HDR-60-12 réglée à 12,0 V (12 V ±5 %). Bloc 19 V fourni = secours.",
+        "0 V 12 V : pas relié au PE ; rejoint le 0 V PiBot par le câble USB.",
+        "S4 : NO entre DTR (4) et DSR (6) du COM1 : ±12 V RS232, jamais 24 V.",
+        "Script cnc-arret (electronique/mini_pc/) : appui 3 s = poweroff.",
+        "K2 : cde 3–32 V ← RTS ≈ +6…+10 V ; V1 bloque le −10 V au repos.",
+        "LED H4 : lent = démarrage · fixe = prêt · rapide = arrêt en cours.",
         "R1 : seulement si la LED luit faiblement K2 ouvert (fuite du SSR).",
         "X3:21 / X3:22 : 2 bornes PT2.5 de plus au bout de X3 (option).",
-        "X4 : traversée RJ45 Neutrik NE8FDX-P6 · X5 : USB Neutrik NAUSB-W.",
-        "X4 / X5 : trou Ø 24 + 2 × M3, capot SCDX + joint SCDP-FX (IP65 fermé)."]):
-    fpi.text(770, 70 + 15 * k, line, 8)
+        "X4 / X5 / X6 : trou Ø 24 + 2 × M3, capot SCDX + joint SCDP-FX."]):
+    fpi.text(800, 70 + 15 * k, line, 8)
 
 # =============================================================== F9 NOMENCLATURE
 rows9 = [
@@ -532,24 +546,25 @@ rows9 = [
     ("S3", "1", "Sélecteur BROCHE 2 positions fixes, 2 NO", "Schneider XB5AD21 + ZBE101", "Conrad", "5, 7"),
     ("G1", "1", "Alimentation 36 V 6,66 A rail DIN", "Mean Well XDR-240E-36", "Conrad", "3"),
     ("G2", "1", "Alimentation 24 V 60 W rail DIN", "Mean Well HDR-60-24", "Conrad", "3"),
-    ("G3", "1", "Convertisseur 24 V → 5 V 3 A isolé (alim du Pi)", "Mean Well DDR-15G-5", "Conrad", "3"),
+    ("G4", "1", "Alimentation 12 V 54 W rail DIN (mini PC)", "Mean Well HDR-60-12", "Galaxus 45136912", "9"),
     ("B8", "1", "Thermostat d'armoire 1 NO (ferme à chaud)", "TRU COMPONENTS TC-NTL42-F01-NO", "Conrad 3594056", "3"),
     ("E1", "1", "Ventilateur à filtre 24 V + grille de sortie", "Elmeko LV 80 24 V DC + GV 80", "Conrad", "3"),
     ("A1", "1", "Contrôleur CNC FluidNC", "PiBot V5.88 Ultra (kit)", "PiBot", "5, 6, 7"),
-    ("A2", "1", "Raspberry Pi 4 (CNCjs) + support DIN", "Pi de jéjé · Joy-it RB-DIN-Rail", "Conrad", "9"),
+    ("A2", "1", "Mini PC sans ventilateur + 8 Go DDR5 + SSD M.2", "Shuttle DL40N (N150)", "Galaxus 66295228", "9"),
     ("U1", "1", "Variateur 2,2 kW 230 V mono", "Huanyang HY02D223B (avec la broche)", "eBay.de (à valider)", "7"),
     ("M1", "1", "Broche 2,2 kW refroidie par air", "carrée, pas 35 mm (à valider)", "eBay.de (à valider)", "7"),
     ("M2…M5", "4", "Moteur pas à pas + driver intégré", "Leadshine iCL57-23", "JLCMC", "6"),
     ("B1…B6", "6", "Capteurs inductifs M12 24 V", "IWF12-04NO-L22 (NPN obligatoire)", "JLCMC", "5"),
     ("B7", "1", "Palpeur de longueur d'outil", "à choisir", "", "5"),
-    ("X1", "13", "Bornier 230 V + PE", "PT2.5 gris/bleu/PE", "AliExpress", "2, 8"),
+    ("X1", "15", "Bornier 230 V + PE", "PT2.5 gris/bleu/PE", "AliExpress", "2, 8"),
     ("X2", "10", "Bornier 36 V", "PT2.5", "AliExpress", "6, 8"),
     ("X3", "20 (+2)", "Bornier 24 V (X3:21/22 en option)", "PT2.5", "AliExpress", "3, 5, 8, 9"),
     ("X4", "1", "Traversée RJ45 Cat6 + patch 0,5 m", "Neutrik NE8FDX-P6 · Digitus DK-1632-A-005S", "Conrad 1419447, 3409838", "9"),
-    ("S4/H4", "1", "OPTION : poussoir lumineux « Arrêt Pi », LED 24 V", "Schneider XB5AW36B5 (bleu, 1 NO + 1 NF)", "Conrad 1982312", "9"),
-    ("K2", "1", "OPTION : relais statique 3,3 V → 24 V (LED de S4)", "LCTC SSR-41FDD (alt. Crydom DRA1-MPDCD3)", "AliExpress", "9"),
+    ("S4/H4", "1", "OPTION : poussoir lumineux « Arrêt PC », LED 24 V", "Schneider XB5AW36B5 (bleu, 1 NO + 1 NF)", "Conrad 1982312", "9"),
+    ("K2", "1", "OPTION : relais statique RTS → 24 V (LED de S4) + V1 1N4148", "LCTC SSR-41FDD (alt. Crydom DRA1-MPDCD3)", "AliExpress", "9"),
     ("R1", "1", "OPTION : résistance de fuite de K2, si besoin", "2,2 kΩ 1 W", "Conrad", "9"),
-    ("X5", "1", "OPTION : traversée USB-A (vers un USB du Pi)", "Neutrik NAUSB-W", "Conrad 746647", "9"),
+    ("X5", "1", "Traversée USB-A (tactile de l'écran)", "Neutrik NAUSB-W", "Conrad 746647", "9"),
+    ("X6", "1", "Traversée HDMI (écran)", "Neutrik NAHDMI-W", "à commander", "9"),
     ("W1", "1", "Câble commande variateur U1, ≤ 1 m", "UNITRONIC FD CY 4×0,25 blindé", "Conrad", "5, 7"),
     ("W2", "1", "Câble broche, 5 m", "Lapp ÖLFLEX CHAIN 809 CY 4G1", "Conrad", "7"),
     ("W3", "4", "Câbles alimentation moteurs (un par axe)", "ÖLFLEX FD 810 2×1", "Conrad", "6"),
@@ -563,15 +578,15 @@ f9.text(40, 692, "Coffret : Schneider Spacial S3D NSYS3D7525P 700×500×250 avec
 
 # =============================================================== F1 PAGE DE GARDE
 f1.text(60, 80, "Armoire électrique — CNC Teys Cocset (fork jeremysugnaux/open-source-cnc)", 16, True)
-f1.text(60, 110, "Schéma QElectroTech du 14 décembre 2026, tiré de electronique/schema_armoire_CNC.svg (rév. F) et de la liste d'achat v2.", 9)
+f1.text(60, 110, "Schéma QElectroTech du 20 décembre 2026 (rév. G : mini PC A2 + alim 12 V G4 à la place du Raspberry Pi et de G3), base rév. F et liste d'achat v2.", 9)
 f1.text(60, 126, "Repères identiques au plan d'implantation. Schéma de principe, non certifié.", 9)
 f1.text(60, 170, "Sommaire", 11, True)
 for k, s in enumerate([
-        "1  Page de garde, sommaire, points à vérifier", "2  Synthèse : vue d'ensemble sur une page", "3  Puissance 230 V : X0, Q0, F1, X1, K1, terre PE1…PE9",
-        "4  Alimentations G2 (24 V), G1 (36 V), G3 (5 V du Pi), ventilateur E1 + thermostat B8, bornier X3", "5  Commande 24 V : S0 (AU), S2 (Arrêt), S1 (Marche), K1 + bloc 022.33",
+        "1  Page de garde, sommaire, points à vérifier", "2  Synthèse : vue d'ensemble sur une page", "3  Puissance 230 V : X0, Q0, F1, X1 (L1…L3, N1…N3), K1, terre PE1…PE9",
+        "4  Alimentations G2 (24 V), G1 (36 V), ventilateur E1 + thermostat B8, bornier X3", "5  Commande 24 V : S0 (AU), S2 (Arrêt), S1 (Marche), K1 + bloc 022.33",
         "6  PiBot A1 : alimentation, entrées, capteurs B1…B6, palpeur B7, sortie broche", "7  Moteurs pas à pas M2…M5 (iCL57-23), bornier X2",
         "8  Broche M1, variateur U1, commande W1, sélecteur broche S3", "9  Borniers X1, X2, X3",
-        "10  Raspberry Pi A2, Ethernet X4 ; options : bouton « Arrêt Pi » S4 lumineux (K2, H4, R1), USB X5", "11  Nomenclature"]):
+        "10  Mini PC A2 + alim 12 V G4, X4 RJ45, X5 USB, X6 HDMI ; options : bouton « Arrêt PC » S4 (K2, H4, V1, R1)", "11  Nomenclature"]):
     f1.text(70, 190 + 15 * k, s, 9)
 f1.text(60, 360, "Points incertains à vérifier avant de câbler", 11, True)
 for k, s in enumerate([
