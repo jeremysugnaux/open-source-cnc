@@ -285,6 +285,21 @@ try {
   await attendre(300);
   await attendreQue(() => !etat.travail.enCours && etat.machine.etat === 'Idle');
   verifier('programme : lignes faites', etat.travail.faites, 10, 0);
+
+  // Départ au milieu : bloc 7 (« G1 X0 ») du carré, broche relancée, X/Y/Z remis en place
+  envoyer({ type: 'charger', nom: 'carre2.nc', gcode: 'G21 G90\nM3 S10000\nG0 Z5\nG0 X0 Y0\nG1 Z-1 F300\nG1 X20 F1500\nG1 Y20\nG1 X0\nG1 Y0\nG0 Z5\nM5' });
+  await attendre(200);
+  let zMin = Infinity, brocheVue = 0;
+  envoyer({ type: 'demarrer', ligneDepart: 6 });
+  await attendre(300);
+  await attendreQue(() => {
+    zMin = Math.min(zMin, etat.machine.wpos.z); brocheVue = Math.max(brocheVue, etat.machine.broche);
+    return !etat.travail.enCours && etat.machine.etat === 'Idle';
+  });
+  verifier('départ à la ligne : blocs faits', etat.travail.faites, 11, 0);
+  verifier('départ à la ligne : descente au Z de reprise', zMin, -1, 0.05);
+  verifier('départ à la ligne : broche relancée', brocheVue, 10000, 0);
+  verifier('départ à la ligne : fin en Y', etat.machine.wpos.y, 0);
 } catch (e) {
   echecs++;
   console.log('ÉCHEC', e.message);

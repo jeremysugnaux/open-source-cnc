@@ -67,6 +67,7 @@ let dernierPRB = null;     // dernier résultat de palpage [PRB:...]
 let attenteRapport = [];   // fonctions à appeler au prochain rapport d'état
 let minuterieEtat = null;
 let arretDemande = null;
+let preambule = [];       // lignes de remise en place avant un départ au milieu du programme
 
 // ---------------------------------------------------------------- WebSocket
 const wss = new WebSocketServer({ server: serveurHttp });
@@ -117,7 +118,7 @@ async function traiter(m, ws) {
       if (m.marche) return commandeManuelle(`M3 S${Math.max(0, Math.round(m.vitesse || 0))}`);
       return commandeManuelle('M5');
     case 'charger': return charger(m.nom, m.gcode);
-    case 'demarrer': return demarrer();
+    case 'demarrer': return demarrer(m.ligneDepart);
     case 'pause': return tempsReel('pause');
     case 'reprendre': return tempsReel('reprise');
     case 'arreter': return arreter();
@@ -269,6 +270,7 @@ function recevoir(ligne) {
 
 // Annule tout ce qui attend une réponse (alarme, reset, déconnexion)
 function viderFile(raison) {
+  preambule = [];
   const enAttente = [ligneEnAttente, ...fileManuelle].filter(Boolean);
   ligneEnAttente = null;
   fileManuelle = [];
@@ -309,8 +311,9 @@ function reponse(ligne) {
   ligneEnAttente = null;
   const t = etat.travail;
   if (envoyee?.travail) {
-    t.faites++;
+    if (!envoyee.preambule) t.faites++;
     if (ligne.startsWith('error')) {
+      preambule = [];
       t.erreur = `Ligne ${envoyee.numero} « ${envoyee.texte} » : ${expliquer(ligne)}`;
       t.enCours = false;
       console_('err', `Travail arrêté. ${t.erreur}`);
@@ -338,6 +341,12 @@ function envoyerSuivante() {
     return lien.ecrire(texte + '\n');
   }
   const t = etat.travail;
+  if (t.enCours && preambule.length) {
+    const texte = preambule.shift();
+    ligneEnAttente = { texte, travail: true, preambule: true, numero: "de remise en place" };
+    console_('out', texte);
+    return lien.ecrire(texte + '\n');
+  }
   if (t.enCours && t.envoyees < t.total) {
     const texte = lignesTravail[t.envoyees];
     ligneEnAttente = { texte, travail: true, numero: t.envoyees + 1 };
@@ -532,17 +541,69 @@ function charger(nom, gcode) {
   envoyerEtat();
 }
 
-function demarrer() {
+function demarrer(ligneDepart = 0) {
   const t = etat.travail;
   if (!etat.connecte) return console_('err', 'Pas connecté');
   if (!t.total) return console_('err', 'Aucun fichier chargé');
   if (t.enCours) return;
   if (etat.routine) return console_('err', 'Un palpage est en cours');
   if (etat.machine.etat !== 'Idle') return console_('err', `La machine doit être en Idle (état actuel : ${etat.machine.etat})`);
-  Object.assign(t, { envoyees: 0, faites: 0, enCours: true, enPause: false, erreur: null });
-  console_('info', `Démarrage de « ${t.nom} »`);
+  const k = Math.round(Number(ligneDepart) || 0);
+  preambule = [];
+  if (k > 0) {
+    if (k >= t.total) return console_('err', 'Ligne de départ après la fin du programme');
+    const r = preparerReprise(lignesTravail, k);
+    if (r.erreur) return console_('err', `Départ à la ligne impossible : ${r.erreur}`);
+    preambule = r.lignes;
+    console_('info', `Départ au bloc ${k + 1} : remise en place (${preambule.join(' · ')})`);
+  }
+  Object.assign(t, { envoyees: k, faites: k, enCours: true, enPause: false, erreur: null });
+  console_('info', `Démarrage de « ${t.nom} »${k ? ` au bloc ${k + 1}` : ''}`);
   envoyerEtat();
   envoyerSuivante();
+}
+
+// Départ au milieu d'un programme : on relit les blocs d'avant pour retrouver l'état de la machine
+// (unités, mode de mouvement, avance, broche, position), puis on prépare une remise en place sûre :
+// Z en haut, X/Y au-dessus du point de reprise, broche lancée, descente lente, reprise du mode.
+// Refusé si le début du programme utilise des choses qu'on ne sait pas rejouer sans risque.
+function preparerReprise(lignes, k) {
+  let mode = 0, pouces = false, f = null, s = 0, broche = 'M5';
+  const pos = { X: null, Y: null, Z: null };
+  for (const l of lignes.slice(0, k)) {
+    const u = l.toUpperCase();
+    const mots = [...u.matchAll(/([A-Z])\s*([-+]?\d*\.?\d+)/g)].map((m) => [m[1], parseFloat(m[2])]);
+    let g53 = false;
+    for (const [lettre, v] of mots) {
+      if (lettre === 'G') {
+        if ([0, 1, 2, 3].includes(v)) mode = v;
+        else if (v === 20) pouces = true;
+        else if (v === 21) pouces = false;
+        else if (v === 91) return { erreur: 'le programme utilise des coordonnées relatives (G91) avant ce bloc' };
+        else if (v === 92 || v === 10) return { erreur: `le programme change le zéro pièce (G${v}) avant ce bloc` };
+        else if (v === 53) g53 = true;
+        else if (v >= 38 && v < 39) return { erreur: 'le programme fait un palpage (G38) avant ce bloc' };
+      } else if (lettre === 'F') f = v;
+      else if (lettre === 'S') s = v;
+      else if (lettre === 'M') {
+        if (v === 3 || v === 4) broche = `M${v}`;
+        else if (v === 5) broche = 'M5';
+        else if (v === 6) return { erreur: 'changement d’outil (M6) avant ce bloc : monte le bon outil et coupe le programme à la main' };
+      }
+    }
+    if (!g53) for (const [lettre, v] of mots) if (lettre in pos) pos[lettre] = v;
+  }
+  if (pos.X === null || pos.Y === null) return { erreur: 'position X/Y inconnue avant ce bloc' };
+  const unite = pouces ? 'G20' : 'G21';
+  const lignesPrep = [`${unite} G90 G17`, 'G53 G0 Z-5', `G0 X${pos.X} Y${pos.Y}`];
+  if (broche !== 'M5') lignesPrep.push(`${broche} S${s}`, 'G4 P4'); // 4 s pour que la broche prenne sa vitesse
+  if (pos.Z !== null) {
+    const approche = pouces ? 0.1 : 2;
+    const fDescente = Math.min(f || 300, pouces ? 12 : 300);
+    lignesPrep.push(`G0 Z${+(pos.Z + approche).toFixed(4)}`, `G1 Z${pos.Z} F${fDescente}`);
+  }
+  lignesPrep.push(`G${mode}${f ? ` F${f}` : ''}`);
+  return { lignes: lignesPrep };
 }
 
 // Arrêt propre : pause d'abord (la machine ralentit sans perdre ses pas), puis reset.

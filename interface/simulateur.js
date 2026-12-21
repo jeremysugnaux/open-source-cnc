@@ -380,7 +380,8 @@ export class Simulateur extends EventEmitter {
     const offset = (a) => this.wco[a] + this.g92[a];
 
     if (g4) {
-      this.attente = { type: 'G4' };
+      // la pause dure P secondes (divisées par SIM_ACCELERATION), après la fin des mouvements
+      this.attente = { type: 'G4', duree: (p * 1000) / (Number(process.env.SIM_ACCELERATION) || 1), debut: null };
       return null;
     }
     if (g10) {
@@ -492,8 +493,13 @@ export class Simulateur extends EventEmitter {
     while (temps > 0) {
       if (!this.mvt) {
         this.mvt = this.file.shift() || null;
-        if (!this.mvt && this.attente?.type === 'G4') { this.attente = null; this.#dire('ok'); }
+        if (!this.mvt && this.attente?.type === 'G4') {
+          this.attente.debut ??= Date.now();
+          if (Date.now() - this.attente.debut < this.attente.duree) return; // pause en cours
+          this.attente = null; this.#dire('ok');
+        }
         this.#accepterLignes();
+        if (!this.mvt) this.mvt = this.file.shift() || null; // lignes acceptées après un G4
         if (!this.mvt) {
           if (this.etat === 'Run' || this.etat === 'Jog') this.etat = 'Idle';
           return;

@@ -291,6 +291,27 @@
       </div>
     </section>
 
+    <!-- Listing G-code -->
+    <section class="carte large" id="carteGcode">
+      <h2>G-code</h2>
+      <div class="ligne">
+        <span id="infoGcode" class="petit"></span><span class="espace"></span>
+        <button id="suivreLigne" title="Revenir à la ligne en cours">Ligne en cours</button>
+        <button id="departLigne" title="Clique d'abord une ligne dans la liste">Démarrer à la ligne…</button>
+        <button id="modifierGcode">Modifier</button>
+      </div>
+      <div id="listeGcode"></div>
+      <div id="editeurGcode" hidden>
+        <textarea id="texteGcode" spellcheck="false" wrap="off"></textarea>
+        <div class="ligne">
+          <button id="appliquerGcode" class="principal" title="Recharge le programme modifié (vue 3D comprise)">Appliquer</button>
+          <button id="telechargerGcode" title="Enregistre le programme modifié sur le PC">Télécharger le .nc</button>
+          <button id="annulerGcode">Annuler</button>
+          <span class="petit">Modifiable seulement quand aucun programme ne tourne.</span>
+        </div>
+      </div>
+    </section>
+
     <!-- Console -->
     <section class="carte large" id="zoneConsole">
       <h2>Console</h2>

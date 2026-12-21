@@ -196,7 +196,7 @@ function remplirOperation(reconstruire) {
 
 function afficherChampsConditionnels() {
   const motif = $('#formOperation [name="motif"]')?.value;
-  for (const l of $$('#formOperation label')) l.hidden = Boolean(l.dataset.si) && l.dataset.si !== motif;
+  for (const l of $$('#formOperation label')) l.hidden = Boolean(l.dataset.si) && !l.dataset.si.split(' ').includes(motif);
 }
 
 function sauverOperation() {

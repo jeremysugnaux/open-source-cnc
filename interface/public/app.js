@@ -6,6 +6,7 @@ import { Vue3D } from './vue3d.js';
 import { analyser } from './gcode.js';
 import { initAtelier, majOutils, majEtatAtelier } from './atelier.js';
 import { initArmoire, majArmoire, resumeArmoire } from './armoire.js';
+import { initListing, chargerListing, majListing } from './listing.js';
 
 const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => [...document.querySelectorAll(sel)];
@@ -32,6 +33,7 @@ function ouvrirWebSocket() {
       // Programme chargé sur le serveur (par cet onglet ou un autre) : on affiche toujours celui-là
       $('#nomFichier').textContent = m.nom;
       vue.majProgramme(analyser(m.gcode));
+      chargerListing(m.gcode, m.nom);
     }
     else if (m.type === 'palpageResultat') {
       const r = $('#resultatPalpage');
@@ -92,6 +94,7 @@ function afficherEtat(e) {
   vue.majSimulateur(e.scene);
   majEtatAtelier(e);
   majArmoire(e);
+  majListing(e);
   majBandeau(e);
 
   // Overrides : on n'écrase pas le curseur pendant que l'utilisateur le tient
@@ -280,6 +283,7 @@ function chargerProgramme(nom, texte) {
 }
 initAtelier({ envoyer, charger: chargerProgramme });
 initArmoire({ envoyer });
+initListing({ envoyer, charger: chargerProgramme });
 $('#demarrer').onclick = () => envoyer({ type: 'demarrer' });
 $('#pause').onclick = () => envoyer({ type: 'pause' });
 $('#reprendre').onclick = () => envoyer({ type: 'reprendre' });

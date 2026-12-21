@@ -44,6 +44,7 @@ npm start
 | Déplacements | Boutons X/Y/Z ± avec pas 0,01 à 50 mm, flèches du clavier et Page↑/↓, arrêt du jog. **Jog continu** (choix « Continu » dans « Pas ») : l'axe bouge tant que le bouton ou la touche reste enfoncé |
 | Broche | Marche M3 avec vitesse, arrêt M5 |
 | Programme | Chargement d'un fichier G-code, démarrer, pause, reprendre, arrêter (pause puis reset, sans perdre la position) |
+| Listing G-code | Le programme ligne par ligne (commentaires compris, numéros de ligne du fichier), ligne en cours surlignée, défilement automatique pendant l'usinage ; on peut faire défiler à la main (la liste reprend la ligne en cours après 5 s, ou bouton « Ligne en cours »). **Modifier** : éditeur de texte, « Appliquer » recharge le programme et la vue 3D, « Télécharger » enregistre le .nc (bloqué pendant l'usinage). **Démarrer à la ligne** : clic sur une ligne, puis remise en place sûre (voir plus bas) |
 | Vue 3D | Machine (course 700 × 520 × 100, plateau), parcours du programme avec les arcs, outil en direct, trace de l'outil, brut à dimensions réglables, pièce virtuelle du simulateur, vues iso / dessus / face |
 | Réglages en direct | Avance 10–200 %, broche 10–200 %, rapides 25/50/100 %, utilisables pendant l'usinage (commandes temps réel FluidNC) |
 | Palpage guidé | Zéro Z avec plaque, coin (4 coins, X+Y+Z), centre de trou, centre de bossage, voyant du palpeur |
@@ -51,7 +52,7 @@ npm start
 | Longueur d'outil | Capteur fixe : la 1re mesure après le zéro Z sert de référence, les suivantes corrigent le zéro Z après un changement d'outil |
 | Calculateur | Vitesse, vitesse de coupe, avance, plongée, ap/ae, puissance et couple estimés selon l'outil et la matière (alu, laiton, bois, MDF, plexi, plastiques). Broche 2,2 kW 24 000 tr/min, variateur Vevor (6 000 tr/min minimum, la puissance baisse avec la vitesse), avance machine 3 000 mm/min max, copeau aminci en passe latérale. Outil de la bibliothèque ou saisie libre, vitesse imposée possible ; enregistrable dans l'outil |
 | Armoire | État de ce que la PiBot voit de l'armoire (schéma rév. G) : liaison, puissance (AU + K1 sur IN8), sélecteur broche S3 (IN9), consigne broche, palpeur, fins de course, état et alarme FluidNC avec explication. Liste de ce qui n'est pas surveillé. Résumé dans la barre du bas (clic = ouvre le panneau) |
-| Opérations rapides | Perçage (points, grille, cercle, débourrage), surfaçage, poche rectangulaire, poche ronde, filetage à la fraise intérieur/extérieur : formulaire → G-code chargé et visible en 3D, ou téléchargé en .nc |
+| Opérations rapides | Perçage (points, grille, cercle, débourrage), surfaçage, poche rectangulaire, poche ronde, filetage à la fraise intérieur/extérieur, **rainure** (droite ou en arc, descente en rampe), **contour** (rectangle à coins arrondis ou cercle, extérieur ou intérieur, rayon d’outil compté, passe de finition), **chanfrein** (fraise en V, rectangle / cercle / trou), **gravure de texte** (police à un trait `public/police.js`, en ligne ou en arc) : formulaire → G-code chargé et visible en 3D, ou téléchargé en .nc |
 | Console | Toutes les lignes échangées, champ pour taper du G-code ou des commandes `$` |
 
 ### Panneau « Armoire »
@@ -69,6 +70,12 @@ Pas surveillé (aucun fil vers la PiBot) : le thermostat B8 et le ventilateur E1
 Au premier essai sur la vraie armoire, si un état est inversé, corriger la polarité dans la config FluidNC (`:low`), pas dans l'interface.
 
 Avec le simulateur, deux cases permettent de simuler l'AU et le sélecteur S3.
+
+### Démarrer au milieu d'un programme
+
+Clique une ligne dans le panneau « G-code », puis « Démarrer à la ligne N » (confirmation demandée). Le serveur relit les blocs d'avant pour retrouver unités, mode de mouvement, avance, broche et position, puis envoie : `G53 G0 Z-5` (Z en haut), `G0` en X/Y au-dessus du point de reprise, broche relancée avec 4 s d'attente si elle tournait, `G0` à 2 mm au-dessus du Z de reprise, descente en `G1` à 300 mm/min au plus, et continue.
+
+C'est refusé (message dans la console) si le début du programme contient du `G91`, `G92`, `G10`, un palpage `G38` ou un changement d'outil `M6` : dans ces cas, on ne peut pas garantir la bonne position.
 
 ### Jog continu
 
