@@ -53,8 +53,9 @@ export function majOutils(m) {
 
   // liste du calculateur
   const choix = $('#calcOutil').value;
-  $('#calcOutil').innerHTML = outils.filter((o) => o.type !== 'palpeur').map((o) => `<option value="${o.id}">${echapper(nomOutil(o))}</option>`).join('');
-  $('#calcOutil').value = outils.some((o) => String(o.id) === choix) ? choix : String(actif ?? outils[0]?.id ?? '');
+  $('#calcOutil').innerHTML = outils.filter((o) => o.type !== 'palpeur').map((o) => `<option value="${o.id}">${echapper(nomOutil(o))}</option>`).join('')
+    + '<option value="libre">Saisie libre (Ø et dents)</option>';
+  $('#calcOutil').value = choix === 'libre' || outils.some((o) => String(o.id) === choix) ? choix : String(actif ?? outils[0]?.id ?? 'libre');
   majCalcul();
   remplirOperation(false);
 }
@@ -107,27 +108,35 @@ function initCalculateur() {
   $('#calcMatiere').innerHTML = Object.entries(MATIERES).map(([k, m]) => `<option value="${k}">${m.nom}</option>`).join('');
   $('#calcMatiere').value = localStorage.getItem('cnc.matiere') || 'alu';
   for (const id of ['#calcOutil', '#calcMatiere', '#calcPasse']) $(id).onchange = () => { localStorage.setItem('cnc.matiere', $('#calcMatiere').value); majCalcul(); };
+  for (const id of ['#calcDiametre', '#calcDents', '#calcVitesse']) $(id).oninput = majCalcul;
   $('#calcEnregistrer').onclick = () => {
     const o = outils.find((x) => x.id === Number($('#calcOutil').value));
-    if (!o || !dernierCalcul) return;
+    if (!o || !dernierCalcul) return; // pas d'enregistrement en saisie libre
     envoyer({ type: 'outilEnregistrer', outil: { id: o.id, vitesse_conseillee: dernierCalcul.rpm, avance_conseillee: dernierCalcul.avance, matiere_usinee: $('#calcMatiere').value } });
   };
   $('#calcBroche').onclick = () => { if (dernierCalcul) $('#consigneBroche').value = dernierCalcul.rpm; };
 }
 
 function majCalcul() {
-  const o = outils.find((x) => x.id === Number($('#calcOutil').value));
-  const r = o && calculer({ diametre: o.diametre, dents: o.dents, matiere: $('#calcMatiere').value, passe: $('#calcPasse').value });
+  const libre = $('#calcOutil').value === 'libre';
+  $('#calcLibre').hidden = !libre;
+  $('#calcEnregistrer').disabled = libre;
+  const o = libre
+    ? { diametre: Number($('#calcDiametre').value), dents: Number($('#calcDents').value) }
+    : outils.find((x) => x.id === Number($('#calcOutil').value));
+  const r = o && calculer({ diametre: o.diametre, dents: o.dents, matiere: $('#calcMatiere').value, passe: $('#calcPasse').value, vitesse: Number($('#calcVitesse').value) || null });
   dernierCalcul = r;
   if (!r) { $('#calcResultat').innerHTML = '<tr><td>Choisis un outil avec Ø et nombre de dents.</td></tr>'; $('#calcNotes').textContent = ''; return; }
   const lignes = [
     ['Vitesse broche', `${r.rpm} tr/min`],
+    ['Vitesse de coupe', `${r.vc} m/min`],
     ['Avance par dent', `${r.fz} mm`],
     ['Avance', `${r.avance} mm/min`],
     ['Plongée', `${r.plongee} mm/min`],
     ['Profondeur de passe (ap)', `${r.ap} mm`],
     ['Largeur de passe (ae)', `${r.ae} mm`],
     ['Puissance estimée', `${r.puissance} kW sur ${r.puissanceDispo} kW dispo`],
+    ['Couple de la broche', `${r.couple} N·m`],
     ['Copeaux', `${r.debitCopeaux} cm³/min`],
   ];
   $('#calcResultat').innerHTML = lignes.map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join('');

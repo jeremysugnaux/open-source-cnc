@@ -13,10 +13,12 @@
 //  - limites logicielles sur la course de la machine (700 x 520 x 100 mm)
 //  - palpage G38.2 / G38.3 sur une pièce virtuelle (voir SCENE plus bas)
 //  - G4 (attente de fin de mouvement), G10 L2 (décalage en coordonnées machine)
+//  - entrées de l'armoire (méthode entree()) : AU / K1 sur reset_pin (IN8) et sélecteur
+//    broche S3 sur safety_door_pin (IN9), rapportées dans Pn: avec le palpeur (P)
 
 import { EventEmitter } from 'node:events';
 
-const COURSE = { x: [-700, 0], y: [-520, 0], z: [-100, 0] }; // coordonnées machine
+export const COURSE = { x: [-700, 0], y: [-520, 0], z: [-100, 0] }; // coordonnées machine
 const VITESSE_RAPIDE = 5000; // mm/min pour G0
 const TAMPON = 16;            // nombre de mouvements que le "planificateur" accepte
 const PAS_MS = 20;            // pas de simulation
@@ -114,6 +116,34 @@ export class Simulateur extends EventEmitter {
     this.ov = { f: 100, r: 100, s: 100 }; // overrides en %
     this.decalageOutil = 0;               // longueur outil - longueur de référence (mm)
     this.attente = null;                 // G38 ou G4 : le "ok" est envoyé à la fin du mouvement
+    // Entrées câblées de l'armoire (voir electronique/commande_marche_arret.md)
+    this.au = false;     // IN8 ouvert : AU enfoncé ou K1 retombé (Arrêt S2, pas encore de Marche)
+    this.porte = false;  // IN9 ouvert : sélecteur S3 sur OUTIL
+    this.door = false;   // état « Door » de FluidNC : reste vrai jusqu'à la reprise (~) porte fermée
+  }
+
+  // Simule une entrée câblée (bouton de l'interface, en mode simulateur seulement)
+  entree(nom, actif) {
+    if (nom === 'au') {
+      if (actif === this.au) return;
+      this.au = actif;
+      if (actif) {
+        // reset_pin : comme un Ctrl-X. K1 retombe aussi : moteurs sans couple, position perdue → Alarme
+        const enMouvement = this.mvt && !this.enPause;
+        this.#reset();
+        this.etat = 'Alarm';
+        if (enMouvement) this.#dire('ALARM:3');
+        this.#dire('[MSG:INFO: Reset pin actif (AU ou puissance coupée)]');
+      }
+    } else if (nom === 'porte') {
+      if (actif === this.porte) return;
+      this.porte = actif;
+      if (actif && this.etat !== 'Alarm') {
+        if (this.etat === 'Jog') this.#annulerJog();
+        this.door = true; // avance en pause, broche arrêtée
+        this.#dire('[MSG:INFO: Safety door ouverte (S3 sur OUTIL)]');
+      }
+    }
   }
 
   ouvrir() {
@@ -159,13 +189,17 @@ export class Simulateur extends EventEmitter {
   #rapport() {
     const f = (n) => n.toFixed(3);
     const m = this.mpos;
-    const etat = this.enPause ? 'Hold:0' : this.etat; // dans le simulateur, l'arrêt est instantané
-    const vitesse = this.mvt && !this.enPause ? this.#vitesse(this.mvt) : 0;
-    const s = this.broche.on ? Math.round(this.broche.s * this.ov.s / 100) : 0;
+    // dans le simulateur, l'arrêt est instantané
+    const etat = this.door ? `Door:${this.porte ? 1 : 0}` : this.enPause ? 'Hold:0' : this.etat;
+    const vitesse = this.mvt && !this.enPause && !this.door ? this.#vitesse(this.mvt) : 0;
+    const brocheOn = this.broche.on && !this.door && !this.au;
+    const s = brocheOn ? Math.round(this.broche.s * this.ov.s / 100) : 0;
     let r = `<${etat}|MPos:${f(m.x)},${f(m.y)},${f(m.z)}|FS:${Math.round(vitesse)},${s}`;
     r += `|WCO:${f(this.wco.x + this.g92.x)},${f(this.wco.y + this.g92.y)},${f(this.wco.z + this.g92.z)}`;
     r += `|Ov:${this.ov.f},${this.ov.r},${this.ov.s}`;
-    if (this.broche.on) r += `|A:${this.broche.sens === 'M4' ? 'C' : 'S'}`;
+    if (brocheOn) r += `|A:${this.broche.sens === 'M4' ? 'C' : 'S'}`;
+    const pn = (enContact(this.mpos, this.decalageOutil) ? 'P' : '') + (this.porte ? 'D' : '') + (this.au ? 'R' : '');
+    if (pn) r += `|Pn:${pn}`;
     r += '>';
     this.#dire(r);
   }
@@ -202,6 +236,11 @@ export class Simulateur extends EventEmitter {
   }
 
   #reprise() {
+    if (this.door) {
+      if (this.porte) return; // S3 encore sur OUTIL : FluidNC ne reprend pas
+      this.door = false;      // la broche se rallume (elle était restée « on » dans le modal)
+      return;
+    }
     if (this.enPause) this.enPause = false;
   }
 
@@ -213,6 +252,7 @@ export class Simulateur extends EventEmitter {
     this.attente = null;
     this.enPause = false;
     this.broche.on = false;
+    this.door = this.porte; // S3 toujours sur OUTIL : on reste en « Door »
     this.absolu = true;
     this.modeMvt = 0;
     // Un reset pendant un mouvement fait perdre la position : la vraie machine passe en Alarme.
@@ -249,8 +289,13 @@ export class Simulateur extends EventEmitter {
   }
 
   #commandeDollar(l) {
+    if ((l === '$X' || l === '$H' || l.startsWith('$J=')) && this.au) {
+      this.#dire('[MSG:ERR: Reset pin actif : relâcher l\'AU et appuyer sur Marche]');
+      return 'error:9';
+    }
     if (l === '$X') {
       this.etat = 'Idle';
+      this.door = this.porte;
       this.#dire('[MSG:Caution: Unlocked]');
       return 'ok';
     }
@@ -259,12 +304,13 @@ export class Simulateur extends EventEmitter {
       this.file = []; this.mvt = null;
       this.mpos = { x: 0, y: 0, z: 0 };
       this.etat = 'Idle';
+      this.door = this.porte;
       this.#dire('[MSG:INFO: Homing done]');
       return 'ok';
     }
     if (l.startsWith('$J=')) {
       if (this.etat === 'Alarm') return 'error:9';
-      if (this.etat !== 'Idle' && this.etat !== 'Jog') return 'error:8';
+      if ((this.etat !== 'Idle' && this.etat !== 'Jog') || this.door) return 'error:8';
       return this.#gcode(l.slice(3), true);
     }
     // Commande propre au simulateur : monter un outil de longueur L (mm sortie de pince)
@@ -440,7 +486,7 @@ export class Simulateur extends EventEmitter {
   }
 
   #tick() {
-    if (this.enPause) return;
+    if (this.enPause || this.door) return;
     // SIM_ACCELERATION=10 : le simulateur va 10 fois plus vite (utilisé par npm test)
     let temps = (PAS_MS / 60000) * (Number(process.env.SIM_ACCELERATION) || 1); // minutes
     while (temps > 0) {

@@ -10,7 +10,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { WebSocketServer } from 'ws';
-import { Simulateur, SCENE } from './simulateur.js';
+import { Simulateur, SCENE, COURSE } from './simulateur.js';
 import { ROUTINES, REGLAGES, mesureOutil } from './palpage.js';
 import { Outils } from './outils.js';
 
@@ -48,6 +48,7 @@ const etat = {
   port: null,
   machine: { etat: 'Déconnecté', mpos: { x: 0, y: 0, z: 0 }, wpos: { x: 0, y: 0, z: 0 }, avance: 0, broche: 0, entrees: '', ov: { avance: 100, rapide: 100, broche: 100 } },
   travail: { nom: null, total: 0, envoyees: 0, faites: 0, enCours: false, enPause: false, erreur: null },
+  alarme: null,            // dernière alarme { code, texte } (effacée quand la machine repasse en Idle)
   routine: null,           // nom de la routine de palpage en cours
   scene: null,             // pièce virtuelle (simulateur seulement), pour la vue 3D
   outilActif: outils.reglage('outilActif'),  // id de l'outil monté
@@ -100,6 +101,13 @@ async function traiter(m, ws) {
       if (!'XYZ'.includes(axe) || !Number.isFinite(m.distance) || !(m.avance > 0)) return;
       return commandeManuelle(`$J=G91 G21 ${axe}${m.distance} F${m.avance}`);
     }
+    case 'jogContinu': return jogContinu(m.axe, m.sens, m.avance);
+    case 'jogContinuMaintien': return maintenirJog();
+    case 'jogContinuStop': return arreterJogContinu();
+    case 'simEntree':
+      // Boutons « simuler » du panneau Armoire : seulement avec le simulateur
+      if (lien?.sim && ['au', 'porte'].includes(m.entree)) lien.sim.entree(m.entree, !!m.actif);
+      return;
     case 'zero': {
       const axes = String(m.axes || 'XYZ').toUpperCase().split('').filter((a) => 'XYZ'.includes(a));
       if (axes.length) return commandeManuelle(`G10 L20 P1 ${axes.map((a) => `${a}0`).join(' ')}`);
@@ -164,7 +172,7 @@ async function connecter(port, vitesse = 115200) {
     const sim = new Simulateur();
     sim.on('line', recevoir);
     sim.ouvrir();
-    lien = { ecrire: (t) => sim.write(t), fermer: () => sim.fermer() };
+    lien = { sim, ecrire: (t) => sim.write(t), fermer: () => sim.fermer() };
   } else {
     const sp = await chargerSerialPort();
     if (!sp) throw new Error('module serialport absent : relancer "npm install"');
@@ -251,6 +259,8 @@ function recevoir(ligne) {
   }
   if (ligne.trim()) console_(ligne.startsWith('ALARM') ? 'err' : 'in', expliquer(ligne));
   if (ligne.startsWith('ALARM')) {
+    const code = Number(ligne.split(':')[1]);
+    etat.alarme = { code, texte: expliquer(ligne) };
     etat.travail.enCours = false;
     viderFile(`Alarme (${ligne})`);
     envoyerEtat();
@@ -285,8 +295,9 @@ function lireRapport(ligne) {
   if (wpos) m.mpos = { x: wpos.x + wco.x, y: wpos.y + wco.y, z: wpos.z + wco.z };
   m.wpos = { x: m.mpos.x - wco.x, y: m.mpos.y - wco.y, z: m.mpos.z - wco.z };
 
-  etat.travail.enPause = m.etat.startsWith('Hold');
-  if (arretDemande && (m.etat === 'Hold:0' || m.etat === 'Idle')) finirArret();
+  etat.travail.enPause = m.etat.startsWith('Hold') || m.etat.startsWith('Door');
+  if (m.etat === 'Idle') etat.alarme = null;
+  if (arretDemande && (m.etat === 'Hold:0' || m.etat === 'Idle' || m.etat.startsWith('Door'))) finirArret();
   compterUsage();
   const a = attenteRapport; attenteRapport = [];
   for (const fn of a) fn();
@@ -539,6 +550,48 @@ function arreter() {
   if (!lien) return;
   lien.ecrire('!');
   arretDemande = setTimeout(finirArret, 2000);
+}
+
+// ---------------------------------------------------------------- jog continu
+// Bouton ou touche enfoncé : on envoie UN jog jusqu'au bout de la course (coordonnées machine),
+// puis on l'annule (0x85) au relâchement. Sécurité : la page envoie un « maintien » toutes les
+// 150 ms ; sans maintien pendant 500 ms (onglet fermé, Wi-Fi coupé…), le serveur arrête le jog.
+const MARGE_COURSE = 0.5; // mm avant le bout de la course
+let minuterieJog = null;
+let jogActif = false;
+
+function jogContinu(axe, sens, avance) {
+  axe = String(axe).toUpperCase();
+  if (!'XYZ'.includes(axe) || ![1, -1].includes(sens) || !(avance > 0)) return;
+  if (!etat.connecte) return console_('err', 'Pas connecté');
+  if (etat.machine.etat !== 'Idle' && etat.machine.etat !== 'Jog') return console_('err', 'Jog continu : la machine doit être à l\'arrêt (Idle)');
+  const a = axe.toLowerCase();
+  const cible = sens > 0 ? COURSE[a][1] - MARGE_COURSE : COURSE[a][0] + MARGE_COURSE;
+  const pos = etat.machine.mpos[a];
+  if ((sens > 0 && pos >= cible) || (sens < 0 && pos <= cible)) return console_('info', `${axe} déjà au bout de la course`);
+  if (etat.travail.enCours || etat.routine) return console_('err', 'La machine est occupée');
+  maintenirJog();
+  jogActif = true;
+  // Si le bouton est relâché avant que FluidNC ait accepté la ligne, on annule à nouveau au « ok »
+  envoyer(`$J=G53 G90 G21 ${axe}${cible.toFixed(3)} F${Math.round(avance)}`)
+    .then(() => { if (!jogActif) tempsReel('annulerJog'); })
+    .catch(() => { /* erreur déjà affichée */ });
+}
+
+function maintenirJog() {
+  clearTimeout(minuterieJog);
+  minuterieJog = setTimeout(() => { console_('info', 'Jog continu arrêté (plus de signal de la page)'); arreterJogContinu(); }, 500);
+}
+
+function arreterJogContinu() {
+  clearTimeout(minuterieJog);
+  minuterieJog = null;
+  jogActif = false;
+  // Jog pas encore envoyé : on le retire de la file
+  const restants = fileManuelle.filter((l) => l.texte.startsWith('$J=G53'));
+  fileManuelle = fileManuelle.filter((l) => !restants.includes(l));
+  for (const l of restants) l.ko?.(new Error('Jog annulé'));
+  tempsReel('annulerJog');
 }
 
 function finirArret() {

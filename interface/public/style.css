@@ -135,3 +135,15 @@ button.orange { background: #4d3a14; border-color: var(--alerte); }
 .pied .voyant.orange { background: var(--alerte); }
 .pied .voyant.rouge { background: var(--danger); }
 #dock .dv-default-tab-action { display: none; } /* pas de fermeture des panneaux */
+
+/* ---------------- panneau Armoire ---------------- */
+.etatArmoire { width: 100%; border-collapse: collapse; }
+.etatArmoire td { padding: 6px 8px 6px 0; border-bottom: 1px solid var(--bord); vertical-align: top; }
+.etatArmoire td:first-child { width: 14px; padding-top: 10px; }
+.etatArmoire .valeur { font-weight: 600; white-space: nowrap; }
+.point { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #444; }
+.point.vert { background: var(--ok); }
+.point.orange { background: var(--alerte); }
+.point.rouge { background: var(--danger); }
+#carteArmoire ul { margin: 4px 0; padding-left: 18px; }
+.cliquable { cursor: pointer; }

@@ -81,6 +81,83 @@ try {
   await attendre(400);
   verifier('zéro manuel X', etat.machine.wpos.x, 0);
 
+  // ---------------- Jog continu : bouge tant qu'on maintient, s'arrête au relâchement
+  {
+    const x0 = etat.machine.mpos.x;
+    envoyer({ type: 'jogContinu', axe: 'X', sens: -1, avance: 600 });
+    const maintien = setInterval(() => envoyer({ type: 'jogContinuMaintien' }), 150);
+    await attendre(700);
+    clearInterval(maintien);
+    envoyer({ type: 'jogContinuStop' });
+    await attendre(300);
+    await attendreQue(() => etat.machine.etat === 'Idle');
+    const x1 = etat.machine.mpos.x;
+    // 600 mm/min × 10 (simulateur accéléré) ≈ 100 mm/s : ~70 mm en 0,7 s, et pas jusqu'au bout (−699,5)
+    const ok = x1 < x0 - 20 && x1 > -699;
+    if (!ok) echecs++;
+    console.log(`${ok ? 'OK ' : 'ÉCHEC'} jog continu : X ${x0.toFixed(1)} → ${x1.toFixed(1)}`);
+    await attendre(500);
+    const ok2 = Math.abs(etat.machine.mpos.x - x1) < 1e-6;
+    if (!ok2) echecs++;
+    console.log(`${ok2 ? 'OK ' : 'ÉCHEC'} jog continu arrêté au relâchement`);
+
+    // Sans maintien (page figée), le serveur arrête tout seul au bout de 0,5 s
+    envoyer({ type: 'jogContinu', axe: 'Y', sens: -1, avance: 600 });
+    await attendre(1200);
+    await attendreQue(() => etat.machine.etat === 'Idle');
+    const y = etat.machine.mpos.y;
+    const ok3 = y < -10 && y > -200;
+    if (!ok3) echecs++;
+    console.log(`${ok3 ? 'OK ' : 'ÉCHEC'} jog continu sans maintien arrêté seul : Y ${y.toFixed(1)}`);
+    envoyer({ type: 'commande', ligne: `G53 G0 X${x0} Y0` });
+    await attendre(300);
+    await attendreQue(() => etat.machine.etat === 'Idle');
+  }
+
+  // ---------------- Armoire : AU / K1 (IN8 → Pn:R) et sélecteur S3 (IN9 → Pn:D)
+  {
+    envoyer({ type: 'broche', marche: true, vitesse: 12000 });
+    await attendre(400);
+    verifier('armoire : broche commandée', etat.machine.broche, 12000, 0);
+    envoyer({ type: 'simEntree', entree: 'porte', actif: true });
+    await attendre(400);
+    let ok = etat.machine.entrees.includes('D') && etat.machine.etat === 'Door:1' && etat.machine.broche === 0;
+    if (!ok) echecs++;
+    console.log(`${ok ? 'OK ' : 'ÉCHEC'} S3 sur OUTIL : ${etat.machine.etat}, Pn ${etat.machine.entrees}, broche ${etat.machine.broche}`);
+    envoyer({ type: 'tempsReel', cmd: 'reprise' }); // refusé tant que S3 est sur OUTIL
+    await attendre(300);
+    ok = etat.machine.etat === 'Door:1';
+    if (!ok) echecs++;
+    console.log(`${ok ? 'OK ' : 'ÉCHEC'} reprise refusée sur OUTIL`);
+    envoyer({ type: 'simEntree', entree: 'porte', actif: false });
+    await attendre(300);
+    ok = etat.machine.etat === 'Door:0';
+    envoyer({ type: 'tempsReel', cmd: 'reprise' });
+    await attendre(400);
+    ok = ok && etat.machine.etat === 'Idle' && etat.machine.broche === 12000;
+    if (!ok) echecs++;
+    console.log(`${ok ? 'OK ' : 'ÉCHEC'} S3 sur USINAGE + reprise : ${etat.machine.etat}, broche ${etat.machine.broche}`);
+    envoyer({ type: 'broche', marche: false });
+
+    envoyer({ type: 'simEntree', entree: 'au', actif: true });
+    await attendre(400);
+    ok = etat.machine.entrees.includes('R') && etat.machine.etat === 'Alarm';
+    if (!ok) echecs++;
+    console.log(`${ok ? 'OK ' : 'ÉCHEC'} AU / K1 ouvert : ${etat.machine.etat}, Pn ${etat.machine.entrees}`);
+    envoyer({ type: 'simEntree', entree: 'au', actif: false });
+    envoyer({ type: 'commande', ligne: '$H' });
+    await attendre(300);
+    await attendreQue(() => etat.machine.etat === 'Idle');
+    ok = !etat.machine.entrees.includes('R');
+    if (!ok) echecs++;
+    console.log(`${ok ? 'OK ' : 'ÉCHEC'} AU relâché + origine : ${etat.machine.etat}`);
+    envoyer({ type: 'jog', axe: 'X', distance: -10, avance: 3000 });
+    await attendre(400);
+    await attendreQue(() => etat.machine.etat === 'Idle');
+    envoyer({ type: 'zero', axes: 'XYZ' });
+    await attendre(400);
+  }
+
   await aller(-300, -300, -65);
   let r = await palper('zeroZPlaque', { epaisseurPlaque: 0 });
   console.log('  ', r.texte);
@@ -157,6 +234,12 @@ try {
   // ---------------- Calculateur
   const c = calculer({ diametre: 6, dents: 1, matiere: 'alu', passe: 'detourage' });
   verifier('calcul alu Ø6 1 dent : tr/min', c.rpm, 13300, 0);
+  const gros = calculer({ diametre: 25, dents: 2, matiere: 'alu', passe: 'detourage' });
+  verifier('calcul Ø25 : minimum variateur', gros.rpm, 6000, 0);
+  const vite = calculer({ diametre: 6, dents: 3, matiere: 'mdf', passe: 'rainure' });
+  verifier('calcul : avance bornée à la machine', vite.avance, 3000, 0);
+  const impose = calculer({ diametre: 6, dents: 1, matiere: 'alu', passe: 'rainure', vitesse: 10000 });
+  verifier('calcul : vitesse imposée', impose.rpm, 10000, 0);
   if (!(c.avance > 200 && c.avance < 600)) { echecs++; console.log('ÉCHEC avance alu', c.avance); } else console.log(`OK  calcul alu Ø6 : ${c.avance} mm/min, ap ${c.ap}, ae ${c.ae}, ${c.puissance} kW`);
 
   // ---------------- Opérations : chaque opération doit tourner jusqu'au bout sur le simulateur

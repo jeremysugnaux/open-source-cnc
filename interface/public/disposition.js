@@ -18,6 +18,7 @@ export const PANNEAUX = {
   carteOutils: 'Outils',
   carteOperations: 'Opérations',
   carteCalcul: 'Calcul',
+  carteArmoire: 'Armoire',
 };
 
 const api = createDockview(document.getElementById('dock'), {
@@ -35,7 +36,7 @@ function dispositionParDefaut() {
   ajouter('dro', undefined, { initialWidth: 360 });
   ajouter('carte3d', { referencePanel: 'dro', direction: 'right' });
   ajouter('travail', { referencePanel: 'carte3d', direction: 'right' }, { initialWidth: 420 });
-  for (const id of ['palpage', 'carteOutils', 'carteOperations', 'carteCalcul']) ajouter(id, { referencePanel: 'travail', direction: 'within' });
+  for (const id of ['palpage', 'carteOutils', 'carteOperations', 'carteCalcul', 'carteArmoire']) ajouter(id, { referencePanel: 'travail', direction: 'within' });
   ajouter('jog', { referencePanel: 'dro', direction: 'below' });
   for (const id of ['overrides', 'broche']) ajouter(id, { referencePanel: 'jog', direction: 'within' });
   ajouter('zoneConsole', { referencePanel: 'carte3d', direction: 'below' }, { initialHeight: 220 });
