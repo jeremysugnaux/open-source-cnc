@@ -1,6 +1,9 @@
-# Prises entre l'armoire et la machine
+# OPTION NON RETENUE : prises entre l'armoire et la machine
 
-But : séparer la machine de l'armoire pour la déplacer, avec le moins de prises possible. Version du 22 déc. 2026, d'accord avec le schéma **rév. J** (folio 13), l'implantation **rév. F** et le plan de perçage `plan_percage_coffret`.
+> **Ne pas câbler d'après ce dossier.** Écarté le 22 déc. 2026 : la machine ne sera déplacée qu'une fois, et l'option coûte ≈ 84 CHF (≈ 123 avec la prise de broche) et une cinquantaine de soudures. La version à suivre : schéma **rév. I** (`../../qet/`), [plan de perçage](../../plan_percage_coffret.png), [procédure de débranchement](../../debrancher_machine.md).
+> Fichiers de l'option : `armoire_CNC_revJ_option_prises.qet` et `.pdf`, `schema_revJ_folio_13.png`, `plan_percage_option_prises.png`.
+
+But : séparer la machine de l'armoire pour la déplacer, avec le moins de prises possible. Version du 22 déc. 2026, d'accord avec le schéma **rév. J** (folio 13) de ce dossier.
 
 ## Principe
 
@@ -14,7 +17,7 @@ But : séparer la machine de l'armoire pour la déplacer, avec le moins de prise
 | **J1** capteurs + palpeur | W6, 18G0,5 (Ø 10,5) | 9 | 1 = +24 · 2 = 0 V · 3 à 8 = IN1 à IN6 · 9 = IN7 (palpeur) |
 | **J2** signaux des 4 moteurs | W7, LiYCY 14 × 0,34 blindé (Ø 8,9) | 12 | 1-2 = X PUL, DIR · 3-4 = Y1 · 5-6 = Y2 · 7-8 = Z · 9-10 = GND · 11 = ALM · 12 = blindage |
 | **J3** 36 V des 4 moteurs | FD 810 2 × 1 (Ø 6,6) | 2 | 1 = +36 · 2 = 0V36 |
-| **J4** broche | 4G1 blindé | – | **choix en attente**, voir plus bas |
+| **J4** broche | 4G1 blindé | – | voir plus bas |
 | Boulon PE | terre de la machine (X1:PE7) | M6 | cosse à œillet + rondelle éventail, métal gratté |
 
 **ENA n'est plus câblé** : 12 pôles ne suffisent pas pour tout, et le moteur est normalement actif sans ce fil. À tester sur un moteur découplé avant l'usinage.
@@ -29,11 +32,22 @@ But : séparer la machine de l'armoire pour la déplacer, avec le moins de prise
 - Le 36 V d'un côté, les capteurs et signaux de l'autre. Les blindages vont à la terre par J2:12, **côté armoire seulement**.
 - Câble de capteur plus fin que 5 mm : une épaisseur de gaine thermo dans le presse-étoupe.
 
-## À acheter
+## Articles (Conrad, prix du 22 déc.)
 
-Tout est dans la liste unique : [commande_conrad_21dec.md](../achats/commande_conrad_21dec.md). Prises, boîtier, bornes et câbles : **≈ 83.65 CHF**, sans la broche. Il faut un fer à souder.
+| Article | N° Conrad | Qté | Total CHF |
+|---|---|---|---|
+| Boîtier BOX4U 200 × 120 × 90 | 2266418 | 1 | 16.95 |
+| Wago 221-415 / 221-412 | 1188438 / 1188436 | 12 / 15 | 15.60 |
+| J1, 9 pôles : fiche + embase | 736811 + 739058 | 1 + 1 | 13.20 |
+| J2, 12 pôles : fiche + embase | 736847 + 739088 | 1 + 1 | 10.60 |
+| J3, 2 pôles : fiche + embase | 736559 + 738454 | 1 + 1 | 9.70 |
+| LiYCY 14 × 0,34 blindé | 602193 | 2 m | 9.00 |
+| 18G0,5 | 600185 | 1,5 m | 8.05 |
+| Presse-étoupe M20 | 1593301 | 1 | 0.55 |
+| **Total** | | | **83.65** |
+| Broche, en plus : Harting Han 6B | 741480, 743000, 741466, 741454 | 1 de chaque | 39.05 |
 
-## Broche : choix en attente
+## Broche
 
 | Solution | Coût | Avantage | Limite |
 |---|---|---|---|

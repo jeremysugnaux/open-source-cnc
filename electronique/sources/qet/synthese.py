@@ -29,7 +29,7 @@ bK1 = S.add(blk("K1", "Contacteur 2 NO", ["Finder 22.32, bobine 24 V", "coupé p
                 [("w", 0, "L N"), ("e", 0, "L' N'"), ("s", 40, "vers G1"), ("s", -30, "bobine")]), 900, 150, "K1", lpos=(-75, -50))
 bU1 = S.add(blk("U1", "Variateur Vevor 2,2 kW", ["230 V mono → 3~ 0–400 Hz", "AT1-2200X : à confirmer"], 180, 70,
                 [("w", 0, "R S PE"), ("e", 0, "U V W PE"), ("s", 0, "commande")]), 1150, 150, "U1", lpos=(-90, -55))
-bM1 = S.add(blk("M1", "Broche 2,2 kW", ["refroidie par air", "prise J4 : choix en attente"], 150, 60,
+bM1 = S.add(blk("M1", "Broche 2,2 kW", ["refroidie par air", "ÖLFLEX CHAIN 809 CY 4G1, 5 m"], 150, 60,
                 [("w", 0, "U V W PE")]), 1430, 150, "M1", lpos=(-75, -50))
 S.wire(bX0.t("L N"), bQ0.t("in"), "L N", BR)
 S.wire(bX0.t("PE"), bX1.t("PE"), "PE (direct, pas par Q0)", GN)
@@ -76,7 +76,7 @@ S.wire(bCMD.t("S0 21-22"), bA1.t("AU"), "AU 2e NF", VI, dash=True)
 S.wire(bA2.t("USB"), bA1.t("USB"), "USB", VI, dash=True)
 S.wire(bA1.t("broche"), bU1.t("commande"), "X4 COM VL1 · UNITRONIC 5×0,34", VI, dash=True)
 bB = S.add(blk("B", "Capteurs inductifs + palpeur", ["IWF12-04NO-L22, M12, 24 V", "fins de course X Y1 Y2 Z (+2)", "NPN obligatoire (PiBot)",
-                                                 "via boîtier XJ et prise J1 (folio 13)"], 200, 70,
+                                                 "B7 palpeur d'outil (option) · 6 + 1 signaux"], 200, 70,
                [("e", 0, "signaux"), ("n", 0, "+24 0V")]), 480, 640, "B1…B7", lpos=(-100, -55))
 S.wire(bB.t("signaux"), bA1.t("entrées"), "", VI, dash=True)
 S.wire(bX3.t("capteurs"), bB.t("+24 0V"), "+24 0V", RD)
@@ -86,8 +86,8 @@ S.wire(bG1.t("+36 0V"), bX2.t("in"), "+36 0V · FD 810 2×1", OR)
 for k, ax in enumerate(["X", "Y1", "Y2", "Z"]):
     m = S.add(blk("M%d" % (k + 2), "iCL57-23 axe %s" % ax, ["pas à pas + driver intégré"], 140, 40,
                   [("n", -30, "signaux"), ("n", 30, "+36 0V")]), 840 + 170 * k, 860, "M%d" % (k + 2), lpos=(-70, -35))
-    S.wire(bA1.t("axes"), m.t("signaux"), "prise J2 → XJ" if k == 0 else "", VI, dash=True)
-    S.wire(bX2.t("moteurs"), m.t("+36 0V"), "J3 → XJ" if k == 3 else "", OR)
+    S.wire(bA1.t("axes"), m.t("signaux"), "STEP DIR EN GND ALM" if k == 0 else "", VI, dash=True)
+    S.wire(bX2.t("moteurs"), m.t("+36 0V"), "+36 0V" if k == 3 else "", OR)
 
 S.text(40, 60, "Synthèse : vue d'ensemble de l'armoire (un trait = une liaison, le détail fil à fil est aux folios 3 à 8)", 12, True)
 S.text(40, 78, "Brun : 230 V · rouge : 24 V · orange : 36 V · violet pointillé : signaux et commande · noir : broche · vert : terre", 8)

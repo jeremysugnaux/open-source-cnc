@@ -11,53 +11,12 @@ Conrad ne reprend pas le câble coupé au mètre : **mesurer avant de commander*
 | ☐ | Boîte à boutons vide Schneider **XALD05**, 5 trous Ø 22, plastique | [446841](https://www.conrad.ch/fr/p/446841.html) | 1 | 35.95 | 35.95 | AU + vert + rouge + S3 + bleu. |
 | ☐ | Câble du pupitre : Lapp ÖLFLEX CLASSIC 110, 18 G 0,5 mm², au mètre | [600185](https://www.conrad.ch/fr/p/600185.html) | ≈ 4 m **(à mesurer)** | 5.35 /m | ≈ 21.40 | Armoire → pupitre, + 0,5 m. 12 fils utilisés, 5 de réserve + vert-jaune (folio 12 du schéma). Ø 10,5 mm. |
 | ☐ | Presse-étoupe M20 polyamide TRU COMPONENTS (serrage 10–14 mm) | [1593301](https://www.conrad.ch/fr/p/1593301.html) | 2 | 0.55 | 1.10 | Un à l'armoire, un au pupitre. Perçage Ø 20,5. |
-| ☐ | Câble signaux de chaîne Lapp UNITRONIC FD CY **5 × 0,34 mm²**, blindé, au mètre | [609288](https://www.conrad.ch/fr/p/609288.html) | ≈ 14 m **(à mesurer)** | 3.54 /m (dès 10 m) | ≈ 49.55 | 4 fils utilisés par moteur iCL57 : PUL, DIR, 0 V commun, alarme ; le 5e est en réserve. Y gauche ≈ 1,5 m, Y droite ≈ 2,5 m, X ≈ 3 m, Z ≈ 3,5 m, + 10 %, + 1 m pour la commande du variateur (W1). Ø 6,8 mm : presse-étoupes M16. Remplace le 609214. |
+| ☐ | Câble signaux de chaîne Lapp UNITRONIC FD CY **5 × 0,34 mm²**, blindé, au mètre | [609288](https://www.conrad.ch/fr/p/609288.html) | ≈ 14 m **(à mesurer)** | 3.54 /m (dès 10 m) | ≈ 49.55 | 5 fils par moteur iCL57 : PUL, DIR, ENA, 0 V commun, alarme. Y gauche ≈ 1,5 m, Y droite ≈ 2,5 m, X ≈ 3 m, Z ≈ 3,5 m, + 10 %, + 1 m pour la commande du variateur (W1). Ø 6,8 mm : presse-étoupes M16. Remplace le 609214. |
 | ☐ | Câble de terre pour les chaînes : Lapp ÖLFLEX FD CLASSIC 810, 3 G 1,5 mm², au mètre | [602051](https://www.conrad.ch/fr/p/602051.html) | ≈ 5 m **(à mesurer)** | 2.90 /m | ≈ 14.50 | Terre de la machine : X1:PE7 → cadre → portique → Z. Seul le fil vert-jaune sert, isoler les deux autres. Aucun fil vert-jaune seul prévu pour les chaînes n'a été trouvé au mètre. |
 
-**Sous-total ≈ 143.45 CHF.**
+**Total ≈ 143.45 CHF** + port 9.95, dont ≈ 85.45 pour le câble au mètre.
 
-### Prises et boîtier : débrancher la machine
-
-Brochage et montage : [connecteurs_machine.md](../electronique/connecteurs_machine.md). Prix et stock lus le 22 déc., livraison annoncée le 30 déc. pour les prises.
-
-| ☐ | Article | N° Conrad | Qté | Prix | Total | Note |
-|---|---|---|---|---|---|---|
-| ☐ | Boîtier étanche BOX4U ABS 200 × 120 × 90 mm | [2266418](https://www.conrad.ch/fr/p/2266418.html) | 1 | 16.95 | 16.95 | Boîtier de jonction XJ, derrière la machine. |
-| ☐ | Borne à levier Wago 221-415, 5 fils | [1188438](https://www.conrad.ch/fr/p/1188438.html) | 12 | 0.80 | 9.60 | 10 dans XJ, 2 dans l'armoire. |
-| ☐ | Borne à levier Wago 221-412, 2 fils | [1188436](https://www.conrad.ch/fr/p/1188436.html) | 15 | 0.40 | 6.00 | IN1 à IN7, PUL et DIR. |
-| ☐ | J1 : fiche mâle Weipu SP2110/P9II, 9 pôles | [736811](https://www.conrad.ch/fr/p/736811.html) | 1 | 6.60 | 6.60 | Capteurs + palpeur, câble 7–12 mm. |
-| ☐ | J1 : embase femelle SP2112/S9 | [739058](https://www.conrad.ch/fr/p/739058.html) | 1 | 6.60 | 6.60 | Sur l'armoire. |
-| ☐ | J2 : fiche mâle SP2110/P12II, 12 pôles | [736847](https://www.conrad.ch/fr/p/736847.html) | 1 | 5.30 | 5.30 | Signaux des 4 moteurs. |
-| ☐ | J2 : embase femelle SP2112/S12 | [739088](https://www.conrad.ch/fr/p/739088.html) | 1 | 5.30 | 5.30 | Sur l'armoire. |
-| ☐ | J3 : fiche mâle SP2110/P2I, 2 pôles | [736559](https://www.conrad.ch/fr/p/736559.html) | 1 | 4.85 | 4.85 | 36 V, câble 4–7 mm. **2 si l'alimentation est une XDR-480E.** |
-| ☐ | J3 : embase femelle SP2112/S2 | [738454](https://www.conrad.ch/fr/p/738454.html) | 1 | 4.85 | 4.85 | Idem. |
-| ☐ | Câble blindé Lapp UNITRONIC LiYCY 14 × 0,34 mm², au mètre | [602193](https://www.conrad.ch/fr/p/602193.html) | 2 m **(à mesurer)** | 4.50 /m | 9.00 | Boîtier → J2. Ø 8,9 mm. |
-| ☐ | Câble 18G0,5 : 1,5 m **en plus** des 4 m du pupitre, d'un seul tenant | [600185](https://www.conrad.ch/fr/p/600185.html) | ≈ 1,5 m **(à mesurer)** | 5.35 /m | ≈ 8.05 | Boîtier → J1. |
-| ☐ | Presse-étoupe M20, un 3e | [1593301](https://www.conrad.ch/fr/p/1593301.html) | 1 | 0.55 | 0.55 | Sortie du 18G0,5 sur le boîtier. |
-
-**Sous-total ≈ 83.65 CHF.**
-
-### Broche : seulement si la prise est choisie
-
-| ☐ | Article | N° Conrad | Qté | Prix | Total | Note |
-|---|---|---|---|---|---|---|
-| ☐ | Embase métal Harting Han 6B, 1 levier | [741480](https://www.conrad.ch/fr/p/741480.html) | 1 | 12.95 | 12.95 |  |
-| ☐ | Capot métal Han 6B, sortie droite M20 | [743000](https://www.conrad.ch/fr/p/743000.html) | 1 | 12.95 | 12.95 |  |
-| ☐ | Insert femelle Han E 6 + PE, à vis (armoire) | [741466](https://www.conrad.ch/fr/p/741466.html) | 1 | 6.70 | 6.70 |  |
-| ☐ | Insert mâle Han E 6 + PE, à vis (câble) | [741454](https://www.conrad.ch/fr/p/741454.html) | 1 | 6.45 | 6.45 |  |
-
-**Sous-total 39.05 CHF.**
-
-## Total
-
-| | CHF |
-|---|---|
-| Sans prise de broche | **≈ 227.10** |
-| Avec la prise Harting | **≈ 266.15** |
-
-Plus le port, 9.95. **Un seul panier**, à passer une fois trois choses connues : les longueurs de câble, l'étiquette de l'alimentation 36 V, le choix pour la broche.
-
-Les câbles de signaux 609288 s'arrêtent maintenant au boîtier, pas dans l'armoire : la longueur mesurée sera sans doute plus courte que 14 m. Mesurer du moteur au boîtier. Sous 10 m, le prix au mètre est plus élevé.
+Pas de prises entre l'armoire et la machine : les câbles passent par les 15 presse-étoupes M16 et le M20 CEM **déjà achetés**.
 
 Pas dans cette liste : le relais K2 (SSR-41FDD + socle), à prendre sur AliExpress. Retirés le 22 déc. avec le mini PC : traversées HDMI et USB, câbles courts HDMI et USB, diode 1N4148.
 

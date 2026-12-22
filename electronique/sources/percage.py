@@ -9,16 +9,14 @@ from svglib import S
 RD, BL, GY, OR, PU, DK = "#c62828", "#1565c0", "#2e7d32", "#ef6c00", "#6a1b9a", "#333"
 
 # Plaque passe-câbles, vue de l'intérieur : x depuis le bord gauche, y depuis le bord du fond (mm)
-# (repère, x, y, Ø perçage, Ø flasque, couleur, texte)
-FOND = [
-    ("J4", 65, 65, 20.5, 0, PU, "Broche : presse-étoupe CEM M20 ou centre de la prise Harting (choix en attente)"),
-    ("W5", 140, 65, 20.5, 27, DK, "Presse-étoupe M20 du câble du pupitre"),
-    ("PE", 170, 105, 6.5, 12, GY, "Boulon M6, terre de la machine (métal gratté autour)"),
-    ("J3b", 195, 65, 21, 29, OR, "NE PAS PERCER, sauf si l'alimentation est une XDR-480E (2e prise 36 V)"),
-    ("J3", 245, 65, 21, 29, OR, "Prise 36 V des moteurs, 2 pôles (Weipu SP2112/S2)"),
-    ("J1", 330, 65, 21, 29, RD, "Prise capteurs + palpeur, 9 pôles (Weipu SP2112/S9)"),
-    ("J2", 390, 65, 21, 29, BL, "Prise signaux des moteurs, 12 pôles (Weipu SP2112/S12)"),
-]
+# (repère, x, y, Ø perçage, Ø écrou, couleur, percer maintenant ?)
+FOND = (
+    [("W2", 45, 40, 20.5, 26, PU, True)]
+    + [("36 " + t, 110 + 30 * i, 40, 16.2, 22, OR, True) for i, t in enumerate(("X", "Y1", "Y2", "Z"))]
+    + [("S " + t, 270 + 30 * i, 40, 16.2, 22, BL, True) for i, t in enumerate(("X", "Y1", "Y2", "Z"))]
+    + [("PE", 45, 92, 6.5, 12, GY, True), ("W5", 170, 92, 20.5, 26, DK, True), ("B7", 240, 92, 16.2, 22, RD, True)]
+    + [("B%d" % (i + 1), 270 + 30 * i, 92, 16.2, 22, GY, i < 4) for i in range(6)]
+)
 
 
 def dessin(sortie):
@@ -34,58 +32,44 @@ def dessin(sortie):
             s.text(x1 - 6, (y1 + y2) / 2, t, 12, anchor="middle", rot=-90)
 
     s.text(30, 40, "Plan de perçage du coffret CNC", 24, bold=True)
-    s.text(30, 64, "Rév. A du 22 déc. 2026 · coffret Schneider S3D 700 × 500 × 250 · cotes en mm · d'accord avec le schéma rév. J et l'implantation rév. F · avant de percer : pièce en main, monter à blanc", 13, fill="#555")
+    s.text(30, 64, "Rév. B du 22 déc. 2026 (presse-étoupes, remplace la rév. A à prises) · coffret Schneider S3D 700 × 500 × 250 · cotes en mm · d'accord avec le schéma rév. I et l'implantation rév. G · avant de percer : pièce en main, monter à blanc", 13, fill="#555")
 
     # ---------------------------------------------------------------- plaque passe-câbles
     X, Y, k = 110, 190, 2.2
     s.text(30, 110, "1. Plaque passe-câbles (dessous) : plaque sortie, face INTÉRIEURE vers toi, bord du fond en haut", 17, bold=True)
-    s.text(30, 130, "Plaque ≈ 445 × 130 : cote catalogue, à MESURER. Si elle est différente, garder les cotes depuis la gauche et centrer en hauteur.", 12, fill=RD)
+    s.text(30, 130, "Plaque ≈ 445 × 130 : cote catalogue, à MESURER. Si elle est différente, garder les cotes depuis la gauche et au moins 25 mm entre un centre et le bord.", 12, fill=RD)
     s.rect(X, Y, 445 * k, 130 * k, fill="#f5f5f5", stroke=DK, sw=2, rx=3)
     s.text(X + 222 * k, Y + 14, "bord côté FOND (plaque de montage)", 11, anchor="middle", fill="#777")
-    s.text(X + 222 * k, Y + 130 * k - 8, "bord côté PORTE", 11, anchor="middle", fill="#777")
-    s.text(X + 4, Y + 130 * k - 8, "GAUCHE du coffret", 11, fill="#777"); s.text(X + 445 * k - 4, Y + 130 * k - 8, "DROITE", 11, anchor="end", fill="#777")
-    s.pl([(X, Y + 65 * k), (X + 445 * k, Y + 65 * k)], "#bbb", 1, dash="12,4,3,4")
-    for i, (nom, x, y, d, fl, c, _) in enumerate(FOND):
+    s.text(X + 222 * k, Y + 130 * k - 6, "bord côté PORTE", 11, anchor="middle", fill="#777")
+    s.text(X + 4, Y + 130 * k - 6, "GAUCHE du coffret", 11, fill="#777"); s.text(X + 445 * k - 4, Y + 130 * k - 6, "DROITE", 11, anchor="end", fill="#777")
+    for y in (40, 92): s.pl([(X, Y + y * k), (X + 445 * k, Y + y * k)], "#bbb", 1, dash="12,4,3,4")
+    for nom, x, y, d, ec, c, oui in FOND:
         a, b = X + x * k, Y + y * k
-        opt = "5,4" if nom == "J3b" else None
-        if nom == "J4":
-            s.rect(a - 40 * k, b - 21.5 * k, 80 * k, 43 * k, fill="none", stroke=PU, sw=1.2, dash="6,4")
-            s.rect(a - 24 * k, b - 17.5 * k, 48 * k, 35 * k, fill="none", stroke=PU, sw=1.2, dash="3,3", rx=1)
-            for u in (-35, 35):
-                for v in (-16, 16): s.circle(a + u * k, b + v * k, 2.2 * k, fill="none", stroke=PU, sw=1.2, dash="3,2")
-        if fl: s.circle(a, b, fl / 2 * k, fill="#fff", stroke="#90a4ae", sw=1, dash="3,3")
-        s.circle(a, b, d / 2 * k, fill="#fff", stroke=c, sw=2.2, dash=opt)
-        s.pl([(a - 6, b), (a + 6, b)], c, 1); s.pl([(a, b - 6), (a, b + 6)], c, 1)
-        ty = b - (max(fl, d) / 2 * k) - 6
-        s.text(a, (b - 21.5 * k - 6) if nom == "J4" else ty, nom, 14, anchor="middle", bold=True, fill=c)
-        lv = Y - 10 - 16 * (0 if nom != "PE" else 1)
-        s.pl([(a, Y), (a, Y - 8)], "#555", 1)
-        s.text(a, Y - 12, str(x), 12, anchor="middle", bold=True)
-    s.text(X - 8, Y - 12, "x →", 12, anchor="end"); s.text(X, Y - 12, "0", 12, anchor="middle")
-    cote(X - 22, Y, X - 22, Y + 65 * k, "65")
-    cote(X + 170 * k + 26, Y, X + 170 * k + 26, Y + 105 * k, "105")
+        s.circle(a, b, ec / 2 * k, fill="#fff", stroke="#90a4ae", sw=1, dash="3,3")
+        s.circle(a, b, d / 2 * k, fill="#fff", stroke=c, sw=2.2, dash=None if oui else "5,4")
+        s.pl([(a - 5, b), (a + 5, b)], c, 1); s.pl([(a, b - 5), (a, b + 5)], c, 1)
+        s.text(a, b - ec / 2 * k - 5, nom, 13, anchor="middle", bold=True, fill=c)
+        s.text(a, b + ec / 2 * k + 14, str(x), 12, anchor="middle", bold=True)
+    s.text(X, Y - 8, "x = 0", 12, anchor="middle")
+    cote(X - 22, Y, X - 22, Y + 40 * k, "40"); cote(X - 48, Y, X - 48, Y + 92 * k, "92")
     cote(X, Y + 130 * k + 20, X + 445 * k, Y + 130 * k + 20, "≈ 445")
     y0 = Y + 130 * k + 50
-    for j, h in zip((0, 60, 120, 180, 250), ("Repère", "x", "y", "Ø trou", "Pour")): s.text(110 + j, y0, h, 12, bold=True)
-    for i, (nom, x, y, d, fl, c, t) in enumerate(FOND):
-        yy = y0 + 20 + 18 * i
-        trou = "Ø %s" % str(d).replace(".", ",") + (" *" if fl == 29 else "")
-        for j, v in zip((0, 60, 120, 180, 250), (nom, str(x), str(y), trou, t)):
-            s.text(110 + j, yy, v, 12, bold=(j == 0), fill=c if j == 0 else "#222")
-    s.lines(110, y0 + 20 + 18 * 7 + 10, [
-        "* Prises Weipu SP21 : trou Ø 21 avec un MÉPLAT (19,8 mm du plat au bord opposé), qui empêche la prise de tourner. Percer Ø 19,5 à 20 au foret étagé,",
-        "  puis finir à la lime ronde jusqu'à Ø 21 en laissant le plat. Tôle de 3 mm au plus. Écrou par l'intérieur, flasque Ø 29 à l'extérieur.",
-        "J4 en pointillés = seulement si la prise Harting Han 6B est choisie : découpe 48 × 35 + 4 × Ø 4,4 à 70 × 32. Le trou M20 du centre disparaît dans la découpe,",
-        "  donc on peut percer M20 maintenant et agrandir plus tard. Le levier dépasse de 22 mm d'un côté."], 12, lh=17)
-
-    # vignette SP21
-    a, b, q = 1330, 330, 7
-    s.text(a - 90, b - 120, "Trou SP21 (agrandi)", 14, bold=True)
-    import math
-    r = 10.5 * q; plat = (19.8 - 10.5) * q; dx = math.sqrt(r * r - plat * plat)
-    s.add(f'<path d="M {a - dx:.1f} {b - plat:.1f} L {a + dx:.1f} {b - plat:.1f} A {r:.1f} {r:.1f} 0 1 1 {a - dx:.1f} {b - plat:.1f} Z" fill="#fff" stroke="{BL}" stroke-width="2.5"/>')
-    cote(a - r, b + r + 28, a + r, b + r + 28, "Ø 21"); cote(a + r + 40, b - plat, a + r + 40, b + r, "19,8")
-    s.text(a, b - plat - 8, "méplat", 12, anchor="middle", fill=BL)
+    for j, h in zip((0, 130, 420, 500, 600), ("Repère", "x (mm, depuis la gauche)", "y", "Ø trou", "Pour")): s.text(110 + j, y0, h, 12, bold=True)
+    lignes = [("W2", "45", "40", "20,5", "Câble de la broche : presse-étoupe CEM M20 laiton, peinture grattée sous l'écrou", PU),
+              ("36 X, Y1, Y2, Z", "110 · 140 · 170 · 200", "40", "16,2", "36 V des moteurs (4 × M16)", OR),
+              ("S X, Y1, Y2, Z", "270 · 300 · 330 · 360", "40", "16,2", "Signaux blindés des moteurs (4 × M16)", BL),
+              ("PE", "45", "92", "6,5", "Boulon M6, terre de la machine (métal gratté, rondelle éventail), relié à X1:PE7", GY),
+              ("W5", "170", "92", "20,5", "Câble du pupitre : presse-étoupe M20 en plastique", DK),
+              ("B7", "240", "92", "16,2", "Palpeur (1 × M16)", RD),
+              ("B1 à B4", "270 · 300 · 330 · 360", "92", "16,2", "Capteurs X, Y1, Y2, Z (4 × M16)", GY),
+              ("B5, B6", "390 · 420", "92", "16,2", "En pointillés : percer SEULEMENT si ces capteurs sont montés (2 × M16)", GY)]
+    for i, (r_, x_, y_, d_, t_, c_) in enumerate(lignes):
+        for j, v in zip((0, 130, 420, 500, 600), (r_, x_, y_, "Ø " + d_, t_)):
+            s.text(110 + j, y0 + 20 + 18 * i, v, 12, bold=(j == 0), fill=c_ if j == 0 else "#222")
+    s.lines(110, y0 + 20 + 18 * 8 + 10, [
+        "M16 : 4 + 4 + 1 + 4 = 13 utilisés, 15 avec B5 et B6. Les 15 déjà achetés suffisent juste, sans réserve.",
+        "Entraxe 30 mm : contrôler que la clé passe entre deux écrous. Un trou percé et pas utilisé doit être bouché.",
+        "Serrage : mesurer le câble du capteur. Plus fin que la plage du presse-étoupe : une épaisseur de gaine thermo."], 12, lh=17)
 
     # ---------------------------------------------------------------- flancs
     f, H0 = 0.95, 840
@@ -137,7 +121,7 @@ def dessin(sortie):
         "2. Coller du ruban, tracer, contrôler chaque pièce sur son tracé.",
         "3. Pointer, percer Ø 3, puis foret étagé. Lunettes et gants.",
         "4. Ébavurer, aspirer TOUS les copeaux, retoucher les chants au zinc.",
-        "5. Gratter la peinture seulement autour du boulon PE.",
+        "5. Gratter la peinture autour du boulon PE et sous le M20 CEM.",
         "", "Hauteurs y : depuis le haut du coffret. 150 : depuis la paroi du fond.",
         "Les trous de la plaque de montage (rails, goulottes) sont dans",
         "implantation_armoire_CNC. Trous du variateur : le mesurer d'abord."], 13, lh=19)

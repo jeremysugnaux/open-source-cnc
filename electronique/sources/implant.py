@@ -1,4 +1,4 @@
-"""Plan d'implantation de l'armoire CNC (rév. F, coffret Schneider Spacial S3D H 700 × L 500 × P 250, plaque mesurée 450 × 650).
+"""Plan d'implantation de l'armoire CNC (rév. G, coffret Schneider Spacial S3D H 700 × L 500 × P 250, plaque mesurée 450 × 650).
 
 Usage : python3 electronique/sources/implant.py electronique/implantation_armoire_CNC.svg
 """
@@ -12,8 +12,8 @@ RD = "#c62828"; BL = "#1565c0"; GY = "#2e7d32"; OR = "#ef6c00"; PU = "#6a1b9a"; 
 k = 1.25  # px par mm (vues de face et flancs)
 
 s.text(20, 36, "Armoire électrique CNC : plan d'implantation (plaque de montage, flancs, fond)", 24, bold=True)
-s.text(20, 60, "Rév. F du 22 déc. 2026 · coffret Schneider Spacial S3D H 700 × L 500 × P 250 (NSYS3D7525P) · "
-       "plaque fournie MESURÉE 450 × 650 · boutons dans le pupitre · prises J1, J2, J3 vers la machine · 1 mm = 1,25 px, cotes en mm · remplace la rév. E",
+s.text(20, 60, "Rév. G du 22 déc. 2026 · coffret Schneider Spacial S3D H 700 × L 500 × P 250 (NSYS3D7525P) · "
+       "plaque fournie MESURÉE 450 × 650 · boutons dans le pupitre · bornier X7 ajouté (rail 4) · 1 mm = 1,25 px, cotes en mm · remplace les rév. E et F",
        14, fill="#555")
 
 # ------------------------------------------------------------------ VUE DE FACE
@@ -97,10 +97,10 @@ R(197, 405, 105, 90, fill="#dcedc8", stroke=GY, sw=1.8)
 T(249, 430, "A2 Raspberry Pi 4", 11, anchor="middle", bold=True, fill=GY)
 T(249, 445, "CNCjs, boîtier DIN", 9, anchor="middle"); T(249, 457, "Joy-it RB-CaseP4+07", 9, anchor="middle")
 T(249, 469, "≈ 105 × 90 (estimé)", 9, anchor="middle", fill=RD); T(249, 482, "ports USB/RJ45 →", 9, anchor="middle")
-R(307, 405, 139, 90, fill="none", stroke="#999", dash="4,3"); T(311, 425, "câbles USB + RJ45 du Pi", 9, fill="#777")
-T(311, 438, "puis réserve ≈ 100 × 90", 9, fill="#777"); T(311, 451, "(4e axe, laser, I/O…)", 9, fill="#777")
-R(430, 405, 10, 90, fill="#bbdefb", stroke="#1565c0"); T(425, 489, "K2", 9, anchor="end", bold=True, fill="#1565c0")
-T(425, 477, "LED de S4", 8, anchor="end", fill="#1565c0")
+R(307, 405, 139, 90, fill="none", stroke="#999", dash="4,3"); T(311, 425, "câbles USB", 9, fill="#777")
+T(311, 438, "+ RJ45 du Pi,", 9, fill="#777"); T(311, 451, "réserve ≈ 70", 9, fill="#777")
+terms(385, 450, ["#bdbdbd"] * 4, "X7 alarmes")   # 4 bornes, une par moteur, pontées
+R(430, 405, 10, 90, fill="#bbdefb", stroke="#1565c0"); T(435, 401, "K2", 9, anchor="middle", bold=True, fill="#1565c0")
 
 # Rail 3 (y axe 560) : X1 230 V, X3 24 V, X2 36 V
 Y3 = 560
@@ -150,9 +150,9 @@ s.lines(OX, OY + 700 * k, [
     "Rails : 256 × 3 + 420 = 1188 mm → 2 rails Delock 1 m (420 + 256 + 256 | 256). Rail 3 d'un seul morceau.",
     "Goulottes 35 de large : 450 + 260 + 490 + 450 = 1650 mm → 2 × 1 m (GT1 + GT3 | GT2 + GV).",
     "Rail 1 : G1, G2, F1, K1 + bloc aux. 022.33 clipsé à droite (+ 9 mm de chaque côté), G3 (24 V → 5 V du Pi),",
-    "B8 thermostat du ventilateur (en haut : air le plus chaud). Rail 2 : PiBot. Rail 4 : Raspberry Pi.",
+    "B8 thermostat du ventilateur (en haut : air le plus chaud). Rail 2 : PiBot. Rail 4 : Raspberry Pi, X7, K2.",
     "Rail 3 : X1 (L, N, 9 PE) | passage nu sous la GV | X3 (10 × +24, 10 × 0 V, PE), X2 (5 × +36, 5 × 0 V), 6 PE blind., butées partagées.",
-    "Câbles PiBot → machine : sortie gauche du boîtier → GV → enjambent le rail nu (x 117–195) → GT3 → prises J1 et J2 du fond.",
+    "Câbles PiBot → machine : sortie gauche du boîtier → GV → enjambent le rail nu (x 117–195) → GT3 → presse-étoupes M16 du fond.",
     "Borniers gris = + (L, +24, +36), bleus = N et 0 V, vert-jaune = PE : repérer chaque groupe avec les étiquettes."], 11, lh=15)
 
 
@@ -230,25 +230,17 @@ def G(x, y): return GPX + x * gk, GPY + y * gk
 a, b = G(0, 0); s.rect(a, b, 445 * gk, 130 * gk, fill="#f5f5f5", stroke=DK, sw=2, rx=2)
 s.text(a + 222 * gk, b - 6, "fond (côté plaque de montage)", 10, anchor="middle", fill="#555")
 s.text(a + 222 * gk, b + 130 * gk + 14, "avant (porte)", 10, anchor="middle", fill="#555")
-def rond(x, y, d, c, t, flat=None, dash=None):
-    a, b = G(x, y); s.circle(a, b, d / 2 * gk, fill="#fff", stroke=c, sw=2, dash=dash)
-    s.text(a, b + 4, t, 10, anchor="middle", bold=True, fill=c)
 from percage import FOND
-for (nom, x, y, d, flasque, c, _) in FOND:
-    a, b = G(x, y)
-    if nom == "J4":
-        s.rect(a - 40 * gk, b - 21.5 * gk, 80 * gk, 43 * gk, fill="none", stroke=PU, sw=1.5, dash="5,3")
-        rond(x, y, d, PU, "J4")
-    else:
-        if flasque: s.circle(a, b, flasque / 2 * gk, fill="#eceff1", stroke="#90a4ae", sw=1, dash="4,3" if nom == "J3b" else None)
-        rond(x, y, d, c, "" if nom == "PE" else nom, dash="4,3" if nom == "J3b" else None)
-        if nom == "PE": s.text(a, b - 10, "PE", 10, anchor="middle", bold=True, fill=GY)
+for nom, x, y, d, ecrou, c, oui in FOND:
+    a, b = G(x, y); s.circle(a, b, d / 2 * gk, fill="#fff", stroke=c, sw=2, dash=None if oui else "4,3")
+    t = nom.split(" ")[-1]
+    s.text(a, b + 4 if nom != "PE" else b - 9, t, 9, anchor="middle", bold=True, fill=c)
 s.lines(GPX, GPY + 130 * gk + 40, [
-    "J4 : broche. Trou M20 au centre, place réservée 80 × 43 pour la prise Harting (choix en attente).",
-    "PE : boulon M6 pour la terre de la machine.   W5 : presse-étoupe M20 du câble du pupitre.",
-    "J3 : 36 V des moteurs, 2 pôles.   J3b : place pour une 2e prise (seulement si alim XDR-480E).",
-    "J1 : capteurs + palpeur, 9 pôles.   J2 : signaux des moteurs, 12 pôles.",
-    "Les autres câbles s'arrêtent au boîtier XJ de la machine : plus de rangées de M16 ici.",
+    "W2 : broche, M20 CEM laiton (sous le VFD).   PE : boulon M6, terre de la machine.",
+    "Orange : 36 V des moteurs (4 × M16).   Bleu : signaux des moteurs, blindés (4 × M16).",
+    "W5 : câble du pupitre, M20 plastique.   B7 : palpeur (M16).",
+    "Vert : capteurs B1 à B4 (4 × M16). B5 et B6 en pointillés : percer seulement s'ils sont montés.",
+    "13 M16 utilisés, 15 avec B5 et B6 : les 15 achetés suffisent.",
     "Cotes de perçage : plan_percage_coffret. L'alimentation secteur arrive par l'embase C14 du flanc droit."], 11, lh=16)
 s.text(GPX, GPY + 130 * gk + 185, "Toit : 1 trou Ø 6,5 pour l'antenne Wi-Fi PiBot (IPEX → SMA), au-dessus du rail 2,", 11, fill=PU, bold=True)
 s.text(GPX, GPY + 130 * gk + 200, "car le coffret acier bloque le Wi-Fi. Le Pi n'a pas de prise d'antenne : Ethernet (X4).", 11, fill=PU, bold=True)
@@ -263,7 +255,7 @@ rows = [("Coffret S3D NSYS3D7525P", "L 500 × H 700 × P 250", "reçu ✓"),
         ("K1 Finder 22.32", "17,5 × 84 × 60,8", "Conrad + notice ✓"),
         ("Bloc aux. Finder 022.33", "≈ 9 × 84, clipsé sur K1", "largeur à vérifier"),
         ("F1 C10 1P+N", "18 ou 36 × ≈ 85", "modèle pas choisi (36 réservés)"),
-        ("Borniers PT2.5", "5,2 × 48,5 (44 + 6 PE + butées)", "estimé, clones"),
+        ("Borniers PT2.5", "5,2 × 48,5 (48 + 6 PE + butées)", "estimé, clones"),
         ("A1 PiBot boîtier DIN", "≈ 160 × 100 × 45", "estimé, à mesurer"),
         ("A2 Pi 4 + boîtier DIN", "≈ 105 × 90 × 60 (Pi 85 × 56)", "boîtier estimé, à mesurer"),
         ("G3 DDR-15G-5", "17,5 × 93 × 56", "catalogue Mean Well ✓"),
@@ -292,5 +284,5 @@ s.lines(NX, NY + 22, [
     "• PE : bornes PE de X1 + goujon de terre du coffret + tresse de porte.",
     "  Blindages : barrette de terre dans la place libre du rail 3.",
     "• Tout le 230 V à faire contrôler par un électricien avant la mise sous tension."], 12, lh=17)
-s.text(20, H - 15, "Plan de principe à l'échelle, non certifié. Repères identiques au schéma électrique (electronique/qet, rév. J). Rév. F : plaque de montage identique à la rév. E ; changent le flanc droit et le fond.", 11, fill="#777", italic=True)
+s.text(20, H - 15, "Plan de principe à l'échelle, non certifié. Repères identiques au schéma électrique (electronique/qet, rév. I). Rév. G : rails et goulottes identiques à la rév. E ; X7 ajouté, boutons retirés du flanc droit, fond refait.", 11, fill="#777", italic=True)
 s.save(sys.argv[1])
