@@ -196,12 +196,11 @@ DATA = [
   "Attention : 15 clips de chaque chiffre seulement, juste pour ≈ 60 fils repérés aux deux bouts ; complément possible : livrets d'étiquettes TRU 1566879 (1–45) et 1565168 (A–Z), 5.75 CHF chacun."),
 ]),
 ("Câbles", "Tous chez Conrad (vérifié le 6 déc 2026 : prix TTC, stock et caractéristiques lus sur les fiches conrad.ch). Les notes expliquent le rôle de chaque câble.", [
- ("Câble signaux Lapp UNITRONIC FD CY 4 × 0,25 mm², blindé, spécial chaîne, au mètre (27427/1)", CONRAD, "https://www.conrad.ch/fr/p/609214.html", "≈ 25 m (à mesurer)", 88.75, "CHF",
-  "Mis de côté par jéjé : longueur à mesurer une fois la machine montée, estimation 25 m × 3.55 CHF. Conrad n° 609214 (61 m en stock). Ø 5,8 mm, tresse de cuivre, âme à brins superfins, rayon de courbure en mouvement 7,5 × Ø ≈ 44 mm : OK pour les chaînes R75. "
-  "Passe dans les presse-étoupes M16 (4–8 mm). Couleurs DIN 47100 (blanc, brun, vert, jaune). "
-  "À quoi il sert : les ordres de la PiBot vers chaque moteur (pas, direction, activation) et le retour des 6 capteurs de fin de course. "
-  "Ce sont de petits signaux, d'où 0,25 mm², mais blindés car ils passent à côté des câbles moteurs et du câble broche qui créent des parasites. "
-  "4 moteurs + 6 capteurs."),
+ ("Câble signaux Lapp UNITRONIC FD CY 5 × 0,34 mm², blindé, spécial chaîne, au mètre (27443/1)", CONRAD, "https://www.conrad.ch/fr/p/609288.html", "≈ 14 m (à mesurer)", 49.56, "CHF",
+  "Remplace le 4 × 0,25 (609214) le 22 déc : il faut un 5e fil pour l'alarme du moteur. Longueur à mesurer une fois la machine montée, estimation 14 m × 3.54 CHF (prix dès 10 m). Conrad n° 609288 (274 m en stock). Ø 6,8 mm, rayon de courbure en mouvement 7,5 × Ø = 51 mm : OK pour les chaînes R75. "
+  "Passe dans les presse-étoupes M16 (4–8 mm). Couleurs DIN 47100. "
+  "À quoi il sert : les ordres de la PiBot vers chaque moteur (pas, direction, activation), le 0 V commun et l'alarme du moteur ; + 1 m pour la commande du VFD (W1). "
+  "Blindé car il passe à côté des câbles moteurs et du câble broche qui créent des parasites. Les 6 capteurs gardent leur câble d'origine."),
  ("Câble alim moteurs Lapp ÖLFLEX FD CLASSIC 810 2 × 1 mm², spécial chaîne, au mètre (26130/1)", CONRAD, "https://www.conrad.ch/fr/p/600775.html", "≈ 15 m (à mesurer)", 21.75, "CHF",
   "À quoi il sert : amène le 36 V de l'alim XDR-240E-36 à chacun des 4 moteurs iCL57 (le driver est intégré au moteur, donc il faut seulement + et −). "
   "1 mm² car un moteur tire quelques ampères. Mis de côté par jéjé : à mesurer sur la machine montée, estimation 15 m × 1.45 CHF, Conrad n° 600775 (420 m en stock). Non blindé (inutile en 36 V continu), Ø 6,6 mm, "

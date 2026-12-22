@@ -27,7 +27,7 @@ bX1 = S.add(blk("X1", "Bornier 230 V + PE", ["L1…L3 N1…N3 · PE1…PE9", "ba
                 [("w", 0, "in"), ("e", 0, "vers K1"), ("s", 30, "vers G2"), ("s", -50, "PE")]), 690, 150, "X1", lpos=(-80, -50))
 bK1 = S.add(blk("K1", "Contacteur 2 NO", ["Finder 22.32, bobine 24 V", "coupé par AU et Arrêt"], 150, 60,
                 [("w", 0, "L N"), ("e", 0, "L' N'"), ("s", 40, "vers G1"), ("s", -30, "bobine")]), 900, 150, "K1", lpos=(-75, -50))
-bU1 = S.add(blk("U1", "Variateur Huanyang 2,2 kW", ["230 V mono → 3~ 0–400 Hz", "PD001 = 1, PD002 = 1"], 180, 70,
+bU1 = S.add(blk("U1", "Variateur Vevor 2,2 kW", ["230 V mono → 3~ 0–400 Hz", "AT1-2200X : à confirmer"], 180, 70,
                 [("w", 0, "R S PE"), ("e", 0, "U V W PE"), ("s", 0, "commande")]), 1150, 150, "U1", lpos=(-90, -55))
 bM1 = S.add(blk("M1", "Broche 2,2 kW", ["refroidie par air", "ÖLFLEX CHAIN 809 CY 4G1, 5 m"], 150, 60,
                 [("w", 0, "U V W PE")]), 1430, 150, "M1", lpos=(-75, -50))
@@ -44,7 +44,7 @@ bG2 = S.add(blk("G2", "Alimentation 24 V", ["Mean Well HDR-60-24, 60 W", "AVANT 
                 [("n", 0, "L N PE"), ("s", 0, "+24 0V")]), 720, 330, "G2", lpos=(-85, -50))
 bG1 = S.add(blk("G1", "Alimentation moteurs 36 V", ["Mean Well XDR-240E-36", "240 W, APRÈS K1"], 170, 60,
                 [("n", 0, "L' N' PE"), ("s", 0, "+36 0V")]), 1420, 330, "G1", lpos=(-85, -50))
-S.wire(bX1.t("vers G2"), bG2.t("L N PE"), "L N PE2", BR)
+S.wire(bX1.t("vers G2"), bG2.t("L N PE"), "L N", BR)
 S.wire(bK1.t("vers G1"), bG1.t("L' N' PE"), "L' N' + PE3", BR)
 bPE = S.add(blk("PE", "Terre", ["PE5 plaque · PE6 porte", "PE7 châssis machine 2,5 mm²", "PE8 0 V 24 V (un seul point)"], 170, 60,
                 [("n", 0, "PE")]), 450, 330, "", lpos=(0, 0))
@@ -55,14 +55,14 @@ bX3 = S.add(blk("X3", "Bornier 24 V", ["+24 : X3:1…10", "0 V : X3:11…20"], 1
                 [("n", 0, "in"), ("e", 0, "commande"), ("s", 0, "A1"), ("s", -55, "capteurs"), ("w", -20, "E1")]), 720, 520, "X3", lpos=(-75, -50))
 S.wire(bG2.t("+24 0V"), bX3.t("in"), "+24 0V · 0,75 mm²", RD)
 bCMD = S.add(blk("CMD", "Commande Marche / Arrêt / AU", ["S0 AU Pizzato (11-12, NF)", "S2 Arrêt XB5AA42 (NF)", "S1 Marche XB5AA31 (NO)",
-                                                        "K1 aux. 022.33 : auto-maintien", "S3 sélecteur broche → FOR"], 190, 90,
+                                                        "K1 aux. 022.33 : auto-maintien", "S3 sélecteur broche → FOR", "dans le pupitre, câble W5"], 190, 90,
                  [("w", 0, "+24 0V"), ("n", -70, "bobine K1"), ("s", 0, "S0 21-22")]), 940, 540, "S0 S1 S2 S3", lpos=(-95, -60))
 S.wire(bX3.t("commande"), bCMD.t("+24 0V"), "", RD)
 S.wire(bCMD.t("bobine K1"), bK1.t("bobine"), "K1 A1-A2", RD, dash=True)
 bE1 = S.add(blk("E1", "Ventilateur 24 V", ["LV 80 + GV 80 · thermostat B8"], 160, 40,
                 [("e", 0, "+ -")]), 470, 500, "E1", lpos=(-80, -40))
 S.wire(bX3.t("E1"), bE1.t("+ -"), "+24 0V", RD)
-bA2 = S.add(blk("A2", "Mini PC DL40N + G4 HDR-60-12", ["G4 230 V → 12 V : X1:L3/N3/PE9 (avant K1)", "X4 RJ45 · X5 USB + X6 HDMI → écran"], 210, 50,
+bA2 = S.add(blk("A2", "Mini PC DL40N + G4 HDR-60-12", ["G4 230 V → 12 V : X1:L3/N3 (avant K1)", "X4 RJ45 · X5 USB + X6 HDMI → écran"], 210, 50,
                 [("s", 0, "USB")]), 200, 640, "A2 G4", lpos=(-105, -45))
 
 # ------------------------------------------------------------------ PiBot et terrain (bas)
@@ -73,7 +73,7 @@ bA1 = S.add(blk("A1", "PiBot V5.88 Ultra (FluidNC)", ["alim 12–24 V · 10 entr
 S.wire(bX3.t("A1"), bA1.t("alim"), "+24 0V", RD)
 S.wire(bCMD.t("S0 21-22"), bA1.t("AU"), "AU 2e NF", VI, dash=True)
 S.wire(bA2.t("USB"), bA1.t("USB"), "USB", VI, dash=True)
-S.wire(bA1.t("broche"), bU1.t("commande"), "FOR DCM VI ACM · UNITRONIC 4×0,25", VI, dash=True)
+S.wire(bA1.t("broche"), bU1.t("commande"), "X4 COM VL1 · UNITRONIC 5×0,34", VI, dash=True)
 bB = S.add(blk("B", "Capteurs inductifs + palpeur", ["IWF12-04NO-L22, M12, 24 V", "fins de course X Y1 Y2 Z (+2)", "NPN obligatoire (PiBot)",
                                                  "B7 palpeur d'outil (option) · 6 + 1 signaux"], 200, 70,
                [("e", 0, "signaux"), ("n", 0, "+24 0V")]), 480, 640, "B1…B7", lpos=(-100, -55))
@@ -85,7 +85,7 @@ S.wire(bG1.t("+36 0V"), bX2.t("in"), "+36 0V · FD 810 2×1", OR)
 for k, ax in enumerate(["X", "Y1", "Y2", "Z"]):
     m = S.add(blk("M%d" % (k + 2), "iCL57-23 axe %s" % ax, ["pas à pas + driver intégré"], 140, 40,
                   [("n", -30, "signaux"), ("n", 30, "+36 0V")]), 840 + 170 * k, 860, "M%d" % (k + 2), lpos=(-70, -35))
-    S.wire(bA1.t("axes"), m.t("signaux"), "STEP DIR EN GND" if k == 0 else "", VI, dash=True)
+    S.wire(bA1.t("axes"), m.t("signaux"), "STEP DIR EN GND ALM" if k == 0 else "", VI, dash=True)
     S.wire(bX2.t("moteurs"), m.t("+36 0V"), "+36 0V" if k == 3 else "", OR)
 
 S.text(40, 60, "Synthèse : vue d'ensemble de l'armoire (un trait = une liaison, le détail fil à fil est aux folios 3 à 8)", 12, True)

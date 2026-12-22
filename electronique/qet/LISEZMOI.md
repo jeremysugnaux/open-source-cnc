@@ -1,6 +1,6 @@
 # Schéma de l'armoire dans QElectroTech
 
-`armoire_CNC.qet` est le schéma électrique de l'armoire au format QElectroTech (projet de 10 folios, en français). Il reprend le schéma rév. F (`../schema_armoire_CNC.svg`, coffret Schneider S3D 600×500, sélecteur broche S3) et la liste d'achat v2 (`../../achats/liste_achat_v2.md`), avec les mêmes repères que le plan d'implantation.
+`armoire_CNC.qet` est le schéma électrique de l'armoire au format QElectroTech (projet de 12 folios, en français, rév. H). Il reprend le schéma rév. F (`../schema_armoire_CNC.svg`, coffret Schneider S3D 600×500, sélecteur broche S3) et la liste d'achat v2 (`../../achats/liste_achat_v2.md`), avec les mêmes repères que le plan d'implantation.
 
 ## Repérage des fils sur place (20 décembre 2026)
 
@@ -57,7 +57,7 @@ Ajout des points à vérifier notés le 13 décembre (schéma inchangé, seuleme
 
 - **Folio 1** (points 7 à 10) et **folio 3** : l'embase X0 C14 10 A, le cordon T12 et F1 C10 suffisent seulement si le variateur ne tire pas plus de 10 A. Lire le courant d'entrée sur la plaque du VFD 2,2 kW. S'il dépasse 10 A : embase C20 16 A, F1 C16 et prise 16 A (T23/T25).
 - **Folio 5** : K1 Finder 22.32.0.024.4320 a une bobine AC/DC, alimentée ici en 24 V DC. Pas de pont redresseur externe ; une diode seulement si la fiche Finder indique une bobine DC pure.
-- **Folio 6** : l'AU est un contact NF (S0 21-22 + K1 23-24). Dans FluidNC, l'inverser par `:low` sur la pin, pas par `$10`. La coupure de puissance reste faite par K1. S3-2 → `safety_door_pin` : tester à vide (pause puis redémarrage de la broche par FluidNC) avant le premier usinage.
+- **Folio 6** : l'AU est un contact NF (S0 21-22 + K1 23-24). (Corrigé en rév. H : PAS de `:low`, voir plus bas.) La coupure de puissance reste faite par K1. S3-2 → `safety_door_pin` : tester à vide (pause puis redémarrage de la broche par FluidNC) avant le premier usinage.
 
 ## Ouvrir le fichier
 
@@ -80,19 +80,20 @@ Testé avec QElectroTech 0.90 (Linux) le 14 décembre 2026 : le fichier s'ouvre 
 | 5 | Commande 24 V : arrêt d'urgence S0 (11-12), Arrêt S2, Marche S1, auto-maintien par le bloc 022.33 de K1 (13-14), bobine K1 ; S0 21-22 + K1 23-24 vers la PiBot |
 | 6 | PiBot A1 : alimentation et entrées, capteurs B1…B6, palpeur B7, entrée AU ; **sortie broche** (RELAIS NO/COM, 0-10V, GND) avec renvois vers U1 au folio 8 |
 | 7 | PiBot A1 : sorties drivers, moteurs M2…M5 (iCL57-23), bornier X2 |
-| 8 | Variateur U1, broche M1 ; commande FOR, DCM, VI, ACM arrivant de la PiBot (renvois du folio 6, câble W1) |
+| 8 | Variateur U1, broche M1 ; commande X4, COM, VL1 arrivant de la PiBot (renvois du folio 6, câble W1) |
 | 9 | Liste des bornes X1, X2, X3 |
 | 10 | Mini PC A2, alim 12 V G4, traversées X4 / X5 / X6 ; options S4, K2, H4, V1, R1 (rév. G) |
 | 11 | Nomenclature |
+| 12 | Câble du pupitre W5 fil par fil, alarmes des moteurs (X7 → IN10) |
 
 Les renvois entre folios (petites flèches) sont liés : QElectroTech affiche le folio et la case de l'autre bout (ex. « 3-B2 »). La bobine K1 est liée à ses contacts (pôles et bloc 022.33) (références croisées).
 
 ## Limites (à lire)
 
 - **Brochage PiBot V5.88 Ultra** : les noms IN1…IN9, GND IN, RELAIS NO/COM, 0-10V, X STEP… sont des noms logiques, pas la sérigraphie de la carte. Entrées pull-low (NPN ou contact vers GND), cavaliers SW-VCC et VDD : voir le wiki PiBot (pinout reference) avant de câbler.
-- **Bornes du variateur** (FOR, DCM, VI, ACM) et paramètres PD001/PD002 : selon la version du Huanyang, à confirmer sur la notice livrée.
+- **Variateur** : bornes X4, COM, VL1 et réglages P10, P11, P65 du Vevor AT1-2200X ; modèle à confirmer sur l'étiquette.
 - **Capteurs** IWF12-04NO-L22 : NPN ou PNP à vérifier ; le symbole utilisé est un capteur inductif 3 fils générique.
-- **iCL57-23** : niveau d'entrée (5 V ou 24 V) et logique de ENA à vérifier.
+- **iCL57-23** : entrées 5 V seulement ; logique de ENA et sens de ALM à tester.
 - **Symboles standard** de la collection QElectroTech pour Q0, F1, K1, S0, S1, S2, S3, bornes, terre, broche, ventilateur, capteurs et renvois. Les appareils sans symbole adapté (embase C14, alimentations Mean Well, variateur, PiBot, iCL57-23) sont dessinés comme des rectangles avec leurs bornes nommées.
 - F1 est dessiné avec le symbole 2 pôles de la collection ; le disjoncteur réel est un 1P+N.
 - Les tableaux des folios 8 et 9 sont du texte simple (pas les tableaux automatiques de QElectroTech) : à mettre à jour à la main si le schéma change.
@@ -128,3 +129,14 @@ Le Raspberry Pi A2 et son convertisseur G3 (DDR-15G-5) sont **retirés**. A2 dev
 - **Folio 10** : **G4** Mean Well HDR-60-12 (230 V → 12 V, 54 W, réglée à 12,0 V) → cordon DC 5,5/2,5 → A2. USB1 → PiBot A1 (port CP2102), LAN1 → X4, HDMI → **X6** (nouvelle traversée Neutrik NAHDMI-W), USB2 → X5 (tactile de l'écran, n'est plus une option). LAN2 et USB3 en réserve.
 - **S4 / K2 (options)** : le mini PC n'a pas de GPIO. Le bouton passe par le **port série COM1** du DL40N (SUB-D 9, ±12 V RS232) : contact NO de S4 entre **DTR (4)** et **DSR (6)** ; **RTS (7)** commande K2 à travers la diode **V1** (1N4148), qui bloque la tension négative au repos ; GND (5) → A4− de K2. Le reste (K2, H4, R1, X3:21/22) ne change pas. Dans le câble du pupitre, les fils « GPIO3 » et « GND Pi » deviennent « DTR » et « DSR » ; le fil vers K2 reste dans l'armoire.
 - Synthèse et nomenclature mises à jour. Les aperçus `apercu/` et le PDF sont régénérés (PDF = images des folios). `../schema_armoire_CNC.svg` (rév. F) n'est pas mis à jour : le `.qet` reste la référence.
+
+## Rév. H du 22 déc. 2026 : relecture
+
+- **Folio 3, 4, 10** : G2 et G4 (Mean Well HDR-60) sont de classe II, sans borne de terre. PE2 et PE9 sont libres.
+- **Folio 5** : K1 a une varistance intégrée ([fiche Finder](https://cdn.findernet.com/app/uploads/IB2232EN.pdf)) : ni diode ni pont redresseur. Les boutons sont dans le pupitre.
+- **Folio 6** : l'AU et S3-2 sont fermés en marche, donc l'entrée PiBot est basse quand tout va bien : **pas de `:low`** dans FluidNC (l'ancienne note disait l'inverse). `:low` est pour un contact qui se ferme quand il agit. IN10 reçoit l'alarme des moteurs (`fault_pin`).
+- **Folio 7** : sortie ALM des quatre iCL57 câblée. Câble W4 en 5 × 0,34 : ALM- partage le GND avec PUL-, DIR- et ENA-. Un moteur en défaut se met en roue libre ; sur Y, l'autre moteur mettrait le portique de travers.
+- **Folio 8** : Vevor à la place du Huanyang, bornes et réglages de l'AT1-2200X ([notice](https://images.thdstatic.com/catalog/pdfImages/ef/ef937054-ec86-5557-9ccb-ccc21d8b8078.pdf)). **Le modèle reste à confirmer sur l'étiquette.**
+- **Folio 12 (nouveau)** : câble du pupitre W5 fil par fil, et bornier X7 des alarmes. La notice iCL57 ne dit pas si ALM est ouvert ou fermé au repos : test et câblage dans les deux cas.
+- À surveiller : l'entrée PiBot tire ≈ 10 mA (≈ 0,25 W), sous la charge minimale du bloc Finder 022.33 (1 W). En cas de fausses alarmes AU : 470 Ω 3 W entre +24 et IN8.
+- Pas mis à jour : `../schema_armoire_CNC.svg` (rév. F) et le plan d'implantation (boutons encore sur le flanc, X7 sur le rail 4 à ajouter).

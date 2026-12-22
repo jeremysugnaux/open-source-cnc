@@ -8,11 +8,11 @@ Comparaison des variantes étudiées : `circuit_marche_arret_variantes.png`.
 | Organe | Où | Ce qu'il fait |
 |---|---|---|
 | **Q0** interrupteur général | flanc droit | Coupe tout. Sur ON : l'alim 24 V (G2) démarre tout de suite → PiBot, Raspberry Pi, capteurs, ventilateur. |
-| **S1** Marche (vert) | flanc droit | Fait coller K1 → alim 36 V des moteurs (G1) et variateur (U1) sous tension. |
+| **S1** Marche (vert) | pupitre | Fait coller K1 → alim 36 V des moteurs (G1) et variateur (U1) sous tension. |
 | **K1** contacteur Finder 22.32 + bloc **022.33** | rail 1 | Pôles de puissance : L/N vers G1 et U1. Contact 13-14 : auto-maintien (K1 reste collé quand on lâche le vert). Contact 23-24 : dit à la PiBot si la puissance est là. |
-| **S2** Arrêt (rouge) | flanc droit | **Fin de séance.** Fait retomber K1 : moteurs sans couple, variateur coupé. La PiBot le voit (K1 23-24 ouvert = entrée AU ouverte) et arrête le programme. |
-| **S0** arrêt d'urgence | boîtier sur la machine | Comme le rouge, mais pour l'urgence : 1er NF dans la bobine de K1 (en dur), 2e NF vers la PiBot. |
-| **S3** sélecteur « Broche » | flanc droit | **Changement de fraise.** OUTIL : le fil FOR du variateur est coupé en dur (la broche ne peut pas démarrer) et FluidNC passe en pause « porte ». USINAGE : tout est autorisé. |
+| **S2** Arrêt (rouge) | pupitre | **Fin de séance.** Fait retomber K1 : moteurs sans couple, variateur coupé. La PiBot le voit (K1 23-24 ouvert = entrée AU ouverte) et arrête le programme. |
+| **S0** arrêt d'urgence | pupitre | Comme le rouge, mais pour l'urgence : 1er NF dans la bobine de K1 (en dur), 2e NF vers la PiBot. |
+| **S3** sélecteur « Broche » | pupitre | **Changement de fraise.** OUTIL : le fil FOR du variateur est coupé en dur (la broche ne peut pas démarrer) et FluidNC passe en pause « porte ». USINAGE : tout est autorisé. |
 
 Après une coupure de courant, rien ne redémarre seul : il faut rappuyer sur Marche.
 
@@ -31,17 +31,18 @@ La PiBot arrête déjà la broche par logiciel (M5 ouvre son relais, donc FOR). 
 
 ## Câblage (rappel)
 
-- FOR : relais PiBot NO → **S3-1** (XB5AD21, 13-14) → FOR du variateur. DCM, VI, ACM inchangés.
-- Entrée « porte » de la PiBot : **S3-2** (ZBE101, 23-24) entre IN9 et COM.
-- Entrée AU de la PiBot : **S0 21-22** en série avec **K1 23-24** entre IN8 et COM.
+- FOR : relais PiBot NO → **S3-1** (XB5AD21, 13-14) → X4 du variateur (Vevor AT1-2200X, modèle à confirmer sur l'étiquette). Relais COM et GND 0–10 V → COM, 0–10 V → VL1.
+- Entrée « porte » de la PiBot : **S3-2** (ZBE101, 23-24) entre IN9 et GND IN (0 V).
+- Entrée AU de la PiBot : **S0 21-22** en série avec **K1 23-24** entre IN8 et GND IN (0 V).
 - Numéros d'entrée PiBot = noms logiques, à vérifier sur le wiki PiBot.
 
 ## Config FluidNC (exemple, broches à adapter)
 
 ```yaml
 control:
-  safety_door_pin: gpio.XX:low   # S3-2 : contact fermé = porte fermée (USINAGE). Inverser (:high / sans :low) si besoin.
-  reset_pin: gpio.YY:low         # S0 21-22 + K1 23-24 : ouvert = AU ou puissance coupée.
+  safety_door_pin: gpio.XX:high:pu   # S3-2 fermé (USINAGE) = entrée basse = normal ; ouvert (OUTIL) = porte ouverte. PAS de :low.
+  reset_pin: gpio.YY:high:pu         # S0 21-22 + K1 23-24 : fermé = normal ; ouvert = AU ou puissance coupée. PAS de :low.
+  fault_pin: gpio.ZZ:low:pu          # IN10, alarmes iCL57 (X7), si ALM se ferme en défaut. Sinon câbler en série et :high (folio 12).
 ```
 
 Polarités à régler à l'essai, moteurs débranchés. Tester : S3 sur OUTIL pendant un M3 → la broche s'arrête et l'état passe à « Door ». Rouge pendant un programme → alarme dans FluidNC.

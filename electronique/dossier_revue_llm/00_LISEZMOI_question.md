@@ -1,6 +1,6 @@
 # Revue du schéma électrique d'une armoire de CNC (à donner à un autre LLM)
 
-Contexte : CNC DIY (portique, 4 moteurs pas à pas Leadshine iCL57-23 en 36 V, broche 2,2 kW sur variateur Huanyang, contrôleur PiBot V5.88 Ultra / FluidNC en 24 V, Raspberry Pi 4 avec CNCjs). Alimentation 230 V monophasée, Suisse. Coffret Schneider S3D 600 × 500 × 250.
+Contexte : CNC DIY (portique, 4 moteurs pas à pas Leadshine iCL57-23 en 36 V, broche 2,2 kW sur variateur Vevor (AT1-2200X à confirmer), contrôleur PiBot V5.88 Ultra / FluidNC en 24 V, Raspberry Pi 4 avec CNCjs). Alimentation 230 V monophasée, Suisse. Coffret Schneider S3D 600 × 500 × 250.
 
 ## Fichiers
 
@@ -19,7 +19,7 @@ Contexte : CNC DIY (portique, 4 moteurs pas à pas Leadshine iCL57-23 en 36 V, b
 2. **Calibres** : embase C14 10 A, interrupteur Q0 20 A, disjoncteur F1 C10 1P+N, fils 1,5 mm² / 0,75 mm². Variateur 2,2 kW à pleine charge : courant d'entrée ? (peut exiger C14 → C20 16 A et F1 C16)
 3. **Alimentations** : G2 24 V avant K1 (toujours sous tension : PiBot, Pi, capteurs), G1 36 V moteurs et VFD après K1. Polarités, protections, 0 V relié au PE en un seul point.
 4. **Terre** : PE sur toutes les masses, tresse de porte, blindages.
-5. **Entrées PiBot** : IN8 (AU, NC, inversé dans FluidNC par `:low`) et IN9 (sélecteur broche S3 → `safety_door_pin`) : niveaux, logique, câblage.
+5. **Entrées PiBot** : IN8 (AU, NF, sans `:low` dans FluidNC) et IN9 (sélecteur broche S3 → `safety_door_pin`) : niveaux, logique, câblage.
 6. **Cohérence** : incohérences entre folios, repères en double, bornes non reliées, renvois faux.
 
 ## Ce qu'on attend

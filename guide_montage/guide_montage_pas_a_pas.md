@@ -143,11 +143,11 @@ Pour **chaque** pièce (manuel § 3.2) : géométrie générale, trous / lamages
 |---|---|
 | ☐ | **Bride** : 2 rangées de 4 trous, **entraxe des rangées 95 mm, pas 35 mm**, passages pour M6 (posée à blanc sur MP-014 : les 8 trous doivent tomber en face). |
 | ☐ | La broche tourne à la main, sans point dur ni jeu ; flèche du sens de rotation repérée. |
-| ☐ | VFD Huanyang 2,2 kW, entrée 220–230 V monophasé, **notice** (paramètres PD…), connecteur côté broche (prise aviation) ; pinces ER20 + écrou + clé (sinon à commander). |
+| ☐ | VFD Vevor 2,2 kW (modèle AT1-2200X à confirmer sur l'étiquette), entrée 220–230 V monophasé, **notice** (paramètres P…), connecteur côté broche (prise aviation) ; pinces ER20 + écrou + clé (sinon à commander). |
 
 ### 1.7 Ce qui n'est pas encore commandé (rappel)
 
-- **Câbles de chaîne** (UNITRONIC FD CY 4 × 0,25 ≈ 25 m, ÖLFLEX FD 810 2 × 1 ≈ 15 m) : à mesurer pendant le § 5.4, puis commander tout de suite chez Conrad (sans eux, pas de mise en route).
+- **Câbles de chaîne** (UNITRONIC FD CY 5 × 0,34 ≈ 14 m, ÖLFLEX FD 810 2 × 1 ≈ 15 m) : à mesurer pendant le § 5.4, puis commander tout de suite chez Conrad (sans eux, pas de mise en route).
 - Broche + VFD si pas encore fait ; fraises, plateau martyr, bridage, palpeur, aspiration : `achats/checklist_finale.md` § 5.
 
 ---
@@ -318,8 +318,8 @@ Pour X, Y1, Y2 avec **MP-009**, pour Z avec **MP-015** :
 Dès que les chaînes sont posées :
 
 1. ☐ Avec une ficelle, suivre le trajet réel de chaque câble, **portique et chariot en bout de course défavorable**, depuis la future position de l'armoire (§ 6) jusqu'à chaque moteur / capteur. Ajouter ≈ 0,5 m par câble (boucle dans l'armoire, raccordement).
-2. ☐ Liste à mesurer : 4 alim moteurs (FD 810 2 × 1), 4 signaux moteurs (UNITRONIC FD CY 4 × 0,25), 6 capteurs (câble d'origine si le capteur est fixe sur le bâti, UNITRONIC s'il bouge avec le portique ou le chariot), **arrêt d'urgence** déporté (UNITRONIC, 4 fils pour 2 NF), palpeur plus tard. Broche : le 5 m 4G1 suffit-il ?
-3. ☐ Commander chez Conrad (n° 609214 et 600775), avec 10 % de marge.
+2. ☐ Liste à mesurer : 4 alim moteurs (FD 810 2 × 1), 4 signaux moteurs (UNITRONIC FD CY 5 × 0,34), 6 capteurs (câble d'origine si le capteur est fixe sur le bâti, UNITRONIC s'il bouge avec le portique ou le chariot), **arrêt d'urgence** déporté (UNITRONIC, 4 fils pour 2 NF), palpeur plus tard. Broche : le 5 m 4G1 suffit-il ?
+3. ☐ Commander chez Conrad (n° 609288 et 600775), avec 10 % de marge.
 
 ### 5.5 Capteurs de fin de course (non couverts par le manuel)
 
@@ -410,7 +410,7 @@ Règles : **embout serti sur chaque fil souple**, embouts doubles quand deux fil
 2. ☐ Châssis de la machine : fil vert-jaune **2,5 mm²** jusqu'au bornier PE (PE7).
 3. ☐ **0 V du 24 V relié au PE en un seul point** (PELV, X1:PE8 au schéma), nulle part ailleurs.
 
-### 8.2 Puissance 230 V (schéma rév. F, folio 3 du QET)
+### 8.2 Puissance 230 V (schéma rév. H, folio 3 du QET)
 
 1. ☐ C14 (X0) → Q0 (L et N) → F1 C10 → X1.
 2. ☐ X1 → **G2 24 V directement** (avant K1 : PiBot, Pi, capteurs, ventilateur restent alimentés).
@@ -424,9 +424,9 @@ Règles : **embout serti sur chaque fil souple**, embouts doubles quand deux fil
 1. ☐ G2 → X3 (+24 / 0 V) → PiBot (alim), G3 DDR-15G-5 (→ Pi en 5 V), ventilateur E1, capteurs, pendant.
 2. ☐ G1 → X2 (+36 / 0 V) pour les 4 moteurs (chute de FD 810 2 × 1 entre G1 et X2).
 3. ☐ Chaîne de la bobine K1 : +24 → **S0 NF 11-12 (AU)** → **S2 Arrêt NF** → [**S1 Marche NO** en parallèle avec **K1 13-14** (auto-maintien)] → bobine K1 → 0 V.
-4. ☐ Entrée AU de la PiBot (IN8 au schéma) : **S0 21-22 en série avec K1 23-24** entre l'entrée et COM.
-5. ☐ Sélecteur broche **S3** : S3-1 (13-14) en série entre le relais NO de la PiBot et **FOR** du VFD ; S3-2 (23-24) vers l'entrée « porte » (IN9).
-6. ☐ Commande du VFD (câble W1 UNITRONIC) : FOR / DCM (marche), VI / ACM (consigne 0–10 V) depuis la sortie broche de la PiBot. Blindage au PE côté armoire.
+4. ☐ Entrée AU de la PiBot (IN8 au schéma) : **S0 21-22 en série avec K1 23-24** entre l'entrée et GND IN (0 V).
+5. ☐ Sélecteur broche **S3** : S3-1 (13-14) en série entre le relais NO de la PiBot et la borne **X4** (marche avant) du VFD ; S3-2 (23-24) vers l'entrée « porte » (IN9).
+6. ☐ ⚠️ Lire d'abord l'étiquette du VFD. Vevor AT1-2200X (câble W1 UNITRONIC) : X4 / COM (marche), VL1 / COM (consigne 0–10 V) depuis la sortie broche de la PiBot. Blindage au PE côté armoire.
 7. ☐ ⚠️ Avant de câbler les entrées PiBot : vérifier sur le **wiki PiBot** le connecteur réel (Signal / GND / SW-VCC), le **cavalier SW-VCC** (→ 24 V) et que les entrées acceptent **NPN ou contact sec** (pas PNP).
 
 ### 8.4 Raspberry Pi
@@ -441,7 +441,7 @@ Règles : **embout serti sur chaque fil souple**, embouts doubles quand deux fil
 
 1. ☐ Câbles « spécial chaîne » seulement dans les chaînes. Les poser **à plat, sans croisement ni torsion**, les plus lourds (broche) sur les côtés, ne pas dépasser ≈ 60 % de remplissage, et laisser du mou au fond de la boucle.
 2. ☐ Séparer le câble **broche** (puissance VFD, parasites) des câbles signaux autant que possible (compartiments ou côtés opposés de la chaîne).
-3. ☐ **Moteurs** : alim FD 810 2 × 1 (36 V) et signaux UNITRONIC 4 × 0,25 (PUL, DIR, ENA, commun). Le niveau des entrées iCL57 (5 V ou 24 V) et la logique ENA sont **à vérifier sur la notice iCL57** avant de brancher.
+3. ☐ **Moteurs** : alim FD 810 2 × 1 (36 V) et signaux UNITRONIC 5 × 0,34 (PUL, DIR, ENA, commun, ALM+). Entrées iCL57 en **5 V seulement**, jamais 24 V. Alarmes ALM → X7 → IN10 : **tester le sens d'ALM avant** (folio 12 du QET).
 4. ☐ **Blindages** : signaux moteurs, capteurs et AU → tresse sur les bornes PE Degson **côté armoire seulement**. Câble broche 4G1 → tresse reprise **à 360° dans le M20 CEM** côté armoire et, si le connecteur le permet, côté broche ; le vert-jaune au PE du VFD et de la broche.
 5. ☐ Capteurs : brun → SW-VCC (+24), bleu → GND, noir → signal (capteurs NPN). Un M16 par câble.
 6. ☐ Arrêt d'urgence S0 déporté sur la machine, accessible depuis la position de travail : 2 NF (vers bobine K1 et vers la PiBot).
@@ -462,7 +462,7 @@ Avec le multimètre, **cordon secteur débranché** :
 | ☐ | Vis des borniers et des appareils resserrées (les push-in : tirer sur chaque fil) | — |
 | ☐ | Pas de copeaux, chutes de fil, vis dans le coffret | — |
 
-☐ ⚠️ **Contrôle par l'électricien** : présenter le schéma rév. F imprimé, la liste des bornes (folio 9 du QET) et l'armoire ouverte. Il mesure l'isolement, la continuité de terre, la boucle de défaut et vérifie le comportement du disjoncteur différentiel de la prise (un VFD peut faire déclencher un FI 30 mA : on en parle avec lui, on ne le contourne pas).
+☐ ⚠️ **Contrôle par l'électricien** : présenter le schéma rév. H imprimé, la liste des bornes (folio 9 du QET) et l'armoire ouverte. Il mesure l'isolement, la continuité de terre, la boucle de défaut et vérifie le comportement du disjoncteur différentiel de la prise (un VFD peut faire déclencher un FI 30 mA : on en parle avec lui, on ne le contourne pas).
 
 ---
 
@@ -495,7 +495,7 @@ Avec le multimètre, **cordon secteur débranché** :
    - `control:` `reset_pin` (AU : S0 21-22 + K1 23-24) et `safety_door_pin` (S3-2), polarités à régler à l'essai.
    - Sortie broche : relais (FOR via S3) + 0–10 V (consigne de vitesse), `speed_map` 0 → 24 000 tr/min.
    - Pendant : `uart1` + `uart_channel1` (RJ12).
-3. ☐ Vérifier les entrées **moteurs débranchés** : commande `?` (ou WebUI). Approcher une pièce métallique de chaque capteur → l'état change (`Pn:X`, `Y`, `Z`…). AU → alarme. S3 sur OUTIL → état « Door ». Corriger les polarités (`:low`) si inversé.
+3. ☐ Vérifier les entrées **moteurs débranchés** : commande `?` (ou WebUI). Approcher une pièce métallique de chaque capteur → l'état change (`Pn:X`, `Y`, `Z`…). AU → alarme. S3 sur OUTIL → état « Door ». AU et S3 (contacts NF ou fermés en marche) : sans `:low`. Corriger si inversé.
 
 ### 12.2 Premier moteur (X)
 
@@ -529,7 +529,7 @@ Avec le multimètre, **cordon secteur débranché** :
 
 📄 Notice du VFD livré · `achats/notes_broche.md` · schéma folio 8.
 
-1. ☐ **Paramètres du VFD** avant de brancher la broche (valeurs courantes pour Huanyang + broche 2,2 kW 400 Hz, **à confirmer avec la notice et la plaque de la broche**) : fréquence max 400 Hz, fréquence de base 400 Hz, fréquence min ≈ 100 à 120 Hz (une broche refroidie par air chauffe à bas régime), tension 220 V, courant nominal de la broche, 2 pôles, rampes 5 à 10 s, **marche par bornes** (FOR) et **consigne par entrée analogique** 0–10 V.
+1. ☐ **Paramètres du VFD** avant de brancher la broche (sur un Vevor AT1-2200X : P11 = 2, P10 = 2, P65 = 1 ; valeurs courantes pour une broche 2,2 kW 400 Hz, **à confirmer avec la notice et la plaque de la broche**) : fréquence max 400 Hz, fréquence de base 400 Hz, fréquence min ≈ 100 à 120 Hz (une broche refroidie par air chauffe à bas régime), tension 220 V, courant nominal de la broche, 2 pôles, rampes 5 à 10 s, **marche par bornes** (FOR) et **consigne par entrée analogique** 0–10 V.
 2. ☐ Brancher la broche **hors tension** (K1 retombé, Q0 sur OFF).
 3. ☐ Premier essai : S3 sur USINAGE, `M3 S6000` (bas régime). ⚠️ **Sens de rotation** : celui de la flèche de la broche (en général horaire vu de dessus, le ventilateur en dépend). S'il est faux : tout couper et inverser deux phases U/V côté VFD, ou par paramètre.
 4. ☐ Montée en régime par paliers jusqu'à 24 000, 10 à 15 min (rodage) ; contrôler que la vitesse affichée par le VFD suit la consigne (0–10 V).

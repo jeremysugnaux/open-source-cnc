@@ -18,7 +18,7 @@ Comparé le 20 déc. sur Galaxus.ch (prix CHF) :
 
 - Fourni : bloc secteur 65 W 19 V + cordon, 2 équerres VESA 75/100 + 4 vis M4 × 10, pads thermiques RAM et SSD, câble SATA monté pour une baie 2,5".
 - À acheter : RAM **DDR5 SO-DIMM** (8 Go suffisent), un SSD (M.2 2280 ou 2,5" SATA de récupération). Pas de système : Debian (gratuit).
-- Armoire : alim **G4 Mean Well HDR-60-12** (rail DIN, 54 W) sur X1:L3 / N3 / PE9, avant K1, et un cordon jack DC 5,5 × 2,5 mm à fils nus. Le PC tire ≈ 10–25 W : 54 W suffisent. Le bloc 19 V fourni reste en secours (essais sur l'établi).
+- Armoire : alim **G4 Mean Well HDR-60-12** (rail DIN, 54 W) sur X1:L3 / N3, avant K1 (classe II : pas de borne de terre), et un cordon jack DC 5,5 × 2,5 mm à fils nus. Le PC tire ≈ 10–25 W : 54 W suffisent. Le bloc 19 V fourni reste en secours (essais sur l'établi).
 - Traversées : X4 RJ45 (laptop), **X5 USB** (tactile de l'écran) et **X6 HDMI** Neutrik NAHDMI-W (écran). Câbles de l'écran : 2–3 m.
 
 Liste et liens : `achats/liste_achat_v2.md`, section « Mini PC de l'armoire ».
@@ -28,7 +28,7 @@ Liste et liens : `achats/liste_achat_v2.md`, section « Mini PC de l'armoire ».
 - Le PC fait 190 × 165 × 43 mm : il ne tient pas sur le rail 4 du plan rév. E (151 mm libres en hauteur). Emplacement : voir le plan d'implantation.
 - Sans ventilateur : laisser de l'air autour des ailettes (5 cm), ne pas le coller au VFD. 0–40 °C : le ventilateur d'armoire et son thermostat suffisent.
 - Régler G4 à **12,0 V** à vide (potentiomètre V.adj) avant de brancher le PC : le DL40N accepte 12 V ±5 % (11,4–12,6 V).
-- 0 V du 12 V : pas relié au PE. Il rejoint le 0 V de la PiBot par le câble USB, c'est la seule liaison.
+- 0 V du 12 V : il rejoint la terre par le câble USB (PiBot), mais aussi par le HDMI et l'écran. C'est sans danger ; si l'USB décroche quand la broche tourne, ajouter un isolateur USB entre le PC et la PiBot.
 
 ## BIOS (touche Suppr au démarrage)
 
