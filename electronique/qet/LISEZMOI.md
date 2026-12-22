@@ -2,6 +2,10 @@
 
 `armoire_CNC.qet` est le schéma électrique de l'armoire au format QElectroTech (projet de 10 folios, en français). Il reprend le schéma rév. F (`../schema_armoire_CNC.svg`, coffret Schneider S3D 600×500, sélecteur broche S3) et la liste d'achat v2 (`../../achats/liste_achat_v2.md`), avec les mêmes repères que le plan d'implantation.
 
+## Repérage des fils sur place (20 décembre 2026)
+
+Sur les fils et dans le carnet de câblage, l'apostrophe est remplacée par un K (« après K1 ») : **LK = L'** et **NK = N'** (départs de K1 vers G1 et U1). Le schéma garde les noms L' et N'. Câblage retenu : K1:2 et K1:4 alimentent G1 et U1 en direct, deux fils par borne avec embouts doubles (pas de bornier L'/N' sur X1).
+
 ## Lisibilité de tous les folios (14 décembre 2026)
 
 Contrôle visuel des 10 folios exportés (zoom par zones) : plus de croisement entre +24 V et 0 V, plus de texte coupé ou superposé.
