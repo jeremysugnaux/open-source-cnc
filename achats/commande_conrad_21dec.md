@@ -16,6 +16,8 @@ Conrad ne reprend pas le câble coupé au mètre : **mesurer avant de commander*
 
 **Total ≈ 143.45 CHF** + port 9.95, dont ≈ 85.45 pour le câble au mètre.
 
+**En plus, si la machine doit se débrancher de l'armoire :** prises ≈ 156.40 CHF, soit ≈ 299.85 CHF en tout. Liste et brochage : [connecteurs_machine.md](../electronique/connecteurs_machine.md). Aucun article ci-dessus ne disparaît.
+
 Pas dans cette liste : le relais K2 (SSR-41FDD + socle), à prendre sur AliExpress. Retirés le 22 déc. avec le mini PC : traversées HDMI et USB, câbles courts HDMI et USB, diode 1N4148.
 
 ## Optionnel

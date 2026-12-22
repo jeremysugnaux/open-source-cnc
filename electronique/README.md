@@ -11,6 +11,7 @@ Ajouts à la CNC Teys Cocset (le dépôt d'origine ne couvre que la mécanique).
 | `circuit_marche_arret_variantes.png` | Explication illustrée du circuit marche / arrêt / AU et des variantes étudiées |
 | `../achats/` | Liste d’achat (v2 : `liste_achat_v2.md` / `.html`), borniers et câbles |
 | `commande_marche_arret.md` | Comment marchent Q0, Marche, Arrêt, AU, K1 et le sélecteur broche S3 ; changement de fraise ; variantes étudiées ; config FluidNC (10 déc.) |
+| `connecteurs_machine.md` | Prises pour débrancher la machine de l'armoire : liste d'achat, brochage, perçage, règles (proposition du 22 déc.) |
 | `raspberry_pi/` | Bouton bleu S4 (allumer / éteindre le Pi) et sa LED : câblage, script d'installation |
 | `raspberry_pi.md` | Raspberry Pi 4 de l'armoire (A2) : USB vers la PiBot à côté du pendant RJ12, antenne, alim 5 V, place et choix du coffret (10 déc.) |
 | `controle_armoire.md` | (historique) Contrôle du 6 déc. : ce qui manque, incohérences, à décider, mises à jour du schéma |
