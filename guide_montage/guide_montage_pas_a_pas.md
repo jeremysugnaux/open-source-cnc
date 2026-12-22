@@ -353,7 +353,7 @@ Dès que les chaînes sont posées :
 
 ⏱ Peut commencer dès réception du colis Conrad, en parallèle de la mécanique.
 
-📄 `electronique/qet/apercu/` (schéma rév. I) · `electronique/implantation_armoire_CNC.png` (rév. G) · `electronique/plan_percage_coffret.png` · `electronique/armoire_3d/` (vues 3D, PR #26) · `electronique/qet/armoire_CNC.qet` · `electronique/controle_armoire.md` · `electronique/commande_marche_arret.md` · `electronique/raspberry_pi.md`.
+📄 `electronique/qet/apercu/` (schéma rév. K) · `electronique/implantation_armoire_CNC.png` (rév. G) · `electronique/plan_percage_coffret.png` · `electronique/armoire_3d/` (vues 3D, PR #26) · `electronique/qet/armoire_CNC.qet` · `electronique/controle_armoire.md` · `electronique/commande_marche_arret.md` · `electronique/raspberry_pi.md`.
 
 ### 7.1 Mesurer avant de percer
 

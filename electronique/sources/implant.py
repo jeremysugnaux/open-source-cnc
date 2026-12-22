@@ -216,7 +216,7 @@ s.text(a + 24 * k, b - 2, "X0 embase C14", 12, bold=True, fill=RD); s.text(a + 2
 a, b = F(150, 580); s.rect(a - 13 * k, b - 15.5 * k, 26 * k, 31 * k, fill="#cfd8dc", stroke=DK, sw=1.5, rx=3)
 s.circle(a, b, 12 * k, fill="#eceff1", stroke="#222"); s.rect(a - 6 * k, b - 5 * k, 12 * k, 10 * k, fill="#555", stroke="#222", sw=1, rx=1)
 s.text(a + 24 * k, b - 2, "X4 RJ45", 12, bold=True, fill=GY); s.text(a + 24 * k, b + 13, "Neutrik NE8FDX-P6 · y 580", 10, fill="#555")
-a, b = F(150, 345); s.text(a, b - 8, "plus de boutons ici :", 11, anchor="middle", fill="#777"); s.text(a, b + 8, "AU, S1, S2, S3, S4 sont dans le pupitre", 11, anchor="middle", fill="#777")
+a, b = F(150, 345); s.text(a, b - 8, "plus de boutons ici :", 11, anchor="middle", fill="#777"); s.text(a, b + 8, "AU, S1 à S5 sont dans le pupitre", 11, anchor="middle", fill="#777")
 s.lines(RX, RY + FH * k + 25, ["Tous à 150 du fond (100 de l'avant) : les corps", "(Q0 44, C14 27) dépassent de ≈ 20 mm",
                                "sur le bord droit de la plaque.",
                                "Monter à blanc avant de percer.", "Air : entre en bas à gauche, sort en haut à droite."], 11, lh=15)
@@ -284,5 +284,5 @@ s.lines(NX, NY + 22, [
     "• PE : bornes PE de X1 + goujon de terre du coffret + tresse de porte.",
     "  Blindages : barrette de terre dans la place libre du rail 3.",
     "• Tout le 230 V à faire contrôler par un électricien avant la mise sous tension."], 12, lh=17)
-s.text(20, H - 15, "Plan de principe à l'échelle, non certifié. Repères identiques au schéma électrique (electronique/qet, rév. I). Rév. G : rails et goulottes identiques à la rév. E ; X7 ajouté, boutons retirés du flanc droit, fond refait.", 11, fill="#777", italic=True)
+s.text(20, H - 15, "Plan de principe à l'échelle, non certifié. Repères identiques au schéma électrique (electronique/qet, rév. K). Rév. G : rails et goulottes identiques à la rév. E ; X7 ajouté, boutons retirés du flanc droit, fond refait.", 11, fill="#777", italic=True)
 s.save(sys.argv[1])

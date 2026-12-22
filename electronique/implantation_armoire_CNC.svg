@@ -446,7 +446,7 @@
 <text x="1395.0" y="893.0" font-size="12" text-anchor="start" font-weight="bold" fill="#2e7d32">X4 RJ45</text>
 <text x="1395.0" y="908.0" font-size="10" text-anchor="start" font-weight="normal" fill="#555">Neutrik NE8FDX-P6 · y 580</text>
 <text x="1365.0" y="593.2" font-size="11" text-anchor="middle" font-weight="normal" fill="#777">plus de boutons ici :</text>
-<text x="1365.0" y="609.2" font-size="11" text-anchor="middle" font-weight="normal" fill="#777">AU, S1, S2, S3, S4 sont dans le pupitre</text>
+<text x="1365.0" y="609.2" font-size="11" text-anchor="middle" font-weight="normal" fill="#777">AU, S1 à S5 sont dans le pupitre</text>
 <text x="1240.0" y="1070.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">Tous à 150 du fond (100 de l'avant) : les corps</text>
 <text x="1240.0" y="1085.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">(Q0 44, C14 27) dépassent de ≈ 20 mm</text>
 <text x="1240.0" y="1100.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">sur le bord droit de la plaque.</text>
@@ -570,5 +570,5 @@
 <text x="1600.0" y="1236.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">• PE : bornes PE de X1 + goujon de terre du coffret + tresse de porte.</text>
 <text x="1600.0" y="1253.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">  Blindages : barrette de terre dans la place libre du rail 3.</text>
 <text x="1600.0" y="1270.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">• Tout le 230 V à faire contrôler par un électricien avant la mise sous tension.</text>
-<text x="20.0" y="1485.0" font-size="11" text-anchor="start" font-weight="normal" fill="#777" font-style="italic">Plan de principe à l'échelle, non certifié. Repères identiques au schéma électrique (electronique/qet, rév. I). Rév. G : rails et goulottes identiques à la rév. E ; X7 ajouté, boutons retirés du flanc droit, fond refait.</text>
+<text x="20.0" y="1485.0" font-size="11" text-anchor="start" font-weight="normal" fill="#777" font-style="italic">Plan de principe à l'échelle, non certifié. Repères identiques au schéma électrique (electronique/qet, rév. K). Rév. G : rails et goulottes identiques à la rév. E ; X7 ajouté, boutons retirés du flanc droit, fond refait.</text>
 </svg>

@@ -2,7 +2,7 @@
 <defs><marker id="arr" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#333"/></marker></defs>
 <rect x="0" y="0" width="1900" height="1540" fill="#fff"/>
 <text x="30.0" y="40.0" font-size="24" text-anchor="start" font-weight="bold" fill="#222">Plan de perçage du coffret CNC</text>
-<text x="30.0" y="64.0" font-size="13" text-anchor="start" font-weight="normal" fill="#555">Rév. B du 22 déc. 2026 (presse-étoupes, remplace la rév. A à prises) · coffret Schneider S3D 700 × 500 × 250 · cotes en mm · d'accord avec le schéma rév. I et l'implantation rév. G · avant de percer : pièce en main, monter à blanc</text>
+<text x="30.0" y="64.0" font-size="13" text-anchor="start" font-weight="normal" fill="#555">Rév. B du 22 déc. 2026 (presse-étoupes, remplace la rév. A à prises) · coffret Schneider S3D 700 × 500 × 250 · cotes en mm · d'accord avec le schéma rév. K et l'implantation rév. G · avant de percer : pièce en main, monter à blanc</text>
 <text x="30.0" y="110.0" font-size="17" text-anchor="start" font-weight="bold" fill="#222">1. Plaque passe-câbles (dessous) : plaque sortie, face INTÉRIEURE vers toi, bord du fond en haut</text>
 <text x="30.0" y="130.0" font-size="12" text-anchor="start" font-weight="normal" fill="#c62828">Plaque ≈ 445 × 130 : cote catalogue, à MESURER. Si elle est différente, garder les cotes depuis la gauche et au moins 25 mm entre un centre et le bord.</text>
 <rect x="110.0" y="190.0" width="979.0" height="286.0" rx="3" fill="#f5f5f5" stroke="#333" stroke-width="2"/>
