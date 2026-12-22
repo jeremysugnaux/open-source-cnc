@@ -1,13 +1,13 @@
-# Bouton « Arrêt Pi » S4 lumineux et LED d'état (OPTION)
+# Bouton bleu S4 (allumer / éteindre le Pi) et LED d'état
 
-Option à monter plus tard (14 déc. 2026). Schéma : folio 10 du schéma QET (`electronique/qet/`). Plan : flanc droit, S4 à y 482 sous l'embase C14.
-Références et prix : `achats/liste_achat_v2.md` (lignes « Option : »).
+Schéma : folio 10 du schéma QET (`electronique/qet/`), rév. I du 22 déc. 2026. S4 est dans le pupitre (fils 10, 11, 12 et 7 du câble W5, folio 12). Le plan d'implantation le montre encore sur le flanc.
+Références et prix : `achats/liste_achat_v2.md`.
 
 ## Matériel
 
 | Repère | Article | Conrad | Prix |
 |---|---|---|---|
-| S4 / H4 | Poussoir lumineux Schneider XB5AW36B5, bleu, LED 24 V intégrée, 1 NO + 1 NF | 1982312 | 27.95 |
+| S4 / H4 | Poussoir lumineux Schneider XB5AW36B55, bleu, LED 24 V intégrée, 1 NO + 1 NF, push-in (ou XB5AW36B5, n° 1982312, 27.95) | 3757293 | 20.95 |
 | K2 | Relais statique slim **LCTC SSR-41FDD sur socle rail DIN 41F-1Z-DD** (socle noir, LED, bornes à vis), commande 3–32 V DC, sortie DC 6 A 5–60 V ([AliExpress 1005008875081250](https://www.aliexpress.com/item/1005008875081250.html), la photo montre le socle sur le rail ; choisir la variante **SSR-41FDD + socle**, pas 41FDA ni le relais nu) | — | ≈ 3–7 (selon variante) |
 | (K2 alt.) | Crydom DRA1-MPDCD3, même rôle, de marque, livré vite | 505355 | 77.95 |
 | R1 | Résistance 2,2 kΩ 1 W, seulement si besoin (voir plus bas) | — | ≈ 0.50 |
@@ -77,6 +77,6 @@ Il installe aussi trois fichiers :
 ## Ports du flanc
 
 - **X4**, traversée RJ45 Neutrik NE8FDX-P6 (Conrad 1419447, 18.95). Câble court Digitus DK-1632-A-005S, 0,5 m, Pi → X4 (Conrad 3409838, 2.65). Le laptop se branche sur X4 et ouvre l'interface dans un navigateur.
-- **X5 (option)**, traversée USB-A Neutrik NAUSB-W (Conrad 746647, 6.00). Elle va vers un port USB libre **du Pi** : clé USB avec les G-codes, clavier. Elle ne va **pas** à la PiBot. La PiBot reste branchée au Pi, et FluidNC se met à jour et se configure par le Wi-Fi. Rien à débrancher dans l'armoire.
-- Perçage pour les deux : trou Ø 24 + 2 trous M3, format D Neutrik.
+- Pas de traversée USB ni HDMI : le laptop passe par le réseau. La PiBot reste branchée au Pi dans l'armoire.
+- Perçage : trou Ø 24 + 2 trous M3, format D Neutrik.
 - Étanchéité : couvercle à charnière Neutrik SCDX + joint SCDP-FX, IP65 capot fermé. Pas chez Conrad, environ 3 € chacun chez Thomann.

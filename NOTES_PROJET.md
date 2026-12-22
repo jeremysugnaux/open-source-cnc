@@ -12,12 +12,12 @@ Journal des choix faits pendant la préparation de la machine (déc. 2026). À r
 - Base / établi (proposition rév. A, 8 déc.) : cadre alu 40×80 rainure 8 1100 × 1200, plateau MDF 25 à 900 mm, étagère lestée, coffret sous le plateau : `mecanique/base_alu/` (≈ 900–1000 CHF livré via Motedis.ch, vs ≈ 200–300 en bois). Pas encore décidé.
 - Table (8 déc.) : plateau 1200 × 1350 en 2 × MDF 18 collés (36 mm) sous la CNC + capot 30×30 rainure 8 B (Motedis), 650 de haut, 2 portes en PC massif 4 mm : `mecanique/plateau_capot/`. Pieds en bois faits par jéjé. Chaîne principale Y sur le côté (fig. 2 du manuel), sa boucle dépasse à l'avant : à vérifier sur la machine montée.
 
-## Électronique (état rév. F, 14 déc.)
-- Contrôleur PiBot V5.88 Ultra (FluidNC, ESP32-S3, 10 entrées isolées, 0–10 V + RS485). 4 moteurs Leadshine iCL57-23 (driver intégré, 20–50 V). Raspberry Pi 4 + CNCjs dans l'armoire (A2, alim 5 V DDR-15G-5 = G3).
+## Électronique (état rév. I, 22 déc.)
+- Contrôleur PiBot V5.88 Ultra (FluidNC, ESP32-S3, 10 entrées isolées, 0–10 V + RS485). 4 moteurs Leadshine iCL57-23 (driver intégré, 20–50 V). Raspberry Pi 4 dans l'armoire (A2, alim 5 V DDR-15G-5 = G3), allumé et éteint par le bouton bleu S4 ; le laptop se branche sur X4 (réseau). Mini PC abandonné le 22 déc.
 - Alim moteurs Mean Well XDR-240E-36 (G1, après K1), alim 24 V HDR-60-24 (G2, avant K1 : PiBot, Pi, capteurs toujours sous tension).
 - Broche 2,2 kW air + VFD Vevor (AT1-2200X à confirmer sur l'étiquette ; option broche ronde Ø80 à eau : `mecanique/broche_ronde/`), câble Lapp ÖLFLEX CHAIN 809 CY 4G1.
 - Coffret Schneider Spacial S3D H 700 × L 500 × P 250, plaque 450 × 650 (plan d'implantation rév. E, 17 déc.). Arrivée par embase C14.
-- Commandes sur le flanc droit : Q0 (TC-LW26-20), Marche XB5AA31, Arrêt XB5AA42 (= fin de séance), sélecteur broche S3 XB5AD21 + ZBE101 (S3-1 dans le circuit de commande, S3-2 → IN9 `safety_door_pin`). AU Pizzato 2 NF déporté.
+- Q0 (TC-LW26-20) sur le flanc droit. Dans un pupitre séparé (boîte XALD05, câble W5) : Marche XB5AA31, Arrêt XB5AA42 (= fin de séance), sélecteur broche S3 XB5AD21 + ZBE101 (S3-1 dans le circuit de commande, S3-2 → IN9 `safety_door_pin`). AU Pizzato 2 NF déporté.
 - K1 Finder 22.32.0.024.4320 + bloc auxiliaire Finder 022.33 (13-14 auto-maintien, 23-24 en série avec S0 21-22 → IN8). Le relais KA1 (38.51) a été retiré.
 - F1 = ABB SN201-C10 1P+N, pas de FI dans l'armoire (FI 30 mA de l'installation ; type F/B si le VFD le fait déclencher).
 - Ventilation : Elmeko LV 80 24 V en bas d'un flanc, grille GV 80 en haut de l'autre.

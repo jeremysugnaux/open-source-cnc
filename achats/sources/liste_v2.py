@@ -26,25 +26,6 @@ DATA = [
  ("Alim 24 V Mean Well HDR-60-24, rail DIN (60 W)", CONRAD, "https://www.conrad.ch/de/p/1894079.html",
   "1", 20.95, "CHF", "Alimente la PiBot, la bobine de K1, le relais d'auto-maintien, les capteurs et le ventilateur. Conrad n° 1894079."),
 ]),
-("Mini PC de l'armoire (rév. G, 20 déc)", "", [
- ("Mini PC Shuttle DL40N (Intel N150), sans ventilateur, barebone", GALAXUS,
-  "https://www.galaxus.ch/fr/s1/product/shuttle-dl40n-n150-65w-ext-intel-n150-barebone-66295228", "1", 204.00, "CHF",
-  "Choisi par jéjé le 20 déc à la place du Raspberry Pi (A2). Livré avec bloc secteur 65 W 19 V, 2 équerres VESA 75/100 + vis M4, pads thermiques ; SANS RAM, SANS disque, SANS système. "
-  "190 × 165 × 43 mm, 2 × LAN Intel i226 2,5 Gbit/s, 8 USB, HDMI + DP + VGA, 2 × COM RS232, entrée 12 V ±5 % ou 19 V, 0–40 °C, 24 h/24. Galaxus 66295228 (204.–, livré 22–23 déc)."),
- ("RAM DDR5 SO-DIMM 8 Go 4800 MHz (Lexar)", GALAXUS, "https://www.galaxus.ch/fr/s1/product/68608987", "1", 125.00, "CHF",
-  "Un seul emplacement, DDR5-4800, 16 Go max. 8 Go suffisent (serveur Node + navigateur). La RAM est chère en déc. 2026 : une barrette DDR5 SO-DIMM de récupération fait l'affaire. Galaxus 68608987."),
- ("SSD M.2 2280 NVMe 256 Go (Klevv CRAS C715)", GALAXUS, "https://www.galaxus.ch/fr/s1/product/66104448", "1", 55.00, "CHF",
-  "Ou un SSD 2,5\" SATA de récupération (la baie et son câble sont dans le PC). Galaxus 66104448."),
- ("Alim 12 V Mean Well HDR-60-12, rail DIN (54 W) : G4", GALAXUS, "https://www.galaxus.ch/fr/s1/product/45136912", "1", 18.90, "CHF",
-  "230 V → 12 V, sur X1:L3/N3 avant K1 (le PC reste allumé pendant un AU). Régler à 12,0 V (le DL40N accepte 12 V ±5 %). PC ≈ 10–25 W. 52,5 mm de large. "
-  "Vérifier sur la fiche que c'est bien la HDR-60-12 (titre Galaxus : « 60 W 12 V 4.5 A rail DIN »). Galaxus 45136912 (18.90, 20 déc)."),
- ("Cordon DC jack 5,5 × 2,5 mm mâle à fils nus, ≈ 0,5–1 m", ALI, "-", "1", 2.00, "CHF",
-  "Entre les bornes +V/−V de G4 et la prise DC du PC. 5,5 × 2,5 mm (pas 2,1). Section ≥ 0,5 mm² (2 A). Prix estimé."),
- ("Option : kit rail DIN Shuttle DIR01", GALAXUS, "https://www.galaxus.ch/fr/s1/product/shuttle-dir01-kit-de-montage-sur-rail-din-armoire-serveur-accessoires-14485977", "1", 15.00, "CHF",
-  "Seulement si le PC va sur un rail. Sinon, les équerres VESA fournies se vissent directement (plaque ou porte). Galaxus 14485977 (15.–)."),
- ("Option : diode 1N4148 (V1, pour K2 sur le port COM)", CONRAD, "https://www.conrad.ch/fr/search.html?search=1N4148", "1", None, "CHF",
-  "Seulement avec S4 / K2. Bloque la tension négative de RTS au repos. Quelques centimes."),
-]),
 ("Broche", "", [
  ("Kit broche carrée 2,2 kW refroidie par air + VFD Huanyang + pinces ER20", "eBay.de (reco, pas encore choisi)",
   "https://www.ebay.de/itm/117203072284", "1", 280.00, "CHF",
@@ -115,27 +96,34 @@ DATA = [
   "Commandé par jéjé le 14 déc. Contact NO : il se ferme quand ça chauffe et démarre le ventilateur E1. En série dans le +24 V du ventilateur (X3:10 → B8 → E1), "
   "réglé vers 35 °C (plage -10 à 80 °C). Contact donné pour 30 W en 24 V DC (le ventilateur fait 2,6 W). 17 × 83 × 48 mm, au bout du rail 1 (haut du coffret). "
   "Ne pas confondre avec le NTL41 « NC » (chauffage). Conrad n° 3594056."),
+ ("Convertisseur rail DIN Mean Well DDR-15G-5 (9–36 V → 5 V, 3 A, isolé) : alim du Raspberry Pi", CONRAD,
+  "https://www.conrad.ch/fr/p/2113497.html", "1", 25.95, "CHF",
+  "G3 au plan rév. C, au bout du rail 1. Pris sur le 24 V de G2 (≈ 0,3 A en usage, 0,8 A max) : pas de 230 V en plus. 17,5 mm de large. "
+  "3 A suffisent pour un Pi 3 ou 4 ; pour un Pi 5, prendre plus gros (5 A). Conrad n° 2113497 (25.95 au lieu de 27.95, 10 déc). Voir electronique/raspberry_pi.md."),
+ ("Support rail DIN universel Joy-it RB-DIN-Rail pour Raspberry Pi (le Pi de jéjé)", CONRAD,
+  "https://www.conrad.ch/fr/p/1380372.html", "1", 4.60, "CHF",
+  "A2 au plan rév. C, rail 4. Universel (Pi 2 à 5). Si c'est un Pi 4 : boîtier fermé Joy-it RB-CaseP4+07, n° 2159179, 7.80. Le Pi se branche en USB sur le port CP2102 de la PiBot et en Ethernet vers l'extérieur."),
  ("Traversée RJ45 Neutrik NE8FDX-P6 (X4), Cat6 blindée, format D, flanc droit", CONRAD, "https://www.conrad.ch/fr/search.html?search=1419447", "1", 18.95, "CHF",
-  "Décidé le 14 déc : tout passe par le mini PC A2 (rév. G, 20 déc ; avant : le Pi), le laptop ouvre l'interface dans un navigateur par ce port, sans jamais ouvrir l'armoire. "
+  "Décidé le 14 déc : tout passe par le Pi, le laptop ouvre l'interface dans un navigateur par ce port, sans jamais ouvrir l'armoire. "
   "Perçage : trou Ø 24 + 2 trous M3 (format D Neutrik). Étanchéité IP65 capot fermé avec le couvercle à charnière Neutrik SCDX + joint SCDP-FX (Thomann, ≈ 3 € chacun, pas chez Conrad). "
   "Le câble du laptop est un câble RJ45 standard. Conrad n° 1419447 (18.95, 1086 en stock, 14 déc)."),
- ("Câble patch Digitus DK-1632-A-005S Cat6a F/FTP 0,5 m (mini PC A2 → X4, intérieur)", CONRAD, "https://www.conrad.ch/fr/search.html?search=3409838", "1", 2.65, "CHF",
-  "Câble court dans l'armoire, entre le port LAN1 du mini PC et l'arrière de la traversée X4. Conrad n° 3409838 (2.65, 14 déc)."),
- ("Option : poussoir lumineux Schneider XB5AW36B5 (S4), bleu, LED 24 V, 1 NO + 1 NF, Ø 22 mm", CONRAD, "https://www.conrad.ch/fr/search.html?search=1982312", "1", 27.95, "CHF",
-  "À monter plus tard, dans le pupitre séparé. Bouton « Arrêt PC » : appui 3 s = arrêt propre du mini PC (rév. G : contact NO entre DTR / broche 4 et DSR / broche 6 du port COM1, ±12 V RS232, jamais de 24 V). "
-  "La LED 24 V montre l'état du PC (lent = démarrage, fixe = prêt, rapide = arrêt en cours, éteinte = arrêté), commandée par K2. Alternative bon marché : générique LA38 bleu LED 24 V (AliExpress, 2–4 CHF). Conrad n° 1982312 (27.95, 14 déc). Voir electronique/mini_pc/."),
- ("Option : relais statique slim LCTC SSR-41FDD + socle rail DIN 41F-1Z-DD (K2), commande 3–32 V DC, sortie DC 6 A", ALI, "https://www.aliexpress.com/item/1005008875081250.html", "1", 6.95, "CHF",
-  "À monter plus tard, avec S4. Interface PC → 24 V : la ligne RTS du port COM1 (à travers une diode 1N4148, V1) commande la LED 24 V du bouton sans jamais mettre de 24 V sur le PC. "
-  "Annonce LCTC dont la photo montre le relais enfiché dans son socle noir 41F-1Z-DD sur rail DIN (bornes A3+/A4− commande, A2+/A1− sortie). Choisir la variante SSR-41FDD + socle, pas 41FDA (sortie AC) ni le relais nu. Prix dès 0.97 dans la recherche du 17 déc, environ 3–7 CHF avec socle : à lire sur la fiche (prix de la ligne = estimation). Remplace l annonce OMCH 1005010449854749, dont la photo ne montrait pas de socle. "
+ ("Câble patch Digitus DK-1632-A-005S Cat6a F/FTP 0,5 m (Pi A2 → X4, intérieur)", CONRAD, "https://www.conrad.ch/fr/search.html?search=3409838", "1", 2.65, "CHF",
+  "Câble court dans l'armoire, entre le port Ethernet du Pi et l'arrière de la traversée X4. Conrad n° 3409838 (2.65, 14 déc)."),
+ ("Poussoir lumineux Schneider XB5AW36B55 (S4), bleu, LED 24 V, 1 NO + 1 NF, push-in, Ø 22 mm", CONRAD, "https://www.conrad.ch/fr/p/3757293.html", "1", 20.95, "CHF",
+  "Dans le pupitre. Allume et éteint le Raspberry Pi : appui 3 s = arrêt propre, appui court quand le Pi est arrêté = il s'allume (contact NO entre GPIO3 / broche 5 et GND / broche 6, jamais de 24 V). "
+  "La LED 24 V montre l'état du Pi (lent = démarrage, fixe = prêt, rapide = arrêt en cours, éteinte = arrêté), commandée par K2. Conrad n° 3757293 (20.95, livré le 18 janv., 22 déc). Le n° 1982312 (XB5AW36B5, 27.95) va aussi mais n'est livré que le 17 févr. Voir electronique/raspberry_pi/."),
+ ("Boîte à boutons vide Schneider XALD05, 5 trous Ø 22, plastique (pupitre)", CONRAD, "https://www.conrad.ch/fr/p/446841.html", "1", 35.95, "CHF",
+  "AU + vert + rouge + S3 + bouton bleu. Conrad n° 446841 (35.95, 9 en stock, 22 déc)."),
+ ("Câble du pupitre Lapp ÖLFLEX CLASSIC 110 18 G 0,5 mm², au mètre (W5)", CONRAD, "https://www.conrad.ch/fr/p/600185.html", "≈ 4 m (à mesurer)", 21.40, "CHF",
+  "12 fils utilisés, 5 de réserve + vert-jaune : voir le folio 12 du schéma. Ø 10,5 mm. Conrad n° 600185 (5.35/m)."),
+ ("Presse-étoupe M20 polyamide TRU COMPONENTS, serrage 10–14 mm", CONRAD, "https://www.conrad.ch/fr/p/1593301.html", "2", 1.10, "CHF",
+  "Pour le câble du pupitre : un à l'armoire, un à la boîte. Conrad n° 1593301 (0.55 pièce)."),
+ ("Relais statique slim OMCH SSR-41FDD (K2) sur socle rail DIN, commande 3–32 V DC, sortie DC 6 A", ALI, "https://www.aliexpress.com/item/1005010449854749.html", "1", 6.95, "CHF",
+  "Avec S4. Interface 3,3 V → 24 V : le GPIO17 du Pi commande la LED 24 V du bouton sans jamais mettre de 24 V sur le Pi. "
+  "Choisir la variante 41FDD (commande DC, sortie DC), pas 41FDA (sortie AC). Prix de la recherche AliExpress du 14 déc, à confirmer sur la fiche. "
   "Alternative de marque, livrée vite : Crydom DRA1-MPDCD3, Conrad n° 505355, 77.95 CHF (avec elle, R1 obligatoire, 20 mA mini)."),
  ("Option : résistance 2,2 kΩ 1 W (R1, seulement si la LED luit faiblement K2 ouvert)", CONRAD, "https://www.conrad.ch/fr/search.html?search=r%C3%A9sistance%202.2%20kOhm%201%20W", "1", None, "CHF",
   "En parallèle sur la LED de S4 : absorbe le petit courant de fuite du relais statique. À ajouter seulement si besoin (≈ 0.50 CHF)."),
- ("Traversée USB Neutrik NAUSB-W (X5), USB-A femelle des deux côtés, format D", CONRAD, "https://www.conrad.ch/fr/search.html?search=746647", "1", 6.00, "CHF",
-  "Rév. G (20 déc) : n'est plus une option. Relie un USB du mini PC au tactile de l'écran 27\" (câble USB de l'écran branché dehors). La PiBot reste branchée en direct au PC, dans l'armoire. "
-  "Même perçage et même couvercle que X4. Câble intérieur USB-A mâle/mâle 0,5 m. Conrad n° 746647 (6.00, 14 déc)."),
- ("Traversée HDMI Neutrik NAHDMI-W (X6), HDMI femelle des deux côtés, format D", CONRAD, "https://www.conrad.ch/fr/search.html?search=733854", "1", 16.95, "CHF",
-  "Rév. G (20 déc) : sortie vidéo du mini PC vers l'écran tactile 27\". Même perçage (Ø 24 + 2 × M3) et même couvercle SCDX que X4 / X5. Câble intérieur HDMI 0,5 m (à ajouter si tu n'en as pas). "
-  "Conrad n° 733854 (16.95, 348 en stock, 20 déc ; version noire NAHDMI-W-B n° 733868, même prix)."),
  ("Rail DIN Delock 35 × 7,5 mm acier, 1 m", GALAXUS,
   "https://www.galaxus.ch/fr/s1/product/delock-profile-chapeau-35-x-75-mm-100cm-en-acier-avec-trous-pour-fentes-armoire-serveur-accessoires-12720155",
   "2", 13.20, "CHF", "Rév. E (700 × 500) : 256 × 3 + 420 = 1188 mm, donc 2 rails de 1 m (420 + 256 + 256 | 256). Dans la même commande Galaxus que la goulotte."),
@@ -201,6 +189,8 @@ DATA = [
   "Passe dans les presse-étoupes M16 (4–8 mm). Couleurs DIN 47100. "
   "À quoi il sert : les ordres de la PiBot vers chaque moteur (pas, direction, activation), le 0 V commun et l'alarme du moteur ; + 1 m pour la commande du VFD (W1). "
   "Blindé car il passe à côté des câbles moteurs et du câble broche qui créent des parasites. Les 6 capteurs gardent leur câble d'origine."),
+ ("Câble de terre pour les chaînes Lapp ÖLFLEX FD CLASSIC 810 3 G 1,5 mm², au mètre (26150/1)", CONRAD, "https://www.conrad.ch/fr/p/602051.html", "≈ 5 m (à mesurer)", 14.50, "CHF",
+  "Terre de la machine : X1:PE7 → cadre → portique → Z. Seul le fil vert-jaune sert, isoler les deux autres. Conrad n° 602051 (2.90/m, 22 déc)."),
  ("Câble alim moteurs Lapp ÖLFLEX FD CLASSIC 810 2 × 1 mm², spécial chaîne, au mètre (26130/1)", CONRAD, "https://www.conrad.ch/fr/p/600775.html", "≈ 15 m (à mesurer)", 21.75, "CHF",
   "À quoi il sert : amène le 36 V de l'alim XDR-240E-36 à chacun des 4 moteurs iCL57 (le driver est intégré au moteur, donc il faut seulement + et −). "
   "1 mm² car un moteur tire quelques ampères. Mis de côté par jéjé : à mesurer sur la machine montée, estimation 15 m × 1.45 CHF, Conrad n° 600775 (420 m en stock). Non blindé (inutile en 36 V continu), Ø 6,6 mm, "
@@ -252,7 +242,7 @@ DATA = [
 A_DECIDER = ("Option :", "Kit broche", "Pince à sertir à cliquet", "Foret étagé", "Lames de scie sauteuse")
 
 
-A_MESURER = ("Câble signaux Lapp", "Câble alim moteurs Lapp")
+A_MESURER = ("Câble signaux Lapp", "Câble alim moteurs Lapp", "Câble de terre pour les chaînes", "Câble du pupitre")
 
 
 def mesurer(a):
@@ -284,7 +274,7 @@ def hors_total():
 
 
 RETIRE = [
- "Raspberry Pi A2, convertisseur DDR-15G-5 (G3) et support Joy-it RB-DIN-Rail : remplacés le 20 déc par le mini PC DL40N + G4 HDR-60-12. Le DDR-15G-5 (déjà acheté) reste en réserve.",
+ "Mini PC Shuttle DL40N, sa RAM, son SSD, l'alim G4 et les traversées HDMI / USB : abandonnés le 22 déc, le Raspberry Pi reste dans l'armoire.",
  "Plateau martyr (MDF, écrous à frapper, brides) : plus tard.",
  "Outillage de montage et d'usinage (Loctite, graisse, tournevis dynamométrique, fraises, palpeur, étau…) : voir achats/checklist_finale.md. Seuls les 3 outils pour l'armoire sont ici.",
  "Pendant PiBot et les variantes non retenues (autres alims, Rittal AX, Reichelt…) : voir l'ancienne liste `liste_achat.md`.",
@@ -329,7 +319,7 @@ def md():
     for c, v in t.items():
         o.append(f"- **{v:,.2f} {c}**".replace(",", "’"))
     for lab, d in hors_total():
-        o.append(f"- {lab} : " + " + ".join(money(v, c) for c, v in d.items()) + (" (broche + VFD, outils pour l'armoire, options bouton PC, rail DIN du PC)" if lab.startswith("À décider") else " (câbles de chaîne, à mesurer sur la machine montée)"))
+        o.append(f"- {lab} : " + " + ".join(money(v, c) for c, v in d.items()) + (" (broche + VFD, outils pour l'armoire, option R1)" if lab.startswith("À décider") else " (câbles au mètre, à mesurer)"))
     o += ["", "Sans les ports Galaxus et AliExpress, et sans le prix des 15 presse-étoupes M16 (à reporter).", "",
           "## Retiré pour l'instant", ""] + [f"- {x}" for x in RETIRE]
     o += ["", "## Déjà commandé (pour mémoire, hors total)", ""] + [f"- {a} : {p}" for a, p in DEJA]
@@ -359,7 +349,7 @@ def htm():
                      + "".join(tr) + "</tbody></table>")
     tot = " + ".join(f"{v:,.2f} {c}".replace(",", "’") for c, v in t.items())
     dec = "".join(f"{lab} : " + " + ".join(f"{v:.2f} {c}" for c, v in d.items())
-                  + (" (broche + VFD, outils pour l'armoire, options bouton PC, rail DIN du PC)" if lab.startswith("À décider") else " (câbles de chaîne, à mesurer sur la machine montée)") + "<br>"
+                  + (" (broche + VFD, outils pour l'armoire, option R1)" if lab.startswith("À décider") else " (câbles au mètre, à mesurer)") + "<br>"
                   for lab, d in hors_total())
     return f"""<!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
