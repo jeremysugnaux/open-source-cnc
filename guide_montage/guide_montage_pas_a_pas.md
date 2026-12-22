@@ -317,7 +317,7 @@ Pour X, Y1, Y2 avec **MP-009**, pour Z avec **MP-015** :
 
 Dès que les chaînes sont posées :
 
-1. ☐ Avec une ficelle, suivre le trajet réel de chaque câble, **portique et chariot en bout de course défavorable**, depuis la future position de l'armoire (§ 6) jusqu'à chaque moteur / capteur. Ajouter ≈ 0,5 m par câble (boucle dans l'armoire, raccordement).
+1. ☐ Avec une ficelle, suivre le trajet réel de chaque câble, **portique et chariot en bout de course défavorable**, depuis le **boîtier de jonction XJ** (derrière la machine) jusqu'à chaque moteur / capteur. Ajouter ≈ 0,3 m par câble. Mesurer aussi la distance boîtier → armoire (3 câbles). La broche va directement à l'armoire.
 2. ☐ Liste à mesurer : 4 alim moteurs (FD 810 2 × 1), 4 signaux moteurs (UNITRONIC FD CY 5 × 0,34), 6 capteurs (câble d'origine si le capteur est fixe sur le bâti, UNITRONIC s'il bouge avec le portique ou le chariot), **arrêt d'urgence** déporté (UNITRONIC, 4 fils pour 2 NF), palpeur plus tard. Broche : le 5 m 4G1 suffit-il ?
 3. ☐ Commander chez Conrad (n° 609288 et 600775), avec 10 % de marge.
 
@@ -353,7 +353,7 @@ Dès que les chaînes sont posées :
 
 ⏱ Peut commencer dès réception du colis Conrad, en parallèle de la mécanique.
 
-📄 `electronique/schema_armoire_CNC.png` (rév. F) · `electronique/implantation_armoire_CNC.png` (rév. E, coffret 700 × 500) · `electronique/armoire_3d/` (vues 3D, PR #26) · `electronique/qet/armoire_CNC.qet` · `electronique/controle_armoire.md` · `electronique/commande_marche_arret.md` · `electronique/raspberry_pi.md`.
+📄 `electronique/qet/apercu/` (schéma rév. J) · `electronique/implantation_armoire_CNC.png` (rév. F) · `electronique/plan_percage_coffret.png` · `electronique/armoire_3d/` (vues 3D, PR #26) · `electronique/qet/armoire_CNC.qet` · `electronique/controle_armoire.md` · `electronique/commande_marche_arret.md` · `electronique/raspberry_pi.md`.
 
 ### 7.1 Mesurer avant de percer
 
@@ -366,14 +366,14 @@ Dès que les chaînes sont posées :
 
 | ☐ | Où | Quoi | Outil |
 |---|---|---|---|
-| ☐ | Flanc droit | Q0 (Ø 10 + 4 × Ø 4,2 sur carré 48), S2 Arrêt, S1 Marche, **S3 sélecteur** (Ø 22,5 chacun), embase C14 (27,5 × 19,9 à la lime, ajustée juste), traversée **RJ45 X4** (≈ Ø 22, y ≈ 580). Hauteurs depuis le haut du coffret, tout à 150 du fond : grille 90, Q0 210, S2 290, S1 345, S3 400, C14 465, (S4 520), X4 580, (X5 635), grille E2 GV 80 en haut (68 × 68) | foret étagé, scie sauteuse, limes |
+| ☐ | Flanc droit | Q0 (Ø 10 + 4 × Ø 4,2 sur carré 48), embase C14 (27,5 × 19,9 à la lime, ajustée juste), traversée **RJ45 X4** (Ø 24, y 580). Hauteurs depuis le haut du coffret, tout à 150 du fond : grille 90, Q0 210, C14 465, X4 580. Plus de boutons ici, ils sont dans le pupitre. Grille E2 GV 80 en haut (68 × 68) | foret étagé, scie sauteuse, limes |
 | ☐ | Flanc gauche | Ventilateur E1 LV 80 (68 × 68), centre y 450 depuis le haut, à 150 du fond (sous le VFD) | scie sauteuse |
 | ☐ | Toit | Traversée SMA de l'antenne PiBot (Ø 6,5) | foret étagé |
-| ☐ | Plaque passe-câbles (dessous) | 1 × **M20 CEM laiton** (broche, Ø 20,2) + 14 × M16 (Ø 16,2) | foret étagé |
+| ☐ | Plaque passe-câbles (dessous) | Prises J1, J2, J3 (Ø 21 avec méplat), broche et pupitre (M20, Ø 20,5), boulon de terre M6 (Ø 6,5). Cotes : `electronique/plan_percage_coffret.png` | foret étagé, lime ronde |
 
 1. ☐ Masquer au ruban, tracer, pointer, percer, ébavurer.
 2. ☐ Retouche zinc sur les chants **sauf** sous les goujons de terre.
-3. ☐ Monter les appareils des flancs (Q0, boutons, S3, C14, RJ45, ventilateur, grille), les presse-étoupes et l'antenne.
+3. ☐ Monter les appareils des flancs (Q0, C14, RJ45, ventilateur, grille), les prises, les presse-étoupes et l'antenne.
 
 ### 7.3 Équiper la plaque de montage (à plat, sur l'établi)
 
@@ -391,7 +391,7 @@ Dès que les chaînes sont posées :
    | GV goulotte verticale 35 | x 172,5 | x 155 → 190, y 35 → 525 (490), s'arrête au-dessus du rail 3 | y 60 / 280 / 500 |
    | U1 VFD Vevor 125 × 186 × 126 | centre x 80, y 203 | x 17,5 → 142,5, y 110 → 296 | entraxe à mesurer à réception |
 
-   Rails : 1188 mm dans 2 × 1 m (420 + 256 + 256 | 256). Goulottes (35 de large) : 1650 mm dans 2 × 1 m (GT1 + GT3 | GT2 + GV). Câbles PiBot → machine : sortie gauche du boîtier, GV, enjambent le rail nu sous la GV, GT3, presse-étoupes M16 du fond. Avant de visser GT1 et GT3, repérer les 4 trous de fixation de la plaque et entailler le fond de la goulotte s'ils tombent dessous.
+   Rails : 1188 mm dans 2 × 1 m (420 + 256 + 256 | 256). Goulottes (35 de large) : 1650 mm dans 2 × 1 m (GT1 + GT3 | GT2 + GV). Câbles PiBot → machine : sortie gauche du boîtier, GV, enjambent le rail nu sous la GV, GT3, prises J1 et J2 du fond. Avant de visser GT1 et GT3, repérer les 4 trous de fixation de la plaque et entailler le fond de la goulotte s'ils tombent dessous.
 2. ☐ **Rail 1** : G1 XDR-240E-36, G2 HDR-60-24, F1 C10, K1 + bloc 022.33, G3 DDR-15G-5, avec butées. Respecter les dégagements des alims (40 mm dessus, 20 mm dessous).
 3. ☐ **Rail 2** : PiBot dans son boîtier (+ carte relais). **Rail 4** : Raspberry Pi sur son support DIN.
 4. ☐ **Rail 3** : X1 (230 V + PE) à gauche, puis rail nu sous la GV (x 117–195, butée de chaque côté), puis X3 (24 V), X2 (36 V), PE blindages, couvercles ; une butée entre chaque groupe (partagée). Gris = L, +24, +36 (repérer les + avec les étiquettes) ; bleus = N, 0 V ; vert-jaune = PE ; 6 bornes PE Degson pour les blindages.
@@ -441,9 +441,9 @@ Règles : **embout serti sur chaque fil souple**, embouts doubles quand deux fil
 
 1. ☐ Câbles « spécial chaîne » seulement dans les chaînes. Les poser **à plat, sans croisement ni torsion**, les plus lourds (broche) sur les côtés, ne pas dépasser ≈ 60 % de remplissage, et laisser du mou au fond de la boucle.
 2. ☐ Séparer le câble **broche** (puissance VFD, parasites) des câbles signaux autant que possible (compartiments ou côtés opposés de la chaîne).
-3. ☐ **Moteurs** : alim FD 810 2 × 1 (36 V) et signaux UNITRONIC 5 × 0,34 (PUL, DIR, ENA, commun, ALM+). Entrées iCL57 en **5 V seulement**, jamais 24 V. Alarmes ALM → X7 → IN10 : **tester le sens d'ALM avant** (folio 12 du QET).
-4. ☐ **Blindages** : signaux moteurs, capteurs et AU → tresse sur les bornes PE Degson **côté armoire seulement**. Câble broche 4G1 → tresse reprise **à 360° dans le M20 CEM** côté armoire et, si le connecteur le permet, côté broche ; le vert-jaune au PE du VFD et de la broche.
-5. ☐ Capteurs : brun → SW-VCC (+24), bleu → GND, noir → signal (capteurs NPN). Un M16 par câble.
+3. ☐ **Moteurs** : alim FD 810 2 × 1 (36 V) et signaux UNITRONIC 5 × 0,34 (PUL, DIR, commun, ALM+) jusqu'au boîtier XJ, puis prises J2 et J3 (folio 13 du QET). Entrées iCL57 en **5 V seulement**, jamais 24 V. ENA n'est pas câblé : vérifier que chaque moteur tient sans. Alarmes ALM → XJ → J2:11 → IN10 : **tester le sens d'ALM avant** (folio 12 du QET).
+4. ☐ **Blindages** : signaux moteurs → réunis dans XJ, J2:12, puis tresse sur les bornes PE Degson **côté armoire seulement**. Câble broche 4G1 → tresse reprise **à 360° dans le M20 CEM** côté armoire et, si le connecteur le permet, côté broche ; le vert-jaune au PE du VFD et de la broche.
+5. ☐ Capteurs : brun → SW-VCC (+24), bleu → GND, noir → signal (capteurs NPN), dans le boîtier XJ, puis prise J1. Un M16 par câble sur le boîtier. Règles de débranchement : `electronique/connecteurs_machine.md`.
 6. ☐ Arrêt d'urgence S0 déporté sur la machine, accessible depuis la position de travail : 2 NF (vers bobine K1 et vers la PiBot).
 7. ☐ Hors chaîne : gaine tressée, colliers sur embases, pas de câble qui frotte ou qui pend dans une zone de mouvement. Faire toute la course X / Y / Z **à la main** pour vérifier.
 

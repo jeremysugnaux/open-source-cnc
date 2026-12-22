@@ -84,7 +84,8 @@ Testé avec QElectroTech 0.90 (Linux) le 14 décembre 2026 : le fichier s'ouvre 
 | 9 | Liste des bornes X1, X2, X3 |
 | 10 | Raspberry Pi A2, traversée réseau X4, bouton bleu S4 et sa LED (K2, H4, R1) |
 | 11 | Nomenclature |
-| 12 | Câble du pupitre W5 fil par fil, alarmes des moteurs (X7 → IN10) |
+| 12 | Câble du pupitre W5 fil par fil, alarmes des moteurs (→ IN10) |
+| 13 | Boîtier de jonction XJ et prises J1, J2, J3, brochage complet |
 
 Les renvois entre folios (petites flèches) sont liés : QElectroTech affiche le folio et la case de l'autre bout (ex. « 3-B2 »). La bobine K1 est liée à ses contacts (pôles et bloc 022.33) (références croisées).
 
@@ -141,3 +142,12 @@ Elle mettait un mini PC (Shuttle DL40N) à la place du Raspberry Pi. jéjé y a 
 - **Folio 4** : G3 (DDR-15G-5, 24 V → 5 V) revient sur X3:10 / X3:20.
 - **Folio 10** : Raspberry Pi A2, réseau vers X4. Le bouton bleu **S4** n'est plus une option : appui court = allumer, appui de 3 s = éteindre (GPIO3). K2 allume sa LED 24 V (GPIO17). La diode V1 et les traversées USB X5 et HDMI X6 sont supprimées. Installation : `../raspberry_pi/`.
 - **Folio 12** : les fils 10 et 11 du pupitre vont au Pi (broches 5 et 6).
+
+## Rév. J du 22 déc. 2026 : machine débranchable
+
+- **Folio 13 (nouveau)** : boîtier de jonction XJ sur la machine et prises J1 (capteurs, 9 pôles), J2 (signaux moteurs, 12 pôles), J3 (36 V, 2 pôles). Détails : `../connecteurs_machine.md`.
+- **Folio 6** : les capteurs et le palpeur passent par J1. Un seul départ +24 (X3:4) et 0 V (X3:14). X3:5…9 et X3:15…19 sont libres. Le retour du palpeur passe par le 0 V du boîtier.
+- **Folio 7** : les 4 moteurs passent par J2 et J3. Seules X2:2 et X2:7 partent vers la machine, X2:3…5 et X2:8…10 sont libres. **ENA n'est plus câblé**, à tester.
+- **Folio 12** : le bornier X7 disparaît, les alarmes se réunissent dans XJ.
+- **Folio 8** : prise de broche J4 pas encore choisie.
+- Le plan d'implantation (rév. F) et le plan de perçage sont à jour. `../schema_armoire_CNC.svg` reste en rév. F, ancien : ne plus s'en servir pour câbler.
