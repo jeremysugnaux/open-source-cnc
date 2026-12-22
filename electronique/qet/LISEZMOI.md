@@ -82,9 +82,9 @@ Testé avec QElectroTech 0.90 (Linux) le 14 décembre 2026 : le fichier s'ouvre 
 | 7 | PiBot A1 : sorties drivers, moteurs M2…M5 (iCL57-23), bornier X2 |
 | 8 | Variateur U1, broche M1 ; commande X4, COM, VL1 arrivant de la PiBot (renvois du folio 6, câble W1) |
 | 9 | Liste des bornes X1, X2, X3 |
-| 10 | Raspberry Pi A2, traversée réseau X4, bouton bleu S4 et sa LED (K2, H4, R1) |
+| 10 | Raspberry Pi A2, traversée réseau X4, bouton bleu S4 et sa LED (K2, H4, R1), bouton Pause / Reprise S5 |
 | 11 | Nomenclature |
-| 12 | Câble du pupitre W5 fil par fil, alarmes des moteurs (X7 → IN10) |
+| 12 | Câble du pupitre W5 fil par fil (13 fils), alarmes des moteurs (X7 → IN10) |
 
 Les renvois entre folios (petites flèches) sont liés : QElectroTech affiche le folio et la case de l'autre bout (ex. « 3-B2 »). La bobine K1 est liée à ses contacts (pôles et bloc 022.33) (références croisées).
 
@@ -141,3 +141,11 @@ Elle mettait un mini PC (Shuttle DL40N) à la place du Raspberry Pi. jéjé y a 
 - **Folio 4** : G3 (DDR-15G-5, 24 V → 5 V) revient sur X3:10 / X3:20.
 - **Folio 10** : Raspberry Pi A2, réseau vers X4. Le bouton bleu **S4** n'est plus une option : appui court = allumer, appui de 3 s = éteindre (GPIO3). K2 allume sa LED 24 V (GPIO17). La diode V1 et les traversées USB X5 et HDMI X6 sont supprimées. Installation : `../raspberry_pi/`.
 - **Folio 12** : les fils 10 et 11 du pupitre vont au Pi (broches 5 et 6).
+
+## Rév. K du 22 déc. 2026 : bouton Pause / Reprise S5
+
+- **Folio 10** : S5 (Schneider XB5AA115, blanc, à rappel, 1 NO) entre **GPIO27 (broche 13)** et le GND du Pi. GPIO17 est déjà pris par la LED de S4.
+- **Folio 12** : fil 13 du câble W5 = GPIO27. Le GND passe par un pont S4:14 → S5:14 dans le pupitre. Restent 4 fils de réserve (14 à 17).
+- Appui court = pause, appui de 1 s = reprendre, géré par l'interface du Pi. Si le Pi est planté, S5 ne fait rien : **ce n'est pas un arrêt d'urgence**.
+- La boîte du pupitre (5 ou 6 trous) n'est pas encore choisie.
+- La lettre J est sautée : elle désigne l'option « prises », non retenue.

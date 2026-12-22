@@ -112,10 +112,14 @@ DATA = [
  ("Poussoir lumineux Schneider XB5AW36B55 (S4), bleu, LED 24 V, 1 NO + 1 NF, push-in, Ø 22 mm", CONRAD, "https://www.conrad.ch/fr/p/3757293.html", "1", 20.95, "CHF",
   "Dans le pupitre. Allume et éteint le Raspberry Pi : appui 3 s = arrêt propre, appui court quand le Pi est arrêté = il s'allume (contact NO entre GPIO3 / broche 5 et GND / broche 6, jamais de 24 V). "
   "La LED 24 V montre l'état du Pi (lent = démarrage, fixe = prêt, rapide = arrêt en cours, éteinte = arrêté), commandée par K2. Conrad n° 3757293 (20.95, livré le 18 janv., 22 déc). Le n° 1982312 (XB5AW36B5, 27.95) va aussi mais n'est livré que le 17 févr. Voir electronique/raspberry_pi/."),
- ("Boîte à boutons vide Schneider XALD05, 5 trous Ø 22, plastique (pupitre)", CONRAD, "https://www.conrad.ch/fr/p/446841.html", "1", 35.95, "CHF",
-  "AU + vert + rouge + S3 + bouton bleu. Conrad n° 446841 (35.95, 9 en stock, 22 déc)."),
+ ("Bouton Pause / Reprise Schneider XB5AA115 (S5), blanc, à rappel, 1 NO, push-in, Ø 22 mm", CONRAD, "https://www.conrad.ch/fr/p/3757276.html", "1", 9.70, "CHF",
+  "Dans le pupitre. Lu par le Raspberry Pi (GPIO27, broche 13) : appui court = pause, 1 s = reprendre. Ce n'est pas un arrêt d'urgence. "
+  "Conrad n° 3757276 (9.70, livré le 14 janv., 22 déc). La fiche Conrad écrit « contact fermé » par erreur : Schneider donne 1 NO. En noir : XB5AA215, n° 3757280, même prix, 21 janv."),
+ ("Boîte à boutons vide, 5 ou 6 trous Ø 22, plastique (pupitre) : À CHOISIR", CONRAD, "https://www.conrad.ch/fr/p/700318.html", "1", 37.95, "CHF",
+  "Compté au prix de la 6 trous. Eaton M22-I6, 6 trous : Conrad n° 700318, 37.95, livrée le 30 déc. (Digitec 26.50, mi-janvier). Schneider XALD05, 5 trous : Conrad n° 446841, 35.95, livrée le 30 déc. "
+  "6 trous si l'AU va dedans avec S1, S2, S3, S4 et S5 ; 5 trous suffisent si l'AU garde son propre boîtier. Attendre la photo de l'AU."),
  ("Câble du pupitre Lapp ÖLFLEX CLASSIC 110 18 G 0,5 mm², au mètre (W5)", CONRAD, "https://www.conrad.ch/fr/p/600185.html", "≈ 4 m (à mesurer)", 21.40, "CHF",
-  "12 fils utilisés, 5 de réserve + vert-jaune : voir le folio 12 du schéma. Ø 10,5 mm. Conrad n° 600185 (5.35/m)."),
+  "13 fils utilisés, 4 de réserve + vert-jaune : voir le folio 12 du schéma. Ø 10,5 mm. Conrad n° 600185 (5.35/m)."),
  ("Presse-étoupe M20 polyamide TRU COMPONENTS, serrage 10–14 mm", CONRAD, "https://www.conrad.ch/fr/p/1593301.html", "2", 1.10, "CHF",
   "Pour le câble du pupitre : un à l'armoire, un à la boîte. Conrad n° 1593301 (0.55 pièce)."),
  ("Relais statique slim OMCH SSR-41FDD (K2) sur socle rail DIN, commande 3–32 V DC, sortie DC 6 A", ALI, "https://www.aliexpress.com/item/1005010449854749.html", "1", 6.95, "CHF",
