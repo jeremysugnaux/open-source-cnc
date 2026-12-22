@@ -13,6 +13,7 @@ import { WebSocketServer } from 'ws';
 import { Simulateur, SCENE, COURSE } from './simulateur.js';
 import { ROUTINES, REGLAGES, mesureOutil } from './palpage.js';
 import { Outils } from './outils.js';
+import { Bouton } from './bouton.js';
 
 const outils = await new Outils().ouvrir();
 if (outils.erreur) console.log(outils.erreur);
@@ -48,6 +49,7 @@ const etat = {
   port: null,
   machine: { etat: 'Déconnecté', mpos: { x: 0, y: 0, z: 0 }, wpos: { x: 0, y: 0, z: 0 }, avance: 0, broche: 0, entrees: '', ov: { avance: 100, rapide: 100, broche: 100 } },
   travail: { nom: null, total: 0, envoyees: 0, faites: 0, enCours: false, enPause: false, erreur: null },
+  bouton: { etat: 'absent', detail: '', appuye: false }, // bouton Pause / Reprise du pupitre (S5)
   alarme: null,            // dernière alarme { code, texte } (effacée quand la machine repasse en Idle)
   routine: null,           // nom de la routine de palpage en cours
   scene: null,             // pièce virtuelle (simulateur seulement), pour la vue 3D
@@ -105,6 +107,10 @@ async function traiter(m, ws) {
     case 'jogContinu': return jogContinu(m.axe, m.sens, m.avance);
     case 'jogContinuMaintien': return maintenirJog();
     case 'jogContinuStop': return arreterJogContinu();
+    case 'boutonSim':
+      // Bouton Pause / Reprise simulé (panneau Armoire), seulement avec le simulateur
+      if (etat.port === SIMULATEUR) bouton.front(!!m.appui);
+      return;
     case 'simEntree':
       // Boutons « simuler » du panneau Armoire : seulement avec le simulateur
       if (lien?.sim && ['au', 'porte'].includes(m.entree)) lien.sim.entree(m.entree, !!m.actif);
@@ -612,6 +618,36 @@ function arreter() {
   lien.ecrire('!');
   arretDemande = setTimeout(finirArret, 2000);
 }
+
+// ---------------------------------------------------------------- bouton Pause / Reprise (S5)
+// Appui court pendant l'usinage = pause. En pause : tenir 1 s = reprise. Autres états : rien.
+const bouton = new Bouton();
+const MAINTIEN_REPRISE_MS = 1000;
+let minuterieReprise = null;
+const enPauseReprenable = (e) => e.startsWith('Hold') || e === 'Door:0';
+
+bouton.on('change', () => {
+  etat.bouton = { etat: bouton.etat, detail: bouton.detail, appuye: bouton.appuye };
+  envoyerEtat();
+});
+bouton.on('appui', () => {
+  if (!etat.connecte) return;
+  const e = etat.machine.etat;
+  if (e === 'Run') {
+    tempsReel('pause');
+    console_('info', 'Bouton Pause / Reprise : pause');
+  } else if (enPauseReprenable(e)) {
+    console_('info', 'Bouton Pause / Reprise : tiens 1 s pour reprendre');
+    clearTimeout(minuterieReprise);
+    minuterieReprise = setTimeout(() => {
+      if (!bouton.appuye || !enPauseReprenable(etat.machine.etat)) return;
+      tempsReel('reprise');
+      console_('info', 'Bouton Pause / Reprise : reprise');
+    }, MAINTIEN_REPRISE_MS);
+  }
+});
+bouton.on('relache', () => clearTimeout(minuterieReprise));
+bouton.demarrer();
 
 // ---------------------------------------------------------------- jog continu
 // Bouton ou touche enfoncé : on envoie UN jog jusqu'au bout de la course (coordonnées machine),

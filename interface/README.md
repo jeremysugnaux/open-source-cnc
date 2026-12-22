@@ -71,6 +71,17 @@ Au premier essai sur la vraie armoire, si un état est inversé, corriger la pol
 
 Avec le simulateur, deux cases permettent de simuler l'AU et le sélecteur S3.
 
+### Bouton « Pause / Reprise » du pupitre (S5)
+
+Bouton physique branché sur le Raspberry Pi : contact NO entre **GPIO27 (broche 13)** et GND, tirage vers le haut interne, anti-rebond de 30 ms.
+
+- Pendant l'usinage : **appui court = pause**.
+- En pause (ou après « porte » refermée) : **tenir 1 s = reprise**. Un appui court ne relance rien, pour qu'un double appui par erreur ne redémarre pas la machine.
+- Dans les autres états (Idle, Jog, Alarme…) : rien.
+
+Sur le Pi, il faut l'outil `gpiomon` : `sudo apt install gpiod`. Autre GPIO : `BOUTON_GPIO=22 npm start` ; pour le couper : `BOUTON_GPIO=non`. Sur un PC Windows, il n'y a pas de GPIO : le bouton est marqué « Non branché » et tout le reste marche. Avec le simulateur, le panneau « Armoire » a un bouton « Bouton Pause / Reprise » qui se comporte pareil (appui court / maintien 1 s).
+Si le Pi plante, ce bouton ne marche plus : l'arrêt d'urgence, lui, reste câblé en dur.
+
 ### Démarrer au milieu d'un programme
 
 Clique une ligne dans le panneau « G-code », puis « Démarrer à la ligne N » (confirmation demandée). Le serveur relit les blocs d'avant pour retrouver unités, mode de mouvement, avance, broche et position, puis envoie : `G53 G0 Z-5` (Z en haut), `G0` en X/Y au-dessus du point de reprise, broche relancée avec 4 s d'attente si elle tournait, `G0` à 2 mm au-dessus du Z de reprise, descente en `G1` à 300 mm/min au plus, et continue.

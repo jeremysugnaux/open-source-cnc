@@ -114,6 +114,35 @@ try {
     await attendreQue(() => etat.machine.etat === 'Idle');
   }
 
+  // ---------------- Bouton Pause / Reprise (S5) simulé
+  {
+    envoyer({ type: 'charger', nom: 'long.nc', gcode: 'G21 G90\nG1 X-50 F300\nG1 X0\nG1 X-50\nG1 X0' });
+    await attendre(200);
+    envoyer({ type: 'demarrer' });
+    await attendre(300);
+    const appui = async (ms) => { envoyer({ type: 'boutonSim', appui: true }); await attendre(ms); envoyer({ type: 'boutonSim', appui: false }); await attendre(300); };
+    await appui(150);
+    let ok = etat.machine.etat.startsWith('Hold');
+    if (!ok) echecs++;
+    console.log(`${ok ? 'OK ' : 'ÉCHEC'} bouton : appui court pendant l'usinage = pause (${etat.machine.etat})`);
+    await appui(300);
+    ok = etat.machine.etat.startsWith('Hold');
+    if (!ok) echecs++;
+    console.log(`${ok ? 'OK ' : 'ÉCHEC'} bouton : appui court en pause = pas de reprise (${etat.machine.etat})`);
+    await appui(1300);
+    ok = etat.machine.etat === 'Run';
+    if (!ok) echecs++;
+    console.log(`${ok ? 'OK ' : 'ÉCHEC'} bouton : tenu 1 s en pause = reprise (${etat.machine.etat})`);
+    envoyer({ type: 'arreter' });
+    await attendre(300);
+    await attendreQue(() => !etat.travail.enCours && etat.machine.etat === 'Idle');
+    envoyer({ type: 'commande', ligne: 'G53 G0 X-10 Y0 Z0' });
+    await attendre(300);
+    await attendreQue(() => etat.machine.etat === 'Idle');
+    envoyer({ type: 'zero', axes: 'XYZ' });
+    await attendre(300);
+  }
+
   // ---------------- Armoire : AU / K1 (IN8 → Pn:R) et sélecteur S3 (IN9 → Pn:D)
   {
     envoyer({ type: 'broche', marche: true, vitesse: 12000 });

@@ -14,6 +14,7 @@ const LIGNES = [
   ['puissance', 'Puissance moteurs + broche', 'S0 · K1 → IN8'],
   ['selecteur', 'Sélecteur broche', 'S3-2 → IN9'],
   ['broche', 'Broche', 'relais FOR + 0-10 V'],
+  ['bouton', 'Bouton Pause / Reprise', 'S5 → GPIO27 du Pi'],
   ['palpeur', 'Palpeur', 'B7'],
   ['fdc', 'Fins de course', 'B1…B6'],
   ['fluidnc', 'FluidNC', ''],
@@ -32,6 +33,10 @@ export function initArmoire(options) {
     </tr>`).join('');
   $('#simAU').onchange = (e) => envoyer({ type: 'simEntree', entree: 'au', actif: e.target.checked });
   $('#simPorte').onchange = (e) => envoyer({ type: 'simEntree', entree: 'porte', actif: e.target.checked });
+  // bouton simulé : on envoie l'appui et le relâchement (le maintien de 1 s compte)
+  const b = $('#simBouton');
+  b.onpointerdown = (e) => { b.setPointerCapture(e.pointerId); envoyer({ type: 'boutonSim', appui: true }); };
+  b.onpointerup = b.onpointercancel = () => envoyer({ type: 'boutonSim', appui: false });
 }
 
 function ligne(id, couleur, valeur, aide = '') {
@@ -83,6 +88,15 @@ export function majArmoire(e) {
   // Broche : on ne connaît que la consigne envoyée par la PiBot
   if (m.broche > 0) ligne('broche', 'orange', `Commandée : ${Math.round(m.broche)} tr/min`, 'Consigne de la PiBot. Le variateur ne renvoie ni vitesse réelle ni défaut.');
   else ligne('broche', '', 'Arrêtée', 'Consigne 0. Le variateur ne renvoie ni vitesse réelle ni défaut.');
+
+  const bt = e.bouton || {};
+  if (bt.etat === 'pret' || (sim && bt.appuye)) {
+    ligne('bouton', bt.appuye ? 'orange' : 'vert', bt.appuye ? 'Appuyé' : 'Prêt', 'Appui court pendant l’usinage = pause. En pause, tenir 1 s = reprise.');
+  } else if (bt.etat === 'erreur') {
+    ligne('bouton', 'rouge', 'Pas lu', bt.detail);
+  } else {
+    ligne('bouton', '', 'Non branché', `${bt.detail || 'pas de GPIO'}${sim ? ' : utilise le bouton simulé ci-dessous.' : ''}`);
+  }
 
   ligne('palpeur', pins.includes('P') ? 'orange' : 'vert', pins.includes('P') ? 'Touché' : 'Libre', pins.includes('P') ? 'Contact fermé. Si personne ne touche la bille : pince de la plaque sur la fraise ?' : '');
 
