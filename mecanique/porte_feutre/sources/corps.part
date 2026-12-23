@@ -1,0 +1,112 @@
+partdown 2
+part "Corps" {
+  material "PETG"
+  color "#e8742c"
+  made by print(walls: 4, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+
+  param feutre: length = 12 in 8..18 "Diamètre du feutre"
+  param ressort_d: length = 4.5 in 3..8 "Diamètre extérieur du ressort"
+  param ressort_libre: length = 25 in 18..40 "Longueur du ressort au repos"
+  param precharge: length = 4 in 1..6 "Précharge du ressort"
+  param course: length = 10 in 4..15 "Course du feutre"
+  param descente: length = 92 in 75..115 "Descente sous la plaque MP-014"
+  param jeu: length = 0.2 in 0.1..0.4 "Jeu de glissement par côté"
+
+  // Tout est calculé à partir des réglages ci-dessus. L'axe du feutre est l'axe Z.
+  let r_alesage = (feutre + 0.6) / 2
+  let r_bas = r_alesage / cos(30 deg) + 2
+  let r_haut = r_alesage + 6.2
+  let poche_d = ressort_d + 0.8
+  let r_ressort = r_haut + 1.4 + poche_d / 2
+  let r_col = r_ressort + poche_d / 2 + 1.5
+  let r_chambre = r_col + jeu
+  let r_corps = r_chambre + 3.2
+  let x_vis = r_chambre + 4
+  let demi_large = x_vis + 4.4
+  let dos = 11
+  let axe = r_chambre + 0.6 + dos
+  let z_siege = 22
+  let z_cone = z_siege - jeu
+  let z_bord = z_cone + r_col - r_bas
+  let z_fond = z_bord + 1
+  let z_plafond = z_fond + ressort_libre - precharge
+  let z_haut = z_plafond - 3
+  // why: garde au moins 8 mm au ressort comprimé, sinon il se bloque avant la butée.
+  let course_utile = min(course, ressort_libre - precharge - 8)
+  let z_col = z_haut - course_utile
+  let chapeau = 5.5
+  let z_serrage = z_haut + chapeau + 5
+  let z_total = z_serrage + 6.5
+
+  // Le boîtier rond du ressort, avec ses deux colonnes de vis et la liaison au dos.
+  sketch boitier_plan on xy {
+    rond = circle(r: r_corps)
+    colonnes = slot(from: [-x_vis, 0], to: [x_vis, 0], width: 8.8)
+    liaison = rect(2 * demi_large, axe - 3, center: [0, (axe - 3) / 2])
+    outline = rond + colonnes + liaison
+  }
+  boitier = extrude(boitier_plan, z_haut)
+
+  // Le dos s'évase à 45° jusqu'aux vis M6 : il s'imprime debout sans support.
+  let z_rangee = descente + 9
+  let demi_plaque = 57.5
+  let z_aile = z_rangee - 10
+  sketch dos_plan on xz(-axe) {
+    outline = polygon([[-demi_large, 0], [demi_large, 0], [demi_large, z_aile - demi_plaque + demi_large], [demi_plaque, z_aile], [demi_plaque, z_rangee + 45], [-demi_plaque, z_rangee + 45], [-demi_plaque, z_aile], [-demi_large, z_aile - demi_plaque + demi_large]], corner: [0, 0, 6, 6, 8, 8, 6, 6])
+  }
+  dos_plaque = extrude(dos_plan, dos)
+
+  // Deux nervures raidissent le dos entre le boîtier et les vis.
+  sketch nervure_plan on yz(demi_large - 4.5) {
+    outline = polygon([[7, 0], [axe - 3, 0], [axe - 3, z_rangee + 12], [axe - dos, z_rangee + 4], [7, z_rangee - 10 - axe + dos]])
+  }
+  nervure_droite = extrude(nervure_plan, 4.5)
+  nervure_gauche = mirror(nervure_droite, across: yz)
+
+  // Dégage les deux bandes en relief de 0,8 mm de la plaque MP-014.
+  sketch bandes_plan on xy {
+    outline = rect(75, 3, center: [0, axe + 0.3])
+  }
+  bandes = cut(bandes_plan)
+
+  // Fenêtre en pointe : moins de plastique, toujours sans support.
+  sketch fenetre_plan on xz {
+    outline = polygon([[-15, z_rangee - 1], [15, z_rangee - 1], [15, z_rangee + 18], [0, z_rangee + 33], [-15, z_rangee + 18]], corner: 3)
+  }
+  fenetre = cut(fenetre_plan)
+
+  // Passage du coulisseau, siège conique et chambre du ressort.
+  sketch chambre_plan on xz {
+    outline = polygon([[0, -1], [r_bas + jeu, -1], [r_bas + jeu, z_siege], [r_chambre, z_siege + r_chambre - r_bas - jeu], [r_chambre, z_haut + 1], [0, z_haut + 1]])
+  }
+  chambre = cut(chambre_plan, axis: y)
+
+  // Clavette : empêche le coulisseau de tourner.
+  sketch clavette_plan on xy(z_siege) {
+    outline = rect(4, 4.4, center: [0, r_chambre - 2.4 + 2.2])
+  }
+  clavette = extrude(clavette_plan, z_haut - z_siege)
+
+  // Vis M6 dans les taraudages de MP-014, à 95 x 35 mm.
+  sketch vis_plan on xz {
+    trous = repeat(circle(d: 6.6), at: grid(center: [0, z_rangee + 17.5], count: [2, 2], step: [95, 35]))
+  }
+  vis_m6 = cut(vis_plan)
+
+  // Avant-trous des vis M3 du chapeau, qui taillent leur filet dans le plastique.
+  sketch m3_plan on xy(z_haut) {
+    trous = repeat(circle(d: 2.8), at: [[-x_vis, 0], [x_vis, 0]])
+  }
+  vis_m3 = cut(m3_plan, depth: 12)
+
+  // Entrée douce contre la bavure de première couche.
+  entree = chamfer(edges(near: [r_bas + jeu, 0, 0]), 0.6)
+
+  frame axe_feutre = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame dos_mp014 = place(origin: [0, axe, descente], z: [0, 0, 1], x: [1, 0, 0])
+  frame haut = place(origin: [0, 0, z_haut], z: [0, 0, 1], x: [1, 0, 0])
+  frame ressort_droit = place(origin: [r_ressort, 0, z_fond], z: [0, 0, 1], x: [1, 0, 0])
+  frame ressort_gauche = place(origin: [-r_ressort, 0, z_fond], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(boitier.bottom, at: [0, 0])
+}
