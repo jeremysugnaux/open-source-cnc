@@ -1,6 +1,6 @@
 # Commande Conrad du 23 déc. 2026
 
-**✅ Commandé le 23 déc. 2026 : 275.75 CHF payés**, code de 10 % déduit. Câbles annoncés pour le 31 déc., boutons S4 et S5 pour le 26 janv. 2027.
+**✅ Commandé le 23 déc. 2026 : 275.75 CHF, sur facture (pas encore reçue)**, code de 10 % déduit. Câbles annoncés pour le 31 déc., boutons S4 et S5 pour le 26 janv. 2027.
 
 Panier commandé : [`panier_conrad_23dec.csv`](panier_conrad_23dec.csv). Prix relevés le 23 déc. Longueurs calculées dans [`longueurs_cables.md`](../electronique/longueurs_cables.md). Conrad ne reprend pas le câble coupé au mètre.
 
@@ -17,7 +17,7 @@ Panier commandé : [`panier_conrad_23dec.csv`](panier_conrad_23dec.csv). Prix re
 | Bouton blanc Schneider XB5AA115 (S5) | [3757276](https://www.conrad.ch/fr/p/3757276.html) | 1 | 9.70 | 9.70 | Livré le 26 janv. 1 NO |
 | Boîte Eaton M22-I6, 6 trous | [700318](https://www.conrad.ch/fr/p/700318.html) | 1 | 37.95 | 37.95 | AU, S1 à S5 |
 
-**Total au prix catalogue : 311.35 CHF. Payé : 275.75 CHF**, port offert.
+**Total au prix catalogue : 311.35 CHF. Facturé : 275.75 CHF**, port offert.
 
 Si le 2e contact de l'AU Pizzato, prévu pour le fond de son boîtier, n'est pas actionné dans la boîte Eaton : garder l'AU dans son boîtier, à côté.
 

@@ -202,7 +202,7 @@ DATA = [
   "rayon de courbure en mouvement 7,5 × Ø ≈ 50 mm : OK pour R75. Fils noirs numérotés 1 et 2 (repérer + et −). Longueurs par moteur : electronique/longueurs_cables.md. "
   "Attention : l'ÖLFLEX CLASSIC 110 (sans « FD ») n'est pas fait pour une chaîne ; ici c'est bien la gamme FD."),
  ("Rabais sur la commande Conrad du 23 déc.", CONRAD, "-", "1", -35.60, "CHF",
-  "Commande du 23 déc. (câbles, boutons S4 et S5, boîte du pupitre, bornes WAGO, M20) : 275.75 CHF payés au lieu de 311.35, code de 10 %."),
+  "Commande du 23 déc. (câbles, boutons S4 et S5, boîte du pupitre, bornes WAGO, M20) : 275.75 CHF sur facture au lieu de 311.35, code de 10 %."),
  ("Fil souple HELU H07V-K 1,5 mm² brun, au mètre", CONRAD, "https://www.conrad.ch/de/p/helu-29132-einzelader-h07v-k-1-x-1-50-mm-braun-meterware-1524999.html", "10 m", 9.00, "CHF",
   "Choisi par jéjé : HELU 29132 (Conrad n° 1524999, 0.90 CHF/m). À quoi il sert : câblage 230 V à l'intérieur de l'armoire, la phase (L) : Q0 → F1 → K1 → VFD et alims. 1,5 mm² car c'est le circuit de puissance protégé par le C10."),
  ("Fil souple HELU H07V-K 1,5 mm² bleu, au mètre", CONRAD, "https://www.conrad.ch/de/p/1524998.html", "10 m", 8.50, "CHF",
