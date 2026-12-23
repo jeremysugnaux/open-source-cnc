@@ -6,6 +6,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { hauteurPointe } from './collision.js';
 import { Usinage } from './usinage.js';
 import { creerMatiere } from './matiere3d.js';
 import { creerCoupe } from './fraise3d.js';
@@ -207,7 +208,7 @@ export class Vue3D {
 
   // Fraise de la bibliothèque : diamètre, longueur sortie, longueur utile et forme du bout
   majOutil(o) {
-    const cle = JSON.stringify([o?.type, o?.diametre, o?.longueur_sortie, o?.longueur_coupe, o?.dents]);
+    const cle = JSON.stringify([o?.type, o?.diametre, o?.longueur_sortie, o?.longueur_coupe, o?.dents, o?.angle]);
     if (cle === this.cleOutil) return;
     this.cleOutil = cle;
     this.dec = decalageOutil(o);
@@ -216,7 +217,7 @@ export class Vue3D {
     this.fraise = new THREE.Group();
     const r = (o?.diametre || 6) / 2, sortie = 30 + this.dec;
     const utile = Math.min(o?.longueur_coupe > 0 ? o.longueur_coupe : sortie * 0.7, sortie);
-    const bout = Math.min({ hemispherique: r, chanfrein: r, gravure: r, foret: r * 0.6, palpeur: 2 * r }[o?.type] ?? 0, sortie);
+    const bout = Math.min({ hemispherique: r, chanfrein: hauteurPointe(o, r), gravure: hauteurPointe(o, r), foret: r * 0.6, palpeur: 2 * r }[o?.type] ?? 0, sortie);
     const ajouter = (geo, z, couleur) => {
       const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: couleur, metalness: 0.5, roughness: 0.35 }));
       m.rotation.x = Math.PI / 2;

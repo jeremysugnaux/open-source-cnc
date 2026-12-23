@@ -2,7 +2,7 @@
 
 import * as THREE from 'three';
 
-const BOIS = 0xb98a52, COUPE = 0xd8b67c; // surface d'origine, surface usinée
+const BOIS = 0xb98a52, COUPE = 0xa87644, FOND = 0x4a2810; // surface d'origine, usinée, et usinée profond
 
 export function creerMatiere(m) {
   const { nx, ny, dx, dy, b } = m, [L, W] = b.max, bas = b.min[2];
@@ -41,13 +41,13 @@ export function creerMatiere(m) {
   // flatShading : les normales sont calculées par la carte graphique, rien à refaire quand la matière change
   const mat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.85, flatShading: true, side: THREE.DoubleSide });
   mat.onBeforeCompile = (s) => {
-    Object.assign(s.uniforms, { carte: { value: texture }, bas: { value: bas }, bois: { value: new THREE.Color(BOIS) }, coupe: { value: new THREE.Color(COUPE) } });
+    Object.assign(s.uniforms, { carte: { value: texture }, bas: { value: bas }, bois: { value: new THREE.Color(BOIS) }, coupe: { value: new THREE.Color(COUPE) }, fond: { value: new THREE.Color(FOND) } });
     s.vertexShader = s.vertexShader
       .replace('#include <common>', '#include <common>\nuniform sampler2D carte; uniform float bas; varying float vHaut;')
       .replace('#include <begin_vertex>', 'vHaut = texture2D(carte, uv).r;\nvec3 transformed = vec3(position.xy, position.z > 0.5 ? vHaut : bas);');
     s.fragmentShader = s.fragmentShader
-      .replace('#include <common>', '#include <common>\nuniform vec3 bois; uniform vec3 coupe; varying float vHaut;')
-      .replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb = vHaut < -0.01 ? coupe : bois;');
+      .replace('#include <common>', '#include <common>\nuniform vec3 bois; uniform vec3 coupe; uniform vec3 fond; varying float vHaut;')
+      .replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb = vHaut < -0.01 ? mix(coupe, fond, clamp(-vHaut / 9.0, 0.0, 0.85)) : bois; // plus foncé en profondeur : le relief se lit mieux');
   };
   const maille = new THREE.Mesh(geo, mat);
   maille.frustumCulled = false; // les hauteurs ne sont connues que de la carte graphique

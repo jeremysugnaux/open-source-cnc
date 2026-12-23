@@ -167,7 +167,7 @@ let resultatAvis = [];
 
 function planifier() {
   if (!vue || !calage || machineOccupee()) return;
-  const cle = JSON.stringify([gcode.length, etat?.connecte, etat?.machine.mpos, wco(), brut, brides, outil?.id, outil?.diametre, outil?.longueur_sortie, outil?.longueur_coupe, outil?.type, Boolean(etat?.scene), $('#modele3d').value]) + gcode;
+  const cle = JSON.stringify([gcode.length, etat?.connecte, etat?.machine.mpos, wco(), brut, brides, outil?.id, outil?.diametre, outil?.longueur_sortie, outil?.longueur_coupe, outil?.type, outil?.angle, Boolean(etat?.scene), $('#modele3d').value]) + gcode;
   if (cle === cleCalcul) return;
   cleCalcul = cle;
   resultat = null;

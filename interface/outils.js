@@ -14,6 +14,7 @@ export const CHAMPS = {
   type: 'texte',               // plate, hemispherique, chanfrein, foret, gravure, palpeur
   diametre: 'reel',            // mm
   dents: 'entier',
+  angle: 'reel',               // degrés, angle total de la pointe (chanfrein, gravure) ; vide = 90
   longueur_coupe: 'reel',      // mm, longueur utile
   longueur_sortie: 'reel',     // mm, longueur qui dépasse de la pince
   matiere: 'texte',            // carbure, HSS…
@@ -27,7 +28,8 @@ export const CHAMPS = {
 const EXEMPLES = [
   { numero: 1, nom: 'Fraise 1 dent alu Ø6', type: 'plate', diametre: 6, dents: 1, longueur_coupe: 22, longueur_sortie: 30, matiere: 'carbure', revetement: 'aucun', notes: 'Exemple : à remplacer par tes vrais outils' },
   { numero: 2, nom: 'Fraise 2 dents Ø3,175', type: 'plate', diametre: 3.175, dents: 2, longueur_coupe: 12, longueur_sortie: 22, matiere: 'carbure', revetement: 'aucun', notes: 'Exemple' },
-  { numero: 3, nom: 'Fraise à chanfrein 90°', type: 'chanfrein', diametre: 6, dents: 2, longueur_coupe: 3, longueur_sortie: 25, matiere: 'carbure', revetement: 'aucun', notes: 'Exemple' },
+  { numero: 3, nom: 'Fraise à chanfrein 90°', type: 'chanfrein', diametre: 6, dents: 2, angle: 90, longueur_coupe: 3, longueur_sortie: 25, matiere: 'carbure', revetement: 'aucun', notes: 'Exemple' },
+  { numero: 4, nom: 'Fraise en V 60° Ø12,7', type: 'gravure', diametre: 12.7, dents: 2, angle: 60, longueur_coupe: 11, longueur_sortie: 35, matiere: 'carbure', revetement: 'aucun', notes: 'Exemple : gravure en V dans le bois' },
   { numero: 99, nom: 'Palpeur 3D bille Ø2', type: 'palpeur', diametre: 2, dents: 0, longueur_coupe: 0, longueur_sortie: 40, matiere: '', revetement: '', notes: 'Ne jamais allumer la broche avec le palpeur' },
 ];
 
@@ -47,7 +49,7 @@ export class Outils {
         CREATE TABLE IF NOT EXISTS outils (
           id INTEGER PRIMARY KEY AUTOINCREMENT,
           numero INTEGER, nom TEXT NOT NULL DEFAULT '', type TEXT DEFAULT 'plate',
-          diametre REAL, dents INTEGER, longueur_coupe REAL, longueur_sortie REAL,
+          diametre REAL, dents INTEGER, angle REAL, longueur_coupe REAL, longueur_sortie REAL,
           matiere TEXT, revetement TEXT, notes TEXT,
           vitesse_conseillee INTEGER, avance_conseillee INTEGER, matiere_usinee TEXT,
           minutes_usage REAL NOT NULL DEFAULT 0,
@@ -57,6 +59,8 @@ export class Outils {
         );
         CREATE TABLE IF NOT EXISTS reglages (cle TEXT PRIMARY KEY, valeur TEXT);
       `);
+      // base créée avant l'ajout de l'angle de pointe
+      if (!this.db.prepare('PRAGMA table_info(outils)').all().some((c) => c.name === 'angle')) this.db.exec('ALTER TABLE outils ADD COLUMN angle REAL');
       if (!this.db.prepare('SELECT COUNT(*) AS n FROM outils').get().n) for (const o of EXEMPLES) this.enregistrer(o);
     } catch (e) {
       this.erreur = `Bibliothèque d'outils indisponible (${e.message}). Il faut Node.js 22.13 ou plus récent.`;

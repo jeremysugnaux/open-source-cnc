@@ -62,6 +62,9 @@ test('forme du bout : fraise à chanfrein et palpeur', () => {
   const { u } = preparer(null, { type: 'chanfrein', diametre: 10 });
   u.avancer(xyz(20, 40, -3), repos, 'Jog', WCO); u.avancer(xyz(60, 40, -3), repos, 'Jog', WCO);
   assert.ok(Math.abs(hauteur(u, 40, 42) + 1) < 0.3); proche(hauteur(u, 40, 44), 0);
+  const v = preparer(null, { type: 'gravure', diametre: 12.7, angle: 60 }).u; // 60° : 2 mm de côté = 3,46 mm de haut
+  v.avancer(xyz(20, 40, -5), repos, 'Jog', WCO); v.avancer(xyz(60, 40, -5), repos, 'Jog', WCO);
+  assert.ok(Math.abs(hauteur(v, 40, 42) + 1.54) < 0.45); proche(hauteur(v, 40, 43.3), 0);
   const p = preparer(null, { type: 'palpeur', diametre: 2 }).u;
   assert.equal(p.avancer(xyz(20, 40, -3), repos, 'Jog', WCO), false);
 });

@@ -116,10 +116,13 @@ export function chocsPosition(mpos, mobiles, obstacles, bati, tableZ) {
 }
 
 // Profil de l'outil : hauteur du tranchant à la distance r de l'axe
+// Hauteur du cône d'une fraise en V, de la pointe au plein diamètre
+export const hauteurPointe = (outil, rayon) => rayon / Math.tan(((outil?.angle > 0 && outil.angle < 180 ? outil.angle : 90) / 2) * (Math.PI / 180));
+
 export function profil(outil, rayon) {
   switch (outil?.type) {
     case 'hemispherique': return (r) => rayon - Math.sqrt(Math.max(rayon * rayon - r * r, 0));
-    case 'chanfrein': case 'gravure': return (r) => r;      // pointe à 90°
+    case 'chanfrein': case 'gravure': { const pente = hauteurPointe(outil, 1); return (r) => r * pente; }
     case 'foret': return (r) => r * 0.6;                    // pointe à 118°
     default: return () => 0;
   }

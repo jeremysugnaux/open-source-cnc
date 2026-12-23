@@ -3,6 +3,8 @@
 
 import { Matiere, profil } from './collision.js';
 
+// Finesse de la matière : un PC (8 cœurs et plus) supporte bien plus de cases que le Raspberry Pi
+const CASES_MAX = (globalThis.navigator?.hardwareConcurrency || 4) >= 8 ? 650000 : 250000;
 const TOLERANCE = 0.1; // mm : la position reçue est « sur » un segment du programme
 
 export class Usinage {
@@ -11,8 +13,8 @@ export class Usinage {
   // Brut neuf, ou null
   brut(b) {
     const bon = b && b.longueur > 0 && b.largeur > 0 && b.hauteur > 0;
-    // maille de 0,25 mm, plus grosse sur les grandes pièces (250 000 cases au plus)
-    this.matiere = bon ? new Matiere({ min: [0, 0, -b.hauteur], max: [b.longueur, b.largeur, 0] }, 0, 0, Math.max(0.25, Math.sqrt((b.longueur * b.largeur) / 250000))) : null;
+    // maille de 0,25 mm, plus grosse sur les grandes pièces (CASES_MAX au plus)
+    this.matiere = bon ? new Matiere({ min: [0, 0, -b.hauteur], max: [b.longueur, b.largeur, 0] }, 0, 0, Math.max(0.25, Math.sqrt((b.longueur * b.largeur) / CASES_MAX))) : null;
   }
 
   outil(o) {

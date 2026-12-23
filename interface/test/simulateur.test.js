@@ -221,10 +221,10 @@ try {
   // ---------------- Bibliothèque d'outils + longueur d'outil
   envoyer({ type: 'commande', ligne: '$X' });
   await attendre(200);
-  await attendreQue(() => outils?.liste.length >= 4);
-  verifier('bibliothèque : outils d’exemple', outils.liste.length, 4, 0);
+  await attendreQue(() => outils?.liste.length >= 5);
+  verifier('bibliothèque : outils d’exemple', outils.liste.length, 5, 0);
   envoyer({ type: 'outilEnregistrer', outil: { numero: 7, nom: 'Test longue', type: 'plate', diametre: 4, dents: 2, longueur_sortie: 40 } });
-  await attendreQue(() => outils.liste.length === 5);
+  await attendreQue(() => outils.liste.length === 6);
   const longue = outils.liste.find((o) => o.numero === 7);
   const courte = outils.liste.find((o) => o.numero === 1); // sortie 30 = longueur de référence du simulateur
   envoyer({ type: 'outilActif', id: courte.id });
