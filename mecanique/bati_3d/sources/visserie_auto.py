@@ -59,6 +59,14 @@ _cache = {}
 
 def _proto(kind, d, L=0):
     k = (kind, d, L)
+    if k == ("tnut", 5, 0) and k not in _cache:
+        try:
+            import jlc_models
+            j = jlc_models.tnut_m5()
+        except Exception:
+            j = None
+        if j is not None:
+            _cache[k] = j
     if k not in _cache:
         _cache[k] = {"chc": lambda: _chc(d, L), "fhc": lambda: _fhc(d, L), "nut": lambda: _nut(d),
                      "tnut": lambda: _tnut(d), "washer": lambda: _washer(d)[0]}[kind]()
@@ -167,13 +175,19 @@ def probe_side(p0, d, t, side, r, parts, exclude):
 #   -> vis (type, d, L), rondelle sous tête, écrou ('T' rainure, 'hex' en bout, None = taraudé),
 #      head_on_partner + head_extra : tête posée sur la pièce partenaire (bride moteur / palier / écrou à billes),
 #      grip_extra : épaisseur à traverser après la plaque avant l'écrou (bride du palier FK).
+try:   # épaisseur de bride sous la tête : 5,3 mm sur le modèle JLCMC iCL57, 10 sur le moteur dessiné
+    import jlc_models as _j
+    _MOTEUR_BRIDE = 5.3 if _j.motor() else 10.0
+except Exception:
+    _MOTEUR_BRIDE = 10.0
+
 R = [
     # § 4.1 / 4.3 bâti
     dict(p=r"MP-00[123]", dia=(6.0, 6.6), csk=False, q=r"profile", vis=("chc", 6, 20), w=True, nut=None, ref="§4.1/4.3 M6×20 + rondelle"),
     dict(p=r"MP-00[123]", dia=(5.0, 5.4), csk=False, q=r"traverse", vis=("chc", 5, 14), w=True, nut=None, ref="§4.3 M5×14 + rondelle (traverses d'extrémité)"),
     dict(p=r"MP-00[12]", dia=(5.0, 5.4), csk=True, q=r"entretoise", vis=("fhc", 5, 14), w=False, nut=None, ref="§6.6 M5×14 fraisée (entretoises palier fixe)"),
-    dict(p=r"MP-00[12]|MP-006|MP-017", dia=(5.0, 6.6), csk=False, q=r"moteur_iCL57_.*flasque", vis=("chc", 5, 25), w=True, nut="hex",
-         head_on_partner=True, head_extra=10.0, ref="§7.6 M5×25 + rondelle + écrou (moteur)"),
+    dict(p=r"MP-00[12]|MP-006|MP-017", dia=(5.0, 6.6), csk=False, q=r"moteur_iCL57_.*(flasque|corps)", vis=("chc", 5, 25), w=True, nut="hex",
+         head_on_partner=True, head_extra=_MOTEUR_BRIDE, ref="§7.6 M5×25 + rondelle + écrou (moteur)"),
     dict(p=r"MP-003|MP-007|MP-016", dia=(4.3, 4.7), csk=False, q=r"palier_FF12", vis=("chc", 4, 20), w=True, nut="hex",
          head_on_partner=True, head_extra=7.0, ref="§6.6/7.4 M4×20 + rondelle + écrou (palier FF12)"),
     # § 5.1 / 6 portique
@@ -185,8 +199,9 @@ R = [
     dict(p=r"MP-008", dia=(5.0, 5.4), csk=False, q=r"poutre", vis=("chc", 5, 10), w=True, nut="T", ref="§6.3 M5×10 + rondelle + écrou T (raidisseur)"),
     dict(p=r"MP-013", dia=(5.0, 5.4), csk=False, q=r"poutre", vis=("chc", 5, 12), w=True, nut="T", ref="§7.8 M5×12 + rondelle + écrou T (support chaîne)"),
     # § 6.5 sous-ensemble vis à billes
-    dict(p=r"MP-009|MP-015", dia=(4.0, 4.4), csk=False, q=r"palier_FK12", vis=("chc", 4, 20), w=False, nut="hex", grip_extra=10.0,
-         ref="§6.5 M4×20 + écrou, sans rondelle (MP-009/015 sur palier FK12)"),
+    dict(p=r"MP-009|MP-015", dia=(4.0, 4.4), csk=False, q=r"palier_FK12", vis=("chc", 4, 20), w=False, nut="hex",
+         head_on_partner=True, head_extra=6.0, no_nut_washer=True, probe_r=0.8,
+         ref="§6.5 M4×20 + écrou, sans rondelle (tête sur la bride du FK12, écrou côté vis à billes)"),
     dict(p=r"MP-009|MP-015", dia=(5.0, 5.4), csk=False, q=r"entretoise", vis=("chc", 5, 14), w=True, nut=None, ref="§6.5 M5×14 + rondelle (entretoises)"),
     dict(p=r"MP-01[012]", dia=(5.3, 5.7), csk=False, q=r"ecrou_SFU1605", vis=("chc", 5, 50), w=True, nut="hex", nut_w=True,
          head_on_partner=True, head_extra=10.0, ref="§6.6/7.3/7.4 M5×50 + 2 rondelles + écrou (écrou à billes)"),
@@ -244,10 +259,14 @@ def build(placed_groups, plate_filter=r"^MP-0"):
                         continue
                     if rule["csk"] != (h["cone"] != 0):
                         continue
+                    sd = sides
+                    if rule.get("probe_r"):                  # sonde plus serrée (ex. bride du FK12 et non son corps voisin)
+                        rr = 0.5 * h["dia"] + rule["probe_r"]
+                        sd = {s_: probe_side(h["p0"], h["d"], h["t0"] if s_ < 0 else h["t1"], s_, rr, parts, {pname}) for s_ in (-1, 1)}
                     for ps in (-1, 1):                       # côté partenaire
                         if rule["csk"] and ps == h["cone"]:
                             continue
-                        mates = [n for n in sides[ps] if re.search(rule["q"], n)]
+                        mates = [n for n in sd[ps] if re.search(rule["q"], n)]
                         if not mates:
                             continue
                         _place(out, stats, g, pname, h, ps, mates[0], rule, owner)
@@ -293,7 +312,7 @@ def _place(out, stats, g, pname, h, ps, mate, rule, owner):
     nut = rule["nut"]
     if nut == "hex":
         np_ = p0 + d_axis * t_nut
-        if rule.get("nut_w") or rule.get("head_on_partner"):
+        if (rule.get("nut_w") or rule.get("head_on_partner")) and not rule.get("no_nut_washer"):
             wt = WASHER_T[dm]
             out[g].append((f"rondelle_M{dm}_{tag}_e", _frame(_proto("washer", dm), np_, shank, xdir), "rondelle"))
             stats[f"rondelle M{dm}"] += 1

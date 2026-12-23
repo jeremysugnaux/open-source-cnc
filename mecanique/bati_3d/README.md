@@ -89,9 +89,28 @@ Régler chaque capteur à 1–1,5 mm de la cible (alu : portée réduite).
 
 Exemples : MP-009 sur FK12 = 4 × M4×20 + écrou sans rondelle ; entretoises = M5×14 fraisées côté plaque avant, M5×14 + rondelle côté MP-009 ; écrous à billes = 4 × M5×50 + 2 rondelles + écrou ; moteurs = 4 × M5×25 + rondelle + écrou.
 
-Limites : les composants du commerce (moteurs, paliers, écrous à billes, accouplements) restent dessinés d'après les fiches, les modèles JLCMC n'ayant pas pu être récupérés depuis le cloud. Les vis de la broche (modèle approché), les vis des accouplements et les chaînes porte-câbles ne sont pas modélisées. Les entretoises font 54,6 mm dans le modèle : manuel 55, BOM 50.
+Limites : les vis de la broche (modèle approché), les vis des accouplements et les chaînes porte-câbles ne sont pas modélisées. Les entretoises font 54,6 mm dans le modèle : manuel 55, BOM 50.
 
 Chaîne porte-câbles Y côté droit (MP-013 sur MP-006), moteurs Y à l'avant (MP-001/002).
+
+### Modèles officiels JLCMC (rév. C, 23 déc.)
+
+Quand les STEP JLCMC sont présents dans `modeles_jlc/` (ou le dossier donné par `CNC_MODELES_JLC`), [`sources/jlc_models.py`](sources/jlc_models.py) les recale et ils remplacent les pièces dessinées :
+
+| Fichier (fiche produit JLCMC > CAD > STEP) | Pièce |
+|---|---|
+| `iCL57-23.stp` | 4 moteurs iCL57 (corps + arbre) |
+| `E-FK-12.step` | 3 paliers fixes FK12 |
+| `TPAE-D-6-M5.step` | écrous en T M5 de la visserie |
+| `TPDD-206-2040Y-ZP.step` | plaques de jonction TPDD du bâti |
+| `TPDC3-206-3534-ZP.step` | équerres 35×34 du bâti |
+| `TPDC3-206-5014-ZP.step`, `TPDL-206-2040-ZP.step`, `EJLD-S3-M5-L50.step` | téléchargés, pas encore utilisés (supports de chaîne, entretoises) |
+
+Ces fichiers ne sont pas versionnés (licence fournisseur, ≈ 20 Mo) : les télécharger connecté sur jlcmc.com. Sans eux, le script garde les pièces dessinées. Pas de CAD chez JLCMC pour : FF12, accouplement CXGB, vis à billes, rails/patins, chaînes (restent dessinés).
+
+Correction : le FK12 est maintenant monté **bride côté moteur**, corps dans le trou de MP-009/MP-015 (manuel p. 47) ; vis M4×20 tête sur la bride, écrou côté vis à billes.
+
+Arbre Fusion : 4 groupes (`1_bati` … `4_chariot_Z`), chacun rangé en sous-dossiers `plaques_MP`, `profiles_alu`, `rails_et_patins`, `vis_a_billes_et_paliers`, `moteurs`, `capteurs`, `broche`, `equerres_et_plaques_JLC`, `visserie`, avec des noms lisibles (« moteur iCL57 axe X », « palier fixe FK12 Z »…).
 
 ## Régénérer
 
@@ -100,7 +119,7 @@ pip install cadquery pyvista matplotlib
 cd mecanique/bati_3d
 python3 sources/bati_3d.py ../jlccnc .          # STEP + contrôle (≈ 40 s)
 xvfb-run python3 sources/rendus.py rendus       # rendus PNG
-python3 sources/machine_3d.py ../jlccnc .       # machine complète + script Fusion (≈ 3 min)
+python3 sources/machine_3d.py ../jlccnc .       # machine complète + script Fusion (≈ 15-25 min avec les modèles JLC)
 xvfb-run python3 sources/rendus_machine.py rendus
 python3 sources/plan_rainures.py .              # plan des rainures
 ```

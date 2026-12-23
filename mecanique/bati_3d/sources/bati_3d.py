@@ -15,6 +15,8 @@ Usage : python3 bati_3d.py <dossier mecanique/jlccnc> <dossier de sortie>
 """
 import sys, os, math, json
 import cadquery as cq
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import jlc_models as jlc
 
 JLC = sys.argv[1] if len(sys.argv) > 1 else "../../jlccnc"
 OUT = sys.argv[2] if len(sys.argv) > 2 else ".."
@@ -143,6 +145,9 @@ for side in ("D", "G"):
         for dx in (-30, -10, 10, 30):
             for dz in (-10, 10):
                 p = p.cut(cq.Workplane("XZ").center(xt + dx, dz).circle(2.75).extrude(5).translate((0, 0.5, 0)))
+        jp = jlc.tpdd_plate()
+        if jp is not None:   # modèle JLCMC : x 0…80, y ±19, z -3…0 -> plaque contre la face y = 0, côté -y
+            p = cq.Workplane().add(jp.moved(cq.Location(cq.Plane(origin=(xt - 40, 0, 0), xDir=(1, 0, 0), normal=(0, 1, 0)))))
         add(f"TPDD_2040Y_{side}_x{xt}", S(p), C["inox"])
         for dx in (-30, -10, 10, 30):
             nut_side("M5_manuel", side, "TPDD_ext_profile_debout_z10", xt + dx, 0, 10, "-y")
@@ -212,9 +217,15 @@ for xc, kind in X_CROSS:
         else:
             xs = [(xc, -1)]
         for xe, dirx in xs:
-            leg1 = cq.Workplane("XY").box(34, 4, 35, centered=False).translate((xe if dirx > 0 else xe - 34, yb if sgn > 0 else yb - 4, -37.5))
-            leg2 = cq.Workplane("XY").box(4, 34, 35, centered=False).translate((xe if dirx > 0 else xe - 4, yb if sgn > 0 else yb - 34, -37.5))
-            add(f"equerre_TPDC3534_{kind.replace(' ', '_')}_{'D' if sgn > 0 else 'G'}_{'AR' if dirx > 0 else 'AV'}", leg1.union(leg2), C["equerre"])
+            je = jlc.tpdc3534()
+            if je is not None:   # modèle JLCMC : coin en (0,0), ailes +x / +y, z -34…0
+                ang = {(1, 1): 0, (-1, 1): 90, (-1, -1): 180, (1, -1): 270}[(dirx, sgn)]
+                eq = cq.Workplane().add(je.rotate(cq.Vector(), cq.Vector(0, 0, 1), ang).translate(cq.Vector(xe, yb, -3)))
+            else:
+                leg1 = cq.Workplane("XY").box(34, 4, 35, centered=False).translate((xe if dirx > 0 else xe - 34, yb if sgn > 0 else yb - 4, -37.5))
+                leg2 = cq.Workplane("XY").box(4, 34, 35, centered=False).translate((xe if dirx > 0 else xe - 4, yb if sgn > 0 else yb - 34, -37.5))
+                eq = leg1.union(leg2)
+            add(f"equerre_TPDC3534_{kind.replace(' ', '_')}_{'D' if sgn > 0 else 'G'}_{'AR' if dirx > 0 else 'AV'}", eq, C["equerre"])
 
 # plaques d'extrémité (STEP JLCCNC, déjà dans ce repère pour le côté droit)
 def imp(name):

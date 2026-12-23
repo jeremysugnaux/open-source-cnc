@@ -18,6 +18,7 @@ import unicodedata
 import cadquery as cq
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import visserie_auto as va
+import jlc_models as jlc
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 JLC = sys.argv[1]
@@ -86,7 +87,11 @@ def box(x0, x1, y0, y1, z0, z1):
 # --------------------------------------------------------------- composants paramétriques (repère local : axe = +z, face d'appui à z=0)
 def motor_icl57(L=99.0):
     """iCL57-23 : flasque 57×57, corps + driver intégré L≈99 (fiche StepperOnline iCL57), arbre Ø8×21, centrage Ø38,1×1,6.
-    Local : face de fixation z=0, corps vers -z, arbre vers +z."""
+    Local : face de fixation z=0, corps vers -z, arbre vers +z.
+    Si le modèle JLCMC est disponible (modeles_jlc/iCL57-23.stp), c'est lui qui est utilisé."""
+    j = jlc.motor()
+    if j:
+        return j
     fl = cq.Workplane("XY").rect(57.2, 57.2).extrude(-10).edges("|Z").chamfer(5)
     for sx in (-1, 1):
         for sy in (-1, 1):
@@ -100,12 +105,18 @@ def motor_icl57(L=99.0):
 
 
 def fk12():
-    """FK12 (fiche TBI) : flasque Ø54×10, PCD 44, corps Ø36, L total 27, alésage 12. Local : flasque z 0..10, corps 10..27."""
-    f = cq.Workplane("XY").circle(27).circle(6.2).extrude(10)
+    """Palier fixe E-FK-12. Local : face d'appui de la bride côté corps à z=0 (contre MP-009 / MP-015, côté moteur),
+    corps Ø36 vers +z à travers le trou de la plaque, bride + écrou de blocage vers -z (manuel p. 47).
+    Modèle JLCMC si disponible, sinon bride Ø54×6, corps Ø36×17, PCD 44 à 45°."""
+    j = jlc.fk12()
+    if j:
+        return j
+    f = cq.Workplane("XY").workplane(offset=-6).circle(27).circle(6.2).extrude(6)
     for a in (45, 135, 225, 315):
-        f = f.cut(cq.Workplane("XY").center(22 * math.cos(math.radians(a)), 22 * math.sin(math.radians(a))).circle(2.25).extrude(10))
-    b = cq.Workplane("XY").workplane(offset=10).circle(18).circle(6.2).extrude(17)
-    return sol(f.union(b))
+        f = f.cut(cq.Workplane("XY").workplane(offset=-6).center(22 * math.cos(math.radians(a)), 22 * math.sin(math.radians(a))).circle(2.25).extrude(6))
+    b = cq.Workplane("XY").circle(18).circle(6.2).extrude(17)
+    n = cq.Workplane("XY").workplane(offset=-17.5).circle(11).circle(6).extrude(8)
+    return sol(f.union(b).union(n))
 
 
 def ff12():
@@ -167,7 +178,8 @@ def motor_parts(group, tag, axis, sign, p, a_face):
     """Moteur dont la face de fixation est en a_face, l'arbre pointant dans le sens `sign` le long de `axis`."""
     m = motor_icl57()
     for k, col in (("corps", "moteur"), ("flasque", "moteur_flasque"), ("arbre", "inox")):
-        add(group, f"moteur_iCL57_{tag}_{k}", place_local(m[k], axis, sign, p, a_face), col)
+        if k in m:
+            add(group, f"moteur_iCL57_{tag}_{k}", place_local(m[k], axis, sign, p, a_face), col)
 
 
 # ================================================================ AXE Y (bâti) — côté droit puis miroir
@@ -184,7 +196,7 @@ for side in ("D", "G"):
         add("1_bati", f"entretoise_Y_{side}_{int(py)}_{int(pz)}", place_local(standoff(54.6), "x", 1, (ps, pz), 0.0), "entretoise")
     mp9 = imp("MP009_XY_Ball_Nut_Adapter_Plate_Qty3")
     add("1_bati", f"MP-009_palier_fixe_Y_{side}", M(mp9), "plaque")
-    add("1_bati", f"palier_FK12_Y_{side}", place_local(fk12(), "x", -1, (yy, SZ), 72.6), "palier")   # bride côté extérieur de MP-009, corps dans le trou Ø38
+    add("1_bati", f"palier_FK12_Y_{side}", place_local(fk12(), "x", 1, (yy, SZ), 54.6), "palier")   # bride côté moteur contre MP-009, corps dans le trou Ø36,6
     add("1_bati", f"palier_FF12_Y_{side}", place_local(ff12(), "x", 1, (yy, SZ), 910.0), "palier")
     add("1_bati", f"vis_a_billes_Y_{side}_bout_moteur", cyl("x", (yy, SZ), 5, 32.0, 72.6), "vis_bille")
     add("1_bati", f"vis_a_billes_Y_{side}_filetee", cyl("x", (yy, SZ), 8, 74.0, 896.0), "vis_bille")
@@ -234,14 +246,15 @@ for nm, zr in (("bas", 144.0), ("haut", 259.0)):
 XS, ZS = 31.6, 195.0
 m = motor_icl57()
 for k, col in (("corps", "moteur"), ("flasque", "moteur_flasque"), ("arbre", "inox")):
-    addg(f"moteur_iCL57_X_{k}", place_local(m[k], "y", 1, (XS, ZS), -25.5), col)
+    if k in m:
+        addg(f"moteur_iCL57_X_{k}", place_local(m[k], "y", 1, (XS, ZS), -25.5), col)
 addg("accouplement_X", place_local(coupling(), "y", 1, (XS, ZS), -20.5), "accouplement")
 for (px, pz) in ((5.2, 195.0), (31.7, 168.5), (31.7, 221.5), (58.2, 195.0)):
     addg(f"entretoise_X_{int(px)}_{int(pz)}", place_local(standoff(54.6), "y", 1, (px, pz), -15.5), "entretoise")
 # MP-009 n°3 : plaque normale x dans le fichier -> normale y : rot +90° autour de z, puis (x = -ly - 14,9 ; y = lx - 15,5 ; z = lz + 125)
 mp9x = rot(imp("MP009_XY_Ball_Nut_Adapter_Plate_Qty3"), "z", 90).translate(cq.Vector(-14.9, -15.5, 125))
 addg("MP-009_palier_fixe_X", mp9x, "plaque")
-addg("palier_FK12_X", place_local(fk12(), "y", -1, (XS, ZS), 57.1), "palier")
+addg("palier_FK12_X", place_local(fk12(), "y", 1, (XS, ZS), 39.1), "palier")
 addg("palier_FF12_X", place_local(ff12(), "y", 1, (XS, ZS), 725.5), "palier")
 addg("vis_a_billes_X_bout_moteur", cyl("y", (XS, ZS), 5, 14.5, 57.1), "vis_bille")
 addg("vis_a_billes_X_filetee", cyl("y", (XS, ZS), 8, 58.6, 714.0), "vis_bille")
@@ -288,7 +301,7 @@ for nm, yr in (("droite", 583.3), ("gauche", 715.5)):
 ZX, ZY = -41.7, 649.4
 for (px, py) in ((355.8, 317.4), (355.8, 377.4), (384.8, 317.4), (384.8, 377.4)):
     addc(f"entretoise_Z_{int(px)}_{int(py)}", place_local(standoff(55.0), "z", 1, (px + A[0], py + A[1]), 363.5), "entretoise")
-addc("palier_FK12_Z", place_local(fk12(), "z", 1, (ZX, ZY), 345.5), "palier")
+addc("palier_FK12_Z", place_local(fk12(), "z", -1, (ZX, ZY), 363.5), "palier")
 addc("palier_FF12_Z", place_local(ff12(), "z", -1, (ZX, ZY), 118.5), "palier")
 addc("vis_a_billes_Z_bout_moteur", cyl("z", (ZX, ZY), 5, 344.0, 383.0), "vis_bille")
 addc("vis_a_billes_Z_filetee", cyl("z", (ZX, ZY), 8, 129.0, 344.0), "vis_bille")
@@ -296,7 +309,8 @@ addc("vis_a_billes_Z_bout_libre", cyl("z", (ZX, ZY), 5, 111.5, 129.0), "vis_bill
 addc("accouplement_Z", place_local(coupling(), "z", 1, (ZX, ZY), 383.0), "accouplement")
 m = motor_icl57()
 for k, col in (("corps", "moteur"), ("flasque", "moteur_flasque"), ("arbre", "inox")):
-    addc(f"moteur_iCL57_Z_{k}", place_local(m[k], "z", -1, (ZX, ZY), 426.5), col)
+    if k in m:
+        addc(f"moteur_iCL57_Z_{k}", place_local(m[k], "z", -1, (ZX, ZY), 426.5), col)
 # capteur Z : trou Ø12,2 de MP-017 (x -70,4 ; y 715,5), face au ras du dessous z = 418,5, corps vers le haut
 addc("capteur_Z_IWF12", place_local(sensor_m12(), "z", 1, (-70.4, 715.5), 418.5), "capteur")
 addc("capteur_Z_ecrou_haut", place_local(m12_nut(8.0), "z", 1, (-70.4, 715.5), 418.5), "inox")
@@ -446,8 +460,32 @@ def placed(g, c, h):
     }
 
 
+JLC_PREFIX = ("moteur_iCL57", "palier_FK12", "TPDD", "equerre_TPDC")
+
+
+def proxy(n, s):
+    """Pour les courses : modèles JLC très détaillés remplacés par la boîte de chacun de leurs solides
+    (même encombrement à quelques dixièmes près, calcul ~10× plus rapide)."""
+    if not n.startswith(JLC_PREFIX) or len(s.Solids()) < 2:
+        return s
+    return cq.Compound.makeCompound([cq.Solid.makeBox(b.xlen, b.ylen, b.zlen, cq.Vector(b.xmin, b.ymin, b.zmin))
+                                     for b in (x.BoundingBox() for x in s.Solids())])
+
+
+_PX = {k: [(n, proxy(n, sh), col) for n, sh, col in v] for k, v in (("1_bati", G["1_bati"]), ("gp", gp), ("cx", cx), ("cz", cz))}
+
+
+def placed_proxy(g, c, h):
+    return {
+        "1_bati": _PX["1_bati"],
+        "2_portique": [(n, s.translate(cq.Vector(g, 0, 0)), col) for n, s, col in _PX["gp"]],
+        "3_chariot_X": [(n, s.translate(cq.Vector(g, c, 0)), col) for n, s, col in _PX["cx"]],
+        "4_chariot_Z": [(n, s.translate(cq.Vector(g, c, h)), col) for n, s, col in _PX["cz"]],
+    }
+
+
 def free(g, c, h, moving):
-    P = placed(g, c, h)
+    P = placed_proxy(g, c, h)
     sub = {k: P[k] for k in P}
     return collisions(sub, only_between=moving)
 
@@ -537,20 +575,51 @@ def nom_fusion(n):
     return unicodedata.normalize("NFKD", n).encode("ascii", "ignore").decode()
 
 
+CATS = [  # (sous-dossier Fusion, test sur le nom interne) — le premier qui correspond gagne
+    ("visserie", lambda n: n.startswith(FIX) and not n.startswith("vis_a_billes")),
+    ("plaques_MP", lambda n: n.startswith("MP-")),
+    ("profiles_alu", lambda n: n.startswith(("profile", "poutre", "traverse"))),
+    ("rails_et_patins", lambda n: n.startswith(("rail", "patin"))),
+    ("vis_a_billes_et_paliers", lambda n: n.startswith(("vis_a_billes", "palier", "ecrou_SFU", "accouplement", "entretoise"))),
+    ("moteurs", lambda n: n.startswith("moteur")),
+    ("capteurs", lambda n: n.startswith("capteur")),
+    ("broche", lambda n: n.startswith(("broche", "fraise"))),
+    ("equerres_et_plaques_JLC", lambda n: True),
+]
+NOMS_COMPOSANTS = [  # préfixes internes -> libellés
+    ("moteur_iCL57_", "moteur iCL57 axe "), ("palier_FK12_", "palier fixe FK12 "), ("palier_FF12_", "palier libre FF12 "),
+    ("ecrou_SFU1605_", "ecrou a billes SFU1605 "), ("vis_a_billes_", "vis a billes "), ("accouplement_", "accouplement CXGB "),
+    ("entretoise_", "entretoise M5 "), ("capteur_", "capteur "), ("rail_", "rail "), ("patin_", "patin "),
+    ("profile_", "profile "), ("poutre_portique_", "poutre portique "), ("traverse_", "traverse "),
+    ("equerre_TPDC3534_", "equerre TPDC3534 "), ("equerre_plateau_", "equerre fixation plateau "), ("TPDD_2040Y_", "plaque TPDD "),
+]
+
+
+def nom_lisible(n):
+    n = nom_fusion(n)
+    for k, v in NOMS_COMPOSANTS:
+        if n.startswith(k):
+            n = v + n[len(k):].replace("_", " ")
+            break
+    return n
+
+
 for gname in ("1_bati", "2_portique", "3_chariot_X", "4_chariot_Z"):
     sub = cq.Assembly(name=gname)
-    vis = cq.Assembly(name="visserie_" + gname[2:])
+    folders = {}
     used = Counter()
     for n, s, col in P[gname]:
-        if n.startswith(FIX) and not n.startswith("vis_a_billes"):
-            vis.add(cq.Workplane().add(s), name=n, color=col)
-            continue
-        nm = nom_fusion(n)
+        cat = next(c for c, f in CATS if f(n))
+        if cat not in folders:
+            folders[cat] = cq.Assembly(name=f"{cat}_{gname[2:]}")
+        nm = n if cat == "visserie" else nom_lisible(n)
         used[nm] += 1
         if used[nm] > 1:
             nm = f"{nm} ({used[nm]})"
-        sub.add(cq.Workplane().add(s), name=nm, color=col)
-    sub.add(vis, name="visserie_" + gname[2:])
+        folders[cat].add(cq.Workplane().add(s), name=nm, color=col)
+    for cat, _ in CATS:
+        if cat in folders:
+            sub.add(folders[cat], name=f"{cat}_{gname[2:]}")
     top.add(sub, name=gname)
 top.save(os.path.join(OUT, "CNC_machine_complete.step"))
 

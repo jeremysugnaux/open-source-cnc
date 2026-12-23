@@ -5,21 +5,21 @@
    "max": 379.8
   },
   "X": {
-   "min": -278.2,
-   "max": 278.3
+   "min": -278.5,
+   "max": 278.5
   },
   "Z": {
    "min": -75.9,
    "max": 75.9
   },
   "course_mm": {
-   "X": 556.5,
+   "X": 557.0,
    "Y": 759.5,
    "Z": 151.8
   },
   "position_exportee": {
    "g": 418.2,
-   "c": -288.6,
+   "c": -288.9,
    "h": -78.1
   }
  },
@@ -29,7 +29,13 @@
    "c": -299.4,
    "h": -60.0
   },
-  "collisions_position_defaut": [],
+  "collisions_position_defaut": [
+   [
+    "entretoise_X_5_195",
+    "palier_FK12_X",
+    1.3
+   ]
+  ],
   "butees": {
    "h_min": [
     [
@@ -49,7 +55,7 @@
     [
      "palier_FK12_X",
      "ecrou_SFU1605_X",
-     5807.8
+     5226.6
     ]
    ],
    "c_max": [
@@ -105,7 +111,7 @@
     -2.1999999999999984
    ],
    "c": [
-    -566.9,
+    -567.4,
     -10.399999999999977
    ],
    "g": [
@@ -113,7 +119,7 @@
     798.0
    ]
   },
-  "capteur_X_depasse_mm": 20.9,
+  "capteur_X_depasse_mm": 20.4,
   "visserie_auto": {
    "rondelle M4": 32,
    "rondelle M5": 140,

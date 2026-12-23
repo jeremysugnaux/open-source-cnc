@@ -16,7 +16,7 @@ ou simplement glisser le portique / le chariot à la souris.
 import adsk.core, adsk.fusion, traceback
 
 # courses en mm, relatives à la position du STEP (générées par machine_3d.py)
-COURSES = {"Y": {"min": -379.7, "max": 379.8}, "X": {"min": -278.2, "max": 278.3}, "Z": {"min": -75.9, "max": 75.9}, "course_mm": {"X": 556.5, "Y": 759.5, "Z": 151.8}, "position_exportee": {"g": 418.2, "c": -288.6, "h": -78.1}}
+COURSES = {"Y": {"min": -379.7, "max": 379.8}, "X": {"min": -278.5, "max": 278.5}, "Z": {"min": -75.9, "max": 75.9}, "course_mm": {"X": 557.0, "Y": 759.5, "Z": 151.8}, "position_exportee": {"g": 418.2, "c": -288.9, "h": -78.1}}
 
 
 def _find(root, prefix):
