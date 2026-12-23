@@ -106,7 +106,7 @@ Tout percer et découper **avant** de monter l'électronique (copeaux d'acier = 
 | ❓ | Panier AliExpress : borniers PT2.5 gris/bleus/PE, couvercles, ponts, butées, pince à embouts, chaîne Cloudray, tresse de masse porte, colliers + embases, gaine tressée, repères de fils | Confirmer que la commande est passée. |
 | ❓ | Panier Galaxus : rail DIN Delock 1 m + goulotte Delock 30 × 40 × 2 | Confirmer la commande. |
 | ❓ | Visserie de fixation rails DIN / goulotte (M4 × 10 + écrous freinés, ou autoforeuses 4,2 × 13) | Bauhaus, ≈ 5 CHF. Pas vu dans un panier. |
-| 🛒 | **Câbles de chaîne** | Panier Conrad du 23 déc. (`commande_conrad_21dec.md`), longueurs dans `electronique/longueurs_cables.md`. Rien à mesurer avant de commander. |
+| ✅ | **Câbles de chaîne** | Commandés chez Conrad le 23 déc., annoncés pour le 31 déc. (`commande_conrad_21dec.md`), longueurs dans `electronique/longueurs_cables.md`. Rien à mesurer avant de commander. |
 | ❓ | Rallonge d'antenne SMA du kit PiBot | Le coffret acier bloque le Wi-Fi : antenne à l'extérieur (traversée Ø 6,5 au toit). Vérifier que le kit a une rallonge assez longue, sinon ≈ 5–10 CHF. |
 | ❓ | Carte microSD / câble USB-C données | Pour flasher et dialoguer avec la PiBot (selon le modèle, la config est sur la flash interne ; un câble USB-C **data**, pas seulement charge). |
 | ❓ | Paramètres du VFD | Le manuel du VFD Huanyang : régler 400 Hz / 24 000 tr/min, tension, accélération, commande 0–10 V ou RS485. Récupérer le PDF chez le vendeur. |
@@ -181,7 +181,7 @@ Tout percer et découper **avant** de monter l'électronique (copeaux d'acier = 
 3. **Frein-filet 243 + 222, graisse NLGI 2, tournevis dynamométrique 1–10 N·m** : à acheter avant le montage (≈ 75–150 CHF).
 4. **Pince à sertir cosses isolées + foret étagé + lames métal** : à acheter avant l'armoire (≈ 45–90 CHF).
 5. **Comparateur + base magnétique** : conseillé pour l'alignement final (≈ 35–80 CHF).
-6. **Câbles de chaîne** : panier Conrad du 23 déc.
+6. ✅ **Câbles de chaîne** : commandés chez Conrad le 23 déc.
 7. **À confirmer** : M20 CEM (Conrad ou AliExpress ?), presse-étoupe du boîtier AU, paniers AliExpress et Galaxus passés, visserie Bauhaus des rails DIN, rallonge SMA.
 8. **Électricien** : prendre rendez-vous tôt pour le contrôle 230 V.
 9. **Plus tard** : fraises, pinces ER20 (si pas dans le kit), plateau martyr, bridage, palpeur, aspiration, EPI et extincteur avant la première coupe.

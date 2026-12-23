@@ -1,6 +1,8 @@
-# Commande Conrad : ce qui reste à acheter (mise à jour du 23 déc. 2026)
+# Commande Conrad du 23 déc. 2026
 
-Panier à importer chez Conrad : [`panier_conrad_23dec.csv`](panier_conrad_23dec.csv). Prix relevés le 23 déc. Longueurs calculées dans [`longueurs_cables.md`](../electronique/longueurs_cables.md). Conrad ne reprend pas le câble coupé au mètre.
+**✅ Commandé le 23 déc. 2026 : 275.75 CHF payés**, code de 10 % déduit. Câbles annoncés pour le 31 déc., boutons S4 et S5 pour le 26 janv. 2027.
+
+Panier commandé : [`panier_conrad_23dec.csv`](panier_conrad_23dec.csv). Prix relevés le 23 déc. Longueurs calculées dans [`longueurs_cables.md`](../electronique/longueurs_cables.md). Conrad ne reprend pas le câble coupé au mètre.
 
 | Article | N° Conrad | Qté | Prix | Total | Note |
 |---|---|---|---|---|---|
@@ -15,7 +17,7 @@ Panier à importer chez Conrad : [`panier_conrad_23dec.csv`](panier_conrad_23dec
 | Bouton blanc Schneider XB5AA115 (S5) | [3757276](https://www.conrad.ch/fr/p/3757276.html) | 1 | 9.70 | 9.70 | Livré le 26 janv. 1 NO |
 | Boîte Eaton M22-I6, 6 trous | [700318](https://www.conrad.ch/fr/p/700318.html) | 1 | 37.95 | 37.95 | AU, S1 à S5 |
 
-**Total ≈ 311.35 CHF**, port offert dès 200 CHF.
+**Total au prix catalogue : 311.35 CHF. Payé : 275.75 CHF**, port offert.
 
 Si le 2e contact de l'AU Pizzato, prévu pour le fond de son boîtier, n'est pas actionné dans la boîte Eaton : garder l'AU dans son boîtier, à côté.
 
@@ -31,6 +33,6 @@ Pas dans cette liste : le relais K2 (SSR-41FDD + socle), à prendre sur AliExpre
 | ☐ | Résistance 2,2 kΩ 1 W (R1) | à chercher | 1 | ≈ 0.50 | Seulement si la LED bleue luit faiblement à l'arrêt. |
 | ☐ | Pince à sertir pour cosses pré-isolées (rouge / bleu / jaune) | à choisir | 1 | 20–40 | Si tu n'en as pas : nécessaire pour l'assortiment de cosses TRU (checklist finale). |
 
-## Déjà acheté (rappel, ne pas recommander)
+## Déjà acheté avant cette commande (rappel, ne pas recommander)
 
 ÖLFLEX FD 810 2 × 1 (alim moteurs, livré), câble broche 4G1, embase C14 + cordon T12, fils 1,5 / 0,75, presse-étoupes M16, thermostat B8, RJ45 X4 + câble patch.

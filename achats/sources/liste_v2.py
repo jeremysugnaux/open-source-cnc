@@ -111,12 +111,12 @@ DATA = [
   "Câble court dans l'armoire, entre le port Ethernet du Pi et l'arrière de la traversée X4. Conrad n° 3409838 (2.65, 14 déc)."),
  ("Poussoir lumineux Schneider XB5AW36B55 (S4), bleu, LED 24 V, 1 NO + 1 NF, push-in, Ø 22 mm", CONRAD, "https://www.conrad.ch/fr/p/3757293.html", "1", 20.95, "CHF",
   "Dans le pupitre. Allume et éteint le Raspberry Pi : appui 3 s = arrêt propre, appui court quand le Pi est arrêté = il s'allume (contact NO entre GPIO3 / broche 5 et GND / broche 6, jamais de 24 V). "
-  "La LED 24 V montre l'état du Pi (lent = démarrage, fixe = prêt, rapide = arrêt en cours, éteinte = arrêté), commandée par K2. Conrad n° 3757293 (20.95, livré le 26 janv., 23 déc). Le n° 1982312 (XB5AW36B5, 27.95) va aussi mais n'est livré que le 17 févr. Voir electronique/raspberry_pi/."),
+  "La LED 24 V montre l'état du Pi (lent = démarrage, fixe = prêt, rapide = arrêt en cours, éteinte = arrêté), commandée par K2. Conrad n° 3757293 (20.95, commandé le 23 déc, annoncé pour le 26 janv.). Le n° 1982312 (XB5AW36B5, 27.95) va aussi mais n'est livré que le 17 févr. Voir electronique/raspberry_pi/."),
  ("Bouton Pause / Reprise Schneider XB5AA115 (S5), blanc, à rappel, 1 NO, push-in, Ø 22 mm", CONRAD, "https://www.conrad.ch/fr/p/3757276.html", "1", 9.70, "CHF",
   "Dans le pupitre. Lu par le Raspberry Pi (GPIO27, broche 13) : appui court = pause, 1 s = reprendre. Ce n'est pas un arrêt d'urgence. "
-  "Conrad n° 3757276 (9.70, livré le 26 janv., 23 déc). La fiche Conrad écrit « contact fermé » par erreur : Schneider donne 1 NO. En noir : XB5AA215, n° 3757280, même prix, 21 janv."),
+  "Conrad n° 3757276 (9.70, commandé le 23 déc, annoncé pour le 26 janv.). La fiche Conrad écrit « contact fermé » par erreur : Schneider donne 1 NO. En noir : XB5AA215, n° 3757280, même prix, 21 janv."),
  ("Boîte à boutons vide Eaton M22-I6, 6 trous Ø 22, plastique (pupitre)", CONRAD, "https://www.conrad.ch/fr/p/700318.html", "1", 37.95, "CHF",
-  "Choisie par jéjé le 23 déc : AU, S1, S2, S3, S4 et S5. Conrad n° 700318."),
+  "Commandée le 23 déc : AU, S1, S2, S3, S4 et S5. Conrad n° 700318."),
  ("Câble du pupitre Lapp ÖLFLEX CLASSIC 110 18 G 0,5 mm², au mètre (W5)", CONRAD, "https://www.conrad.ch/fr/p/600185.html", "5 m", 25.00, "CHF",
   "13 fils utilisés, 4 de réserve + vert-jaune : voir le folio 12 du schéma. Ø 10,5 mm. Conrad n° 600185 (5.00/m au panier)."),
  ("Presse-étoupe M20 polyamide TRU COMPONENTS, serrage 10–14 mm", CONRAD, "https://www.conrad.ch/fr/p/1593301.html", "4", 2.20, "CHF",
@@ -188,7 +188,7 @@ DATA = [
   "Retenus le 6 déc. Numéroter chaque fil aux deux bouts selon le schéma : indispensable pour le dépannage et pour le contrôle par l'électricien. Conrad n° 1570071. "
   "Attention : 15 clips de chaque chiffre seulement, juste pour ≈ 60 fils repérés aux deux bouts ; complément possible : livrets d'étiquettes TRU 1566879 (1–45) et 1565168 (A–Z), 5.75 CHF chacun."),
 ]),
-("Câbles", "Tous chez Conrad (vérifié le 6 déc 2026 : prix TTC, stock et caractéristiques lus sur les fiches conrad.ch). Les notes expliquent le rôle de chaque câble.", [
+("Câbles", "Câbles de chaîne et du pupitre commandés le 23 déc. 2026, annoncés pour le 31 déc. (achats/commande_conrad_21dec.md). Tous chez Conrad (vérifié le 6 déc 2026 : prix TTC, stock et caractéristiques lus sur les fiches conrad.ch). Les notes expliquent le rôle de chaque câble.", [
  ("Câble signaux Lapp UNITRONIC FD CY 5 × 0,34 mm², blindé, spécial chaîne, au mètre (27443/1)", CONRAD, "https://www.conrad.ch/fr/p/609288.html", "40 m", 141.60, "CHF",
   "Remplace le 4 × 0,25 (609214) le 22 déc : il faut un 5e fil pour l'alarme du moteur. 40 m × 3.54 CHF, longueurs calculées dans electronique/longueurs_cables.md (23 déc). Conrad n° 609288 (274 m en stock). Ø 6,8 mm, rayon de courbure en mouvement 7,5 × Ø = 51 mm : OK pour les chaînes R75. "
   "Passe dans les presse-étoupes M16 (4–8 mm). Couleurs DIN 47100. "
@@ -201,6 +201,8 @@ DATA = [
   "1 mm² car un moteur tire quelques ampères. 15 m reçus (21.45), 7 m de plus à 1.55 CHF, Conrad n° 600775 (420 m en stock). Non blindé (inutile en 36 V continu), Ø 6,6 mm, "
   "rayon de courbure en mouvement 7,5 × Ø ≈ 50 mm : OK pour R75. Fils noirs numérotés 1 et 2 (repérer + et −). Longueurs par moteur : electronique/longueurs_cables.md. "
   "Attention : l'ÖLFLEX CLASSIC 110 (sans « FD ») n'est pas fait pour une chaîne ; ici c'est bien la gamme FD."),
+ ("Rabais sur la commande Conrad du 23 déc.", CONRAD, "-", "1", -35.60, "CHF",
+  "Commande du 23 déc. (câbles, boutons S4 et S5, boîte du pupitre, bornes WAGO, M20) : 275.75 CHF payés au lieu de 311.35, code de 10 %."),
  ("Fil souple HELU H07V-K 1,5 mm² brun, au mètre", CONRAD, "https://www.conrad.ch/de/p/helu-29132-einzelader-h07v-k-1-x-1-50-mm-braun-meterware-1524999.html", "10 m", 9.00, "CHF",
   "Choisi par jéjé : HELU 29132 (Conrad n° 1524999, 0.90 CHF/m). À quoi il sert : câblage 230 V à l'intérieur de l'armoire, la phase (L) : Q0 → F1 → K1 → VFD et alims. 1,5 mm² car c'est le circuit de puissance protégé par le C10."),
  ("Fil souple HELU H07V-K 1,5 mm² bleu, au mètre", CONRAD, "https://www.conrad.ch/de/p/1524998.html", "10 m", 8.50, "CHF",
