@@ -14,9 +14,21 @@ Pour dessiner avec la CNC avant d'avoir la broche. Le feutre est tenu dans un co
 | `porte_feutre_MK4.3mf` | Les 3 pièces posées sur le plateau de la Prusa MK4 |
 | `corps.stl`, `coulisseau.stl`, `chapeau.stl` | Les mêmes pièces, une par une, dans le sens d'impression |
 | `porte_feutre_assemblage.step` | Assemblage pour Fusion, avec une plaque MP-014 simplifiée |
+| `fusion_porte_feutre/` | **Script Fusion** : redessine les 3 pièces avec esquisses, historique et paramètres |
 | `sources/` | Fichiers du modèle paramétrique (langage Partdown) |
 
 Les STL, le 3MF et le STEP correspondent aux **valeurs par défaut** ci-dessous. Pour un autre feutre, changer le réglage dans le modèle en ligne et exporter à nouveau **le corps, le coulisseau et le chapeau** (les trois changent).
+
+## Modifier dans Fusion (script)
+
+Le STEP n'a pas d'historique. Pour des pièces entièrement modifiables :
+
+1. Copier le dossier `fusion_porte_feutre` sur le PC (sans renommer les fichiers).
+2. Fusion : Utilitaires > Compléments > Scripts et compléments (Maj+S) > « + » > Script existant > choisir ce dossier > Exécuter.
+3. Le script ouvre un nouveau document et dessine Corps, Coulisseau et Chapeau.
+4. Modifier > Modifier les paramètres : changer `feutre`, `ressort_d`, `ressort_libre`, `precharge`, `course`, `descente` ou `jeu` (commentaire « RÉGLAGE »). Les autres paramètres sont calculés.
+
+Contrôle : script exécuté sur un simulateur de Fusion (CadQuery), volumes et encombrements identiques au modèle en ligne, et 6 changements de paramètres rejoués. **Pas encore exécuté dans le vrai Fusion.**
 
 ## Réglages
 

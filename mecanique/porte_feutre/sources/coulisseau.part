@@ -23,7 +23,7 @@ part "Coulisseau" {
   // Alésage en V au dos : le feutre se cale toujours au même endroit.
   sketch alesage_plan on xy {
     rond = circle(r: c)
-    v = polygon([[0, 0], [c * cos(30 deg), c * sin(60 deg) * tan(30 deg)], [0, c / sin(60 deg)], [-c * cos(30 deg), c * sin(60 deg) * tan(30 deg)]])
+    v = polygon([[0, 0], [c * sin(30 deg), c * cos(30 deg)], [0, c / cos(30 deg)], [-c * sin(30 deg), c * cos(30 deg)]])
     outline = rond + v
   }
   alesage = cut(alesage_plan)
