@@ -1,0 +1,233 @@
+{
+ "fusion": {
+  "Y": {
+   "min": -379.7,
+   "max": 379.8
+  },
+  "X": {
+   "min": -278.7,
+   "max": 278.8
+  },
+  "Z": {
+   "min": -75.9,
+   "max": 75.9
+  },
+  "course_mm": {
+   "X": 557.5,
+   "Y": 759.5,
+   "Z": 151.8
+  },
+  "position_exportee": {
+   "g": 418.2,
+   "c": -289.1,
+   "h": -78.1
+  }
+ },
+ "rapport": {
+  "defaut": {
+   "g": 450.0,
+   "c": -299.4,
+   "h": -60.0
+  },
+  "collisions_position_defaut": [
+   [
+    "entretoise_X_5_195",
+    "palier_FK12_X",
+    190.4
+   ],
+   [
+    "entretoise_X_31_168",
+    "palier_FK12_X",
+    186.7
+   ],
+   [
+    "entretoise_X_31_221",
+    "palier_FK12_X",
+    186.7
+   ],
+   [
+    "entretoise_X_58_195",
+    "palier_FK12_X",
+    180.8
+   ],
+   [
+    "entretoise_Y_D_-73_70",
+    "palier_FK12_Y_D",
+    186.7
+   ],
+   [
+    "entretoise_Y_D_-46_43",
+    "palier_FK12_Y_D",
+    185.6
+   ],
+   [
+    "entretoise_Y_D_-46_96",
+    "palier_FK12_Y_D",
+    185.6
+   ],
+   [
+    "entretoise_Y_D_-20_70",
+    "palier_FK12_Y_D",
+    186.7
+   ],
+   [
+    "entretoise_Y_G_-73_70",
+    "palier_FK12_Y_G",
+    186.7
+   ],
+   [
+    "entretoise_Y_G_-46_43",
+    "palier_FK12_Y_G",
+    185.6
+   ],
+   [
+    "entretoise_Y_G_-46_96",
+    "palier_FK12_Y_G",
+    185.6
+   ],
+   [
+    "entretoise_Y_G_-20_70",
+    "palier_FK12_Y_G",
+    186.7
+   ]
+  ],
+  "butees": {
+   "h_min": [
+    [
+     "MP-016_plaque_basse_chariot",
+     "MP-014_plaque_broche",
+     1630.9
+    ]
+   ],
+   "h_max": [
+    [
+     "MP-017_plaque_haute_chariot",
+     "MP-014_plaque_broche",
+     1154.1
+    ]
+   ],
+   "c_min": [
+    [
+     "palier_FK12_X",
+     "ecrou_SFU1605_X",
+     6093.7
+    ]
+   ],
+   "c_max": [
+    [
+     "MP-007_flasque_gauche",
+     "MP-018_plaque_arriere_chariot",
+     4511.3
+    ],
+    [
+     "MP-007_flasque_gauche",
+     "profile_20x40_292_chariot_gauche",
+     2816.2
+    ]
+   ],
+   "g_min": [
+    [
+     "MP-001_AV_droite",
+     "MP-004_chariot_Y_droite",
+     1769.6
+    ],
+    [
+     "MP-002_AV_gauche",
+     "MP-005_chariot_Y_gauche",
+     1769.6
+    ]
+   ],
+   "g_max": [
+    [
+     "MP-003_AR_droite",
+     "MP-004_chariot_Y_droite",
+     2062.4
+    ],
+    [
+     "MP-003_AR_droite",
+     "MP-006_flasque_droite",
+     2997.8
+    ],
+    [
+     "MP-003_AR_droite",
+     "poutre_portique_40x80_731_bas",
+     1414.5
+    ],
+    [
+     "MP-003_AR_gauche",
+     "MP-005_chariot_Y_gauche",
+     2062.4
+    ]
+   ]
+  },
+  "limites": {
+   "h": [
+    -154.0,
+    -2.1999999999999984
+   ],
+   "c": [
+    -567.9,
+    -10.399999999999977
+   ],
+   "g": [
+    38.5,
+    798.0
+   ]
+  },
+  "capteur_X_depasse_mm": 19.9,
+  "visserie_auto": {
+   "rondelle M4": 32,
+   "rondelle M5": 140,
+   "rondelle M6": 100,
+   "vis M3x20 fraisée": 16,
+   "vis M4x20 CHC": 32,
+   "vis M5x10 CHC": 16,
+   "vis M5x12 CHC": 4,
+   "vis M5x12 fraisée": 14,
+   "vis M5x14 CHC": 32,
+   "vis M5x14 fraisée": 16,
+   "vis M5x16 CHC": 24,
+   "vis M5x20 fraisée": 32,
+   "vis M5x25 CHC": 16,
+   "vis M5x50 CHC": 16,
+   "vis M6x20 CHC": 100,
+   "vis M6x20 fraisée": 4,
+   "vis M6x25 fraisée": 16,
+   "écrou M4": 32,
+   "écrou M5": 32,
+   "écrou en T M5": 58
+  },
+  "trous_sans_vis": [
+   "MP-013_support_chaine_Y Ø4.2",
+   "MP-013_support_chaine_Y Ø4.2",
+   "MP-013_support_chaine_Y Ø4.2",
+   "MP-013_support_chaine_Y Ø4.2",
+   "MP-010_support_ecrou_Y_droite Ø5.04",
+   "MP-010_support_ecrou_Y_droite Ø5.04",
+   "MP-010_support_ecrou_Y_droite Ø5.04",
+   "MP-010_support_ecrou_Y_droite Ø5.04",
+   "MP-010_support_ecrou_Y_gauche Ø5.04",
+   "MP-010_support_ecrou_Y_gauche Ø5.04",
+   "MP-010_support_ecrou_Y_gauche Ø5.04",
+   "MP-010_support_ecrou_Y_gauche Ø5.04",
+   "MP-017_plaque_haute_chariot Ø5.2",
+   "MP-017_plaque_haute_chariot Ø5.2",
+   "MP-011_support_ecrou_X Ø5.04",
+   "MP-011_support_ecrou_X Ø5.04",
+   "MP-011_support_ecrou_X Ø5.04",
+   "MP-011_support_ecrou_X Ø5.04",
+   "MP-014_plaque_broche Ø5.04",
+   "MP-014_plaque_broche Ø5.04",
+   "MP-014_plaque_broche Ø5.04",
+   "MP-014_plaque_broche Ø5.04",
+   "MP-014_plaque_broche Ø5.04",
+   "MP-014_plaque_broche Ø5.04",
+   "MP-014_plaque_broche Ø5.04",
+   "MP-014_plaque_broche Ø5.04",
+   "MP-012_support_ecrou_Z Ø5.04",
+   "MP-012_support_ecrou_Z Ø5.04",
+   "MP-012_support_ecrou_Z Ø5.04",
+   "MP-012_support_ecrou_Z Ø5.04"
+  ]
+ }
+}
