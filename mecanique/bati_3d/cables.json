@@ -1,0 +1,76 @@
+{
+ "cables_m_dessines": [
+  [
+   "Signaux moteur Z",
+   "609288",
+   2.99
+  ],
+  [
+   "36 V moteur Z",
+   "600775",
+   2.97
+  ],
+  [
+   "Capteur Z",
+   "609288",
+   3.09
+  ],
+  [
+   "Broche",
+   "609489",
+   3.32
+  ],
+  [
+   "Terre chariot Z",
+   "602051",
+   3.19
+  ],
+  [
+   "Signaux moteur X",
+   "609288",
+   1.69
+  ],
+  [
+   "36 V moteur X",
+   "600775",
+   1.69
+  ],
+  [
+   "Capteur X",
+   "609288",
+   1.81
+  ],
+  [
+   "Signaux moteur Y droite",
+   "609288",
+   0.34
+  ],
+  [
+   "36 V moteur Y droite",
+   "600775",
+   0.35
+  ],
+  [
+   "Signaux moteur Y gauche",
+   "609288",
+   1.12
+  ],
+  [
+   "36 V moteur Y gauche",
+   "600775",
+   1.13
+  ],
+  [
+   "Capteur Y droite",
+   "609288",
+   1.57
+  ],
+  [
+   "Capteur Y gauche",
+   "609288",
+   2.3
+  ]
+ ],
+ "chaine_Y_boucle_x": 727.9203673205103,
+ "chaine_X_boucle_y": 469.69027549038276
+}

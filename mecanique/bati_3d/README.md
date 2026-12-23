@@ -112,6 +112,37 @@ Correction : le FK12 est maintenant monté **bride côté moteur**, corps dans l
 
 Arbre Fusion : 4 groupes (`1_bati` … `4_chariot_Z`), chacun rangé en sous-dossiers `plaques_MP`, `profiles_alu`, `rails_et_patins`, `vis_a_billes_et_paliers`, `moteurs`, `capteurs`, `broche`, `equerres_et_plaques_JLC`, `visserie`, avec des noms lisibles (« moteur iCL57 axe X », « palier fixe FK12 Z »…).
 
+## Câbles et chaînes porte-câbles (23 déc.)
+
+`CNC_cables.step` ([`sources/cables_3d.py`](sources/cables_3d.py)) : les 14 câbles de la machine, les 2 chaînes et les 3 supports de chaîne (manuel § 7.7-7.8), dans le **même repère** que `CNC_machine_complete.step` et à la même position des axes. Dans Fusion : ouvrir la machine, puis *Insérer > Insérer dans la conception actuelle* `CNC_cables.step` à l'origine, sans le déplacer.
+
+- Câbles commandés, diamètres des fiches Lapp : UNITRONIC FD CY 5×0,34 (609288) Ø 6,5, ÖLFLEX FD 810 2×1 (600775) Ø 6,1, CHAIN 809 CY 4G1 (609489) Ø 7,5, FD 810 3G1,5 (602051) Ø 7,4.
+- Couleurs de **repérage** (les vrais câbles sont gris) : vert = signaux et capteurs (609288), rouge = 36 V, orange = broche, jaune = terre.
+- Le nom de chaque câble dans Fusion donne sa référence et sa longueur dessinée.
+- Trajet : chariot Z → chaîne X (sur la poutre haute) → chaîne Y (côté droit, sur les supports) → une seule descente au coin avant droit, jusqu'à 11 cm sous le dessus de la table. Moteurs et capteurs Y vont directement à cette descente.
+- Chaînes et câbles sont figés dans une position ; ils ne suivent pas les glissières.
+
+| Câble | Réf. | Longueur dessinée (m) |
+|---|---|---|
+| Signaux moteur Z | 609288 | 2,99 |
+| 36 V moteur Z | 600775 | 2,97 |
+| Capteur Z | 609288 | 3,09 |
+| Broche | 609489 | 3,32 |
+| Terre chariot Z | 602051 | 3,19 |
+| Signaux moteur X | 609288 | 1,69 |
+| 36 V moteur X | 600775 | 1,69 |
+| Capteur X | 609288 | 1,81 |
+| Signaux moteur Y droite | 609288 | 0,34 |
+| 36 V moteur Y droite | 600775 | 0,35 |
+| Signaux moteur Y gauche | 609288 | 1,12 |
+| 36 V moteur Y gauche | 600775 | 1,13 |
+| Capteur Y droite | 609288 | 1,57 |
+| Capteur Y gauche | 609288 | 2,30 |
+
+À ces longueurs s'ajoutent le trajet sous la table jusqu'à l'armoire et le mou (voir `electronique/longueurs_cables.md`).
+
+Hypothèses : chaîne Y supposée ≈ 1,2 m développée (fixe à l'avant, boucle vers l'arrière ; c'est ce qu'il faut pour toute la course Y), chaîne X 855 mm (fixe à droite, boucle vers la gauche), sorties des connecteurs des moteurs et de la broche estimées. Le support avant touche la plaque TPDD x150 du modèle (positions des TPDD approchées) : à décaler sur place.
+
 ## Régénérer
 
 ```bash
@@ -121,6 +152,7 @@ python3 sources/bati_3d.py ../jlccnc .          # STEP + contrôle (≈ 40 s)
 xvfb-run python3 sources/rendus.py rendus       # rendus PNG
 python3 sources/machine_3d.py ../jlccnc .       # machine complète + script Fusion (≈ 15-25 min avec les modèles JLC)
 xvfb-run python3 sources/rendus_machine.py rendus
+python3 sources/cables_3d.py .                  # câbles + chaînes (CNC_CABLES_MESH=dossier pour les rendus)
 python3 sources/plan_rainures.py .              # plan des rainures
 ```
 Les positions sont en tête de `bati_3d.py` (`X_TPDD`, `X_FIX`, `X_MARTYR`, `X_GANTRY`…).
