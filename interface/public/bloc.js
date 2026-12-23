@@ -8,6 +8,8 @@ const $ = (sel) => document.querySelector(sel);
 const CLE = 'cnc.brut';
 const CENTRE = { x: -265, y: -250 }; // milieu de la partie du martyr que l'outil atteint (machine)
 
+const DEGAGEMENT = 10; // mm à garder entre le dessus du bloc et la fraise relevée
+
 const bloc = { visible: false, longueur: 100, largeur: 80, hauteur: 20, x: null, y: null, ...JSON.parse(localStorage.getItem(CLE) || '{}') };
 let envoyer = () => {}, vue = null, change = () => {};
 let etat = null;
@@ -50,6 +52,7 @@ function enregistrer() {
 }
 
 const simulateur = () => etat?.port === 'simulateur' || !etat?.connecte;
+const epaisseurMax = () => Math.floor(-TABLE_Z - vue.dec - DEGAGEMENT); // selon la longueur de l'outil monté
 const libre = () => simulateur() && !etat?.travail.enCours && !etat?.routine && (!etat?.connecte || etat.machine.etat === 'Idle');
 
 function afficher() {
@@ -61,7 +64,11 @@ function afficher() {
   $('#blocProgramme').hidden = !vue.etendueCoupe();
   $('#blocCentrer').hidden = !simulateur();
   for (const id of ['#blocCentrer', '#blocProgramme', '#brutL', '#brutW', '#brutH', '#blocNeuf', '#blocRetirer']) $(id).disabled = Boolean(etat?.travail.enCours);
-  $('#blocAide').textContent = !simulateur() ? 'Vraie machine : le bloc est dessiné au zéro pièce. Pour le placer, palpe la pièce.'
+  const tropHaut = bloc.hauteur > epaisseurMax();
+  $('#blocAide').classList.toggle('alerte', tropHaut);
+  $('#blocModifier').classList.toggle('alerte', tropHaut);
+  $('#blocAide').textContent = tropHaut ? `Trop épais : la fraise ne passe plus au-dessus. Maximum ${epaisseurMax()} mm avec cet outil.`
+    : !simulateur() ? 'Vraie machine : le bloc est dessiné au zéro pièce. Pour le placer, palpe la pièce.'
     : etat?.machine.etat === 'Alarm' ? 'Clique d’abord sur « Origine », en haut.'
     : libre() ? 'Glisse le bloc avec la souris pour le déplacer.' : 'Le bloc se déplace quand la machine est arrêtée.';
   vue.blocDeplacable = bloc.visible && ouvert && libre();

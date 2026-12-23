@@ -182,5 +182,6 @@ button.orange { background: #4d3a14; border-color: var(--alerte); }
 #blocPanneau { width: 215px; background: rgb(21 25 31 / 0.94); border: 1px solid var(--bord); border-radius: 6px; padding: 10px 12px; }
 #blocPanneau[hidden] { display: none; }
 #blocPanneau label { display: flex; justify-content: space-between; margin: 6px 0; }
+#bloc .alerte { color: var(--alerte); border-color: var(--alerte); }
 #blocPanneau .boutons { display: grid; gap: 6px; }
 #alerteChoc { position: absolute; top: 10px; left: 10px; right: 10px; z-index: 2; background: var(--danger); color: #fff; font-weight: 700; padding: 8px 12px; border-radius: 6px; pointer-events: none; }
