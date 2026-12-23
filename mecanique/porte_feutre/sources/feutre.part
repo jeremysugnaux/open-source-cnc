@@ -1,0 +1,14 @@
+partdown 2
+part "Feutre" {
+  material "PP" (density: 0.0009 g/mm3)
+  color "#2f6b4f"
+  bought
+  // rough: feutre générique, seul son diamètre compte.
+  param feutre: length = 12 in 8..18 "Diamètre du feutre"
+  sketch profil on xz {
+    outline = polygon([[0, 0], [0.7, 0], [1.6, 4], [3.2, 6], [3.8, 18], [feutre / 2, 21], [feutre / 2, 138], [feutre / 2 - 1, 140], [0, 140]])
+  }
+  corps_feutre = revolve(profil, axis: y)
+  // La pointe dépasse de 30 mm sous le coulisseau.
+  frame cale = place(origin: [0, 0, 30], z: [0, 0, 1], x: [1, 0, 0])
+}

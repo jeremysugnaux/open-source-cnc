@@ -1,0 +1,39 @@
+partdown 2
+part "Chapeau" {
+  material "PETG"
+  color "#3f6f8f"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+
+  param feutre: length = 12 in 8..18 "Diamètre du feutre"
+  param ressort_d: length = 4.5 in 3..8 "Diamètre extérieur du ressort"
+  param ressort_libre: length = 25 in 18..40 "Longueur du ressort au repos"
+  param precharge: length = 4 in 1..6 "Précharge du ressort"
+  param course: length = 10 in 4..15 "Course du feutre"
+  param jeu: length = 0.2 in 0.1..0.4 "Jeu de glissement par côté"
+  use corps = part("corps.part", feutre: feutre, ressort_d: ressort_d, ressort_libre: ressort_libre, precharge: precharge, course: course, jeu: jeu)
+
+  // Même contour que le boîtier, arrêté avant le dos.
+  sketch plan on xy {
+    rond = circle(r: corps.r_corps)
+    colonnes = slot(from: [-corps.x_vis, 0], to: [corps.x_vis, 0], width: 8.8)
+    outline = (rond + colonnes) & rect(200, 100, center: [0, corps.axe - corps.dos - 0.3 - 50])
+  }
+  plaque = extrude(plan, corps.chapeau)
+
+  // Guide haut du coulisseau.
+  sketch guide_plan on xy { trou = circle(r: corps.r_haut + jeu) }
+  guide = cut(guide_plan)
+
+  // Centrage du haut des ressorts, par-dessous.
+  sketch ressort_plan on xy(3) {
+    trous = repeat(circle(d: corps.poche_d), at: [[-corps.r_ressort, 0], [corps.r_ressort, 0]])
+  }
+  centrage = cut(ressort_plan, depth: 3)
+
+  // Vis M3 x 12, têtes noyées.
+  vis_m3 = hole(plaque.top, at: [[-corps.x_vis, 0], [corps.x_vis, 0]], d: 3.4, counterbore_d: 6.2, counterbore_depth: 3)
+
+  frame dessous = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(plaque.top, at: [0, 0])
+}
