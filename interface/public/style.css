@@ -71,7 +71,7 @@ summary { cursor: pointer; color: var(--doux); }
 #carte3d { display: flex; flex-direction: column; }
 #vue3d { width: 100%; flex: 1; min-height: 200px; border-radius: 6px; overflow: hidden; margin-top: 8px; background: #0e1014; }
 #carte3d input[type=number] { width: 60px; }
-#carte3d .ligne { flex-wrap: nowrap; overflow-x: auto; }
+#carte3d .ligne { flex-wrap: wrap; row-gap: 6px; }
 progress { width: 100%; height: 10px; margin-top: 8px; }
 .curseur { display: flex; width: 100%; }
 .curseur input[type=range] { flex: 1; }
@@ -178,4 +178,9 @@ button.orange { background: #4d3a14; border-color: var(--alerte); }
 #tableBrides input { width: 62px; padding: 4px 6px; }
 #verifLigne { width: 90px; }
 #vue3d { position: relative; }
+#bloc { position: absolute; top: 10px; right: 10px; z-index: 1; }
+#blocPanneau { width: 215px; background: rgb(21 25 31 / 0.94); border: 1px solid var(--bord); border-radius: 6px; padding: 10px 12px; }
+#blocPanneau[hidden] { display: none; }
+#blocPanneau label { display: flex; justify-content: space-between; margin: 6px 0; }
+#blocPanneau .boutons { display: grid; gap: 6px; }
 #alerteChoc { position: absolute; top: 10px; left: 10px; right: 10px; z-index: 2; background: var(--danger); color: #fff; font-weight: 700; padding: 8px 12px; border-radius: 6px; pointer-events: none; }

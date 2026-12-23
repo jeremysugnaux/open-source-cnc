@@ -27,6 +27,8 @@ export class Vue3D {
     this.aRedessiner = true; // on ne redessine que si quelque chose a changé
     this.affiche = { x: 0, y: 0, z: 0 };  // position dessinée (glisse vers la position reçue)
     this.groupes = {};       // groupes mobiles du modèle 3D
+    this.blocDeplacable = false;
+    this.blocPos = null;     // position du bloc (zéro pièce) pendant qu'on le déplace
     this.usinage = new Usinage();
     this.fraiseSeule = false;
 
@@ -259,7 +261,71 @@ export class Vue3D {
 
   // Le programme et le brut suivent le zéro pièce, ramené à la pointe de l'outil monté
   #placerPiece() {
-    for (const g of [this.groupeProgramme, this.groupePiece, this.repere, this.groupeBrides]) g?.position.set(this.wco.x, this.wco.y, this.wco.z - this.dec);
+    const w = this.blocPos || this.wco;
+    for (const g of [this.groupeProgramme, this.groupePiece, this.repere, this.groupeBrides]) g?.position.set(w.x, w.y, w.z - this.dec);
+    this.aRedessiner = true;
+  }
+
+  // Dessine le bloc (et le programme) à un autre zéro pièce { x, y, z }, null = le vrai
+  placerBloc(pos) {
+    this.blocPos = pos;
+    this.#placerPiece();
+  }
+
+  // Le bloc se prend et se glisse à la souris quand blocDeplacable est vrai.
+  // limiter(x, y) corrige le coin avant gauche, fin(x, y) est appelé au lâcher.
+  surDeplacementBloc({ limiter, fin }) {
+    const toile = this.rendu.domElement, rayon = new THREE.Raycaster(), touche = new THREE.Vector3();
+    let prise = null;
+    const viser = (e) => {
+      const r = toile.getBoundingClientRect();
+      rayon.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, 1 - ((e.clientY - r.top) / r.height) * 2), this.camera);
+      return rayon.ray;
+    };
+    const surBloc = (e) => {
+      const b = this.usinage.matiere?.b, p = this.groupePiece.position;
+      if (!this.blocDeplacable || !b) return null;
+      return viser(e).intersectBox(new THREE.Box3(new THREE.Vector3(...b.min).add(p), new THREE.Vector3(...b.max).add(p)), touche);
+    };
+    toile.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0 || !surBloc(e)) return;
+      e.stopImmediatePropagation(); // la caméra ne tourne pas
+      toile.setPointerCapture(e.pointerId);
+      const p = this.groupePiece.position;
+      prise = { plan: new THREE.Plane(new THREE.Vector3(0, 0, 1), -touche.z), dx: touche.x - p.x, dy: touche.y - p.y, z: p.z + this.dec };
+      toile.style.cursor = 'grabbing';
+    }, { capture: true });
+    toile.addEventListener('pointermove', (e) => {
+      if (!prise) { toile.style.cursor = !e.buttons && surBloc(e) ? 'grab' : ''; return; }
+      e.stopImmediatePropagation();
+      if (!viser(e).intersectPlane(prise.plan, touche)) return;
+      const [x, y] = limiter(touche.x - prise.dx, touche.y - prise.dy);
+      prise.bouge = true;
+      this.placerBloc({ x, y, z: prise.z });
+    }, { capture: true });
+    const lacher = (e) => {
+      if (!prise) return;
+      e.stopImmediatePropagation();
+      const { bouge } = prise;
+      prise = null;
+      toile.style.cursor = '';
+      if (bouge) fin(this.blocPos.x, this.blocPos.y);
+    };
+    toile.addEventListener('pointerup', lacher, { capture: true });
+    toile.addEventListener('pointercancel', lacher, { capture: true });
+  }
+
+  // Place prise par la coupe du programme, depuis le zéro pièce. null s'il ne coupe rien.
+  etendueCoupe() {
+    if (this.etendue !== undefined) return this.etendue;
+    let e = null;
+    const r = this.usinage.rayon;
+    for (const s of this.segments) for (const p of [s.de, s.a]) {
+      if (s.rapide || p.z >= 0) continue;
+      e ||= { x: 0, y: 0, profondeur: 0 };
+      e.x = Math.max(e.x, p.x + r); e.y = Math.max(e.y, p.y + r); e.profondeur = Math.max(e.profondeur, -p.z);
+    }
+    return (this.etendue = e);
   }
 
   // Dessine la machine à une position machine donnée
@@ -382,6 +448,7 @@ export class Vue3D {
   majProgramme(segments) {
     this.segments = segments;
     this.usinage.programme(segments);
+    this.etendue = undefined;
     this.groupeProgramme.clear();
     this.aRedessiner = true;
     if (!segments.length) return;

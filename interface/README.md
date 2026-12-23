@@ -62,9 +62,9 @@ npm start
 
 1. **Connecter** le simulateur, puis **Origine**. La machine va à droite, à l'arrière, en haut.
 2. Charger le programme (panneau « Programme »), choisir l'outil monté (« Outils »).
-3. Dans « Vue 3D », donner les dimensions du brut. Dans « Simulation », **Poser le brut sur le martyr**, puis ajouter les brides.
+3. Dans « Vue 3D », **+ Ajouter un bloc** : il se pose sur le martyr, aux cotes du programme. Changer les trois cotes si besoin, le glisser à la souris, puis **OK**. Le zéro pièce est mis tout seul au coin avant gauche, sur le dessus (simulateur seulement : sur la vraie machine, on palpe). Ajouter les brides dans « Simulation ».
 4. La vérification se fait toute seule. Un clic sur une alerte montre la machine à cet endroit. Le curseur « Parcourir » fait défiler tout le programme sans rien lancer.
-5. **Démarrer** : la machine bouge à l'écran. S'il reste une alerte rouge, une confirmation est demandée.
+5. **Démarrer** : la machine bouge à l'écran et la fraise creuse le bloc. **Fraise seule** cache la machine. Relancer le même programme repart d'un bloc neuf. S'il reste une alerte rouge, une confirmation est demandée.
 
 | Ce qui est contrôlé | Alerte |
 |---|---|

@@ -8,7 +8,6 @@ import { montrer } from './disposition.js';
 
 const $ = (sel) => document.querySelector(sel);
 const CLE_BRIDES = 'cnc.brides', CLE_MODELE = 'cnc.modele3d';
-const CENTRE_MARTYR = { x: -265, y: -250 }; // milieu de la partie du martyr que l'outil atteint (machine)
 
 let envoyer = () => {};
 let vue = null;
@@ -62,12 +61,6 @@ export function initSimulation(options) {
 
   // --- essai sur le simulateur
   $('#simVitesse').onchange = () => envoyer({ type: 'simVitesse', valeur: Number($('#simVitesse').value) });
-  $('#poserBrut').onclick = () => {
-    if (etat?.port !== 'simulateur') return;
-    if (!brut.visible) $('#brutVisible').click();
-    const z = TABLE_Z + brut.hauteur + decalageOutil(outil);
-    envoyer({ type: 'commande', ligne: `G10 L2 P1 X${(CENTRE_MARTYR.x - brut.longueur / 2).toFixed(3)} Y${(CENTRE_MARTYR.y - brut.largeur / 2).toFixed(3)} Z${z.toFixed(3)}` });
-  };
 
   // --- parcourir le programme / aller voir une alerte
   $('#verifCurseur').oninput = () => {
@@ -142,7 +135,6 @@ export function majSimulation(e) {
   etat = e;
   const sim = e.port === 'simulateur';
   $('#simOutils').hidden = !sim;
-  $('#poserBrut').disabled = machineOccupee() || e.machine.etat !== 'Idle';
   if (sim && document.activeElement !== $('#simVitesse')) $('#simVitesse').value = String(e.simVitesse);
   const z = wco().z;
   if (z !== zBrides) { zBrides = z; vue.majBrides(brides, z); }
@@ -194,7 +186,7 @@ function calculer() {
   segs.wco = v.w; segs.total = 0;
   for (const s of segs) segs.total += s.longueur = Math.hypot(s.a.x - s.de.x, s.a.y - s.de.y, s.a.z - s.de.z);
   resultatAvis = lu.avis;
-  if (!v.brut) resultatAvis.push('Brut pas dessiné : coche « Brut » dans la vue 3D pour contrôler aussi la matière.');
+  if (!v.brut) resultatAvis.push('Pas de bloc : « Ajouter un bloc » dans la vue 3D pour contrôler aussi la matière.');
   else {
     const ecart = v.brut.min[2] - TABLE_Z;
     if (Math.abs(ecart) > 1) resultatAvis.push(`Le dessous du brut est ${Math.abs(ecart).toFixed(1)} mm ${ecart > 0 ? 'au-dessus du' : 'dans le'} martyr : vérifie sa hauteur ou le zéro Z (normal si tu as une cale ou un étau).`);

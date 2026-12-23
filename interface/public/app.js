@@ -7,6 +7,7 @@ import { analyser } from './gcode.js';
 import { initAtelier, majOutils, majEtatAtelier } from './atelier.js';
 import { initArmoire, majArmoire, resumeArmoire } from './armoire.js';
 import { initSimulation, majSimulation, programmeSimulation, outilSimulation, brutSimulation, peutDemarrer } from './simulation.js';
+import { initBloc, majBloc, programmeBloc, blocAvantDepart } from './bloc.js';
 import { initListing, chargerListing, majListing } from './listing.js';
 
 const $ = (sel) => document.querySelector(sel);
@@ -14,6 +15,7 @@ const $$ = (sel) => [...document.querySelectorAll(sel)];
 
 let ws;
 let etat = null;
+let programme = '';
 const vue = new Vue3D($('#vue3d'));
 let ongletPalpage = 'zeroZPlaque';
 let coin = 'AG';
@@ -36,6 +38,8 @@ function ouvrirWebSocket() {
       vue.majProgramme(analyser(m.gcode));
       chargerListing(m.gcode, m.nom);
       programmeSimulation(m.gcode);
+      programme = m.gcode;
+      programmeBloc();
     }
     else if (m.type === 'palpageResultat') {
       const r = $('#resultatPalpage');
@@ -99,6 +103,7 @@ function afficherEtat(e) {
   majArmoire(e);
   majListing(e);
   majSimulation(e);
+  majBloc(e);
   majBandeau(e);
 
   // Overrides : on n'écrase pas le curseur pendant que l'utilisateur le tient
@@ -290,7 +295,7 @@ initAtelier({ envoyer, charger: chargerProgramme });
 initArmoire({ envoyer });
 initListing({ envoyer, charger: chargerProgramme });
 initSimulation({ envoyer, vue });
-$('#demarrer').onclick = () => { if (peutDemarrer()) envoyer({ type: 'demarrer' }); };
+$('#demarrer').onclick = () => { if (peutDemarrer()) { blocAvantDepart(programme); envoyer({ type: 'demarrer' }); } };
 $('#pause').onclick = () => envoyer({ type: 'pause' });
 $('#reprendre').onclick = () => envoyer({ type: 'reprendre' });
 $('#arreter').onclick = () => envoyer({ type: 'arreter' });
@@ -334,19 +339,6 @@ for (const [id, cle, appliquer] of [
   };
 }
 
-const CLE_BRUT = 'cnc.brut';
-const brut = { visible: false, longueur: 100, largeur: 80, hauteur: 20, ...JSON.parse(localStorage.getItem(CLE_BRUT) || '{}') };
-$('#brutVisible').checked = brut.visible;
-$('#brutL').value = brut.longueur; $('#brutW').value = brut.largeur; $('#brutH').value = brut.hauteur;
-function majBrut() {
-  Object.assign(brut, { visible: $('#brutVisible').checked, longueur: Number($('#brutL').value), largeur: Number($('#brutW').value), hauteur: Number($('#brutH').value) });
-  localStorage.setItem(CLE_BRUT, JSON.stringify(brut));
-  vue.majBrut(brut);
-  brutSimulation(brut);
-}
-for (const id of ['#brutVisible', '#brutL', '#brutW', '#brutH']) $(id).onchange = majBrut;
-$('#brutNeuf').onclick = () => vue.majBrut(brut);
-vue.majBrut(brut);
-brutSimulation(brut);
+initBloc({ envoyer, vue, change: brutSimulation });
 
 ouvrirWebSocket();

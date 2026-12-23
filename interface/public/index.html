@@ -135,15 +135,29 @@
         <button id="effacerTrace" title="Effacer la trace rouge laissée par l'outil">Effacer la trace</button>
         <label title="Cache la machine : il ne reste que la fraise, la pièce et le parcours"><input id="fraiseSeule" type="checkbox"> Fraise seule</label>
         <label title="Lignes du programme et trace de l'outil"><input id="parcoursVisible" type="checkbox" checked> Parcours</label>
-        <span class="espace"></span>
-        <label><input id="brutVisible" type="checkbox"> Brut</label>
-        <label><input id="brutL" type="number" step="1" title="Longueur X"> ×</label>
-        <label><input id="brutW" type="number" step="1" title="Largeur Y"> ×</label>
-        <label><input id="brutH" type="number" step="1" title="Hauteur Z"> mm</label>
-        <button id="brutNeuf" title="Remet une pièce non usinée">Brut neuf</button>
       </div>
-      <div id="vue3d"><div id="alerteChoc" hidden></div></div>
-      <p class="petit">Clic gauche : tourner · clic droit : déplacer · molette : zoom. Bleu = coupe, gris = rapides, vert = déjà fait, rouge = trace de l'outil. Le brut est posé sous le zéro pièce (X0 Y0 = coin avant-gauche, Z0 = dessus) et se creuse là où passe la fraise.</p>
+      <div id="vue3d">
+        <div id="alerteChoc" hidden></div>
+        <div id="bloc">
+          <button id="blocAjouter" class="principal">+ Ajouter un bloc</button>
+          <button id="blocModifier" title="Changer les cotes ou déplacer le bloc" hidden></button>
+          <div id="blocPanneau" hidden>
+            <b>Bloc de matière</b>
+            <label>Longueur ↔ <span><input id="brutL" type="number" min="1" step="1"> mm</span></label>
+            <label>Largeur ↕ <span><input id="brutW" type="number" min="1" step="1"> mm</span></label>
+            <label>Épaisseur <span><input id="brutH" type="number" min="1" step="1"> mm</span></label>
+            <p id="blocAide" class="petit"></p>
+            <div class="boutons">
+              <button id="blocProgramme" title="Choisit des cotes assez grandes pour le programme chargé">Adapter au programme</button>
+              <button id="blocCentrer">Centrer sur le martyr</button>
+              <button id="blocNeuf" title="Efface l'usinage">Remettre à neuf</button>
+              <button id="blocRetirer">Retirer</button>
+              <button id="blocFermer" class="principal">OK</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="petit">Clic gauche : tourner · clic droit : déplacer · molette : zoom. Bleu = coupe, gris = rapides, vert = déjà fait, rouge = trace de l'outil. Zéro du programme : coin avant gauche du bloc, sur le dessus.</p>
     </section>
 
     <!-- Simulation -->
@@ -158,7 +172,6 @@
       <div id="simOutils" hidden>
         <h3>Essai sur le simulateur</h3>
         <div class="ligne">
-          <button id="poserBrut" title="Met le zéro pièce pour que le brut soit posé au milieu du martyr">Poser le brut sur le martyr</button>
           <label>Vitesse <select id="simVitesse"><option value="1">× 1 (réelle)</option><option value="2">× 2</option><option value="5">× 5</option><option value="20">× 20</option></select></label>
         </div>
       </div>
@@ -175,7 +188,7 @@
         <label><input id="voirVisserie" type="checkbox" checked> Visserie</label>
       </div>
       <p id="infoModele" class="petit"></p>
-      <p class="petit">La vérification connaît le brut (case « Brut » de la vue 3D), les brides de cette liste, le plateau, la machine et l'outil monté. Elle ne voit ni les vibrations, ni une fraise qui casse, ni une pièce mal serrée, ni ce que tu n'as pas dessiné ici.</p>
+      <p class="petit">La vérification connaît le brut (« Ajouter un bloc » dans la vue 3D), les brides de cette liste, le plateau, la machine et l'outil monté. Elle ne voit ni les vibrations, ni une fraise qui casse, ni une pièce mal serrée, ni ce que tu n'as pas dessiné ici.</p>
     </section>
 
     <!-- Palpage -->
