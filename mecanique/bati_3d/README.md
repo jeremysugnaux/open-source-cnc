@@ -83,6 +83,14 @@ Régler chaque capteur à 1–1,5 mm de la cible (alu : portée réduite).
 3. Le script fige chaque groupe (groupe rigide), fixe `1_bati` et crée les liaisons `Axe_Y`, `Axe_X`, `Axe_Z` avec les limites de course. Ensuite : clic droit sur une liaison > **Animer la liaison**, ou simplement glisser le portique / chariot à la souris.
 4. Sans script : Assembler > Groupe rigide sur chaque groupe, Fixe sur `1_bati`, puis Assembler > **Liaison telle que construite** > Glissière entre `2_portique` et `1_bati` (direction Y), `3_chariot_X` et `2_portique` (X), `4_chariot_Z` et `3_chariot_X` (Z). Limites dans l'onglet Mouvement : valeurs de `courses.json` (bloc `fusion`, en mm depuis la position exportée).
 
+### Visserie (rév. B, 23 déc.)
+
+[`sources/visserie_auto.py`](sources/visserie_auto.py) pose automatiquement la visserie du manuel (§ 4 à 7) dans les trous des tôles JLCCNC : pour chaque trou, le script regarde quelle pièce touche de chaque côté, puis applique la règle du manuel (longueur, tête fraisée ou CHC, rondelle, écrou hexagonal en bout ou écrou en T dans la rainure). Résultat : ≈ 480 vis + rondelles, écrous et écrous en T, rangés dans un sous-groupe `visserie_…` de chaque groupe mobile (on peut les masquer d'un clic dans Fusion). Le comptage par référence est dans `courses.json` (`visserie_auto`).
+
+Exemples : MP-009 sur FK12 = 4 × M4×20 + écrou sans rondelle ; entretoises = M5×14 fraisées côté plaque avant, M5×14 + rondelle côté MP-009 ; écrous à billes = 4 × M5×50 + 2 rondelles + écrou ; moteurs = 4 × M5×25 + rondelle + écrou.
+
+Limites : les composants du commerce (moteurs, paliers, écrous à billes, accouplements) restent dessinés d'après les fiches, les modèles JLCMC n'ayant pas pu être récupérés depuis le cloud. Les vis de la broche (modèle approché), les vis des accouplements et les chaînes porte-câbles ne sont pas modélisées. Les entretoises font 54,6 mm dans le modèle : manuel 55, BOM 50.
+
 Chaîne porte-câbles Y côté droit (MP-013 sur MP-006), moteurs Y à l'avant (MP-001/002).
 
 ## Régénérer

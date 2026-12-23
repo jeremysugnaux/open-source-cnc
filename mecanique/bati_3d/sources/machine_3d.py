@@ -13,7 +13,11 @@ collision et écrites dans courses.json (lu par le script Fusion qui pose les gl
 Usage : python3 machine_3d.py <mecanique/jlccnc> <dossier de sortie>
 """
 import sys, os, json, math
+from collections import Counter
+import unicodedata
 import cadquery as cq
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import visserie_auto as va
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 JLC = sys.argv[1]
@@ -33,6 +37,8 @@ C.update({
     "ecrou_bille": cq.Color(0.70, 0.70, 0.72), "entretoise": cq.Color(0.80, 0.70, 0.30),
     "capteur": cq.Color(0.95, 0.55, 0.10), "broche": cq.Color(0.85, 0.86, 0.88),
     "broche_nez": cq.Color(0.40, 0.40, 0.42),
+    "vis": cq.Color(0.78, 0.79, 0.80), "rondelle": cq.Color(0.86, 0.86, 0.84),
+    "ecrou": cq.Color(0.70, 0.71, 0.73), "ecrou_T": cq.Color(0.85, 0.75, 0.25),
 })
 
 # --------------------------------------------------------------- groupes
@@ -85,8 +91,8 @@ def motor_icl57(L=99.0):
     for sx in (-1, 1):
         for sy in (-1, 1):
             fl = fl.cut(cq.Workplane("XY").center(sx * 23.57, sy * 23.57).circle(2.6).extrude(-10))
-    body = cq.Workplane("XY").workplane(offset=-10).rect(56, 56).extrude(-(L - 10 - 22)).edges("|Z").fillet(3)
-    drv = cq.Workplane("XY").workplane(offset=-(L - 22)).rect(57, 57).extrude(-22).edges("|Z").fillet(4)
+    body = cq.Workplane("XY").workplane(offset=-10).rect(56, 56).extrude(-(L - 10 - 22)).edges("|Z").chamfer(9)
+    drv = cq.Workplane("XY").workplane(offset=-(L - 22)).rect(57, 57).extrude(-22).edges("|Z").chamfer(9)
     conn = cq.Workplane("XY").workplane(offset=-(L - 12)).center(0, 31).rect(30, 8).extrude(-9)
     pil = cq.Workplane("XY").circle(19.05).extrude(1.6)
     shaft = cq.Workplane("XY").workplane(offset=1.6).circle(4).extrude(19.4)
@@ -347,20 +353,32 @@ def motor_screws(adder, tag, axis, sign, p, a_face):
             adder(f"vis_M5x25_moteur_{tag}_{int(du)}_{int(dv)}", place_local(chc(5, 25), axis, sign, q, a_face - sign * 10.0), "inox")
 
 
-for side in ("D", "G"):
-    yy = SY if side == "D" else W_BASE - SY
-    motor_screws(lambda n, s_, c_: add("1_bati", n, s_, c_), f"Y_{side}", "x", 1, (yy, SZ), XFACE_MP001)
-motor_screws(addg, "X", "y", 1, (XS, ZS), -25.5)
-motor_screws(addc, "Z", "z", -1, (ZX, ZY), 426.5)
 # rails X : 12 × M4×14 par rail (tête côté avant)
 for nm, zr in (("bas", 144.0), ("haut", 259.0)):
     for i in range(12):
         yh = -14.5 + 34.5 + 60 * i
         addg(f"vis_M4x14_rail_X_{nm}_{i+1}", place_local(chc(4, 14), "x", 1, (yh, zr), 11.0), "inox")
+        addg(f"ecrou_T_M4_rail_X_{nm}_{i+1}", va._frame(va._proto("tnut", 4), cq.Vector(21.6, yh, zr), cq.Vector(1, 0, 0), cq.Vector(0, 1, 0)), "ecrou_T")
 # rails Z : 7 × M3×12 par rail
 for nm, yr in (("droite", 583.3), ("gauche", 715.5)):
     for i in range(7):
         addc(f"vis_M3x12_rail_Z_{nm}_{i+1}", place_local(chc(3, 12), "x", 1, (yr, 127.5 + 25 + 40 * i), -57.4), "inox")
+        addc(f"ecrou_T_M3_rail_Z_{nm}_{i+1}", va._frame(va._proto("tnut", 3), cq.Vector(-50.4, yr, 127.5 + 25 + 40 * i), cq.Vector(1, 0, 0), cq.Vector(0, 0, 1)), "ecrou_T")
+
+# ================================================================ VISSERIE AUTOMATIQUE (trous des plaques, règles du manuel)
+_G0, _C0, _H0 = 450.0, 350.0 - 649.4, -60.0
+_OFF = {"1_bati": (0, 0, 0), "2_portique": (_G0, 0, 0), "3_chariot_X": (_G0, _C0, 0), "4_chariot_Z": (_G0, _C0, _H0)}
+_P0 = {"1_bati": G["1_bati"], "2_portique": [(n, s.translate(cq.Vector(*_OFF["2_portique"])), c) for n, s, c in gp],
+       "3_chariot_X": [(n, s.translate(cq.Vector(*_OFF["3_chariot_X"])), c) for n, s, c in cx],
+       "4_chariot_Z": [(n, s.translate(cq.Vector(*_OFF["4_chariot_Z"])), c) for n, s, c in cz]}
+_vout, VISSERIE_STATS, VISSERIE_LIBRES = va.build(_P0)
+_dest = {"1_bati": lambda n, s_, c_: add("1_bati", n, s_, c_), "2_portique": addg, "3_chariot_X": addc, "4_chariot_Z": addz}
+for _g, _lst in _vout.items():
+    _o = _OFF[_g]
+    for _n, _s, _k in _lst:
+        _dest[_g](_n, _s.translate(cq.Vector(-_o[0], -_o[1], -_o[2])), _k)
+print("visserie auto :", dict(VISSERIE_STATS))
+print("trous sans vis :", len(VISSERIE_LIBRES))
 
 # ================================================================ COURSES PAR COLLISION
 def bbox(s):
@@ -382,6 +400,9 @@ IGNORE = [  # contacts voulus (vis dans écrous, arbres, paliers, capteurs dans 
 ]
 
 
+FIX = ("vis_", "rondelle_", "ecrou_M", "ecrou_T")
+
+
 def ignored(a, b):
     for p, q in IGNORE:
         if (p in a and q in b) or (p in b and q in a):
@@ -393,6 +414,8 @@ def collisions(groups, only_between=None, thr=1.0):
     items = []
     for gname, lst in groups.items():
         for n, s, c in lst:
+            if n.startswith(FIX) and not n.startswith("vis_a_billes"):
+                continue
             items.append((gname, n, s, bbox(s)))
     out = []
     for i in range(len(items)):
@@ -489,10 +512,45 @@ P = placed(g0, c0, h0)
 # ================================================================ EXPORT
 loc = cq.Location(cq.Vector(W_BASE / 2, -450.0, 40), cq.Vector(0, 0, 1), 90)
 top = cq.Assembly(name="CNC_Teys_Cocset_machine", loc=loc)
+NOMS = [  # préfixe interne -> nom affiché dans Fusion (fonction en clair + référence)
+    ("MP-001", "MP-001 plaque avant droite (moteur Y droit)"), ("MP-002", "MP-002 plaque avant gauche (moteur Y gauche)"),
+    ("MP-003_AR_droite", "MP-003 plaque arrière droite (palier FF12 Y)"), ("MP-003_AR_gauche", "MP-003 plaque arrière gauche (palier FF12 Y)"),
+    ("MP-004", "MP-004 plaque chariot Y droite (sous le portique)"), ("MP-005", "MP-005 plaque chariot Y gauche (sous le portique)"),
+    ("MP-006", "MP-006 flasque droite du portique (moteur X)"), ("MP-007", "MP-007 flasque gauche du portique (palier FF12 X)"),
+    ("MP-008", "MP-008 raidisseur arrière du portique"),
+    ("MP-009_palier_fixe_Y_D", "MP-009 plaque palier FK12 Y droite"), ("MP-009_palier_fixe_Y_G", "MP-009 plaque palier FK12 Y gauche"),
+    ("MP-009_palier_fixe_X", "MP-009 plaque palier FK12 X"),
+    ("MP-010_support_ecrou_Y_droite", "MP-010 bloc écrou à billes Y droit (court)"), ("MP-010_support_ecrou_Y_gauche", "MP-010 bloc écrou à billes Y gauche (court)"),
+    ("MP-011", "MP-011 bloc écrou à billes X (long)"), ("MP-012", "MP-012 bloc écrou à billes Z"),
+    ("MP-013", "MP-013 support chaîne porte-câbles Y"), ("MP-014", "MP-014 plaque broche"),
+    ("MP-015", "MP-015 plaque palier FK12 Z"), ("MP-016", "MP-016 plaque basse chariot X (palier FF12 Z)"),
+    ("MP-017", "MP-017 plaque haute chariot X (moteur Z)"), ("MP-018", "MP-018 plaque arrière chariot X"),
+]
+
+
+def nom_fusion(n):
+    """Nom lisible ; sans accents (le STEP de CadQuery les double-encode et Fusion les affiche mal)."""
+    for k, v in NOMS:
+        if n.startswith(k):
+            n = v
+            break
+    return unicodedata.normalize("NFKD", n).encode("ascii", "ignore").decode()
+
+
 for gname in ("1_bati", "2_portique", "3_chariot_X", "4_chariot_Z"):
     sub = cq.Assembly(name=gname)
+    vis = cq.Assembly(name="visserie_" + gname[2:])
+    used = Counter()
     for n, s, col in P[gname]:
-        sub.add(cq.Workplane().add(s), name=n, color=col)
+        if n.startswith(FIX) and not n.startswith("vis_a_billes"):
+            vis.add(cq.Workplane().add(s), name=n, color=col)
+            continue
+        nm = nom_fusion(n)
+        used[nm] += 1
+        if used[nm] > 1:
+            nm = f"{nm} ({used[nm]})"
+        sub.add(cq.Workplane().add(s), name=nm, color=col)
+    sub.add(vis, name="visserie_" + gname[2:])
     top.add(sub, name=gname)
 top.save(os.path.join(OUT, "CNC_machine_complete.step"))
 
@@ -504,6 +562,8 @@ fus = {
     "course_mm": {"X": round(lims["c"][1] - lims["c"][0], 1), "Y": round(lims["g"][1] - lims["g"][0], 1), "Z": round(lims["h"][1] - lims["h"][0], 1)},
     "position_exportee": {"g": g0, "c": c0, "h": h0},
 }
+report["visserie_auto"] = dict(sorted(VISSERIE_STATS.items()))
+report["trous_sans_vis"] = [f"{a} Ø{b}" for a, b, *_ in VISSERIE_LIBRES]
 json.dump({"fusion": fus, "rapport": report}, open(os.path.join(OUT, "courses.json"), "w"), indent=1, ensure_ascii=False)
 print("courses Fusion :", fus)
 
