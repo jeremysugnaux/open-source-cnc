@@ -6,6 +6,7 @@ import { Vue3D } from './vue3d.js';
 import { analyser } from './gcode.js';
 import { initAtelier, majOutils, majEtatAtelier } from './atelier.js';
 import { initArmoire, majArmoire, resumeArmoire } from './armoire.js';
+import { initSimulation, majSimulation, programmeSimulation, outilSimulation, brutSimulation, peutDemarrer } from './simulation.js';
 import { initListing, chargerListing, majListing } from './listing.js';
 
 const $ = (sel) => document.querySelector(sel);
@@ -28,12 +29,13 @@ function ouvrirWebSocket() {
     else if (m.type === 'console') ajouterConsole(m.sens, m.texte);
     else if (m.type === 'ports') afficherPorts(m.liste);
     else if (m.type === 'reglagesPalpage') remplirReglages(m.reglages);
-    else if (m.type === 'outils') majOutils(m);
+    else if (m.type === 'outils') { majOutils(m); outilSimulation(m); }
     else if (m.type === 'programme') {
       // Programme chargé sur le serveur (par cet onglet ou un autre) : on affiche toujours celui-là
       $('#nomFichier').textContent = m.nom;
       vue.majProgramme(analyser(m.gcode));
       chargerListing(m.gcode, m.nom);
+      programmeSimulation(m.gcode);
     }
     else if (m.type === 'palpageResultat') {
       const r = $('#resultatPalpage');
@@ -95,6 +97,7 @@ function afficherEtat(e) {
   majEtatAtelier(e);
   majArmoire(e);
   majListing(e);
+  majSimulation(e);
   majBandeau(e);
 
   // Overrides : on n'écrase pas le curseur pendant que l'utilisateur le tient
@@ -134,6 +137,7 @@ function majBandeau(e) {
   $('#piedOv').textContent = `Avance ${m.ov?.avance ?? 100} % · Broche ${m.ov?.broche ?? 100} % · Rapides ${m.ov?.rapide ?? 100} %`;
 }
 
+$('#piedVerif').onclick = () => montrer('carteSimulation');
 $('#piedArmoire').onclick = () => montrer('carteArmoire');
 $('#bandeauPause').onclick = () => {
   const enPause = /^(Hold|Door)/.test(etat?.machine.etat || '');
@@ -284,7 +288,8 @@ function chargerProgramme(nom, texte) {
 initAtelier({ envoyer, charger: chargerProgramme });
 initArmoire({ envoyer });
 initListing({ envoyer, charger: chargerProgramme });
-$('#demarrer').onclick = () => envoyer({ type: 'demarrer' });
+initSimulation({ envoyer, vue });
+$('#demarrer').onclick = () => { if (peutDemarrer()) envoyer({ type: 'demarrer' }); };
 $('#pause').onclick = () => envoyer({ type: 'pause' });
 $('#reprendre').onclick = () => envoyer({ type: 'reprendre' });
 $('#arreter').onclick = () => envoyer({ type: 'arreter' });
@@ -322,8 +327,10 @@ function majBrut() {
   Object.assign(brut, { visible: $('#brutVisible').checked, longueur: Number($('#brutL').value), largeur: Number($('#brutW').value), hauteur: Number($('#brutH').value) });
   localStorage.setItem(CLE_BRUT, JSON.stringify(brut));
   vue.majBrut(brut);
+  brutSimulation(brut);
 }
 for (const id of ['#brutVisible', '#brutL', '#brutW', '#brutH']) $(id).onchange = majBrut;
 vue.majBrut(brut);
+brutSimulation(brut);
 
 ouvrirWebSocket();

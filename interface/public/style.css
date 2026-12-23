@@ -165,3 +165,17 @@ button.orange { background: #4d3a14; border-color: var(--alerte); }
 #editeurGcode[hidden] { display: none; }
 #texteGcode { flex: 1; min-height: 160px; resize: none; background: #07090b; color: var(--texte); border: 1px solid var(--accent);
   font: 14px/18px "DejaVu Sans Mono", ui-monospace, monospace; padding: 4px 8px; }
+
+/* Simulation */
+.problemes { list-style: none; margin: 6px 0; padding: 0; }
+.problemes li { border-left: 4px solid var(--alerte); background: #0f1317; padding: 6px 10px; margin: 6px 0; cursor: pointer; }
+.problemes li.grave { border-color: var(--danger); }
+.problemes li:hover { background: #1b2027; }
+.problemes li b { display: block; }
+.resultat.attention { color: var(--alerte); }
+#tableBrides { border-collapse: collapse; margin-top: 6px; }
+#tableBrides th { color: var(--doux); font-weight: 500; font-size: 13px; }
+#tableBrides input { width: 62px; padding: 4px 6px; }
+#verifLigne { width: 90px; }
+#vue3d { position: relative; }
+#alerteChoc { position: absolute; top: 10px; left: 10px; right: 10px; z-index: 2; background: var(--danger); color: #fff; font-weight: 700; padding: 8px 12px; border-radius: 6px; pointer-events: none; }

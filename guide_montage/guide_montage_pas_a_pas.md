@@ -506,7 +506,7 @@ Avec le multimètre, **cordon secteur débranché** :
 1. ☐ Homing **un axe à la fois**, vitesse de recherche lente au début (`seek_mm_per_min` ≈ 800, `feed_mm_per_min` ≈ 100, `pulloff_mm` ≈ 2), main sur l'AU.
 2. ☐ Ordre conseillé : **Z d'abord** (monter), puis X et Y (`cycle` 1 pour Z, 2 pour X et Y).
 3. ☐ Y : régler les deux capteurs pour que le portique s'arrête **d'équerre** (ajuster la position d'un capteur ou un offset de squaring).
-4. ☐ Activer les **limites logicielles** (`soft_limits: true`, `max_travel_mm` X 700, Y 520, Z 100, à ajuster aux vraies courses mesurées).
+4. ☐ Activer les **limites logicielles** (`soft_limits: true`, `max_travel_mm` **X 520, Y 700**, Z 120, à ajuster aux vraies courses mesurées). ⚠️ Le grand axe est **Y** (le long des rails de 900) : le modèle 3D donne X ≈ 557, Y ≈ 759, Z ≈ 152 de butée à butée. Avec X 700, la machine taperait dans la butée. Reporter ensuite les mêmes valeurs dans `interface/public/machine.js` (`COURSE`).
 5. ☐ Faire 10 homings de suite : la position doit revenir au même endroit (comparateur : < 0,05 mm, c'est bien).
 
 ---

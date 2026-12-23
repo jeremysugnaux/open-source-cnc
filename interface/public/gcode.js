@@ -9,20 +9,40 @@ export function nettoyer(texte) {
     .filter((l) => l && l !== '%');
 }
 
+// Numéro de ligne dans le fichier (à partir de 1) de chaque ligne gardée par nettoyer(), comme dans le listing
+export function numerosFichier(texte) {
+  return String(texte).split(/\r?\n/).flatMap((l, i) => (nettoyer(l).length ? [i + 1] : []));
+}
+
 // Renvoie une liste de segments { de, a, rapide, ligne } en coordonnées PIÈCE (mm).
 // Gère G0/G1/G2/G3 (arcs en XY avec I/J ou R), G90/G91, G20/G21.
 export function analyser(texte) {
+  return lire(texte, null).segs;
+}
+
+// Version pour la vérification avant usinage : part de la position actuelle de la machine, suit aussi
+// G53 (coordonnées machine) et G28 / G30 (retour à l'origine), et note si la broche tourne.
+// Renvoie { segs, avis } ; avis = ce qui n'a pas pu être vérifié.
+export function analyserComplet(texte, { wco, mpos }) {
+  return lire(texte, { wco, mpos });
+}
+
+function lire(texte, machineA) {
   const lignes = nettoyer(texte);
+  const numeros = machineA && numerosFichier(texte);
   const segs = [];
-  let pos = { x: 0, y: 0, z: 0 };
-  let absolu = true, mode = 0, pouces = false;
+  const avis = [];
+  const wco = machineA?.wco;
+  let pos = machineA ? { x: machineA.mpos.x - wco.x, y: machineA.mpos.y - wco.y, z: machineA.mpos.z - wco.z } : { x: 0, y: 0, z: 0 };
+  let absolu = true, mode = 0, pouces = false, broche = false, stop = false;
 
   lignes.forEach((brut, ligne) => {
+    if (stop) return;
     const l = brut.toUpperCase();
     const mots = [...l.matchAll(/([A-Z])\s*([-+]?\d*\.?\d+)/g)].map((m) => [m[1], parseFloat(m[2])]);
     const cible = {};
     const arc = {};
-    let machine = false, nonMouvement = false;
+    let machine = false, nonMouvement = false, retour = false;
     for (const [lettre, v] of mots) {
       if (lettre === 'G') {
         if ([0, 1, 2, 3].includes(v)) mode = v;
@@ -31,23 +51,42 @@ export function analyser(texte) {
         else if (v === 20) pouces = true;
         else if (v === 21) pouces = false;
         else if (v === 53) machine = true;
-        else if ([4, 10, 28, 30, 38.2, 38.3, 92].includes(v)) nonMouvement = true;
+        else if ([4, 10, 28, 30, 38.2, 38.3, 92].includes(v)) {
+          nonMouvement = true;
+          if (v === 28 || v === 30) retour = true;
+          else if (v !== 4 && machineA) { stop = true; avis.push(`Ligne ${numeros[ligne]} : G${v} change le zéro ou palpe, la suite n'est pas vérifiée.`); }
+        } else if ((v === 18 || v === 19) && machineA) avis.push(`Ligne ${numeros[ligne]} : arcs en plan G${v} non gérés.`);
+      } else if (lettre === 'M') {
+        if (v === 3 || v === 4) broche = true;
+        else if (v === 5 || v === 2 || v === 30) broche = false;
+        else if (v === 6 && machineA) avis.push(`Ligne ${numeros[ligne]} : changement d'outil (M6), tout est vérifié avec l'outil monté maintenant.`);
       } else if ('XYZ'.includes(lettre)) cible[lettre.toLowerCase()] = v * (pouces ? 25.4 : 1);
       else if ('IJR'.includes(lettre)) arc[lettre] = v * (pouces ? 25.4 : 1);
     }
-    if (machine || nonMouvement || !Object.keys(cible).length) return;
+    if (machineA && retour) {
+      // point intermédiaire, puis zéro machine sur les axes cités (tous si aucun)
+      const passage = { ...pos }, fin = { ...pos };
+      for (const [a, v] of Object.entries(cible)) passage[a] = absolu ? v : pos[a] + v;
+      Object.assign(fin, passage);
+      for (const a of Object.keys(cible).length ? Object.keys(cible) : ['x', 'y', 'z']) fin[a] = -wco[a];
+      segs.push({ de: pos, a: passage, rapide: true, ligne, broche }, { de: passage, a: fin, rapide: true, ligne, broche });
+      pos = fin;
+      return;
+    }
+    if (machineA && machine) for (const a of Object.keys(cible)) cible[a] -= wco[a];
+    if ((machine && !machineA) || nonMouvement || !Object.keys(cible).length) return;
 
     const fin = { ...pos };
-    for (const [a, v] of Object.entries(cible)) fin[a] = absolu ? v : pos[a] + v;
+    for (const [a, v] of Object.entries(cible)) fin[a] = absolu || machine ? v : pos[a] + v;
 
     if (mode === 2 || mode === 3) {
-      for (const p of pointsArc(pos, fin, arc, mode === 2)) { segs.push({ de: pos, a: p, rapide: false, ligne }); pos = p; }
+      for (const p of pointsArc(pos, fin, arc, mode === 2)) { segs.push({ de: pos, a: p, rapide: false, ligne, broche }); pos = p; }
     } else {
-      segs.push({ de: pos, a: fin, rapide: mode === 0, ligne });
+      segs.push({ de: pos, a: fin, rapide: mode === 0, ligne, broche });
     }
     pos = fin;
   });
-  return segs;
+  return { segs, avis };
 }
 
 // Découpe un arc en petits segments (plan XY)

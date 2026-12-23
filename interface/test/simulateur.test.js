@@ -213,7 +213,7 @@ try {
   verifier('bossage : X', wco().x, -150); verifier('bossage : Y', wco().y, -100);
 
   // Palpage dans le vide : doit échouer proprement (ALARM:5)
-  await aller(-600, -450, -60);
+  await aller(-500, -600, -60);
   r = await palper('zeroZPlaque', { epaisseurPlaque: 0, course: 10 });
   console.log('  ', r.texte);
   if (r.ok || etat.machine.etat !== 'Alarm') { echecs++; console.log('ÉCHEC palpage dans le vide non détecté'); } else console.log('OK  palpage dans le vide -> alarme');
@@ -234,7 +234,7 @@ try {
   await palper('zeroZPlaque', { epaisseurPlaque: 0 });
   verifier('outil court : zéro Z', wco().z, -70);
   // capteur
-  await aller(-650, -480, -5);
+  await aller(-480, -480, -5);
   envoyer({ type: 'capteurIci' });
   await attendreQue(() => etat.capteur);
   envoyer({ type: 'mesurerOutil' });
@@ -275,7 +275,7 @@ try {
   envoyer({ type: 'outilActif', id: courte.id });
   await attendre(300);
   envoyer({ type: 'commande', ligne: 'G53 G0 Z-5' });
-  envoyer({ type: 'commande', ligne: 'G10 L2 P1 X-650 Y-500 Z-30' }); // zone libre de la table
+  envoyer({ type: 'commande', ligne: 'G10 L2 P1 X-500 Y-650 Z-30' }); // zone libre de la table
   await attendre(400);
   await attendreQue(() => etat.machine.etat === 'Idle');
   for (const [cle, op] of Object.entries(OPERATIONS)) {

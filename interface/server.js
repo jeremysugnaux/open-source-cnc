@@ -25,7 +25,7 @@ const HOTE = process.env.HOST || '127.0.0.1';
 const SIMULATEUR = 'simulateur';
 
 // ---------------------------------------------------------------- page web
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.ico': 'image/x-icon' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.json': 'application/json; charset=utf-8', '.glb': 'model/gltf-binary' };
 
 const serveurHttp = http.createServer((req, res) => {
   const url = decodeURIComponent(req.url.split('?')[0]);
@@ -52,6 +52,7 @@ const etat = {
   bouton: { etat: 'absent', detail: '', appuye: false }, // bouton Pause / Reprise du pupitre (S5)
   alarme: null,            // dernière alarme { code, texte } (effacée quand la machine repasse en Idle)
   routine: null,           // nom de la routine de palpage en cours
+  simVitesse: null,        // accélération du simulateur (null = machine réelle)
   scene: null,             // pièce virtuelle (simulateur seulement), pour la vue 3D
   outilActif: outils.reglage('outilActif'),  // id de l'outil monté
   capteur: outils.reglage('capteur'),        // { capteurX, capteurY } en coordonnées machine
@@ -110,6 +111,9 @@ async function traiter(m, ws) {
     case 'boutonSim':
       // Bouton Pause / Reprise simulé (panneau Armoire), seulement avec le simulateur
       if (etat.port === SIMULATEUR) bouton.front(!!m.appui);
+      return;
+    case 'simVitesse':
+      if (lien?.sim && m.valeur >= 0.1 && m.valeur <= 100) { lien.sim.acceleration = m.valeur; etat.simVitesse = m.valeur; envoyerEtat(); }
       return;
     case 'simEntree':
       // Boutons « simuler » du panneau Armoire : seulement avec le simulateur
@@ -196,9 +200,11 @@ async function connecter(port, vitesse = 115200) {
   etat.port = port;
   etat.referenceLongueur = null;
   etat.scene = port === SIMULATEUR ? SCENE : null;
+  etat.simVitesse = lien.sim?.acceleration ?? null;
   etat.machine.etat = 'Connexion…';
   viderFile('Reconnexion');
-  minuterieEtat = setInterval(() => lien?.ecrire('?'), 200);
+  // simulateur : état demandé plus souvent, la vue 3D suit mieux (rien ne passe par un câble)
+  minuterieEtat = setInterval(() => lien?.ecrire('?'), port === SIMULATEUR ? 50 : 200);
   console_('info', `Connecté ${port === SIMULATEUR ? 'au simulateur' : `à ${port}`}`);
   envoyerEtat();
   // Dans le simulateur, on monte un outil de la longueur enregistrée dans la bibliothèque
@@ -217,6 +223,7 @@ function nettoyer(raison) {
   etat.connecte = false;
   etat.port = null;
   etat.scene = null;
+  etat.simVitesse = null;
   etat.machine.etat = 'Déconnecté';
   etat.travail.enCours = false;
   etat.travail.enPause = false;
