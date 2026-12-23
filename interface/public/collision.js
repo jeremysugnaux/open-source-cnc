@@ -116,7 +116,7 @@ export function chocsPosition(mpos, mobiles, obstacles, bati, tableZ) {
 }
 
 // Profil de l'outil : hauteur du tranchant à la distance r de l'axe
-function profil(outil, rayon) {
+export function profil(outil, rayon) {
   switch (outil?.type) {
     case 'hemispherique': return (r) => rayon - Math.sqrt(Math.max(rayon * rayon - r * r, 0));
     case 'chanfrein': case 'gravure': return (r) => r;      // pointe à 90°
@@ -125,12 +125,12 @@ function profil(outil, rayon) {
   }
 }
 
-class Matiere {
-  constructor(brut, rayon, longueur) {
+export class Matiere {
+  constructor(brut, rayon, longueur, pas = null) {
     this.b = brut;
     const l = brut.max[0] - brut.min[0], w = brut.max[1] - brut.min[1];
     // maille fine, mais au plus 400 000 cases et un temps de calcul raisonnable sur les longs programmes
-    this.pas = Math.max(0.25, Math.min(rayon / 4, 1), Math.sqrt((l * w) / 400000), Math.cbrt((longueur * Math.PI * rayon * rayon) / 1.5e8));
+    this.pas = pas ?? Math.max(0.25, Math.min(rayon / 4, 1), Math.sqrt((l * w) / 400000), Math.cbrt((longueur * Math.PI * rayon * rayon) / 1.5e8));
     this.nx = Math.max(1, Math.round(l / this.pas)); this.ny = Math.max(1, Math.round(w / this.pas));
     this.dx = l / this.nx; this.dy = w / this.ny;
     this.h = new Float32Array(this.nx * this.ny).fill(brut.max[2]);

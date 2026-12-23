@@ -99,7 +99,7 @@ async function choisirModele() {
     const nom = detaillee ? 'detaillee' : 'legere';
     const json = await (await fetch(`modele/machine_${nom}.json`)).json();
     calage = calerModele(json);
-    await vue.chargerModele(choix === 'aucun' ? null : `modele/machine_${nom}.glb`, calage, { ombres: detaillee && choix !== 'aucun' });
+    await vue.chargerModele(choix === 'aucun' ? null : `modele/machine_${nom}.glb`, calage, { ombres: detaillee && choix !== 'aucun', fin: detaillee });
     info.textContent = choix === 'aucun' ? 'Machine cachée, mais toujours prise en compte dans la vérification.'
       : choix === 'detaillee' && !detaillee ? 'La version détaillée n’est pas installée sur cet appareil (voir README) : version légère affichée.'
         : detaillee ? 'Version détaillée.' : 'Version légère, sans visserie.';

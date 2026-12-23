@@ -6,9 +6,10 @@ Le STEP a 4 groupes : 1_bati (fixe), 2_portique (axe Y), 3_chariot_X, 4_chariot_
 
 Sortie, dans public/modele/ :
   <nom>.glb   les pièces, fusionnées par groupe et par couleur (peu d'objets = affichage rapide) ;
-              la visserie est à part pour pouvoir la cacher
+              la visserie est à part pour pouvoir la cacher, et ce qui tourne avec les vis à billes aussi
+              (le filet des vis n'y est pas : l'interface le dessine)
   <nom>.json  position de la pointe d'outil, courses de butée à butée, et boîte englobante de
-              chaque pièce (sert aux alertes de collision)
+              chaque pièce (sert aux alertes de collision), axe des vis à billes
 
 Installation : pip install cadquery numpy      (environ 1 minute de calcul)
 Exemples :
@@ -16,7 +17,7 @@ Exemples :
   python convertir_machine.py machine.step courses.json machine_detaillee         (pas dans Git : gros fichier,
       et avec les modèles JLCMC dedans il ne doit pas être publié, licence du fournisseur)
 """
-import argparse, json, os, struct, time
+import argparse, json, os, re, struct, time
 from collections import defaultdict
 import numpy as np
 from OCP.STEPCAFControl import STEPCAFControl_Reader
@@ -34,6 +35,8 @@ from OCP.TopLoc import TopLoc_Location
 from OCP.BRep import BRep_Tool
 
 GROUPES = ["1_bati", "2_portique", "3_chariot_X", "4_chariot_Z"]
+# pièces entraînées par un moteur : vis à billes, accouplement, arbre
+TOURNE = re.compile(r"vis a billes ([XYZ](?: [DG])?) |accouplement CXGB ([XYZ](?: [DG])?)$|moteur iCL57 axe ([XYZ](?: [DG])?) arbre")
 UNITE = 0.02  # mm par pas : les positions sont rangées en entiers 16 bits (±655 mm)
 
 args = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -107,8 +110,9 @@ def facettes(forme, grossier=False):
     return (np.vstack(P), np.vstack(N), np.vstack(T)) if P else None
 
 
-lots = defaultdict(list)   # (groupe, visserie ?, couleur) -> [(P, N, T)]
+lots = defaultdict(list)   # (groupe, famille, couleur) -> [(P, N, T)]
 boites = []
+vis_billes = {}            # « Y D », « Y G », « X », « Z » -> boîte de la partie filetée
 pointe = None
 
 
@@ -141,9 +145,18 @@ def parcourir(l, chemin, loc):
     if n.startswith("fraise"):   # l'outil est dessiné par l'interface, selon la bibliothèque d'outils
         pointe = [float((P[:, 0].min() + P[:, 0].max()) / 2), float((P[:, 1].min() + P[:, 1].max()) / 2), float(P[:, 2].min())]
         return
-    lots[(groupe, vis, couleur(n, l, o))].append((P, N, T))
+    boite = {"groupe": groupe, "nom": n, "min": np.round(P.min(0), 2).tolist(), "max": np.round(P.max(0), 2).tolist()}
     if not vis:
-        boites.append({"groupe": groupe, "nom": n, "min": np.round(P.min(0), 2).tolist(), "max": np.round(P.max(0), 2).tolist()})
+        boites.append(boite)
+    famille = "visserie" if vis else "pieces"
+    tourne = TOURNE.match(n)
+    if tourne:
+        axe = next(x for x in tourne.groups() if x)
+        if n.endswith("filetee"):
+            vis_billes[axe] = {k: v for k, v in boite.items() if k != "nom"}
+            return
+        famille = "tourne_" + axe.replace(" ", "_")
+    lots[(groupe, famille, couleur(n, l, o))].append((P, N, T))
 
 
 inconnus = set()
@@ -181,7 +194,7 @@ total = 0
 parents = {}
 for g in GROUPES:
     parents[g] = len(noeuds); noeuds.append({"name": g, "children": []})
-for (g, vis, rvb), pieces in sorted(lots.items()):
+for (g, famille, rvb), pieces in sorted(lots.items()):
     P, N, T, base = [], [], [], 0
     for p, n, t in pieces:
         P.append(p); N.append(n); T.append(t + base); base += len(p)
@@ -197,7 +210,7 @@ for (g, vis, rvb), pieces in sorted(lots.items()):
         "POSITION": ajouter(pq, "VEC3", 5122, 34962, bornes=True), "NORMAL": ajouter(nq, "VEC3", 5120, 34962, norme=True)},
         "indices": ajouter(idx, "SCALAR", 5125, 34963), "material": len(materiaux) - 1}]})
     noeuds[parents[g]]["children"].append(len(noeuds))
-    noeuds.append({"name": f"{'visserie' if vis else 'pieces'}_{len(noeuds)}", "mesh": len(maillages) - 1, "scale": [UNITE] * 3})
+    noeuds.append({"name": f"{famille}_{len(noeuds)}", "mesh": len(maillages) - 1, "scale": [UNITE] * 3})
     total += len(T)
 for n in noeuds:
     if n.get("children") == []:
@@ -217,5 +230,5 @@ fusion = json.load(open(a.courses, encoding="utf-8"))["fusion"]
 nez = min(b["min"][2] for b in boites if b["groupe"] == "4_chariot_Z")
 with open(os.path.join(a.sortie, a.nom + ".json"), "w", encoding="utf-8") as f:
     json.dump({"source": os.path.basename(a.step), "pointe": [round(v, 2) for v in pointe], "sortieOutil": round(nez - pointe[2], 2),
-               "butees": {k.lower(): [fusion[k]["min"], fusion[k]["max"]] for k in "XYZ"}, "boites": boites}, f, ensure_ascii=False, separators=(",", ":"))
+               "butees": {k.lower(): [fusion[k]["min"], fusion[k]["max"]] for k in "XYZ"}, "vis": vis_billes, "boites": boites}, f, ensure_ascii=False, separators=(",", ":"))
 print(f"{a.nom} : {total} triangles, {len(maillages)} objets, {(len(binaire) + len(j)) / 1e6:.1f} Mo, pointe {pointe}, {time.time() - t0:.0f} s")

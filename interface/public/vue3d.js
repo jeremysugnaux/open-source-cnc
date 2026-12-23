@@ -6,7 +6,14 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { COURSE, TABLE_Z, decalageOutil, translationGroupe } from './machine.js';
+import { Usinage } from './usinage.js';
+import { creerMatiere } from './matiere3d.js';
+import { creerCoupe } from './fraise3d.js';
+import { creerFilet } from './visbilles.js';
+import { COURSE, TABLE_Z, angleVis, decalageOutil, translationGroupe } from './machine.js';
+
+// La fraise tourne au ralenti : à 10 000 tr/min on ne verrait qu'un flou
+const TOURS_FRAISE = 1.5; // tours par seconde à l'écran
 
 const COULEURS = { rapide: 0x4a5566, coupe: 0x3d8bfd, fait: 0x2fbf71, trace: 0xe5484d };
 
@@ -20,8 +27,12 @@ export class Vue3D {
     this.aRedessiner = true; // on ne redessine que si quelque chose a changé
     this.affiche = { x: 0, y: 0, z: 0 };  // position dessinée (glisse vers la position reçue)
     this.groupes = {};       // groupes mobiles du modèle 3D
+    this.usinage = new Usinage();
+    this.fraiseSeule = false;
 
     this.scene = new THREE.Scene();
+    this.decor = new THREE.Group();  // plateau et martyr
+    this.scene.add(this.decor);
     this.scene.background = new THREE.Color(0x0e1014);
     this.camera = new THREE.PerspectiveCamera(40, 1, 1, 10000);
     this.camera.up.set(0, 0, 1);
@@ -63,7 +74,8 @@ export class Vue3D {
     this.#redimensionner();
     this.vue('iso');
     const boucle = () => {
-      const bouge = this.#animer();
+      const tourne = this.#tournerFraise();
+      const bouge = this.#animer() || tourne;
       this.controles.update();
       if (bouge || this.aRedessiner) { this.aRedessiner = false; this.rendu.render(this.scene, this.camera); }
       requestAnimationFrame(boucle);
@@ -86,7 +98,7 @@ export class Vue3D {
       const m = new THREE.Mesh(new THREE.BoxGeometry(...t), new THREE.MeshStandardMaterial({ color: i ? 0x8a6f4d : 0xb39768, roughness: 0.95 }));
       m.position.set(...p.min.map((v, k) => v + t[k] / 2));
       m.receiveShadow = true;
-      this.scene.add(m);
+      this.decor.add(m);
     }
     // quadrillage tous les 50 mm sur le martyr
     const { min, max } = plaques[0], pts = [], zg = max[2] + 0.2;
@@ -94,11 +106,11 @@ export class Vue3D {
     for (let gy = min[1]; gy <= max[1] + 0.1; gy += 50) pts.push(min[0], gy, zg, max[0], gy, zg);
     const geo = new THREE.BufferGeometry();
     geo.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
-    this.scene.add(new THREE.LineSegments(geo, new THREE.LineBasicMaterial({ color: 0x6b5433 })));
+    this.decor.add(new THREE.LineSegments(geo, new THREE.LineBasicMaterial({ color: 0x6b5433 })));
   }
 
   // Charge le modèle de la machine. calage = calerModele(json) de machine.js. url null = pas de modèle.
-  async chargerModele(url, calage, { ombres = false } = {}) {
+  async chargerModele(url, calage, { ombres = false, fin = false } = {}) {
     const demande = this.demandeModele = Symbol('modele');
     const gltf = url && await new GLTFLoader().loadAsync(url);
     if (demande !== this.demandeModele) return; // un autre choix a été fait entre-temps
@@ -109,19 +121,59 @@ export class Vue3D {
     }
     if (!this.plateauPose) { this.plateauPose = true; this.#plateau(calage.plateau); }
     this.groupes = {};
+    this.vis = [];
     this.calage = calage;
-    this.broche.visible = !url;
     this.rendu.shadowMap.enabled = this.soleil.castShadow = ombres;
     if (gltf) {
       this.modele = gltf.scene;
       this.modele.position.set(...calage.origine.map((v) => -v));
       for (const g of [...this.modele.children]) this.groupes[g.name] = g;
+      this.#visBilles(calage.vis, fin);
       this.modele.traverse((o) => { if (o.isMesh) o.castShadow = o.receiveShadow = ombres; });
       this.scene.add(this.modele);
       this.montrerVisserie(this.visserie ?? true);
     }
+    this.#montrerMachine();
     this.scene.traverse((o) => { if (o.material) o.material.needsUpdate = true; }); // ombres activées ou non
     this.#placer(this.affiche);
+  }
+
+  // Vis à billes : un pivot sur l'axe de chaque vis, avec le filet et tout ce que le moteur entraîne
+  #visBilles(liste, fin) {
+    for (const [nom, v] of Object.entries(liste)) {
+      const k = 'XYZ'.indexOf(nom[0]), groupe = this.groupes[v.groupe];
+      if (!groupe) continue;
+      const pivot = new THREE.Group();
+      pivot.position.set(...v.min.map((x, i) => (i === k ? x : (x + v.max[i]) / 2)));
+      const filet = creerFilet(v.max[k] - v.min[k], fin);
+      if (k === 0) filet.rotation.y = Math.PI / 2; else if (k === 1) filet.rotation.x = -Math.PI / 2; // dessiné le long de Z
+      pivot.add(filet);
+      for (const o of groupe.children.filter((x) => x.name.startsWith(`tourne_${nom.replace(' ', '_')}_`))) {
+        o.position.sub(pivot.position);
+        pivot.add(o);
+      }
+      groupe.add(pivot);
+      this.vis.push({ nom, axe: 'xyz'[k], pivot });
+    }
+  }
+
+  // Comme dans une CAO : seulement la fraise, la pièce, les brides et le parcours
+  montrerFraiseSeule(oui) {
+    this.fraiseSeule = oui;
+    this.#montrerMachine();
+  }
+
+  #montrerMachine() {
+    const oui = !this.fraiseSeule;
+    if (this.modele) this.modele.visible = oui;
+    this.broche.visible = oui && !this.modele;
+    this.decor.visible = this.volume.visible = this.groupeSimulateur.visible = oui;
+    this.aRedessiner = true;
+  }
+
+  montrerParcours(oui) {
+    this.groupeProgramme.visible = this.traceLigne.visible = oui;
+    this.aRedessiner = true;
   }
 
   montrerVisserie(oui) {
@@ -153,10 +205,11 @@ export class Vue3D {
 
   // Fraise de la bibliothèque : diamètre, longueur sortie, longueur utile et forme du bout
   majOutil(o) {
-    const cle = JSON.stringify([o?.type, o?.diametre, o?.longueur_sortie, o?.longueur_coupe]);
+    const cle = JSON.stringify([o?.type, o?.diametre, o?.longueur_sortie, o?.longueur_coupe, o?.dents]);
     if (cle === this.cleOutil) return;
     this.cleOutil = cle;
     this.dec = decalageOutil(o);
+    this.usinage.outil(o);
     if (this.fraise) { this.outil.remove(this.fraise); this.fraise.traverse((x) => { x.geometry?.dispose(); x.material?.dispose(); }); }
     this.fraise = new THREE.Group();
     const r = (o?.diametre || 6) / 2, sortie = 30 + this.dec;
@@ -168,15 +221,13 @@ export class Vue3D {
       m.position.z = z;
       this.fraise.add(m);
     };
-    const cylindre = (z0, z1, rayon, couleur, rBas = rayon) => z1 - z0 > 1e-3 && ajouter(new THREE.CylinderGeometry(rayon, rBas, z1 - z0, 32), (z0 + z1) / 2, couleur);
+    const cylindre = (z0, z1, rayon, couleur) => z1 - z0 > 1e-3 && ajouter(new THREE.CylinderGeometry(rayon, rayon, z1 - z0, 32), (z0 + z1) / 2, couleur);
     if (o?.type === 'palpeur') {
       ajouter(new THREE.SphereGeometry(r, 24, 16), r, 0xc03030);
       cylindre(r, Math.min(15, sortie), Math.max(r * 0.6, 0.4), 0xd0d4da);
       cylindre(Math.min(15, sortie), sortie, 10, 0x3a4048);
     } else {
-      if (o?.type === 'hemispherique') ajouter(new THREE.SphereGeometry(r, 32, 16), r, 0xf2b84b);
-      else if (bout) cylindre(0, bout, r, 0xf2b84b, 0.05);
-      cylindre(bout, Math.max(utile, bout), r, 0xf2b84b);       // doré : partie qui coupe
+      this.fraise.add(creerCoupe(o, Math.max(utile, bout), bout)); // doré : partie qui coupe
       cylindre(Math.max(utile, bout), sortie, r, 0xd0d4da);     // gris : queue
     }
     this.fraise.position.z = -this.dec;
@@ -218,7 +269,17 @@ export class Vue3D {
       const t = translationGroupe(nom, m), d = translationGroupe(nom, this.calage.depart);
       g.position.set(t[0] + d[0], t[1] + d[1], t[2] + d[2]);
     }
+    for (const v of this.vis || []) v.pivot.rotation[v.axe] = angleVis(v.nom, m) % (2 * Math.PI);
     this.aRedessiner = true;
+  }
+
+  // Sens horaire vu de dessus (M3), tant que la broche tourne
+  #tournerFraise() {
+    const t = performance.now(), dt = Math.min(0.1, (t - (this.tFraise || t)) / 1000);
+    this.tFraise = t;
+    if (!this.brocheTourne || this.apercuPos) return false;
+    this.fraise.rotation.z = (this.fraise.rotation.z - 2 * Math.PI * TOURS_FRAISE * dt) % (2 * Math.PI);
+    return true;
   }
 
   // Entre deux positions reçues, la machine glisse au lieu de sauter
@@ -301,6 +362,16 @@ export class Vue3D {
     this.aRedessiner = true;
   }
 
+  // Enlève la matière traversée par l'outil depuis la position précédente
+  majUsinage(machine, travail) {
+    const { mpos: m, wpos: w } = machine;
+    this.brocheTourne = machine.broche > 0 && this.usinage.coupe; // un palpeur ne tourne pas
+    if (this.usinage.avancer(w, travail, machine.etat, { x: m.x - w.x, y: m.y - w.y, z: m.z - w.z })) {
+      this.matiere?.actualiser();
+      this.aRedessiner = true;
+    }
+  }
+
   effacerTrace() {
     this.aRedessiner = true;
     this.traceN = 0;
@@ -310,6 +381,7 @@ export class Vue3D {
   // Segments du programme (voir gcode.js)
   majProgramme(segments) {
     this.segments = segments;
+    this.usinage.programme(segments);
     this.groupeProgramme.clear();
     this.aRedessiner = true;
     if (!segments.length) return;
@@ -341,18 +413,16 @@ export class Vue3D {
     this.aRedessiner = true;
   }
 
-  // Brut posé sous le zéro pièce : X 0..longueur, Y 0..largeur, Z -hauteur..0
+  // Brut neuf posé sous le zéro pièce : X 0..longueur, Y 0..largeur, Z -hauteur..0
   majBrut(brut) {
+    this.matiere?.liberer();
+    this.matiere = null;
     this.groupePiece.clear();
     this.aRedessiner = true;
-    if (!brut?.visible || !(brut.longueur > 0 && brut.largeur > 0 && brut.hauteur > 0)) return;
-    const m = new THREE.Mesh(
-      new THREE.BoxGeometry(brut.longueur, brut.largeur, brut.hauteur),
-      new THREE.MeshLambertMaterial({ color: 0xb89a6a, transparent: true, opacity: 0.35, depthWrite: false }),
-    );
-    m.position.set(brut.longueur / 2, brut.largeur / 2, -brut.hauteur / 2);
-    this.groupePiece.add(m, new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry), new THREE.LineBasicMaterial({ color: 0xb89a6a })));
-    this.groupePiece.children[1].position.copy(m.position);
+    this.usinage.brut(brut?.visible ? brut : null);
+    if (!this.usinage.matiere) return;
+    this.matiere = creerMatiere(this.usinage.matiere);
+    this.groupePiece.add(this.matiere.objet);
   }
 
   // Pièce virtuelle du simulateur (null pour la cacher)

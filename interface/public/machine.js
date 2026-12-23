@@ -16,6 +16,13 @@ const PLATEAU_STEP = [
   { nom: 'martyr', min: [-300, -272.5, 58], max: [300, 272.5, 70] },
   { nom: 'base MDF', min: [-307.5, -447.5, 40], max: [307.5, 447.5, 58] },
 ];
+export const PAS_VIS = 5;             // mm par tour : vis à billes SFU1605, pas à droite
+const AXE_VIS = { X: 'x', Y: 'y', Z: 'z' };
+
+// Angle (radians) d'une vis à billes (« X », « Y D », « Y G » ou « Z ») pour une position machine :
+// l'écrou ne tourne pas, il avance de 5 mm par tour
+export const angleVis = (nom, m) => (-2 * Math.PI * m[AXE_VIS[nom[0]]]) / PAS_VIS;
+
 export const TABLE_Z = -114.8;        // dessus du martyr en Z machine (contrôlé par test/collision.test.js)
 
 // Décalage de la pointe selon l'outil monté : plus long que la référence = pointe plus bas
@@ -43,6 +50,7 @@ export function calerModele(modele) {
   });
   return {
     origine, depart,
+    vis: modele.vis || {}, // dans le repère du STEP, comme le .glb
     pieces: modele.boites.map((b) => deplacer(b, translationGroupe(b.groupe, depart))), // à la position 0, 0, 0
     plateau: PLATEAU_STEP.map((b) => deplacer(b)),
   };

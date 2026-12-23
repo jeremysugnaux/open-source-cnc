@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { COURSE, TABLE_Z, RECUL_ORIGINE, calerModele, decalageOutil } from '../public/machine.js';
+import { COURSE, TABLE_Z, RECUL_ORIGINE, PAS_VIS, angleVis, calerModele, decalageOutil } from '../public/machine.js';
 import { verifier, cylindreTouche, boiteTouche, chocsPosition, preparerMobiles } from '../public/collision.js';
 import { analyserComplet } from '../public/gcode.js';
 
@@ -92,4 +92,12 @@ test('outil court : l’écrou touche le brut ; outil long : non', () => {
 test('G28 G91 Z0 (Fusion) remonte, G92 est signalé', () => {
   assert.deepEqual(lancer(`${DEBUT}G1 Z-5 F300\nG1 X50\nG28 G91 Z0\nG90\nG0 X90 Y70`).problemes, []);
   assert.equal(lancer(`${DEBUT}G92 X0`).avis.length, 1);
+});
+
+test('vis à billes : un tour pour 5 mm, l’écrou reste dans le filet', () => {
+  assert.deepEqual(Object.keys(calage.vis).sort(), ['X', 'Y D', 'Y G', 'Z']);
+  assert.ok(Math.abs(angleVis('Y D', { x: 0, y: -5, z: 0 }) - 2 * Math.PI) < 1e-9);
+  // filet à droite : à un angle fixe, il avance de pas × angle / 2π dans le sens opposé à la rotation de la vis
+  const m = { x: 12, y: 0, z: 0 };
+  assert.ok(Math.abs((-angleVis('X', m) / (2 * Math.PI)) * PAS_VIS - 12) < 1e-9);
 });

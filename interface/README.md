@@ -33,7 +33,7 @@ npm install
 npm start
 ```
 
-## Ce qui marche (v0.6)
+## Ce qui marche (v0.7)
 
 | Fonction | Détail |
 |---|---|
@@ -45,7 +45,7 @@ npm start
 | Broche | Marche M3 avec vitesse, arrêt M5 |
 | Programme | Chargement d'un fichier G-code, démarrer, pause, reprendre, arrêter (pause puis reset, sans perdre la position) |
 | Listing G-code | Le programme ligne par ligne (commentaires compris, numéros de ligne du fichier), ligne en cours surlignée, défilement automatique pendant l'usinage ; on peut faire défiler à la main (la liste reprend la ligne en cours après 5 s, ou bouton « Ligne en cours »). **Modifier** : éditeur de texte, « Appliquer » recharge le programme et la vue 3D, « Télécharger » enregistre le .nc (bloqué pendant l'usinage). **Démarrer à la ligne** : clic sur une ligne, puis remise en place sûre (voir plus bas) |
-| Vue 3D | **Ta vraie machine** (modèle 3D du dossier `mecanique/bati_3d/`) qui bouge avec les axes, plateau et martyr, parcours du programme avec les arcs, outil en direct, trace de l'outil, brut à dimensions réglables, pièce virtuelle du simulateur, vues iso / dessus / face |
+| Vue 3D | **Ta vraie machine** (modèle 3D du dossier `mecanique/bati_3d/`) qui bouge avec les axes, plateau et martyr, parcours du programme avec les arcs, outil en direct, trace de l'outil, brut à dimensions réglables **qui se creuse là où passe la fraise**, case **Fraise seule** (machine cachée, comme dans une CAO), vis à billes et fraise qui tournent, pièce virtuelle du simulateur, vues iso / dessus / face |
 | Simulation | Vérification automatique du programme avant de lancer (courses, chocs, rapides dans la matière), brides, aperçu de la machine à n'importe quelle ligne, vitesse du simulateur × 1 à × 20 (voir plus bas) |
 | Réglages en direct | Avance 10–200 %, broche 10–200 %, rapides 25/50/100 %, utilisables pendant l'usinage (commandes temps réel FluidNC) |
 | Palpage guidé | Zéro Z avec plaque, coin (4 coins, X+Y+Z), centre de trou, centre de bossage, voyant du palpeur |

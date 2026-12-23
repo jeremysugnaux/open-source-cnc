@@ -92,6 +92,7 @@ function afficherEtat(e) {
   for (const id of ['#deverrouiller', '#origine', '#reset', '#stopJog']) $(id).disabled = !e.connecte;
 
   vue.majPosition(m.mpos, m.wpos);
+  vue.majUsinage(m, t);
   vue.majAvancement(t.enCours || t.faites ? t.faites : 0);
   vue.majSimulateur(e.scene);
   majEtatAtelier(e);
@@ -318,6 +319,20 @@ for (const b of $$('[data-rapide]')) b.onclick = () => envoyer({ type: 'override
 // ---------------------------------------------------------------- vue 3D
 for (const b of $$('[data-vue]')) b.onclick = () => vue.vue(b.dataset.vue);
 $('#effacerTrace').onclick = () => vue.effacerTrace();
+// Cases à cocher de la vue, gardées d'une fois à l'autre
+for (const [id, cle, appliquer] of [
+  ['#fraiseSeule', 'cnc.fraiseSeule', (oui) => vue.montrerFraiseSeule(oui)],
+  ['#parcoursVisible', 'cnc.parcours', (oui) => vue.montrerParcours(oui)],
+]) {
+  const memo = localStorage.getItem(cle);
+  if (memo !== null) $(id).checked = memo === '1';
+  appliquer($(id).checked);
+  $(id).onchange = () => {
+    localStorage.setItem(cle, $(id).checked ? '1' : '0');
+    appliquer($(id).checked);
+    if (id === '#fraiseSeule') vue.vue($(id).checked ? 'programme' : 'iso');
+  };
+}
 
 const CLE_BRUT = 'cnc.brut';
 const brut = { visible: false, longueur: 100, largeur: 80, hauteur: 20, ...JSON.parse(localStorage.getItem(CLE_BRUT) || '{}') };
@@ -330,6 +345,7 @@ function majBrut() {
   brutSimulation(brut);
 }
 for (const id of ['#brutVisible', '#brutL', '#brutW', '#brutH']) $(id).onchange = majBrut;
+$('#brutNeuf').onclick = () => vue.majBrut(brut);
 vue.majBrut(brut);
 brutSimulation(brut);
 

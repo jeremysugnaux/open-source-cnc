@@ -133,14 +133,17 @@
         <button data-vue="iso">Iso</button><button data-vue="dessus">Dessus</button><button data-vue="face">Face</button>
         <button data-vue="programme">Cadrer le programme</button>
         <button id="effacerTrace" title="Effacer la trace rouge laissée par l'outil">Effacer la trace</button>
+        <label title="Cache la machine : il ne reste que la fraise, la pièce et le parcours"><input id="fraiseSeule" type="checkbox"> Fraise seule</label>
+        <label title="Lignes du programme et trace de l'outil"><input id="parcoursVisible" type="checkbox" checked> Parcours</label>
         <span class="espace"></span>
         <label><input id="brutVisible" type="checkbox"> Brut</label>
         <label><input id="brutL" type="number" step="1" title="Longueur X"> ×</label>
         <label><input id="brutW" type="number" step="1" title="Largeur Y"> ×</label>
         <label><input id="brutH" type="number" step="1" title="Hauteur Z"> mm</label>
+        <button id="brutNeuf" title="Remet une pièce non usinée">Brut neuf</button>
       </div>
       <div id="vue3d"><div id="alerteChoc" hidden></div></div>
-      <p class="petit">Clic gauche : tourner · clic droit : déplacer · molette : zoom. Bleu = coupe, gris = rapides, vert = déjà fait, rouge = trace de l'outil. Le brut est posé sous le zéro pièce (X0 Y0 = coin avant-gauche, Z0 = dessus).</p>
+      <p class="petit">Clic gauche : tourner · clic droit : déplacer · molette : zoom. Bleu = coupe, gris = rapides, vert = déjà fait, rouge = trace de l'outil. Le brut est posé sous le zéro pièce (X0 Y0 = coin avant-gauche, Z0 = dessus) et se creuse là où passe la fraise.</p>
     </section>
 
     <!-- Simulation -->

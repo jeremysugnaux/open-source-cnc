@@ -33,7 +33,7 @@ button.principal { background: var(--accent); border-color: var(--accent); }
 button.danger { background: #3a1f22; border-color: var(--danger); color: #ffb3b5; }
 button.actif { border-color: var(--accent); background: #233652; }
 input[type=number] { width: 90px; }
-label { display: inline-flex; align-items: center; gap: 6px; margin: 4px 12px 4px 0; }
+label { white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; margin: 4px 12px 4px 0; }
 
 .ligne { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
 .petit { color: var(--doux); font-size: 13px; }
