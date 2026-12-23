@@ -82,9 +82,9 @@ def couleur(nom_piece, *etiquettes):
     return (0.12, 0.12, 0.13) if nom_piece.startswith("moteur") else (0.7, 0.7, 0.72)
 
 
-def facettes(forme):
+def facettes(forme, grossier=False):
     """Points, normales et triangles d'une pièce. Les points ne sont pas partagés entre deux faces : arêtes nettes."""
-    BRepMesh_IncrementalMesh(forme, FLECHE, False, ANGLE, True)
+    BRepMesh_IncrementalMesh(forme, *((0.4, False, 0.6) if grossier and not a.leger else (FLECHE, False, ANGLE)), True)
     P, N, T, base = [], [], [], 0
     e = TopExp_Explorer(forme, TopAbs_FACE)
     while e.More():
@@ -128,7 +128,8 @@ def parcourir(l, chemin, loc):
     vis = any("visserie" in c for c in chemin)
     if vis and a.leger:
         return
-    f = facettes(formes.GetShape_s(o))
+    # les moteurs JLCMC pèsent plus de la moitié du modèle : facettes un peu plus grosses, ça ne se voit pas
+    f = facettes(formes.GetShape_s(o), grossier=(nom(l) or nom(o)).startswith("moteur"))
     if f is None:
         return
     P, N, T = f
