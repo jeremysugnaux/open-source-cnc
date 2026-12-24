@@ -87,7 +87,7 @@ La prise automatique de l'aspirateur ne convient pas pour la CNC : la broche est
 
 Proposition (non dessinée dans le schéma, à valider) :
 
-- FluidNC : déclarer `coolant: mist_pin` (M7) sur une sortie libre de la carte relais PiBot. M8 (`flood_pin`) reste libre pour la pompe de la broche à eau si elle est retenue.
+- FluidNC : déclarer `coolant: mist_pin` (M7) sur une sortie libre de la carte relais PiBot. M8 (`flood_pin`, io.5) sert depuis le 24 déc. à la LED du bouton Play : une pompe de broche à eau irait sur K1.
 - La sortie PiBot commande la bobine 24 V d'un **contacteur modulaire Finder 22.32** (25 A, Conrad 1217470) plutôt qu'un petit relais 6 A : le moteur d'aspirateur a un fort courant d'appel.
 - Le contacteur alimente une **prise T13** (prise sur rail DIN ou prise saillie sur le flanc de l'armoire) après K1, protégée par le C10 existant ou une borne fusible dédiée. L'aspirateur reste sur « marche » (ou en mode prise automatique désactivé) et démarre/s'arrête avec M7/M9.
 - Dans le G-code (post-processeur Fusion 360/gSender) : M7 après M3, M9 en fin de programme. FluidNC n'a pas de temporisation d'arrêt ; ajouter `G4 P5` avant M9 si on veut vider le tuyau.

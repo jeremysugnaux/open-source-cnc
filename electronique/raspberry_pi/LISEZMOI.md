@@ -1,5 +1,7 @@
 # Bouton bleu S4 (allumer / éteindre le Pi) et LED d'état
 
+> **Plus utilisé depuis le 24 déc. 2026** (schéma rév. N) : FigUI est dans la PiBot, en Wi-Fi. S4 est devenu le bouton Play et S5 le bouton Pause, branchés sur la PiBot (folio 10 du schéma). Gardé pour mémoire, **ne pas câbler d'après cette page**.
+
 Schéma : folio 10 du schéma QET (`electronique/qet/`), rév. K du 22 déc. 2026. S4 est dans le pupitre (fils 10, 11, 12 et 7 du câble W5, folio 12). Le plan d'implantation le montre encore sur le flanc.
 Références et prix : `achats/liste_achat_v2.md`.
 

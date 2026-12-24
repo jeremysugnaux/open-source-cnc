@@ -76,15 +76,15 @@ Testé avec QElectroTech 0.90 (Linux) le 14 décembre 2026 : le fichier s'ouvre 
 | 1 | Page de garde, sommaire, points à vérifier, sécurité |
 | 2 | **Synthèse** : vue d'ensemble de toute l'armoire sur une page (blocs et liaisons : 230 V, alims, AU/K1, PiBot, moteurs, broche) |
 | 3 | Puissance 230 V : câble secteur fixe (X0), Q0, F1, bornier X1, contacteur K1, terre PE1…PE9 |
-| 4 | Alimentations G2 24 V (avant K1), G1 36 V (après K1) et G3 5 V (Raspberry Pi), bornier X3, ventilateur E1 |
+| 4 | Alimentations G2 24 V (avant K1), G1 36 V (après K1), bornier X3, ventilateur E1 |
 | 5 | Commande 24 V : arrêt d'urgence S0 (11-12), Arrêt S2, Marche S1, auto-maintien par le bloc 022.33 de K1 (13-14), bobine K1 ; S0 21-22 + K1 23-24 vers la PiBot |
-| 6 | PiBot A1 : alimentation et entrées, capteurs B1…B6, palpeur B7, entrée AU ; **sortie broche** (RELAIS NO/COM, 0-10V, GND) avec renvois vers U1 au folio 8 |
+| 6 | PiBot A1 : alimentation et entrées, capteurs B1…B4, palpeur B7, entrée AU, Pause et Play ; **sortie broche** (RELAIS NO/COM, 0-10V, GND) avec renvois vers U1 au folio 8 |
 | 7 | PiBot A1 : sorties drivers, moteurs M2…M5 (iCL57-23), bornier X2 |
 | 8 | Variateur U1, broche M1 ; commande X4, COM, VL1 arrivant de la PiBot (renvois du folio 6, câble W1) |
 | 9 | Liste des bornes X1, X2, X3 |
-| 10 | Raspberry Pi A2, traversée réseau X4, bouton bleu S4 et sa LED (K2, H4, R1), bouton Pause / Reprise S5 |
+| 10 | Bouton Pause S5, bouton Play S4 et sa LED H4, extrait de `config.yaml` |
 | 11 | Nomenclature |
-| 12 | Câble du pupitre W5 fil par fil (13 fils), alarmes des moteurs (X7 → IN10) |
+| 12 | Câble du pupitre W5 fil par fil (12 fils), alarmes des moteurs (X7 → IN10) |
 
 Les renvois entre folios (petites flèches) sont liés : QElectroTech affiche le folio et la case de l'autre bout (ex. « 3-B2 »). La bobine K1 est liée à ses contacts (pôles et bloc 022.33) (références croisées).
 
@@ -167,3 +167,16 @@ Elle mettait un mini PC (Shuttle DL40N) à la place du Raspberry Pi. jéjé y a 
 - Les limites ne changent pas : fiche T12 et F1 C10 = 10 A pour toute la machine. Tout le 230 V est à contrôler par un électricien avant la première mise sous tension.
 - L'embase C14 et le cordon T12 → C13, déjà achetés, ne servent plus.
 - **G1** : le schéma indiquait la XDR-240E-36, mais la commande Conrad payée contient la **XDR-480E-36** (36 V, 13,3 A). Corrigé aux folios 2, 4 et 11, le câblage ne change pas.
+
+## Rév. N du 24 déc. 2026 : sans Raspberry Pi, Pause et Play sur la PiBot
+
+La **rév. N est la version à câbler**. L'interface FigUI est dans la PiBot, le laptop s'y connecte en Wi-Fi.
+
+- **Retirés** : Raspberry Pi A2, alim G3 (DDR-15G-5), relais K2, résistance R1, traversée RJ45 X4. La PiBot n'a pas de prise réseau, X4 ne sert donc plus à rien. X5 (USB) n'était plus au schéma depuis la rév. I. Leur place dans l'armoire reste libre.
+- **Folio 6** : B5 et B6 ne sont pas montés. IN5 et IN6 vont aux boutons. X3:8, 9, 18 et 19 sont libres.
+- **Folio 10** : S5 blanc = Pause (IN5), S4 bleu = Play (IN6), contacts NO vers GND IN. La LED H4 est entre le +24 V et `io.5-MOS-GND`, sortie 24 V de la PiBot qui commute le **côté 0 V** ([wiki](https://wiki.pibot.com/doku.php?id=pibot_cnc_laser_series:v588_ultra:pinout_reference:start)). Elle s'allume en pause.
+- **Folio 12** : fil 7 = 0 V vers GND IN (il allait à X3:22), fil 10 = IN5, fil 11 = IN6, fil 12 = LED, fil 13 en réserve. X3:21 et X3:22 disparaissent.
+- La sortie io.5 était prévue pour le micro-brouillard (M8). S'il vient un jour, il faudra déplacer la LED ou ajouter un relais.
+- **L'antenne Wi-Fi au toit devient obligatoire**, car le coffret en acier bloque le Wi-Fi.
+- **Secours USB** : le laptop se branche sur le port CP2102 de la PiBot, armoire ouverte, donc Q0 sur OFF et 5 min d'attente. Si le Wi-Fi décroche souvent, une traversée USB sur le flanc évitera d'ouvrir (Neutrik NAUSB-W, même trou Ø 24 que X4). Rien à acheter avant les essais.
+- Numéros GPIO, réglages FluidNC et limites : `../commande_marche_arret.md`.
