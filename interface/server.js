@@ -10,9 +10,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { WebSocketServer } from 'ws';
-import { Simulateur, SCENE } from './simulateur.js';
+import { Simulateur, SCENE, COURSE } from './simulateur.js';
 import { ROUTINES, REGLAGES, mesureOutil } from './palpage.js';
 import { Outils } from './outils.js';
+import { Bouton } from './bouton.js';
 
 const outils = await new Outils().ouvrir();
 if (outils.erreur) console.log(outils.erreur);
@@ -48,6 +49,8 @@ const etat = {
   port: null,
   machine: { etat: 'Déconnecté', mpos: { x: 0, y: 0, z: 0 }, wpos: { x: 0, y: 0, z: 0 }, avance: 0, broche: 0, entrees: '', ov: { avance: 100, rapide: 100, broche: 100 } },
   travail: { nom: null, total: 0, envoyees: 0, faites: 0, enCours: false, enPause: false, erreur: null },
+  bouton: { etat: 'absent', detail: '', appuye: false }, // bouton Pause / Reprise du pupitre (S5)
+  alarme: null,            // dernière alarme { code, texte } (effacée quand la machine repasse en Idle)
   routine: null,           // nom de la routine de palpage en cours
   scene: null,             // pièce virtuelle (simulateur seulement), pour la vue 3D
   outilActif: outils.reglage('outilActif'),  // id de l'outil monté
@@ -66,6 +69,7 @@ let dernierPRB = null;     // dernier résultat de palpage [PRB:...]
 let attenteRapport = [];   // fonctions à appeler au prochain rapport d'état
 let minuterieEtat = null;
 let arretDemande = null;
+let preambule = [];       // lignes de remise en place avant un départ au milieu du programme
 
 // ---------------------------------------------------------------- WebSocket
 const wss = new WebSocketServer({ server: serveurHttp });
@@ -100,6 +104,17 @@ async function traiter(m, ws) {
       if (!'XYZ'.includes(axe) || !Number.isFinite(m.distance) || !(m.avance > 0)) return;
       return commandeManuelle(`$J=G91 G21 ${axe}${m.distance} F${m.avance}`);
     }
+    case 'jogContinu': return jogContinu(m.axe, m.sens, m.avance);
+    case 'jogContinuMaintien': return maintenirJog();
+    case 'jogContinuStop': return arreterJogContinu();
+    case 'boutonSim':
+      // Bouton Pause / Reprise simulé (panneau Armoire), seulement avec le simulateur
+      if (etat.port === SIMULATEUR) bouton.front(!!m.appui);
+      return;
+    case 'simEntree':
+      // Boutons « simuler » du panneau Armoire : seulement avec le simulateur
+      if (lien?.sim && ['au', 'porte', 'defaut'].includes(m.entree)) lien.sim.entree(m.entree, !!m.actif);
+      return;
     case 'zero': {
       const axes = String(m.axes || 'XYZ').toUpperCase().split('').filter((a) => 'XYZ'.includes(a));
       if (axes.length) return commandeManuelle(`G10 L20 P1 ${axes.map((a) => `${a}0`).join(' ')}`);
@@ -109,7 +124,7 @@ async function traiter(m, ws) {
       if (m.marche) return commandeManuelle(`M3 S${Math.max(0, Math.round(m.vitesse || 0))}`);
       return commandeManuelle('M5');
     case 'charger': return charger(m.nom, m.gcode);
-    case 'demarrer': return demarrer();
+    case 'demarrer': return demarrer(m.ligneDepart);
     case 'pause': return tempsReel('pause');
     case 'reprendre': return tempsReel('reprise');
     case 'arreter': return arreter();
@@ -164,7 +179,7 @@ async function connecter(port, vitesse = 115200) {
     const sim = new Simulateur();
     sim.on('line', recevoir);
     sim.ouvrir();
-    lien = { ecrire: (t) => sim.write(t), fermer: () => sim.fermer() };
+    lien = { sim, ecrire: (t) => sim.write(t), fermer: () => sim.fermer() };
   } else {
     const sp = await chargerSerialPort();
     if (!sp) throw new Error('module serialport absent : relancer "npm install"');
@@ -211,6 +226,7 @@ function nettoyer(raison) {
 }
 
 // ---------------------------------------------------------------- codes d'erreur
+const GUIDE_MARCHE = 'Appuie sur Marche (S1), attends que les moteurs soient prêts, puis « Reset », puis « Origine ». Après un vrai défaut moteur : Arrêt, Marche, Reset, Origine';
 // Explications en français des codes Grbl/FluidNC les plus courants.
 const ERREURS = {
   1: 'commande G-code mal écrite (lettre attendue)',
@@ -233,6 +249,10 @@ const ALARMES = {
   9: 'prise d\'origine ratée : fin de course non trouvé',
 };
 function expliquer(ligne) {
+  // error:9 avec le 36 V coupé ou l'AU ouvert : ce n'est pas une panne, c'est l'ordre de démarrage
+  if (/^error:9\b/i.test(ligne) && /[FR]/.test(etat.machine.entrees || '')) {
+    return `${ligne} (refusé : ${/F/.test(etat.machine.entrees) ? '36 V coupé ou alarme d\'un driver moteur' : 'AU enfoncé ou K1 retombé'}. ${GUIDE_MARCHE})`;
+  }
   let m = /^error:(\d+)/i.exec(ligne);
   if (m && ERREURS[m[1]]) return `${ligne} (${ERREURS[m[1]]})`;
   m = /^ALARM:(\d+)/i.exec(ligne);
@@ -251,6 +271,8 @@ function recevoir(ligne) {
   }
   if (ligne.trim()) console_(ligne.startsWith('ALARM') ? 'err' : 'in', expliquer(ligne));
   if (ligne.startsWith('ALARM')) {
+    const code = Number(ligne.split(':')[1]);
+    etat.alarme = { code, texte: expliquer(ligne) };
     etat.travail.enCours = false;
     viderFile(`Alarme (${ligne})`);
     envoyerEtat();
@@ -259,6 +281,7 @@ function recevoir(ligne) {
 
 // Annule tout ce qui attend une réponse (alarme, reset, déconnexion)
 function viderFile(raison) {
+  preambule = [];
   const enAttente = [ligneEnAttente, ...fileManuelle].filter(Boolean);
   ligneEnAttente = null;
   fileManuelle = [];
@@ -285,8 +308,9 @@ function lireRapport(ligne) {
   if (wpos) m.mpos = { x: wpos.x + wco.x, y: wpos.y + wco.y, z: wpos.z + wco.z };
   m.wpos = { x: m.mpos.x - wco.x, y: m.mpos.y - wco.y, z: m.mpos.z - wco.z };
 
-  etat.travail.enPause = m.etat.startsWith('Hold');
-  if (arretDemande && (m.etat === 'Hold:0' || m.etat === 'Idle')) finirArret();
+  etat.travail.enPause = m.etat.startsWith('Hold') || m.etat.startsWith('Door');
+  if (m.etat === 'Idle') etat.alarme = null;
+  if (arretDemande && (m.etat === 'Hold:0' || m.etat === 'Idle' || m.etat.startsWith('Door'))) finirArret();
   compterUsage();
   const a = attenteRapport; attenteRapport = [];
   for (const fn of a) fn();
@@ -298,8 +322,9 @@ function reponse(ligne) {
   ligneEnAttente = null;
   const t = etat.travail;
   if (envoyee?.travail) {
-    t.faites++;
+    if (!envoyee.preambule) t.faites++;
     if (ligne.startsWith('error')) {
+      preambule = [];
       t.erreur = `Ligne ${envoyee.numero} « ${envoyee.texte} » : ${expliquer(ligne)}`;
       t.enCours = false;
       console_('err', `Travail arrêté. ${t.erreur}`);
@@ -327,6 +352,12 @@ function envoyerSuivante() {
     return lien.ecrire(texte + '\n');
   }
   const t = etat.travail;
+  if (t.enCours && preambule.length) {
+    const texte = preambule.shift();
+    ligneEnAttente = { texte, travail: true, preambule: true, numero: "de remise en place" };
+    console_('out', texte);
+    return lien.ecrire(texte + '\n');
+  }
   if (t.enCours && t.envoyees < t.total) {
     const texte = lignesTravail[t.envoyees];
     ligneEnAttente = { texte, travail: true, numero: t.envoyees + 1 };
@@ -521,17 +552,69 @@ function charger(nom, gcode) {
   envoyerEtat();
 }
 
-function demarrer() {
+function demarrer(ligneDepart = 0) {
   const t = etat.travail;
   if (!etat.connecte) return console_('err', 'Pas connecté');
   if (!t.total) return console_('err', 'Aucun fichier chargé');
   if (t.enCours) return;
   if (etat.routine) return console_('err', 'Un palpage est en cours');
   if (etat.machine.etat !== 'Idle') return console_('err', `La machine doit être en Idle (état actuel : ${etat.machine.etat})`);
-  Object.assign(t, { envoyees: 0, faites: 0, enCours: true, enPause: false, erreur: null });
-  console_('info', `Démarrage de « ${t.nom} »`);
+  const k = Math.round(Number(ligneDepart) || 0);
+  preambule = [];
+  if (k > 0) {
+    if (k >= t.total) return console_('err', 'Ligne de départ après la fin du programme');
+    const r = preparerReprise(lignesTravail, k);
+    if (r.erreur) return console_('err', `Départ à la ligne impossible : ${r.erreur}`);
+    preambule = r.lignes;
+    console_('info', `Départ au bloc ${k + 1} : remise en place (${preambule.join(' · ')})`);
+  }
+  Object.assign(t, { envoyees: k, faites: k, enCours: true, enPause: false, erreur: null });
+  console_('info', `Démarrage de « ${t.nom} »${k ? ` au bloc ${k + 1}` : ''}`);
   envoyerEtat();
   envoyerSuivante();
+}
+
+// Départ au milieu d'un programme : on relit les blocs d'avant pour retrouver l'état de la machine
+// (unités, mode de mouvement, avance, broche, position), puis on prépare une remise en place sûre :
+// Z en haut, X/Y au-dessus du point de reprise, broche lancée, descente lente, reprise du mode.
+// Refusé si le début du programme utilise des choses qu'on ne sait pas rejouer sans risque.
+function preparerReprise(lignes, k) {
+  let mode = 0, pouces = false, f = null, s = 0, broche = 'M5';
+  const pos = { X: null, Y: null, Z: null };
+  for (const l of lignes.slice(0, k)) {
+    const u = l.toUpperCase();
+    const mots = [...u.matchAll(/([A-Z])\s*([-+]?\d*\.?\d+)/g)].map((m) => [m[1], parseFloat(m[2])]);
+    let g53 = false;
+    for (const [lettre, v] of mots) {
+      if (lettre === 'G') {
+        if ([0, 1, 2, 3].includes(v)) mode = v;
+        else if (v === 20) pouces = true;
+        else if (v === 21) pouces = false;
+        else if (v === 91) return { erreur: 'le programme utilise des coordonnées relatives (G91) avant ce bloc' };
+        else if (v === 92 || v === 10) return { erreur: `le programme change le zéro pièce (G${v}) avant ce bloc` };
+        else if (v === 53) g53 = true;
+        else if (v >= 38 && v < 39) return { erreur: 'le programme fait un palpage (G38) avant ce bloc' };
+      } else if (lettre === 'F') f = v;
+      else if (lettre === 'S') s = v;
+      else if (lettre === 'M') {
+        if (v === 3 || v === 4) broche = `M${v}`;
+        else if (v === 5) broche = 'M5';
+        else if (v === 6) return { erreur: 'changement d’outil (M6) avant ce bloc : monte le bon outil et coupe le programme à la main' };
+      }
+    }
+    if (!g53) for (const [lettre, v] of mots) if (lettre in pos) pos[lettre] = v;
+  }
+  if (pos.X === null || pos.Y === null) return { erreur: 'position X/Y inconnue avant ce bloc' };
+  const unite = pouces ? 'G20' : 'G21';
+  const lignesPrep = [`${unite} G90 G17`, 'G53 G0 Z-5', `G0 X${pos.X} Y${pos.Y}`];
+  if (broche !== 'M5') lignesPrep.push(`${broche} S${s}`, 'G4 P4'); // 4 s pour que la broche prenne sa vitesse
+  if (pos.Z !== null) {
+    const approche = pouces ? 0.1 : 2;
+    const fDescente = Math.min(f || 300, pouces ? 12 : 300);
+    lignesPrep.push(`G0 Z${+(pos.Z + approche).toFixed(4)}`, `G1 Z${pos.Z} F${fDescente}`);
+  }
+  lignesPrep.push(`G${mode}${f ? ` F${f}` : ''}`);
+  return { lignes: lignesPrep };
 }
 
 // Arrêt propre : pause d'abord (la machine ralentit sans perdre ses pas), puis reset.
@@ -539,6 +622,78 @@ function arreter() {
   if (!lien) return;
   lien.ecrire('!');
   arretDemande = setTimeout(finirArret, 2000);
+}
+
+// ---------------------------------------------------------------- bouton Pause / Reprise (S5)
+// Appui court pendant l'usinage = pause. En pause : tenir 1 s = reprise. Autres états : rien.
+const bouton = new Bouton();
+const MAINTIEN_REPRISE_MS = 1000;
+let minuterieReprise = null;
+const enPauseReprenable = (e) => e.startsWith('Hold') || e === 'Door:0';
+
+bouton.on('change', () => {
+  etat.bouton = { etat: bouton.etat, detail: bouton.detail, appuye: bouton.appuye };
+  envoyerEtat();
+});
+bouton.on('appui', () => {
+  if (!etat.connecte) return;
+  const e = etat.machine.etat;
+  if (e === 'Run') {
+    tempsReel('pause');
+    console_('info', 'Bouton Pause / Reprise : pause');
+  } else if (enPauseReprenable(e)) {
+    console_('info', 'Bouton Pause / Reprise : tiens 1 s pour reprendre');
+    clearTimeout(minuterieReprise);
+    minuterieReprise = setTimeout(() => {
+      if (!bouton.appuye || !enPauseReprenable(etat.machine.etat)) return;
+      tempsReel('reprise');
+      console_('info', 'Bouton Pause / Reprise : reprise');
+    }, MAINTIEN_REPRISE_MS);
+  }
+});
+bouton.on('relache', () => clearTimeout(minuterieReprise));
+bouton.demarrer();
+
+// ---------------------------------------------------------------- jog continu
+// Bouton ou touche enfoncé : on envoie UN jog jusqu'au bout de la course (coordonnées machine),
+// puis on l'annule (0x85) au relâchement. Sécurité : la page envoie un « maintien » toutes les
+// 150 ms ; sans maintien pendant 500 ms (onglet fermé, Wi-Fi coupé…), le serveur arrête le jog.
+const MARGE_COURSE = 0.5; // mm avant le bout de la course
+let minuterieJog = null;
+let jogActif = false;
+
+function jogContinu(axe, sens, avance) {
+  axe = String(axe).toUpperCase();
+  if (!'XYZ'.includes(axe) || ![1, -1].includes(sens) || !(avance > 0)) return;
+  if (!etat.connecte) return console_('err', 'Pas connecté');
+  if (etat.machine.etat !== 'Idle' && etat.machine.etat !== 'Jog') return console_('err', 'Jog continu : la machine doit être à l\'arrêt (Idle)');
+  const a = axe.toLowerCase();
+  const cible = sens > 0 ? COURSE[a][1] - MARGE_COURSE : COURSE[a][0] + MARGE_COURSE;
+  const pos = etat.machine.mpos[a];
+  if ((sens > 0 && pos >= cible) || (sens < 0 && pos <= cible)) return console_('info', `${axe} déjà au bout de la course`);
+  if (etat.travail.enCours || etat.routine) return console_('err', 'La machine est occupée');
+  maintenirJog();
+  jogActif = true;
+  // Si le bouton est relâché avant que FluidNC ait accepté la ligne, on annule à nouveau au « ok »
+  envoyer(`$J=G53 G90 G21 ${axe}${cible.toFixed(3)} F${Math.round(avance)}`)
+    .then(() => { if (!jogActif) tempsReel('annulerJog'); })
+    .catch(() => { /* erreur déjà affichée */ });
+}
+
+function maintenirJog() {
+  clearTimeout(minuterieJog);
+  minuterieJog = setTimeout(() => { console_('info', 'Jog continu arrêté (plus de signal de la page)'); arreterJogContinu(); }, 500);
+}
+
+function arreterJogContinu() {
+  clearTimeout(minuterieJog);
+  minuterieJog = null;
+  jogActif = false;
+  // Jog pas encore envoyé : on le retire de la file
+  const restants = fileManuelle.filter((l) => l.texte.startsWith('$J=G53'));
+  fileManuelle = fileManuelle.filter((l) => !restants.includes(l));
+  for (const l of restants) l.ko?.(new Error('Jog annulé'));
+  tempsReel('annulerJog');
 }
 
 function finirArret() {

@@ -37,7 +37,7 @@
     <span><i id="voyantConnexion" class="voyant"></i><span id="texteConnexion">Déconnecté</span></span>
     <span><i id="voyantPalpeurPied" class="voyant"></i>Palpeur</span>
     <span><i id="voyantFdc" class="voyant"></i>Fins de course <b id="texteFdc"></b></span>
-    <span><i id="voyantPorte" class="voyant"></i>Porte / entrées</span>
+    <span id="piedArmoire" class="cliquable" title="Ouvrir le panneau Armoire"><i id="voyantArmoire" class="voyant"></i><span id="texteArmoire">Armoire</span></span>
     <span class="espace"></span>
     <span>Zéro G54 · mm · <span id="piedOv">Avance 100 % · Broche 100 %</span></span>
   </footer>
@@ -75,19 +75,19 @@
       <div class="ligne">
         <label>Pas
           <select id="pas">
-            <option>0.01</option><option>0.1</option><option selected>1</option><option>10</option><option>50</option>
+            <option>0.01</option><option>0.1</option><option selected>1</option><option>10</option><option>50</option><option value="continu">Continu</option>
           </select> mm
         </label>
         <label>Avance <input id="avanceJog" type="number" value="1000" min="1" step="100"> mm/min</label>
       </div>
-      <p class="petit">Clavier : flèches = X/Y, Page↑/Page↓ = Z (quand le curseur n'est pas dans un champ).</p>
+      <p class="petit">Clavier : flèches = X/Y, Page↑/Page↓ = Z (quand le curseur n'est pas dans un champ). En « Continu », l'axe bouge tant que le bouton ou la touche reste enfoncé, au plus jusqu'au bout de la course. Échap ou ■ arrête.</p>
     </section>
 
     <!-- Broche -->
     <section class="carte" id="broche">
       <h2>Broche</h2>
       <div class="ligne">
-        <label>Vitesse <input id="consigneBroche" type="number" value="12000" min="0" max="24000" step="500"> tr/min</label>
+        <label>Vitesse <input id="consigneBroche" type="number" value="12000" min="6000" max="24000" step="500"> tr/min</label>
         <button id="brocheMarche">Marche (M3)</button>
         <button id="brocheArret">Arrêt (M5)</button>
       </div>
@@ -104,6 +104,26 @@
         <button data-rapide="25">25 %</button><button data-rapide="50">50 %</button><button data-rapide="100">100 %</button>
       </div>
       <p class="petit">Agit tout de suite, même pendant l'usinage. La pause et la reprise sont dans « Programme ».</p>
+    </section>
+
+    <!-- Armoire -->
+    <section class="carte" id="carteArmoire">
+      <h2>Armoire</h2>
+      <table id="tableArmoire" class="etatArmoire"><tbody></tbody></table>
+      <div id="simulerEntrees" class="ligne" hidden>
+        <span class="petit">Simuler :</span>
+        <label><input id="simAU" type="checkbox"> AU enfoncé / K1 retombé</label>
+        <label><input id="simDefaut" type="checkbox"> 36 V coupé / défaut driver</label>
+        <label><input id="simPorte" type="checkbox"> S3 sur OUTIL</label>
+        <button id="simBouton" title="Appui court = pause pendant l'usinage ; en pause, tenir 1 s = reprise">Bouton Pause / Reprise</button>
+      </div>
+      <h3>Pas surveillé (aucun fil vers la PiBot)</h3>
+      <ul class="petit">
+        <li>Ventilation : le thermostat B8 allume le ventilateur E1 tout seul, l’interface ne le voit pas.</li>
+        <li>Variateur : ni défaut, ni vitesse réelle (commande 0-10 V seulement).</li>
+        <li>Relâcher les moteurs par logiciel : ENA n'est pas câblé, il faut couper le 36 V (Arrêt).</li>
+      </ul>
+      <p class="petit">Au premier essai, si un état est inversé (ex. « Coupée » alors que tout est en marche), corrige la polarité de la broche dans la config FluidNC (<code>:low</code>), pas ici.</p>
     </section>
 
     <!-- Vue 3D -->
@@ -223,17 +243,22 @@
     <section class="carte" id="carteCalcul">
       <h2>Calculateur avances / vitesses</h2>
       <label>Outil <select id="calcOutil"></select></label>
+      <div id="calcLibre" class="ligne" hidden>
+        <label>Ø <input id="calcDiametre" type="number" step="0.1" min="0.1" value="6"> mm</label>
+        <label>Dents <input id="calcDents" type="number" step="1" min="1" value="2"></label>
+      </div>
       <label>Matière <select id="calcMatiere"></select></label>
       <label>Passe
         <select id="calcPasse"><option value="detourage">Détourage / passe latérale</option><option value="rainure">Rainure pleine largeur</option></select>
       </label>
+      <label>Vitesse imposée <input id="calcVitesse" type="number" step="500" min="0" max="24000" placeholder="auto"> tr/min</label>
       <table id="calcResultat" class="resultats"></table>
       <p id="calcNotes" class="petit"></p>
       <div class="ligne">
         <button id="calcEnregistrer">Enregistrer dans l'outil</button>
         <button id="calcBroche">Mettre la vitesse dans « Broche »</button>
       </div>
-      <p class="petit">Points de départ prudents (fraises carbure, broche 2,2 kW à air). Écoute la coupe et ajuste avec les réglages en direct.</p>
+      <p class="petit">Points de départ prudents : fraises carbure, broche 2,2 kW 24 000 tr/min, variateur Vevor (6 000 tr/min minimum), avance limitée à 3 000 mm/min. Sous 24 000 tr/min, la puissance baisse avec la vitesse. Écoute la coupe et ajuste avec les réglages en direct.</p>
     </section>
 
     <!-- Opérations -->
@@ -265,6 +290,27 @@
         <button id="pause">Pause</button>
         <button id="reprendre">Reprendre</button>
         <button id="arreter" class="danger">Arrêter</button>
+      </div>
+    </section>
+
+    <!-- Listing G-code -->
+    <section class="carte large" id="carteGcode">
+      <h2>G-code</h2>
+      <div class="ligne">
+        <span id="infoGcode" class="petit"></span><span class="espace"></span>
+        <button id="suivreLigne" title="Revenir à la ligne en cours">Ligne en cours</button>
+        <button id="departLigne" title="Clique d'abord une ligne dans la liste">Démarrer à la ligne…</button>
+        <button id="modifierGcode">Modifier</button>
+      </div>
+      <div id="listeGcode"></div>
+      <div id="editeurGcode" hidden>
+        <textarea id="texteGcode" spellcheck="false" wrap="off"></textarea>
+        <div class="ligne">
+          <button id="appliquerGcode" class="principal" title="Recharge le programme modifié (vue 3D comprise)">Appliquer</button>
+          <button id="telechargerGcode" title="Enregistre le programme modifié sur le PC">Télécharger le .nc</button>
+          <button id="annulerGcode">Annuler</button>
+          <span class="petit">Modifiable seulement quand aucun programme ne tourne.</span>
+        </div>
       </div>
     </section>
 

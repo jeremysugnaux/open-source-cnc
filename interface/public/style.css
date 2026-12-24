@@ -135,3 +135,33 @@ button.orange { background: #4d3a14; border-color: var(--alerte); }
 .pied .voyant.orange { background: var(--alerte); }
 .pied .voyant.rouge { background: var(--danger); }
 #dock .dv-default-tab-action { display: none; } /* pas de fermeture des panneaux */
+
+/* ---------------- panneau Armoire ---------------- */
+.etatArmoire { width: 100%; border-collapse: collapse; }
+.etatArmoire td { padding: 6px 8px 6px 0; border-bottom: 1px solid var(--bord); vertical-align: top; }
+.etatArmoire td:first-child { width: 14px; padding-top: 10px; }
+.etatArmoire .valeur { font-weight: 600; white-space: nowrap; }
+.point { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #444; }
+.point.vert { background: var(--ok); }
+.point.orange { background: var(--alerte); }
+.point.rouge { background: var(--danger); }
+#carteArmoire ul { margin: 4px 0; padding-left: 18px; }
+.cliquable { cursor: pointer; }
+
+/* ---------------- panneau G-code ---------------- */
+#carteGcode { display: flex; flex-direction: column; }
+#listeGcode { flex: 1; min-height: 120px; overflow: auto; position: relative; background: #07090b; border: 1px solid var(--bord); margin-top: 6px; }
+.contenuGcode { position: relative; }
+.ligneGcode { position: absolute; left: 0; right: 0; height: 20px; line-height: 20px; padding-right: 8px;
+  font: 14px "DejaVu Sans Mono", ui-monospace, monospace; white-space: pre; color: var(--texte); }
+.ligneGcode .num { display: inline-block; color: var(--doux); padding: 0 10px 0 6px; margin-right: 8px; border-right: 1px solid var(--bord); }
+.ligneGcode.commentaire { color: #6f8a6f; }
+.ligneGcode.faite { color: var(--doux); }
+.ligneGcode.enCours { background: #e6e9ee; color: #07090b; font-weight: 700; }
+.ligneGcode.enCours .num { color: #07090b; }
+.ligneGcode { cursor: pointer; }
+.ligneGcode.selection:not(.enCours) { outline: 1px solid var(--accent); outline-offset: -1px; }
+#editeurGcode { flex: 1; display: flex; flex-direction: column; min-height: 0; margin-top: 6px; }
+#editeurGcode[hidden] { display: none; }
+#texteGcode { flex: 1; min-height: 160px; resize: none; background: #07090b; color: var(--texte); border: 1px solid var(--accent);
+  font: 14px/18px "DejaVu Sans Mono", ui-monospace, monospace; padding: 4px 8px; }

@@ -5,6 +5,8 @@ import { montrer } from './disposition.js'; // en premier : range les panneaux
 import { Vue3D } from './vue3d.js';
 import { analyser } from './gcode.js';
 import { initAtelier, majOutils, majEtatAtelier } from './atelier.js';
+import { initArmoire, majArmoire, resumeArmoire } from './armoire.js';
+import { initListing, chargerListing, majListing } from './listing.js';
 
 const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => [...document.querySelectorAll(sel)];
@@ -31,6 +33,7 @@ function ouvrirWebSocket() {
       // Programme chargé sur le serveur (par cet onglet ou un autre) : on affiche toujours celui-là
       $('#nomFichier').textContent = m.nom;
       vue.majProgramme(analyser(m.gcode));
+      chargerListing(m.gcode, m.nom);
     }
     else if (m.type === 'palpageResultat') {
       const r = $('#resultatPalpage');
@@ -90,6 +93,8 @@ function afficherEtat(e) {
   vue.majAvancement(t.enCours || t.faites ? t.faites : 0);
   vue.majSimulateur(e.scene);
   majEtatAtelier(e);
+  majArmoire(e);
+  majListing(e);
   majBandeau(e);
 
   // Overrides : on n'écrase pas le curseur pendant que l'utilisateur le tient
@@ -110,7 +115,7 @@ function majBandeau(e) {
   $('#bandeauProgramme').textContent = t.nom || '—';
   $('#bandeauLigne').textContent = t.total ? `${t.faites} / ${t.total}` : '—';
   $('#bandeauBroche').textContent = Math.round(m.broche);
-  const enPause = m.etat.startsWith('Hold');
+  const enPause = m.etat.startsWith('Hold') || m.etat.startsWith('Door');
   $('#bandeauPause').textContent = enPause ? '▶ Reprendre' : '❚❚ Pause';
   $('#bandeauPause').disabled = !e.connecte;
   $('#bandeauArret').disabled = !e.connecte;
@@ -123,12 +128,15 @@ function majBandeau(e) {
   const fdc = [...'XYZ'].filter((a) => pins.includes(a)).join(' ');
   $('#voyantFdc').className = `voyant ${fdc ? 'rouge' : e.connecte ? 'vert' : ''}`;
   $('#texteFdc').textContent = fdc;
-  $('#voyantPorte').className = `voyant ${/[DHRS]/.test(pins) ? 'orange' : e.connecte ? 'vert' : ''}`;
+  const armoire = resumeArmoire(e);
+  $('#voyantArmoire').className = `voyant ${armoire.couleur}`;
+  $('#texteArmoire').textContent = armoire.texte;
   $('#piedOv').textContent = `Avance ${m.ov?.avance ?? 100} % · Broche ${m.ov?.broche ?? 100} % · Rapides ${m.ov?.rapide ?? 100} %`;
 }
 
+$('#piedArmoire').onclick = () => montrer('carteArmoire');
 $('#bandeauPause').onclick = () => {
-  const enPause = etat?.machine.etat.startsWith('Hold');
+  const enPause = /^(Hold|Door)/.test(etat?.machine.etat || '');
   envoyer({ type: 'tempsReel', cmd: enPause ? 'reprise' : 'pause' });
 };
 $('#bandeauArret').onclick = () => envoyer({ type: 'arreter' });
@@ -160,20 +168,59 @@ for (const b of $$('[data-zero]')) b.onclick = () => envoyer({ type: 'zero', axe
 $('#leverZ').onclick = () => envoyer({ type: 'commande', ligne: 'G53 G0 Z-5' });
 $('#allerZero').onclick = () => envoyer({ type: 'commande', ligne: 'G90 G0 X0 Y0' });
 
+const continu = () => $('#pas').value === 'continu';
+
+// Jog par pas : un clic = un déplacement de la valeur du pas
 function jog(axe, sens) {
   const distance = sens * Number($('#pas').value);
   envoyer({ type: 'jog', axe, distance, avance: Number($('#avanceJog').value) });
 }
-for (const b of $$('[data-jog]')) b.onclick = () => jog(b.dataset.jog[0], b.dataset.jog[1] === '+' ? 1 : -1);
-$('#stopJog').onclick = () => envoyer({ type: 'tempsReel', cmd: 'annulerJog' });
 
+// Jog continu : l'axe bouge tant que le bouton (ou la touche) est tenu.
+// Pendant l'appui, on envoie un « maintien » toutes les 150 ms : si la page se fige ou si
+// la liaison tombe, le serveur arrête le jog tout seul au bout de 0,5 s.
+let jogTenu = null; // { axe, sens, minuterie }
+function debutJogContinu(axe, sens) {
+  if (jogTenu) finJogContinu();
+  envoyer({ type: 'jogContinu', axe, sens, avance: Number($('#avanceJog').value) });
+  jogTenu = { axe, sens, minuterie: setInterval(() => envoyer({ type: 'jogContinuMaintien' }), 150) };
+}
+function finJogContinu() {
+  if (!jogTenu) return;
+  clearInterval(jogTenu.minuterie);
+  jogTenu = null;
+  envoyer({ type: 'jogContinuStop' });
+}
+
+for (const b of $$('[data-jog]')) {
+  const axe = b.dataset.jog[0], sens = b.dataset.jog[1] === '+' ? 1 : -1;
+  b.onclick = () => { if (!continu()) jog(axe, sens); };
+  b.onpointerdown = (e) => {
+    if (!continu() || b.disabled) return;
+    b.setPointerCapture(e.pointerId); // on reçoit le relâchement même si le doigt glisse hors du bouton
+    debutJogContinu(axe, sens);
+  };
+  b.onpointerup = b.onpointercancel = b.onlostpointercapture = () => finJogContinu();
+}
+$('#stopJog').onclick = () => { finJogContinu(); envoyer({ type: 'tempsReel', cmd: 'annulerJog' }); };
+window.addEventListener('blur', finJogContinu);
+document.addEventListener('visibilitychange', () => { if (document.hidden) finJogContinu(); });
+
+const TOUCHES = { ArrowLeft: ['X', -1], ArrowRight: ['X', 1], ArrowUp: ['Y', 1], ArrowDown: ['Y', -1], PageUp: ['Z', 1], PageDown: ['Z', -1] };
 document.addEventListener('keydown', (e) => {
   if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+  if (e.key === 'Escape') { finJogContinu(); envoyer({ type: 'tempsReel', cmd: 'annulerJog' }); return; }
   if (!etat?.connecte || etat.travail.enCours || etat.routine) return;
-  const touches = { ArrowLeft: ['X', -1], ArrowRight: ['X', 1], ArrowUp: ['Y', 1], ArrowDown: ['Y', -1], PageUp: ['Z', 1], PageDown: ['Z', -1] };
-  const t = touches[e.key];
-  if (t) { e.preventDefault(); jog(...t); }
-  if (e.key === 'Escape') envoyer({ type: 'tempsReel', cmd: 'annulerJog' });
+  const t = TOUCHES[e.key];
+  if (!t) return;
+  e.preventDefault();
+  if (!continu()) return jog(...t);
+  if (e.repeat) return; // la touche reste enfoncée : le jog continue déjà
+  debutJogContinu(...t);
+});
+document.addEventListener('keyup', (e) => {
+  const t = TOUCHES[e.key];
+  if (t && jogTenu && jogTenu.axe === t[0] && jogTenu.sens === t[1]) finJogContinu();
 });
 
 // ---------------------------------------------------------------- broche
@@ -235,6 +282,8 @@ function chargerProgramme(nom, texte) {
   envoyer({ type: 'charger', nom, gcode: texte });
 }
 initAtelier({ envoyer, charger: chargerProgramme });
+initArmoire({ envoyer });
+initListing({ envoyer, charger: chargerProgramme });
 $('#demarrer').onclick = () => envoyer({ type: 'demarrer' });
 $('#pause').onclick = () => envoyer({ type: 'pause' });
 $('#reprendre').onclick = () => envoyer({ type: 'reprendre' });
