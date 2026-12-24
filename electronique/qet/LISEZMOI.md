@@ -75,7 +75,7 @@ Testé avec QElectroTech 0.90 (Linux) le 14 décembre 2026 : le fichier s'ouvre 
 |---|---|
 | 1 | Page de garde, sommaire, points à vérifier, sécurité |
 | 2 | **Synthèse** : vue d'ensemble de toute l'armoire sur une page (blocs et liaisons : 230 V, alims, AU/K1, PiBot, moteurs, broche) |
-| 3 | Puissance 230 V : embase C14 (X0), Q0, F1, bornier X1, contacteur K1, terre PE1…PE9 |
+| 3 | Puissance 230 V : câble secteur fixe (X0), Q0, F1, bornier X1, contacteur K1, terre PE1…PE9 |
 | 4 | Alimentations G2 24 V (avant K1), G1 36 V (après K1) et G3 5 V (Raspberry Pi), bornier X3, ventilateur E1 |
 | 5 | Commande 24 V : arrêt d'urgence S0 (11-12), Arrêt S2, Marche S1, auto-maintien par le bloc 022.33 de K1 (13-14), bobine K1 ; S0 21-22 + K1 23-24 vers la PiBot |
 | 6 | PiBot A1 : alimentation et entrées, capteurs B1…B6, palpeur B7, entrée AU ; **sortie broche** (RELAIS NO/COM, 0-10V, GND) avec renvois vers U1 au folio 8 |
@@ -94,7 +94,7 @@ Les renvois entre folios (petites flèches) sont liés : QElectroTech affiche le
 - **Variateur** : bornes X4, COM, VL1 et réglages P10, P11, P65 du Vevor AT1-2200X ; modèle à confirmer sur l'étiquette.
 - **Capteurs** IWF12-04NO-L22 : NPN ou PNP à vérifier ; le symbole utilisé est un capteur inductif 3 fils générique.
 - **iCL57-23** : entrées 5 V seulement ; ENA non branché ; sens de ALM à tester.
-- **Symboles standard** de la collection QElectroTech pour Q0, F1, K1, S0, S1, S2, S3, bornes, terre, broche, ventilateur, capteurs et renvois. Les appareils sans symbole adapté (embase C14, alimentations Mean Well, variateur, PiBot, iCL57-23) sont dessinés comme des rectangles avec leurs bornes nommées.
+- **Symboles standard** de la collection QElectroTech pour Q0, F1, K1, S0, S1, S2, S3, bornes, terre, broche, ventilateur, capteurs et renvois. Les appareils sans symbole adapté (câble secteur, alimentations Mean Well, variateur, PiBot, iCL57-23) sont dessinés comme des rectangles avec leurs bornes nommées.
 - F1 est dessiné avec le symbole 2 pôles de la collection ; le disjoncteur réel est un 1P+N.
 - Les tableaux des folios 8 et 9 sont du texte simple (pas les tableaux automatiques de QElectroTech) : à mettre à jour à la main si le schéma change.
 - Schéma de principe, non certifié : tout le 230 V doit être contrôlé par un électricien avant la première mise sous tension.
@@ -159,6 +159,15 @@ Elle mettait un mini PC (Shuttle DL40N) à la place du Raspberry Pi. jéjé y a 
 - **Chute de tension (calculée, pas mesurée)** : chaque entrée PiBot a 2,2 kΩ en série ([wiki](https://wiki.pibot.com/doku.php?id=pibot_cnc_laser_series:v588_ultra:pinout_reference:start)). Avec 1,2 V perdus par sortie (hypothèse prudente, la notice ne donne pas la valeur), il reste (24 - 1,2 - 4,8) / 2,2 kΩ ≈ 8 mA, contre ≈ 10 mA sans rien. C'est largement assez, **si le cavalier SW-VCC est sur Vmot-Main (24 V)**. Sur 5 V, l'entrée pourrait ne rien lire.
 - En série, l'alarme est aussi active tant que le 36 V est coupé : voir `../commande_marche_arret.md`.
 
+## Rév. M du 24 déc. 2026 : arrivée 230 V par câble fixe
+
+- **Folio 3** : X0 n'est plus une embase C14, mais une rallonge T12 10 A coupée. On garde le côté avec la **fiche mâle**. Le câble entre par un presse-étoupe et va sans intermédiaire à Q0 (brun, bleu) et à X1:PE1 (vert-jaune).
+- Laisser le vert-jaune plus long que les deux autres dans l'armoire, mettre des embouts, et vérifier que le presse-étoupe serre bien la gaine.
+- **À confirmer avant de couper** : 3G1,5 mm² imprimé sur la gaine, et le diamètre extérieur, qui décide du presse-étoupe.
+- Les limites ne changent pas : fiche T12 et F1 C10 = 10 A pour toute la machine. Tout le 230 V est à contrôler par un électricien avant la première mise sous tension.
+- L'embase C14 et le cordon T12 → C13, déjà achetés, ne servent plus.
+- **G1** : le schéma indiquait la XDR-240E-36, mais la commande Conrad payée contient la **XDR-480E-36** (36 V, 13,3 A). Corrigé aux folios 2, 4 et 11, le câblage ne change pas.
+
 ## Rév. J du 22 déc. 2026 : non retenue
 
-Elle ajoutait un boîtier de jonction et 3 prises vers la machine. La machine ne sera déplacée qu'une fois : la **rév. L est la version à câbler**. Étude gardée dans `../options/prises_machine/`.
+Elle ajoutait un boîtier de jonction et 3 prises vers la machine. La machine ne sera déplacée qu'une fois : la **rév. M est la version à câbler**. Étude gardée dans `../options/prises_machine/`.

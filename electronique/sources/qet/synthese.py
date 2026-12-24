@@ -17,7 +17,7 @@ def blk(name, title, lines, w, h, terms, fill=None):
 
 S = f0
 # ------------------------------------------------------------------ chaîne 230 V (haut)
-bX0 = S.add(blk("X0", "Arrivée 230 V", ["cordon T12 → C13 10 A", "embase C14 (flanc droit)"], 140, 60,
+bX0 = S.add(blk("X0", "Arrivée 230 V", ["fiche T12 10 A", "câble fixe 3G1,5"], 140, 60,
                 [("e", 0, "L N"), ("s", 30, "PE")]), 110, 150, "X0", lpos=(-70, -50))
 bQ0 = S.add(blk("Q0", "Interrupteur général", ["TRU TC-LW26-20, 20 A", "flanc droit, coupe L et N"], 150, 60,
                 [("w", 0, "in"), ("e", 0, "out")]), 300, 150, "Q0", lpos=(-75, -50))
@@ -42,7 +42,7 @@ S.wire(bU1.t("U V W PE"), bM1.t("U V W PE"), "U V W PE blindé", BK)
 # ------------------------------------------------------------------ alimentations (milieu)
 bG2 = S.add(blk("G2", "Alimentation 24 V", ["Mean Well HDR-60-24, 60 W", "AVANT K1 : reste sous tension"], 170, 60,
                 [("n", 0, "L N PE"), ("s", 0, "+24 0V")]), 720, 330, "G2", lpos=(-85, -50))
-bG1 = S.add(blk("G1", "Alimentation moteurs 36 V", ["Mean Well XDR-240E-36", "240 W, APRÈS K1"], 170, 60,
+bG1 = S.add(blk("G1", "Alimentation moteurs 36 V", ["Mean Well XDR-480E-36", "480 W, APRÈS K1"], 170, 60,
                 [("n", 0, "L' N' PE"), ("s", 0, "+36 0V")]), 1420, 330, "G1", lpos=(-85, -50))
 S.wire(bX1.t("vers G2"), bG2.t("L N PE"), "L N", BR)
 S.wire(bK1.t("vers G1"), bG1.t("L' N' PE"), "L' N' + PE3", BR)

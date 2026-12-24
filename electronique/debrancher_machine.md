@@ -1,6 +1,6 @@
 # Débrancher la machine, la déplacer, la rebrancher
 
-Pour un déplacement unique. Pas de prises : on défait les fils aux bornes **dans l'armoire**, puis on sort les câbles par les presse-étoupes. Les câbles restent sur la machine et dans ses chaînes. Schéma de référence : `qet/armoire_CNC.qet`, **rév. L**.
+Pour un déplacement unique. Pas de prises : on défait les fils aux bornes **dans l'armoire**, puis on sort les câbles par les presse-étoupes. Les câbles restent sur la machine et dans ses chaînes. Schéma de référence : `qet/armoire_CNC.qet`, **rév. M**.
 
 Matériel : étiquettes, ruban, petit tournevis pour les bornes, clés des presse-étoupes, multimètre, téléphone pour les photos.
 

@@ -14,7 +14,7 @@ L = largeur (le long du rail DIN), H = hauteur (sur la plaque), P = profondeur (
 
 | Repère | Composant | L × H × P (mm) | Fixation | Distances à respecter | Poids | Source |
 |---|---|---|---|---|---|---|
-| G1 | Alim Mean Well XDR-240E-36 (Conrad 3431212) | 40 × 124,2 × 116 (Conrad : 125,2) | rail DIN TS35/7,5 ou 15 | **40 mm au-dessus, 20 mm en dessous, 5 mm à gauche et à droite**, 10–15 cm si voisin chaud (VFD). Montage vertical obligatoire, entrée 230 V en bas, sortie 36 V en haut. Pleine puissance jusqu'à 50 °C, puis déclassement. | 610 g (emballé, Conrad) | ✅ fiche (plan coté p. 5) + manuel série XDR-E |
+| G1 | Alim Mean Well **XDR-480E-36** (Conrad 3431216, le modèle acheté) | 48 × 125,2 × 125 | rail DIN TS35/7,5 ou 15 | **40 mm au-dessus, 20 mm en dessous, 5 mm à gauche et à droite**, 10–15 cm si voisin chaud (VFD). Montage vertical obligatoire, entrée 230 V en bas, sortie 36 V en haut. Pleine puissance jusqu'à 50 °C, puis déclassement. | à peser | ✅ fiche Mean Well XDR-480E et Conrad ; dégagements : fiche série XDR-E |
 | G2 | Alim Mean Well HDR-60-24 (Conrad 1894079) | 52,5 × 90 × 54,5 (3 modules) | rail DIN | **40 mm au-dessus, 20 mm en dessous, 5 mm côtés**, même règle (manuel d'installation HDR) | 190 g | ✅ conrad.ch + manuel HDR |
 | K1 | Contacteur Finder 22.32.0.024.4320 (Conrad 1217470) | 17,5 × 84 × 60,8 (1 module) | rail DIN | **9 mm** d'espace conseillé à côté d'un autre contacteur modulaire (>40 °C ou contacts > 20 A) | 100 g | ✅ conrad.ch + notice Finder IB2232 |
 | KA1 | Relais Finder 38.51.0.024.0060 (Conrad 503116) | 6,2 × 87,9 × 75,6 | rail DIN | aucune | ≈ 30 g | ✅ conrad.ch |

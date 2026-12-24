@@ -69,7 +69,7 @@ def terms(x, yc, cols, lab):
 Y1 = 140
 rail(192, Y1, 256)
 x = stop(195, Y1)
-comp(x, Y1, 40, 124.2, "G1 XDR-240E-36", "#bbdefb", 11); x += 40 + 5
+comp(x, Y1, 48, 125.2, "G1 XDR-480E-36", "#bbdefb", 11); x += 48 + 5
 comp(x, Y1, 52.5, 90, "G2 HDR-60-24", "#c8e6c9", 11); x += 52.5 + 5
 comp(x, Y1, 36, 85, "F1 C10 1P+N", "#fff9c4"); x += 36 + 9
 comp(x, Y1, 17.5, 84, "K1 22.32", "#ffe0b2"); x += 17.5
@@ -77,9 +77,9 @@ comp(x, Y1, 9, 84, "", "#ffcc80"); T(x + 4.5, Y1 + 56, "022.33", 8, anchor="midd
 comp(x, Y1, 17.5, 93, "G3 DDR-15G-5", "#b2ebf2", 9); x += 17.5
 comp(x, Y1, 17, 83, "B8 thermostat", "#ffcdd2", 9); x += 17
 x = stop(x, Y1)
-R(x + 3, Y1 - 37, 446 - x - 3, 75, fill="none", stroke="#999", dash="4,3"); T(x + 6, Y1 + 3, "libre", 9, fill="#777"); T(x + 6, Y1 + 15, f"≈ {446 - x:.0f}", 9, fill="#777")
-a, b = P(215, 66); s.text(a, b, "43 libres ↑", 9, anchor="middle", fill=OR, bold=True)
-a, b = P(215, 216); s.text(a, b, "23 ↓", 9, anchor="middle", fill=OR, bold=True)
+T(446, Y1 + 68, f"≈ {448 - x:.0f} libres au bout du rail", 9, anchor="end", fill="#777")
+a, b = P(215, 66); s.text(a, b, "42 libres ↑", 9, anchor="middle", fill=OR, bold=True)
+a, b = P(215, 216); s.text(a, b, "22 ↓", 9, anchor="middle", fill=OR, bold=True)
 
 # Rail 2 (y axe 335) : boîtier PiBot
 Y2 = 335
@@ -249,7 +249,7 @@ TX, TY = 1600, 720
 s.text(TX, TY, "Dimensions utilisées (L × H × P, mm)", 15, bold=True)
 rows = [("Coffret S3D NSYS3D7525P", "L 500 × H 700 × P 250", "reçu ✓"),
         ("Plaque fournie", "L 450 × H 650", "mesurée par jéjé ✓"),
-        ("G1 XDR-240E-36", "40 × 124,2 × 116", "fiche Mean Well ✓"),
+        ("G1 XDR-480E-36", "48 × 125,2 × 125", "fiche Mean Well ✓"),
         ("G2 HDR-60-24", "52,5 × 90 × 54,5", "Conrad + manuel ✓"),
         ("K1 Finder 22.32", "17,5 × 84 × 60,8", "Conrad + notice ✓"),
         ("Bloc aux. Finder 022.33", "≈ 9 × 84, clipsé sur K1", "largeur à vérifier"),
@@ -278,10 +278,10 @@ s.lines(NX, NY + 22, [
     "  aucun appareil sur la porte (flanc droit et pupitre). Pi + G3 : ≈ 8 W de plus.",
     "• VFD : 75 mm libres au-dessus, 240 en dessous ; air de bas en haut. Ventilateur en bas",
     "  du flanc gauche, sous le VFD ; grille en haut du flanc droit, au-dessus des alims.",
-    "• Alims Mean Well : 40 mm au-dessus (43 réels), 20 en dessous (23 réels), montage vertical (entrée 230 V en bas).",
+    "• Alims Mean Well : 40 mm au-dessus (42 réels), 20 en dessous (22 réels), montage vertical (entrée 230 V en bas).",
     "• Séparation : 230 V dans GT2 et GV, très basse tension dans GT1 et à droite ; croiser à 90°.",
     "• PE : bornes PE de X1 + goujon de terre du coffret + tresse de porte.",
     "  Blindages : barrette de terre dans la place libre du rail 3.",
     "• Tout le 230 V à faire contrôler par un électricien avant la mise sous tension."], 12, lh=17)
-s.text(20, H - 15, "Plan de principe à l'échelle, non certifié. Repères identiques au schéma électrique (electronique/qet, rév. L). Rév. H : rails et goulottes identiques à la rév. E ; X7 ajouté, boutons retirés du flanc droit, fond refait.", 11, fill="#777", italic=True)
+s.text(20, H - 15, "Plan de principe à l'échelle, non certifié. Repères identiques au schéma électrique (electronique/qet, rév. M). Rév. H : rails et goulottes identiques à la rév. E ; X7 ajouté, boutons retirés du flanc droit, fond refait.", 11, fill="#777", italic=True)
 s.save(sys.argv[1])

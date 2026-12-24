@@ -6,7 +6,7 @@ Contexte : CNC DIY (portique, 4 moteurs pas à pas Leadshine iCL57-23 en 36 V, b
 
 | Fichier | Contenu |
 |---|---|
-| `armoire_CNC_apercu.pdf` | **Référence** : schéma QElectroTech, 12 folios (rév. L du 24 déc. : Pi A2, alim 5 V G3, traversée RJ45 X4, thermostat B8 du ventilateur, fils numérotés ; folio 10 : Pi A2 et bouton S4, H4, K2, bouton Pause S5 (R1 en option) ; nomenclature folio 11) |
+| `armoire_CNC_apercu.pdf` | **Référence** : schéma QElectroTech, 12 folios (rév. M du 24 déc. : Pi A2, alim 5 V G3, traversée RJ45 X4, thermostat B8 du ventilateur, fils numérotés ; folio 10 : Pi A2 et bouton S4, H4, K2, bouton Pause S5 (R1 en option) ; nomenclature folio 11) |
 | `synthese.png` | Folio 2 : synthèse de toute l'armoire sur une page |
 | `schema_armoire_CNC.png` | Schéma d'ensemble rév. F (générateur SVG ; n'a pas encore A2 / G3 / X4, le PDF fait foi) |
 | `implantation_armoire_CNC.png` | Plan d'implantation à l'échelle dans le coffret (rév. E) |

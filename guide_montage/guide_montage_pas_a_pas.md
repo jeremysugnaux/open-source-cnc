@@ -107,7 +107,7 @@ Pour **chaque** pièce (manuel § 3.2) : géométrie générale, trous / lamages
 | ☐ | Contrôle |
 |---|---|
 | ☐ | Coffret **Schneider S3D NSYS3D7525P** H 700 × L 500 × P 250 (reçu le 17 déc., remplace le 600 × 500 prévu) : porte, joint, clés, **plaque de montage** et **plaque passe-câbles** présentes ; tôle non bosselée. Plaque de montage mesurée : **450 × 650** ✓ (plan rév. E). |
-| ☐ | Alims Mean Well **XDR-240E-36** et **HDR-60-24**, convertisseur **DDR-15G-5** |
+| ☐ | Alims Mean Well **XDR-480E-36** et **HDR-60-24**, convertisseur **DDR-15G-5** |
 | ☐ | **K1** Finder 22.32.0.024 + **bloc 022.33** ; boutons XB5AA31 (vert), XB5AA42 (rouge), **sélecteur XB5AD21 + bloc ZBE101** (S3, rév. F) ; Q0 TC-LW26-20 |
 | ☐ | Arrêt d'urgence Pizzato ES AC31003 + **2e bloc NF E2 CF01G2V1** ; noter le taraudage d'entrée du boîtier (M20 ou M16) |
 | ☐ | Disjoncteur **ABB SN201-C10** (1P+N, courbe C) — livraison annoncée vers le 20 janv. |
@@ -353,7 +353,7 @@ Dès que les chaînes sont posées :
 
 ⏱ Peut commencer dès réception du colis Conrad, en parallèle de la mécanique.
 
-📄 `electronique/qet/apercu/` (schéma rév. L) · `electronique/implantation_armoire_CNC.png` (rév. H) · `electronique/plan_percage_coffret.png` · `electronique/armoire_3d/` (vues 3D, PR #26) · `electronique/qet/armoire_CNC.qet` · `electronique/controle_armoire.md` · `electronique/commande_marche_arret.md` · `electronique/raspberry_pi.md`.
+📄 `electronique/qet/apercu/` (schéma rév. M) · `electronique/implantation_armoire_CNC.png` (rév. H) · `electronique/plan_percage_coffret.png` · `electronique/armoire_3d/` (vues 3D, PR #26) · `electronique/qet/armoire_CNC.qet` · `electronique/controle_armoire.md` · `electronique/commande_marche_arret.md` · `electronique/raspberry_pi.md`.
 
 ### 7.1 Mesurer avant de percer
 
@@ -392,7 +392,7 @@ Dès que les chaînes sont posées :
    | U1 VFD Vevor 125 × 186 × 126 | centre x 80, y 203 | x 17,5 → 142,5, y 110 → 296 | entraxe à mesurer à réception |
 
    Rails : 1188 mm dans 2 × 1 m (420 + 256 + 256 | 256). Goulottes (35 de large) : 1650 mm dans 2 × 1 m (GT1 + GT3 | GT2 + GV). Câbles PiBot → machine : sortie gauche du boîtier, GV, enjambent le rail nu sous la GV, GT3, presse-étoupes M16 du fond. Avant de visser GT1 et GT3, repérer les 4 trous de fixation de la plaque et entailler le fond de la goulotte s'ils tombent dessous.
-2. ☐ **Rail 1** : G1 XDR-240E-36, G2 HDR-60-24, F1 C10, K1 + bloc 022.33, G3 DDR-15G-5, avec butées. Respecter les dégagements des alims (40 mm dessus, 20 mm dessous).
+2. ☐ **Rail 1** : G1 XDR-480E-36, G2 HDR-60-24, F1 C10, K1 + bloc 022.33, G3 DDR-15G-5, avec butées. Respecter les dégagements des alims (40 mm dessus, 20 mm dessous).
 3. ☐ **Rail 2** : PiBot dans son boîtier (+ carte relais). **Rail 4** : Raspberry Pi sur son support DIN.
 4. ☐ **Rail 3** : X1 (230 V + PE) à gauche, puis rail nu sous la GV (x 117–195, butée de chaque côté), puis X3 (24 V), X2 (36 V), PE blindages, couvercles ; une butée entre chaque groupe (partagée). Gris = L, +24, +36 (repérer les + avec les étiquettes) ; bleus = N, 0 V ; vert-jaune = PE ; 6 bornes PE Degson pour les blindages.
 5. ☐ **VFD** U1 (Vevor 125 × 186 × 126) dans sa colonne (x 17,5–142,5, y 110–296) : 80 mm libres dessus, ≈ 240 dessous (convection).

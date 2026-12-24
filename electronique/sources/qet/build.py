@@ -29,9 +29,9 @@ COMING = std(A + "100_folio_referencing/01coming_arrow.elmt")
 BR, BL, GN, RD, DB, OR, VI, BK = "#8b4513", "#1e50dc", "#2e8b57", "#d00000", "#303030", "#e07000", "#7b1fa2", "#000000"
 
 # --------------------------------------------------------------- éléments dessinés
-C14 = custom("X0_embase_C14", "Embase secteur C14 + cordon T12", 80, 50,
+CORDON = custom("X0_cable_fixe_T12", "Câble secteur fixe 3G1,5, fiche T12", 80, 50,
              [(-20, 40, "s", "L", 1), (0, 40, "s", "N", 1), (20, 40, "s", "PE", 1)],
-             T(-34, -6, "C14 10 A", 8, True) + T(-34, 6, "cordon T12→C13", 7))
+             T(-34, -6, "Fiche T12", 8, True) + T(-34, 6, "câble fixe 3G1,5", 7))
 
 
 def alim(name, title, sub, pe=True):
@@ -42,7 +42,7 @@ def alim(name, title, sub, pe=True):
                   T(-70, -8, title, 8, True) + T(-70, 6, sub, 7) + T(-70, 30, "AC → DC" if pe else "classe II : pas de PE", 7))
 
 
-G1 = alim("G1_XDR-240E-36", "Mean Well XDR-240E-36", "36 V 6,66 A 240 W")
+G1 = alim("G1_XDR-480E-36", "Mean Well XDR-480E-36", "36 V 13,3 A 480 W")
 G2 = alim("G2_HDR-60-24", "Mean Well HDR-60-24", "24 V 2,5 A 60 W", pe=False)
 
 VFD = custom("U1_VFD_Vevor", "Variateur Vevor 2,2 kW (AT1-2200X à confirmer)", 260, 170,
@@ -112,7 +112,7 @@ RES = std(A + "395_electronics_semiconductors/01_resistors/resistance.elmt")
 
 P = Project("Armoire électrique CNC Teys Cocset")
 INFO = dict(author="J.Sugnaux", date="20261224", filename="armoire_CNC.qet",
-            plant="CNC Teys Cocset", locmach="Armoire électrique", indexrev="L")
+            plant="CNC Teys Cocset", locmach="Armoire électrique", indexrev="M")
 
 f1 = P.folio("Page de garde, sommaire, points à vérifier")
 f0 = P.folio("Synthèse : vue d'ensemble de l'armoire", cols=26, rows=11)
@@ -148,14 +148,14 @@ def borne(d, x, y, lab, desc=None, lp=(6, -14)):
 
 
 # =============================================================== F2 PUISSANCE 230 V
-xs0 = f2.add(C14, 140, 110, "X0", lpos=(-80, -20),
-             texts=[(50, -20, "Embase C14 TRU TC-10088384 (10 A) sur le flanc"), (50, -8, "cordon T12 → C13 10 A, 1,8 m")])
+xs0 = f2.add(CORDON, 140, 110, "X0", lpos=(-80, -20),
+             texts=[(50, -20, "Rallonge T12 10 A coupée, côté fiche MÂLE gardé"), (50, -8, "entre par un presse-étoupe, sans embase"), (50, 4, "3G1,5 mm² : à lire sur la gaine")])
 q0 = f2.add(SECT, 140, 230, "Q0", lpos=(-80, -22), texts=[(15, 2, "Interrupteur général TRU TC-LW26-20, 20 A"), (15, 13, "rouge/jaune, sur le flanc · 2 pôles : L et N")])
 f1d = f2.add(DISJ, 140, 370, "F1", lpos=(-75, -10),
              texts=[(20, -8, "Disjoncteur C10 1P+N (rail DIN)"), (20, 3, "symbole 2 pôles : le N est coupé, non protégé"), (20, 14, "pas de FI ici : FI 30 mA de la maison")])
-f2.text(480, 90, "À vérifier (13 déc) : X0 C14 10 A, cordon T12 et F1 C10 sont justes si le VFD tire 2,2 kW à fond.", 8, True)
-f2.text(480, 104, "Lire le courant d'entrée sur la plaque du variateur U1. S'il dépasse 10 A : embase C20 16 A + cordon T23,", 8)
-f2.text(480, 118, "F1 C16 et une prise 16 A (T23/T25). Sinon garder C14 10 A.", 8)
+f2.text(480, 90, "À vérifier : fiche T12 10 A et F1 C10 sont justes si le VFD tire 2,2 kW à fond.", 8, True)
+f2.text(480, 104, "Lire le courant d'entrée sur la plaque du variateur U1. S'il dépasse 10 A : fiche T23 et prise 16 A,", 8)
+f2.text(480, 118, "F1 C16, câble à valider par l'électricien. Sinon garder T12 et C10.", 8)
 f2.wire(xs0.t("L"), q0.t(3), "L0", BR, "1,5 mm²")
 f2.wire(xs0.t("N"), q0.t(2), "N0", BL, "1,5 mm²")
 f2.wire(q0.t(0), f1d.t(0), "L01", BR)
@@ -212,6 +212,9 @@ for k, s in enumerate([
         "• G1 (36 V moteurs) et le variateur U1 sont APRÈS K1 : coupés par l'AU et par Arrêt.",
         "• G2 (HDR-60) est de classe II (double isolation) : pas de borne de terre. PE2 et PE9 restent libres.",
         "• K1 : 2 fils par borne de sortie (embouts doubles).",
+        "• X0 : brun → Q0, bleu → Q0, vert-jaune → X1:PE1 direct (jamais par Q0). Embouts sur les 3 fils.",
+        "• X0 : laisser le vert-jaune plus long que L et N dans l'armoire : si le câble est arraché, il lâche en dernier.",
+        "• X0 : presse-étoupe serré sur la gaine (tirer dessus pour vérifier). Rallonge longue : la dérouler.",
         "• Pas de FI dans l'armoire : la prise doit être protégée par le FI 30 mA de la maison.",
         "• Tout le 230 V doit être contrôlé par un électricien avant la 1re mise sous tension (OIBT)."]):
     f2.text(600, 560 + 16 * k, s, 8)
@@ -439,7 +442,7 @@ rows8 = [
     ("X1", "L2", "L", "pont L1", "G2 L (avant K1) ", "2→3"),
     ("X1", "N1", "N", "F1", "K1 (pôle 2) · pont vers N2", "2"),
     ("X1", "N2", "N", "pont N1", "G2 N (avant K1) ", "2→3"),
-    ("X1", "PE1", "PE", "embase C14", "barre PE", "2"),
+    ("X1", "PE1", "PE", "câble secteur X0", "barre PE", "2"),
     ("X1", "PE2", "PE", "barre PE", "libre (G2 : classe II, pas de PE)", "2"),
     ("X1", "PE3", "PE", "barre PE", "G1", "2→3"),
     ("X1", "PE4", "PE", "barre PE", "U1 + blindage broche", "2→7"),
@@ -537,7 +540,7 @@ for k, line in enumerate([
 # =============================================================== F9 NOMENCLATURE
 rows9 = [
     ("Repère", "Qté", "Désignation", "Référence", "Fournisseur", "Folio"),
-    ("X0", "1", "Embase secteur C14 10 A + cordon T12→C13", "TRU TC-10088384 · Value 19.99.1220", "Conrad", "2"),
+    ("X0", "1", "Câble secteur fixe + presse-étoupe", "Rallonge T12 10 A coupée, 3G1,5 (à confirmer)", "déjà là", "2"),
     ("Q0", "1", "Interrupteur général 20 A, rouge/jaune", "TRU COMPONENTS TC-LW26-20", "Conrad", "2"),
     ("F1", "1", "Disjoncteur C10 1P+N", "à choisir", "Jumbo / Galaxus", "2"),
     ("K1", "1", "Contacteur 2 NO 25 A, bobine 24 V", "Finder 22.32.0.024.4320", "Conrad", "2, 4"),
@@ -546,7 +549,7 @@ rows9 = [
     ("S1", "1", "Bouton Marche vert, 1 NO", "Schneider XB5AA31", "Conrad", "4"),
     ("S2", "1", "Bouton Arrêt rouge, 1 NF", "Schneider XB5AA42", "Conrad", "4"),
     ("S3", "1", "Sélecteur BROCHE 2 positions fixes, 2 NO", "Schneider XB5AD21 + ZBE101", "Conrad", "5, 7"),
-    ("G1", "1", "Alimentation 36 V 6,66 A rail DIN", "Mean Well XDR-240E-36", "Conrad", "3"),
+    ("G1", "1", "Alimentation 36 V 13,3 A rail DIN", "Mean Well XDR-480E-36", "Conrad 3431216", "3"),
     ("G2", "1", "Alimentation 24 V 60 W rail DIN", "Mean Well HDR-60-24", "Conrad", "3"),
     ("G3", "1", "Convertisseur 24 V → 5 V 3 A isolé (alim du Pi)", "Mean Well DDR-15G-5", "Conrad", "3"),
     ("B8", "1", "Thermostat d'armoire 1 NO (ferme à chaud)", "TRU COMPONENTS TC-NTL42-F01-NO", "Conrad 3594056", "3"),
@@ -652,7 +655,7 @@ for k, t in enumerate(["• Respecter + et - : ce sont des sorties à transistor
 
 # =============================================================== F1 PAGE DE GARDE
 f1.text(60, 80, "Armoire électrique — CNC Teys Cocset (fork jeremysugnaux/open-source-cnc)", 16, True)
-f1.text(60, 110, "Schéma QElectroTech du 24 décembre 2026 (rév. L : alarmes moteurs en série sur X7, ENA non branché ; la rév. J, prises, est une option non retenue).", 9)
+f1.text(60, 110, "Schéma QElectroTech du 24 décembre 2026 (rév. M : arrivée 230 V par câble fixe, sans embase C14 ; rév. J, prises : option non retenue).", 9)
 f1.text(60, 126, "Repères identiques au plan d'implantation. Schéma de principe, non certifié.", 9)
 f1.text(60, 152, "Sommaire", 11, True)
 for k, s in enumerate([
@@ -673,7 +676,7 @@ for k, s in enumerate([
         "6. Après Arrêt/AU, l'axe Z n'a plus de couple : vérifier qu'il ne descend pas seul (vis 16×5).",
         "7. AU NF (S0 21-22 + K1 23-24) : PAS de « :low » dans FluidNC (contact fermé = entrée basse = normal) ; la coupure de puissance reste faite par K1.",
         "8. S3-2 → safety_door_pin : tester à vide (pause, puis spinup de la broche par FluidNC au retour sur USINAGE) avant le premier usinage.",
-        "9. X0 C14 10 A / F1 C10 : justes si le VFD tire 2,2 kW à fond. Lire le courant sur la plaque de U1 ; au-delà de 10 A : C20 16 A, F1 C16, prise 16 A.",
+        "9. Fiche T12 10 A / F1 C10 : justes si le VFD tire 2,2 kW à fond. Lire le courant sur la plaque de U1 ; au-delà de 10 A : fiche T23, F1 C16, prise 16 A.",
         "10. K1 23-24 : courant d'entrée PiBot (≈ 10 mA) sous le minimum Finder (1 W). Si fausses alarmes AU : 470 Ω 3 W entre +24 et IN8."]):
     f1.text(70, 382 + 16 * k, s, 8)
 f1.text(60, 570, "Sécurité", 11, True)
