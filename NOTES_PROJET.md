@@ -12,7 +12,7 @@ Journal des choix faits pendant la préparation de la machine (déc. 2026). À r
 - Base / établi (proposition rév. A, 8 déc.) : cadre alu 40×80 rainure 8 1100 × 1200, plateau MDF 25 à 900 mm, étagère lestée, coffret sous le plateau : `mecanique/base_alu/` (≈ 900–1000 CHF livré via Motedis.ch, vs ≈ 200–300 en bois). Pas encore décidé.
 - Table (8 déc.) : plateau 1200 × 1350 en 2 × MDF 18 collés (36 mm) sous la CNC + capot 30×30 rainure 8 B (Motedis), 650 de haut, 2 portes en PC massif 4 mm : `mecanique/plateau_capot/`. Pieds en bois faits par jéjé. Chaîne principale Y sur le côté (fig. 2 du manuel), sa boucle dépasse à l'avant : à vérifier sur la machine montée.
 
-## Électronique (état rév. K, 22 déc.)
+## Électronique (état rév. L, 24 déc.)
 - Contrôleur PiBot V5.88 Ultra (FluidNC, ESP32-S3, 10 entrées isolées, 0–10 V + RS485). 4 moteurs Leadshine iCL57-23 (driver intégré, 20–50 V). Raspberry Pi 4 dans l'armoire (A2, alim 5 V DDR-15G-5 = G3), allumé et éteint par le bouton bleu S4 ; bouton blanc S5 = pause / reprise (GPIO27) ; le laptop se branche sur X4 (réseau). Mini PC abandonné le 22 déc.
 - Alim moteurs Mean Well XDR-240E-36 (G1, après K1), alim 24 V HDR-60-24 (G2, avant K1 : PiBot, Pi, capteurs toujours sous tension).
 - Broche 2,2 kW air + VFD Vevor (AT1-2200X à confirmer sur l'étiquette ; option broche ronde Ø80 à eau : `mecanique/broche_ronde/`), câble Lapp ÖLFLEX CHAIN 809 CY 4G1.

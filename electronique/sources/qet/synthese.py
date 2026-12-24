@@ -86,7 +86,7 @@ S.wire(bG1.t("+36 0V"), bX2.t("in"), "+36 0V · FD 810 2×1", OR)
 for k, ax in enumerate(["X", "Y1", "Y2", "Z"]):
     m = S.add(blk("M%d" % (k + 2), "iCL57-23 axe %s" % ax, ["pas à pas + driver intégré"], 140, 40,
                   [("n", -30, "signaux"), ("n", 30, "+36 0V")]), 840 + 170 * k, 860, "M%d" % (k + 2), lpos=(-70, -35))
-    S.wire(bA1.t("axes"), m.t("signaux"), "STEP DIR EN GND ALM" if k == 0 else "", VI, dash=True)
+    S.wire(bA1.t("axes"), m.t("signaux"), "STEP DIR GND ALM" if k == 0 else "", VI, dash=True)
     S.wire(bX2.t("moteurs"), m.t("+36 0V"), "+36 0V" if k == 3 else "", OR)
 
 S.text(40, 60, "Synthèse : vue d'ensemble de l'armoire (un trait = une liaison, le détail fil à fil est aux folios 3 à 8)", 12, True)

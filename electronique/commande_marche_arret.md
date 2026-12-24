@@ -42,8 +42,11 @@ La PiBot arrête déjà la broche par logiciel (M5 ouvre son relais, donc FOR). 
 control:
   safety_door_pin: gpio.XX:high:pu   # S3-2 fermé (USINAGE) = entrée basse = normal ; ouvert (OUTIL) = porte ouverte. PAS de :low.
   reset_pin: gpio.YY:high:pu         # S0 21-22 + K1 23-24 : fermé = normal ; ouvert = AU ou puissance coupée. PAS de :low.
-  fault_pin: gpio.ZZ:low:pu          # IN10, alarmes iCL57 (X7), si ALM se ferme en défaut. Sinon câbler en série et :high (folio 12).
+  fault_pin: gpio.ZZ:high:pu         # IN10, alarmes iCL57 en SÉRIE sur X7 (contact fermé au repos, probable). PAS de :low.
+                                     # Si le test montre un contact ouvert au repos : X7 en parallèle et :low (folio 12).
 ```
+
+**Au démarrage, c'est normal que FluidNC soit en alarme** : avant Marche, le 36 V est coupé, donc AU (IN8) et alarmes moteurs (IN10) sont ouverts. Appuyer sur Marche, attendre que les moteurs soient prêts, faire Reset, puis le homing. Tant que `fault_pin` est actif, FluidNC refuse le déverrouillage et le homing ([code source](https://github.com/bdring/FluidNC/blob/main/FluidNC/src/Control.cpp)). Après un vrai défaut moteur, couper puis remettre le 36 V (Arrêt, Marche) pour l'effacer.
 
 Polarités à régler à l'essai, moteurs débranchés. Tester : S3 sur OUTIL pendant un M3 → la broche s'arrête et l'état passe à « Door ». Rouge pendant un programme → alarme dans FluidNC.
 

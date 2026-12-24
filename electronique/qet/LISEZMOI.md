@@ -93,7 +93,7 @@ Les renvois entre folios (petites flèches) sont liés : QElectroTech affiche le
 - **Brochage PiBot V5.88 Ultra** : les noms IN1…IN9, GND IN, RELAIS NO/COM, 0-10V, X STEP… sont des noms logiques, pas la sérigraphie de la carte. Entrées pull-low (NPN ou contact vers GND), cavaliers SW-VCC et VDD : voir le wiki PiBot (pinout reference) avant de câbler.
 - **Variateur** : bornes X4, COM, VL1 et réglages P10, P11, P65 du Vevor AT1-2200X ; modèle à confirmer sur l'étiquette.
 - **Capteurs** IWF12-04NO-L22 : NPN ou PNP à vérifier ; le symbole utilisé est un capteur inductif 3 fils générique.
-- **iCL57-23** : entrées 5 V seulement ; logique de ENA et sens de ALM à tester.
+- **iCL57-23** : entrées 5 V seulement ; ENA non branché ; sens de ALM à tester.
 - **Symboles standard** de la collection QElectroTech pour Q0, F1, K1, S0, S1, S2, S3, bornes, terre, broche, ventilateur, capteurs et renvois. Les appareils sans symbole adapté (embase C14, alimentations Mean Well, variateur, PiBot, iCL57-23) sont dessinés comme des rectangles avec leurs bornes nommées.
 - F1 est dessiné avec le symbole 2 pôles de la collection ; le disjoncteur réel est un 1P+N.
 - Les tableaux des folios 8 et 9 sont du texte simple (pas les tableaux automatiques de QElectroTech) : à mettre à jour à la main si le schéma change.
@@ -129,7 +129,7 @@ Elle mettait un mini PC (Shuttle DL40N) à la place du Raspberry Pi. jéjé y a 
 - **Folio 3, 4** : G2 (Mean Well HDR-60) est de classe II, sans borne de terre. PE2 et PE9 sont libres.
 - **Folio 5** : K1 a une varistance intégrée ([fiche Finder](https://cdn.findernet.com/app/uploads/IB2232EN.pdf)) : ni diode ni pont redresseur. Les boutons sont dans le pupitre.
 - **Folio 6** : l'AU et S3-2 sont fermés en marche, donc l'entrée PiBot est basse quand tout va bien : **pas de `:low`** dans FluidNC (l'ancienne note disait l'inverse). `:low` est pour un contact qui se ferme quand il agit. IN10 reçoit l'alarme des moteurs (`fault_pin`).
-- **Folio 7** : sortie ALM des quatre iCL57 câblée. Câble W4 en 5 × 0,34 : ALM- partage le GND avec PUL-, DIR- et ENA-. Un moteur en défaut se met en roue libre ; sur Y, l'autre moteur mettrait le portique de travers.
+- **Folio 7** : sortie ALM des quatre iCL57 câblée. Câble W4 en 5 × 0,34 : ALM- partage le GND avec PUL-, DIR- et ENA- (changé en rév. L). Un moteur en défaut se met en roue libre ; sur Y, l'autre moteur mettrait le portique de travers.
 - **Folio 8** : Vevor à la place du Huanyang, bornes et réglages de l'AT1-2200X ([notice](https://images.thdstatic.com/catalog/pdfImages/ef/ef937054-ec86-5557-9ccb-ccc21d8b8078.pdf)). **Le modèle reste à confirmer sur l'étiquette.**
 - **Folio 12 (nouveau)** : câble du pupitre W5 fil par fil, et bornier X7 des alarmes. La notice iCL57 ne dit pas si ALM est ouvert ou fermé au repos : test et câblage dans les deux cas.
 - À surveiller : l'entrée PiBot tire ≈ 10 mA (≈ 0,25 W), sous la charge minimale du bloc Finder 022.33 (1 W). En cas de fausses alarmes AU : 470 Ω 3 W entre +24 et IN8.
@@ -149,3 +149,12 @@ Elle mettait un mini PC (Shuttle DL40N) à la place du Raspberry Pi. jéjé y a 
 - Appui court = pause, appui de 1 s = reprendre, géré par l'interface du Pi. Si le Pi est planté, S5 ne fait rien : **ce n'est pas un arrêt d'urgence**.
 - La boîte du pupitre (5 ou 6 trous) n'est pas encore choisie.
 - La lettre J est sautée : elle désigne l'option « prises », non retenue.
+
+## Rév. L du 24 déc. 2026 : alarmes moteurs en série, ENA non branché
+
+- **Folio 7** : câble W4 identique sur les 4 moteurs : PUL+, DIR+, GND (sur PUL-, avec un pont PUL- → DIR-), ALM+, ALM-. ENA+ et ENA- ne sont pas branchés : le moteur est toujours actif, on le relâche en coupant le 36 V.
+- **Folio 12** : alarmes en série sur X7 : IN10 → X → Y1 → Y2 → Z → GND IN, sans pont. `fault_pin` sans `:low`. Un fil coupé donne aussi l'alarme.
+- La notice iCL ne dit pas si ALM est fermé ou ouvert au repos. La [notice du CL57](https://www.steppermotor.fr/images/upload/File/CL57.pdf), de la même famille, dit basse impédance en marche normale : fermé est donc probable, pas prouvé. **Tester un moteur au multimètre (test diode) avant de relier X7.** S'il est ouvert au repos : variante en parallèle, tableau de droite du folio 12, `fault_pin` avec `:low`. Le câblage côté moteur ne change pas.
+- Les **4 bornes** de X7 suffisent dans les deux cas. En série, ALM- du moteur Z va directement au GND IN de la PiBot. En parallèle, il faut 2 ponts et 2 embouts doubles.
+- **Chute de tension (calculée, pas mesurée)** : chaque entrée PiBot a 2,2 kΩ en série ([wiki](https://wiki.pibot.com/doku.php?id=pibot_cnc_laser_series:v588_ultra:pinout_reference:start)). Avec 1,2 V perdus par sortie (hypothèse prudente, la notice ne donne pas la valeur), il reste (24 - 1,2 - 4,8) / 2,2 kΩ ≈ 8 mA, contre ≈ 10 mA sans rien. C'est largement assez, **si le cavalier SW-VCC est sur Vmot-Main (24 V)**. Sur 5 V, l'entrée pourrait ne rien lire.
+- En série, l'alarme est aussi active tant que le 36 V est coupé : voir `../commande_marche_arret.md`.
