@@ -113,6 +113,7 @@
       <div id="simulerEntrees" class="ligne" hidden>
         <span class="petit">Simuler :</span>
         <label><input id="simAU" type="checkbox"> AU enfoncé / K1 retombé</label>
+        <label><input id="simDefaut" type="checkbox"> 36 V coupé / défaut driver</label>
         <label><input id="simPorte" type="checkbox"> S3 sur OUTIL</label>
         <button id="simBouton" title="Appui court = pause pendant l'usinage ; en pause, tenir 1 s = reprise">Bouton Pause / Reprise</button>
       </div>
@@ -120,7 +121,7 @@
       <ul class="petit">
         <li>Ventilation : le thermostat B8 allume le ventilateur E1 tout seul, l’interface ne le voit pas.</li>
         <li>Variateur : ni défaut, ni vitesse réelle (commande 0-10 V seulement).</li>
-        <li>Alimentation 36 V : vue seulement à travers K1.</li>
+        <li>Relâcher les moteurs par logiciel : ENA n'est pas câblé, il faut couper le 36 V (Arrêt).</li>
       </ul>
       <p class="petit">Au premier essai, si un état est inversé (ex. « Coupée » alors que tout est en marche), corrige la polarité de la broche dans la config FluidNC (<code>:low</code>), pas ici.</p>
     </section>

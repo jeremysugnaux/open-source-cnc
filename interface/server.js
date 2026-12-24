@@ -113,7 +113,7 @@ async function traiter(m, ws) {
       return;
     case 'simEntree':
       // Boutons « simuler » du panneau Armoire : seulement avec le simulateur
-      if (lien?.sim && ['au', 'porte'].includes(m.entree)) lien.sim.entree(m.entree, !!m.actif);
+      if (lien?.sim && ['au', 'porte', 'defaut'].includes(m.entree)) lien.sim.entree(m.entree, !!m.actif);
       return;
     case 'zero': {
       const axes = String(m.axes || 'XYZ').toUpperCase().split('').filter((a) => 'XYZ'.includes(a));
@@ -226,6 +226,7 @@ function nettoyer(raison) {
 }
 
 // ---------------------------------------------------------------- codes d'erreur
+const GUIDE_MARCHE = 'Appuie sur Marche (S1), attends que les moteurs soient prêts, puis « Reset », puis « Origine ». Après un vrai défaut moteur : Arrêt, Marche, Reset, Origine';
 // Explications en français des codes Grbl/FluidNC les plus courants.
 const ERREURS = {
   1: 'commande G-code mal écrite (lettre attendue)',
@@ -248,6 +249,10 @@ const ALARMES = {
   9: 'prise d\'origine ratée : fin de course non trouvé',
 };
 function expliquer(ligne) {
+  // error:9 avec le 36 V coupé ou l'AU ouvert : ce n'est pas une panne, c'est l'ordre de démarrage
+  if (/^error:9\b/i.test(ligne) && /[FR]/.test(etat.machine.entrees || '')) {
+    return `${ligne} (refusé : ${/F/.test(etat.machine.entrees) ? '36 V coupé ou alarme d\'un driver moteur' : 'AU enfoncé ou K1 retombé'}. ${GUIDE_MARCHE})`;
+  }
   let m = /^error:(\d+)/i.exec(ligne);
   if (m && ERREURS[m[1]]) return `${ligne} (${ERREURS[m[1]]})`;
   m = /^ALARM:(\d+)/i.exec(ligne);

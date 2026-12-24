@@ -14,7 +14,8 @@
 //  - palpage G38.2 / G38.3 sur une pièce virtuelle (voir SCENE plus bas)
 //  - G4 (attente de fin de mouvement), G10 L2 (décalage en coordonnées machine)
 //  - entrées de l'armoire (méthode entree()) : AU / K1 sur reset_pin (IN8) et sélecteur
-//    broche S3 sur safety_door_pin (IN9), rapportées dans Pn: avec le palpeur (P)
+//    broche S3 sur safety_door_pin (IN9), alarmes des drivers sur fault_pin (IN10, lettre F),
+//    rapportées dans Pn: avec le palpeur (P)
 
 import { EventEmitter } from 'node:events';
 
@@ -119,6 +120,7 @@ export class Simulateur extends EventEmitter {
     // Entrées câblées de l'armoire (voir electronique/commande_marche_arret.md)
     this.au = false;     // IN8 ouvert : AU enfoncé ou K1 retombé (Arrêt S2, pas encore de Marche)
     this.porte = false;  // IN9 ouvert : sélecteur S3 sur OUTIL
+    this.defaut = false; // IN10 ouvert : 36 V coupé (avant Marche) ou alarme d'un driver
     this.door = false;   // état « Door » de FluidNC : reste vrai jusqu'à la reprise (~) porte fermée
   }
 
@@ -134,6 +136,16 @@ export class Simulateur extends EventEmitter {
         this.etat = 'Alarm';
         if (enMouvement) this.#dire('ALARM:3');
         this.#dire('[MSG:INFO: Reset pin actif (AU ou puissance coupée)]');
+      }
+    } else if (nom === 'defaut') {
+      if (actif === this.defaut) return;
+      this.defaut = actif;
+      if (actif) {
+        // fault_pin : arrêt immédiat, alarme ; $X et $H refusés tant que l'entrée est active
+        const enMouvement = this.mvt && !this.enPause;
+        this.#reset();
+        this.etat = 'Alarm';
+        this.#dire(enMouvement ? 'ALARM:3' : '[MSG:INFO: Fault pin actif]');
       }
     } else if (nom === 'porte') {
       if (actif === this.porte) return;
@@ -198,7 +210,7 @@ export class Simulateur extends EventEmitter {
     r += `|WCO:${f(this.wco.x + this.g92.x)},${f(this.wco.y + this.g92.y)},${f(this.wco.z + this.g92.z)}`;
     r += `|Ov:${this.ov.f},${this.ov.r},${this.ov.s}`;
     if (brocheOn) r += `|A:${this.broche.sens === 'M4' ? 'C' : 'S'}`;
-    const pn = (enContact(this.mpos, this.decalageOutil) ? 'P' : '') + (this.porte ? 'D' : '') + (this.au ? 'R' : '');
+    const pn = (enContact(this.mpos, this.decalageOutil) ? 'P' : '') + (this.porte ? 'D' : '') + (this.au ? 'R' : '') + (this.defaut ? 'F' : '');
     if (pn) r += `|Pn:${pn}`;
     r += '>';
     this.#dire(r);
@@ -256,7 +268,7 @@ export class Simulateur extends EventEmitter {
     this.absolu = true;
     this.modeMvt = 0;
     // Un reset pendant un mouvement fait perdre la position : la vraie machine passe en Alarme.
-    if (enMouvement || this.etat === 'Alarm') this.etat = 'Alarm';
+    if (enMouvement || this.etat === 'Alarm' || this.defaut) this.etat = 'Alarm';
     else this.etat = 'Idle';
     this.#dire('');
     this.#dire("Grbl 3.9 [FluidNC v3.9 (simulateur) '$' for help]");
@@ -289,6 +301,10 @@ export class Simulateur extends EventEmitter {
   }
 
   #commandeDollar(l) {
+    if ((l === '$X' || l === '$H' || l.startsWith('$J=')) && this.defaut) {
+      this.#dire('[MSG:ERR: Fault pin actif]');
+      return 'error:9';
+    }
     if ((l === '$X' || l === '$H' || l.startsWith('$J=')) && this.au) {
       this.#dire('[MSG:ERR: Reset pin actif : relâcher l\'AU et appuyer sur Marche]');
       return 'error:9';

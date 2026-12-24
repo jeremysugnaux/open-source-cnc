@@ -180,6 +180,26 @@ try {
     ok = !etat.machine.entrees.includes('R');
     if (!ok) echecs++;
     console.log(`${ok ? 'OK ' : 'ÉCHEC'} AU relâché + origine : ${etat.machine.etat}`);
+
+    // fault_pin (IN10) : 36 V coupé / défaut driver → alarme, $H refusé avec explication, puis Marche + Reset + Origine
+    const erreurs = [];
+    const ecoute = (d) => { const m = JSON.parse(d); if (m.type === 'console' && m.sens === 'err') erreurs.push(m.texte); };
+    ws.on('message', ecoute);
+    envoyer({ type: 'simEntree', entree: 'defaut', actif: true });
+    await attendre(400);
+    envoyer({ type: 'commande', ligne: '$H' });
+    await attendre(400);
+    ok = etat.machine.entrees.includes('F') && etat.machine.etat === 'Alarm' && erreurs.some((t) => /error:9.*Marche/.test(t));
+    if (!ok) echecs++;
+    console.log(`${ok ? 'OK ' : 'ÉCHEC'} défaut driver : ${etat.machine.etat}, Pn ${etat.machine.entrees}, ${erreurs.at(-1) || 'pas d\'explication'}`);
+    ws.off('message', ecoute);
+    envoyer({ type: 'simEntree', entree: 'defaut', actif: false });
+    envoyer({ type: 'tempsReel', cmd: 'reset' });
+    await attendre(300);
+    envoyer({ type: 'commande', ligne: '$H' });
+    await attendre(300);
+    await attendreQue(() => etat.machine.etat === 'Idle');
+    console.log('OK  défaut effacé : Marche, Reset, Origine');
     envoyer({ type: 'jog', axe: 'X', distance: -10, avance: 3000 });
     await attendre(400);
     await attendreQue(() => etat.machine.etat === 'Idle');

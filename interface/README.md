@@ -64,12 +64,13 @@ Il n'affiche que ce que FluidNC peut vraiment voir (champ `Pn:` de l'état), d'a
 | Puissance moteurs + broche | IN8 = `reset_pin` (S0 21-22 en série avec K1 23-24) | Ouvert = AU enfoncé **ou** K1 retombé (Arrêt S2, Marche pas appuyé). On ne peut pas savoir lequel des deux. |
 | Sélecteur broche | IN9 = `safety_door_pin` (S3-2) | OUTIL = broche bloquée en dur, FluidNC en « Door ». Retour sur USINAGE puis « Reprendre ». |
 | Broche | sortie relais FOR + 0-10 V | Consigne seulement : le variateur ne renvoie ni vitesse réelle ni défaut. |
+| Drivers moteurs | IN10 = `fault_pin` (alarmes des 4 iCL57 en série) | Ouvert = 36 V coupé (normal avant Marche) ou driver en défaut. FluidNC refuse alors $X et $H : Marche, Reset, puis Origine. Après un vrai défaut : Arrêt, Marche, Reset, Origine. |
 | Palpeur, fins de course | B7, B1…B6 | Contact actif. |
 
-Pas surveillé (aucun fil vers la PiBot) : le thermostat B8 et le ventilateur E1, les défauts du variateur, l'alimentation 36 V (vue seulement à travers K1).
+Pas surveillé (aucun fil vers la PiBot) : le thermostat B8 et le ventilateur E1, les défauts du variateur. ENA des moteurs n'est pas câblé : pas de bouton « relâcher les moteurs » ($MD), il faut couper le 36 V (Arrêt).
 Au premier essai sur la vraie armoire, si un état est inversé, corriger la polarité dans la config FluidNC (`:low`), pas dans l'interface.
 
-Avec le simulateur, deux cases permettent de simuler l'AU et le sélecteur S3.
+Avec le simulateur, trois cases permettent de simuler l'AU, le 36 V coupé / défaut driver et le sélecteur S3.
 
 ### Bouton « Pause / Reprise » du pupitre (S5)
 
