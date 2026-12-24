@@ -30,7 +30,7 @@ Laisser ≈ 30 cm de mou dans l'armoire pour pouvoir refaire un embout.
 5. ☐ Défaire dans cet ordre : capteurs et palpeur, signaux et X7, 36 V, broche.
 6. ☐ Desserrer les presse-étoupes et tirer chaque câble doucement, sans abîmer les embouts ni la tresse. Protéger chaque bout avec du ruban.
 7. ☐ Défaire la **terre de la machine en dernier**.
-8. ☐ Enrouler les câbles en grandes boucles sur la machine. Laisser le pupitre branché et l'enrouler autour de l'armoire. Retirer le câble RJ45 et l'antenne.
+8. ☐ Enrouler les câbles en grandes boucles sur la machine. Laisser le pupitre et le câble 230 V branchés dans l'armoire et les enrouler autour. Retirer le câble RJ45 et l'antenne.
 9. ☐ Porter la machine par les profilés du bâti, portique et Z bloqués, à deux.
 
 ## 3. Rebrancher

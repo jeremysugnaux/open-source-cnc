@@ -133,7 +133,7 @@ Elle mettait un mini PC (Shuttle DL40N) à la place du Raspberry Pi. jéjé y a 
 - **Folio 8** : Vevor à la place du Huanyang, bornes et réglages de l'AT1-2200X ([notice](https://images.thdstatic.com/catalog/pdfImages/ef/ef937054-ec86-5557-9ccb-ccc21d8b8078.pdf)). **Le modèle reste à confirmer sur l'étiquette.**
 - **Folio 12 (nouveau)** : câble du pupitre W5 fil par fil, et bornier X7 des alarmes. La notice iCL57 ne dit pas si ALM est ouvert ou fermé au repos : test et câblage dans les deux cas.
 - À surveiller : l'entrée PiBot tire ≈ 10 mA (≈ 0,25 W), sous la charge minimale du bloc Finder 022.33 (1 W). En cas de fausses alarmes AU : 470 Ω 3 W entre +24 et IN8.
-- Pas mis à jour : `../schema_armoire_CNC.svg` (rév. F, ancien). Le plan d'implantation est à jour depuis sa rév. G.
+- Pas mis à jour : `../schema_armoire_CNC.svg` (rév. F, ancien). Le plan d'implantation est à jour depuis sa rév. G (rév. H le 24 déc.).
 
 ## Rév. I du 22 déc. 2026 : retour du Raspberry Pi, sans mini PC
 

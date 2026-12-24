@@ -35,7 +35,7 @@ L = largeur (le long du rail DIN), H = hauteur (sur la plaque), P = profondeur (
 | S1 | Bouton Marche Schneider XB5AA31 | Ø 30 devant | **Ø 22,5** | ≈ 42–52 (avec bloc contact) | ✅ conrad.ch |
 | S2 | Bouton Arrêt Schneider XB5AA42 | Ø 30 devant | **Ø 22,5** | ≈ 42–52 | ✅ conrad.ch |
 | S0 | Arrêt d'urgence Pizzato ES AC31003 (boîtier à part, IP67) | 80 × 72 × 56 (boîtier) + champignon | fixé à l'extérieur (machine ou coffret), 1 presse-étoupe M16 | aucune (hors coffret) | 🟡 conrad.ch |
-| X0 | Embase C14 TRU TC-10088384 (Conrad 2522096), **à encliqueter** (pas de vis) | collerette 31 × 24, corps 27,2 de profondeur | **27,5 × C**, coins R1 ; C = 19,8 (tôle 0,8–1 mm), 19,9 (1–1,25), 19,9 (1,25–1,5), 20,0 (2 mm) → **27,5 × 19,9 pour la Tibox 1,5 mm** | ≈ 27 + cosses 6,3 | ✅ fiche (plan coté) |
+| X0 | **Plus utilisée depuis le 24 déc. (câble fixe, presse-étoupe M16).** Embase C14 TRU TC-10088384 (Conrad 2522096), **à encliqueter** (pas de vis) | collerette 31 × 24, corps 27,2 de profondeur | **27,5 × C**, coins R1 ; C = 19,8 (tôle 0,8–1 mm), 19,9 (1–1,25), 19,9 (1,25–1,5), 20,0 (2 mm) → **27,5 × 19,9 pour la Tibox 1,5 mm** | ≈ 27 + cosses 6,3 | ✅ fiche (plan coté) |
 | E1 | Ventilateur à filtre Elmeko LV 80 24 V | 80 × 80, 4 mm devant | **68 × 68** (octogonal) + 4 × Ø 3,5 sur 68 × 68 si fixation par vis | **40,5** | ✅ fiche (p. 2) |
 | E2 | Grille de sortie Elmeko GV 80 | 80 × 80 × 16 | **68 × 68**, même gabarit | ≈ 12 | ✅ fiche |
 

@@ -32,7 +32,7 @@ def dessin(sortie):
             s.text(x1 - 6, (y1 + y2) / 2, t, 12, anchor="middle", rot=-90)
 
     s.text(30, 40, "Plan de perçage du coffret CNC", 24, bold=True)
-    s.text(30, 64, "Rév. B du 22 déc. 2026 (presse-étoupes, remplace la rév. A à prises) · coffret Schneider S3D 700 × 500 × 250 · cotes en mm · d'accord avec le schéma rév. L et l'implantation rév. G · avant de percer : pièce en main, monter à blanc", 13, fill="#555")
+    s.text(30, 64, "Rév. C du 24 déc. 2026 (câble 230 V fixe, remplace les rév. A et B) · coffret Schneider S3D 700 × 500 × 250 · cotes en mm · d'accord avec le schéma rév. L et l'implantation rév. H · avant de percer : pièce en main, monter à blanc", 13, fill="#555")
 
     # ---------------------------------------------------------------- plaque passe-câbles
     X, Y, k = 110, 190, 2.2
@@ -67,7 +67,7 @@ def dessin(sortie):
         for j, v in zip((0, 130, 420, 500, 600), (r_, x_, y_, "Ø " + d_, t_)):
             s.text(110 + j, y0 + 20 + 18 * i, v, 12, bold=(j == 0), fill=c_ if j == 0 else "#222")
     s.lines(110, y0 + 20 + 18 * 8 + 10, [
-        "M16 : 4 + 4 + 1 + 4 = 13 utilisés, 15 avec B5 et B6. Les 15 déjà achetés suffisent juste, sans réserve.",
+        "M16 : 13 ici + 1 pour le câble 230 V (flanc droit) = 14 utilisés sur les 15 achetés. Avec B5 ET B6 : 16, il en manquerait 1.",
         "Entraxe 30 mm : contrôler que la clé passe entre deux écrous. Un trou percé et pas utilisé doit être bouché.",
         "Serrage : mesurer le câble du capteur. Plus fin que la plage du presse-étoupe : une épaisseur de gaine thermo."], 12, lh=17)
 
@@ -92,7 +92,8 @@ def dessin(sortie):
     for u in (-24, 24):
         for v in (-24, 24): s.circle(a + u * f, b + v * f, 2.1 * f, sw=1.5)
     rep(210, "Q0 interrupteur général", "Ø 10 au centre + 4 × Ø 4,2 sur un carré de 48", 30 * f)
-    a, b = F(150, 465); s.rect(a - 13.75 * f, b - 9.95 * f, 27.5 * f, 19.9 * f, sw=2, rx=1); rep(465, "X0 embase C14 : NE PAS PERCER ENCORE", "câble fixe à l'étude ; sinon 27,5 × 19,9, coins R1, à la lime", 14 * f)
+    a, b = F(150, 465); s.circle(a, b, 8.1 * f, sw=2); rep(465, "X0 câble 230 V fixe", "Ø 16,2, presse-étoupe M16 (câble Ø 5 à 10)", 8.1 * f)
+    s.text(110 + 250 * f + 20, b + 30, "câble de plus de 10 : M20, trou Ø 20,5", 12, fill="#444")
     a, b = F(150, 580); s.circle(a, b, 12 * f, sw=2); rep(580, "X4 RJ45 Neutrik", "Ø 24 + 2 trous M3 en diagonale : pointer avec la pièce", 12 * f)
     a, b = F(150, 345); s.text(a - 4, b, "aucun bouton ici : pupitre", 11, anchor="middle", fill="#777", italic=True)
     xb = F(150, 0)[0]; s.pl([(xb, H0 + 700 * f), (xb, H0 + 6)], "#ccc", 1, dash="10,4,2,4")

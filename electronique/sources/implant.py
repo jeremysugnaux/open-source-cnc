@@ -1,4 +1,4 @@
-"""Plan d'implantation de l'armoire CNC (rév. G, coffret Schneider Spacial S3D H 700 × L 500 × P 250, plaque mesurée 450 × 650).
+"""Plan d'implantation de l'armoire CNC (rév. H, coffret Schneider Spacial S3D H 700 × L 500 × P 250, plaque mesurée 450 × 650).
 
 Usage : python3 electronique/sources/implant.py electronique/implantation_armoire_CNC.svg
 """
@@ -12,8 +12,8 @@ RD = "#c62828"; BL = "#1565c0"; GY = "#2e7d32"; OR = "#ef6c00"; PU = "#6a1b9a"; 
 k = 1.25  # px par mm (vues de face et flancs)
 
 s.text(20, 36, "Armoire électrique CNC : plan d'implantation (plaque de montage, flancs, fond)", 24, bold=True)
-s.text(20, 60, "Rév. G du 22 déc. 2026 · coffret Schneider Spacial S3D H 700 × L 500 × P 250 (NSYS3D7525P) · "
-       "plaque fournie MESURÉE 450 × 650 · boutons dans le pupitre · bornier X7 ajouté (rail 4) · 1 mm = 1,25 px, cotes en mm · remplace les rév. E et F",
+s.text(20, 60, "Rév. H du 24 déc. 2026 · coffret Schneider Spacial S3D H 700 × L 500 × P 250 (NSYS3D7525P) · "
+       "plaque fournie MESURÉE 450 × 650 · boutons dans le pupitre · bornier X7 ajouté (rail 4) · 1 mm = 1,25 px, cotes en mm · câble 230 V fixe · remplace les rév. E à G",
        14, fill="#555")
 
 # ------------------------------------------------------------------ VUE DE FACE
@@ -200,7 +200,7 @@ s.text(a, b + 40 * k + 30, "souffle vers l'intérieur, sous le VFD", 10, anchor=
 s.lines(LX + 12, LY + 40, ["Cotes : y depuis le haut du coffret,", "distance depuis la paroi du FOND.", "Profondeur dans le coffret : 40,5 mm,",
                                "sous le VFD, au-dessus des borniers (plaque y 425).", "Rien d'autre sur ce flanc."], 11, lh=15)
 
-# Flanc DROIT : grille en haut, Q0, boutons, embase C14
+# Flanc DROIT : grille en haut, Q0, câble 230 V fixe
 RX, RY = 1240, 170
 F = flank(RX, RY, "Flanc DROIT (vu de l'extérieur)", True)
 a, b = F(150, 90); s.rect(a - 40 * k, b - 40 * k, 80 * k, 80 * k, fill="#e0e0e0", stroke=DK, sw=1.5)
@@ -210,15 +210,14 @@ s.text(a + 46 * k, b - 4, "E2 grille GV 80", 12, bold=True); s.text(a + 46 * k, 
 a, b = F(150, 210); s.rect(a - 32.5 * k, b - 32.5 * k, 65 * k, 65 * k, fill="#ffeb3b", stroke=DK, sw=1.8, rx=3)
 s.circle(a, b, 18 * k, fill=RD, stroke=DK); s.pl([(a - 16 * k, b), (a + 16 * k, b)], "#fff", 4)
 s.text(a + 40 * k, b - 4, "Q0", 13, bold=True); s.text(a + 40 * k, b + 11, "Ø 10 + 4 × Ø 4,2", 10, fill="#555"); s.text(a + 40 * k, b + 24, "carré 48 × 48, y 210", 10, fill="#555")
-a, b = F(150, 465); s.rect(a - 15.5 * k, b - 12 * k, 31 * k, 24 * k, fill="#424242", stroke=DK, sw=1.5, rx=2)
-s.rect(a - 9 * k, b - 6 * k, 18 * k, 12 * k, fill="#9e9e9e", stroke="#222", sw=1, rx=1)
-s.text(a + 24 * k, b - 2, "X0 embase C14", 12, bold=True, fill=RD); s.text(a + 24 * k, b + 13, "découpe 27,5 × 19,9", 10, fill="#555"); s.text(a + 24 * k, b + 26, "à encliqueter, y 465", 10, fill="#555")
+a, b = F(150, 465); s.circle(a, b, 11 * k, fill="#424242", stroke=DK, sw=1.5); s.circle(a, b, 4.5 * k, fill="#9e9e9e", stroke="#222", sw=1)
+s.text(a + 24 * k, b - 2, "X0 câble 230 V fixe", 12, bold=True, fill=RD); s.text(a + 24 * k, b + 13, "presse-étoupe M16", 10, fill="#555"); s.text(a + 24 * k, b + 26, "Ø 16,2, y 465", 10, fill="#555")
 a, b = F(150, 580); s.rect(a - 13 * k, b - 15.5 * k, 26 * k, 31 * k, fill="#cfd8dc", stroke=DK, sw=1.5, rx=3)
 s.circle(a, b, 12 * k, fill="#eceff1", stroke="#222"); s.rect(a - 6 * k, b - 5 * k, 12 * k, 10 * k, fill="#555", stroke="#222", sw=1, rx=1)
 s.text(a + 24 * k, b - 2, "X4 RJ45", 12, bold=True, fill=GY); s.text(a + 24 * k, b + 13, "Neutrik NE8FDX-P6 · y 580", 10, fill="#555")
 a, b = F(150, 345); s.text(a, b - 8, "plus de boutons ici :", 11, anchor="middle", fill="#777"); s.text(a, b + 8, "AU, S1 à S5 sont dans le pupitre", 11, anchor="middle", fill="#777")
-s.lines(RX, RY + FH * k + 25, ["Tous à 150 du fond (100 de l'avant) : les corps", "(Q0 44, C14 27) dépassent de ≈ 20 mm",
-                               "sur le bord droit de la plaque.",
+s.lines(RX, RY + FH * k + 25, ["Tous à 150 du fond (100 de l'avant) : les corps", "(Q0 44) dépassent de ≈ 20 mm sur le bord",
+                               "droit de la plaque.",
                                "Monter à blanc avant de percer.", "Air : entre en bas à gauche, sort en haut à droite."], 11, lh=15)
 
 # ------------------------------------------------------------------ FOND : PLAQUE PASSE-CÂBLES
@@ -240,8 +239,8 @@ s.lines(GPX, GPY + 130 * gk + 40, [
     "Orange : 36 V des moteurs (4 × M16).   Bleu : signaux des moteurs, blindés (4 × M16).",
     "W5 : câble du pupitre, M20 plastique.   B7 : palpeur (M16).",
     "Vert : capteurs B1 à B4 (4 × M16). B5 et B6 en pointillés : percer seulement s'ils sont montés.",
-    "13 M16 utilisés, 15 avec B5 et B6 : les 15 achetés suffisent.",
-    "Cotes de perçage : plan_percage_coffret. L'alimentation secteur arrive par l'embase C14 du flanc droit."], 11, lh=16)
+    "13 M16 ici + 1 au flanc droit (230 V) = 14 sur 15. Avec B5 et B6 : 16, il en manquerait 1.",
+    "Cotes de perçage : plan_percage_coffret. Le câble 230 V fixe entre par le flanc droit."], 11, lh=16)
 s.text(GPX, GPY + 130 * gk + 185, "Toit : 1 trou Ø 6,5 pour l'antenne Wi-Fi PiBot (IPEX → SMA), au-dessus du rail 2,", 11, fill=PU, bold=True)
 s.text(GPX, GPY + 130 * gk + 200, "car le coffret acier bloque le Wi-Fi. Le Pi n'a pas de prise d'antenne : Ethernet (X4).", 11, fill=PU, bold=True)
 
@@ -262,7 +261,7 @@ rows = [("Coffret S3D NSYS3D7525P", "L 500 × H 700 × P 250", "reçu ✓"),
         ("B8 TC-NTL42-F01-NO", "17 × 83 × 48", "fiche Conrad ✓"),
         ("U1 VFD Vevor 2,2 kW", "125 × 186 × 126", "photo vendeur, trous à mesurer"),
         ("Q0 TC-LW26-20", "65 × 65, corps 43 × 44", "fiche ✓"),
-        ("X0 embase C14", "31 × 24, découpe 27,5 × 19,9", "fiche ✓"),
+        ("X0 presse-étoupe M16", "câble Ø 5 à 10, trou Ø 16,2", "fiche Conrad ✓"),
         ("E1 LV 80 / E2 GV 80", "80 × 80, découpe 68 × 68", "fiche Elmeko ✓")]
 for i, (a1, b1, c1) in enumerate(rows):
     y = TY + 24 + i * 19
@@ -284,5 +283,5 @@ s.lines(NX, NY + 22, [
     "• PE : bornes PE de X1 + goujon de terre du coffret + tresse de porte.",
     "  Blindages : barrette de terre dans la place libre du rail 3.",
     "• Tout le 230 V à faire contrôler par un électricien avant la mise sous tension."], 12, lh=17)
-s.text(20, H - 15, "Plan de principe à l'échelle, non certifié. Repères identiques au schéma électrique (electronique/qet, rév. L). Rév. G : rails et goulottes identiques à la rév. E ; X7 ajouté, boutons retirés du flanc droit, fond refait.", 11, fill="#777", italic=True)
+s.text(20, H - 15, "Plan de principe à l'échelle, non certifié. Repères identiques au schéma électrique (electronique/qet, rév. L). Rév. H : rails et goulottes identiques à la rév. E ; X7 ajouté, boutons retirés du flanc droit, fond refait.", 11, fill="#777", italic=True)
 s.save(sys.argv[1])

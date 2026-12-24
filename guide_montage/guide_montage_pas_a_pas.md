@@ -6,7 +6,7 @@ Rév. A, 10 déc. 2026. Pour la CNC Teys Cocset (version 900 mm, course 700 × 5
 
 Légende : ☐ à cocher · ⚠️ point de sécurité ou piège · 🔧 outil · 📄 document de référence · ⏱ peut se faire en parallèle.
 
-> ⚠️ **Sécurité, à lire avant tout.** Tout le câblage 230 V (embase C14, Q0, F1, K1, alimentations, variateur, terre) doit être **contrôlé par un électricien avant la première mise sous tension** (mesure d'isolement, continuité de terre, test du disjoncteur différentiel). Prends rendez-vous tôt, c'est souvent ce qui fait attendre. Pendant tout le montage mécanique, rien n'est branché au secteur (manuel § 2.3).
+> ⚠️ **Sécurité, à lire avant tout.** Tout le câblage 230 V (câble d'arrivée, Q0, F1, K1, alimentations, variateur, terre) doit être **contrôlé par un électricien avant la première mise sous tension** (mesure d'isolement, continuité de terre, test du disjoncteur différentiel). Prends rendez-vous tôt, c'est souvent ce qui fait attendre. Pendant tout le montage mécanique, rien n'est branché au secteur (manuel § 2.3).
 
 ---
 
@@ -111,7 +111,7 @@ Pour **chaque** pièce (manuel § 3.2) : géométrie générale, trous / lamages
 | ☐ | **K1** Finder 22.32.0.024 + **bloc 022.33** ; boutons XB5AA31 (vert), XB5AA42 (rouge), **sélecteur XB5AD21 + bloc ZBE101** (S3, rév. F) ; Q0 TC-LW26-20 |
 | ☐ | Arrêt d'urgence Pizzato ES AC31003 + **2e bloc NF E2 CF01G2V1** ; noter le taraudage d'entrée du boîtier (M20 ou M16) |
 | ☐ | Disjoncteur **ABB SN201-C10** (1P+N, courbe C) — livraison annoncée vers le 20 janv. |
-| ☐ | 2 embases C14 + cordon T12 → C13 ; ventilateur LV 80 24 V + grille GV 80 |
+| ☐ | Rallonge 230 V T12 3 × 1,5 mm² (câble d'arrivée fixe ; les embases C14 et leur cordon ne servent plus) ; ventilateur LV 80 24 V + grille GV 80 |
 | ☐ | Câble broche ÖLFLEX CHAIN 809 CY 4G1 (5 m) ; fils 1,5 mm² brun / bleu / vert-jaune, 0,75 mm² rouge / noir, 2,5 mm² vert-jaune |
 | ☐ | 15 presse-étoupes M16 ; presse-étoupe **CEM M20 laiton** (Conrad ou AliExpress : en avoir **un**, plage de serrage compatible avec le Ø du câble 4G1) |
 | ☐ | Cosses (assortiment TC-12888380, œillets M6 / M8), rondelles éventail, 6 bornes PE Degson, embouts doubles, gaine thermo, repères |
@@ -353,7 +353,7 @@ Dès que les chaînes sont posées :
 
 ⏱ Peut commencer dès réception du colis Conrad, en parallèle de la mécanique.
 
-📄 `electronique/qet/apercu/` (schéma rév. L) · `electronique/implantation_armoire_CNC.png` (rév. G) · `electronique/plan_percage_coffret.png` · `electronique/armoire_3d/` (vues 3D, PR #26) · `electronique/qet/armoire_CNC.qet` · `electronique/controle_armoire.md` · `electronique/commande_marche_arret.md` · `electronique/raspberry_pi.md`.
+📄 `electronique/qet/apercu/` (schéma rév. L) · `electronique/implantation_armoire_CNC.png` (rév. H) · `electronique/plan_percage_coffret.png` · `electronique/armoire_3d/` (vues 3D, PR #26) · `electronique/qet/armoire_CNC.qet` · `electronique/controle_armoire.md` · `electronique/commande_marche_arret.md` · `electronique/raspberry_pi.md`.
 
 ### 7.1 Mesurer avant de percer
 
@@ -366,14 +366,14 @@ Dès que les chaînes sont posées :
 
 | ☐ | Où | Quoi | Outil |
 |---|---|---|---|
-| ☐ | Flanc droit | Q0 (Ø 10 + 4 × Ø 4,2 sur carré 48), embase C14 (27,5 × 19,9 à la lime, ajustée juste), traversée **RJ45 X4** (Ø 24, y 580). Hauteurs depuis le haut du coffret, tout à 150 du fond : grille 90, Q0 210, C14 465, X4 580. Plus de boutons ici, ils sont dans le pupitre. Grille E2 GV 80 en haut (68 × 68) | foret étagé, scie sauteuse, limes |
+| ☐ | Flanc droit | Q0 (Ø 10 + 4 × Ø 4,2 sur carré 48), câble 230 V fixe **X0** (Ø 16,2, presse-étoupe M16 ; Ø 20,5 et M20 si le câble fait plus de 10 mm), traversée **RJ45 X4** (Ø 24, y 580). Hauteurs depuis le haut du coffret, tout à 150 du fond : grille 90, Q0 210, X0 465, X4 580. Plus de boutons ici, ils sont dans le pupitre. Grille E2 GV 80 en haut (68 × 68) | foret étagé, scie sauteuse, limes |
 | ☐ | Flanc gauche | Ventilateur E1 LV 80 (68 × 68), centre y 450 depuis le haut, à 150 du fond (sous le VFD) | scie sauteuse |
 | ☐ | Toit | Traversée SMA de l'antenne PiBot (Ø 6,5) | foret étagé |
 | ☐ | Plaque passe-câbles (dessous) | 2 × M20 (broche CEM laiton, pupitre plastique, Ø 20,5) + 13 × M16 (Ø 16,2), 15 avec B5 et B6 + boulon de terre M6 (Ø 6,5). Cotes : `electronique/plan_percage_coffret.png` | foret étagé |
 
 1. ☐ Masquer au ruban, tracer, pointer, percer, ébavurer.
 2. ☐ Retouche zinc sur les chants **sauf** sous les goujons de terre.
-3. ☐ Monter les appareils des flancs (Q0, C14, RJ45, ventilateur, grille), les presse-étoupes et l'antenne.
+3. ☐ Monter les appareils des flancs (Q0, RJ45, ventilateur, grille), les presse-étoupes et l'antenne.
 
 ### 7.3 Équiper la plaque de montage (à plat, sur l'établi)
 
@@ -412,10 +412,16 @@ Règles : **embout serti sur chaque fil souple**, embouts doubles quand deux fil
 
 ### 8.2 Puissance 230 V (schéma rév. H, folio 3 du QET)
 
-1. ☐ C14 (X0) → Q0 (L et N) → F1 C10 → X1.
+1. ☐ **Câble 230 V fixe (X0)**, fiche hors de la prise pendant tout le travail :
+   - Lire la gaine : il faut **3G1,5** (ou 3 × 1,5 avec vert-jaune). Un 3 × 0,75 ou 3 × 1,0 ne convient pas ici.
+   - Couper la **prise femelle** et garder la **fiche T12**. Mesurer le Ø de la gaine : 5 à 10 mm → M16, 10 à 14 mm → M20.
+   - Passer le câble dans le presse-étoupe, dégainer à l'intérieur, sertir des embouts 1,5 mm².
+   - Brun (L) et bleu (N) → Q0. Vert-jaune → **X1:PE1**, avec ≈ 5 cm de plus que L et N : s'il y a une traction, la terre lâche en dernier.
+   - **Arrêt de traction** : serrer le presse-étoupe sur la gaine, jamais sur les fils, puis un collier serré sur la gaine juste derrière lui, à l'intérieur. Tirer fort depuis l'extérieur : rien ne doit glisser.
+   - Q0 → F1 C10 → X1.
 2. ☐ X1 → **G2 24 V directement** (avant K1 : PiBot, Pi, capteurs, ventilateur restent alimentés).
 3. ☐ X1 → **K1** (pôles de puissance) → **G1 36 V** et **VFD U1** (L, N, PE).
-4. ☐ Cosses 230 V de la C14 sous gaine thermo.
+4. ☐ En service, **dérouler le câble en entier** : enroulé, il chauffe. L'enrouler seulement pour le transport.
 
 ### 8.3 Basse tension et commande 24 V
 

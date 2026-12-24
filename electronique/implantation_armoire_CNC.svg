@@ -2,7 +2,7 @@
 <defs><marker id="arr" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#333"/></marker></defs>
 <rect x="0" y="0" width="2300" height="1500" fill="#fff"/>
 <text x="20.0" y="36.0" font-size="24" text-anchor="start" font-weight="bold" fill="#222">Armoire électrique CNC : plan d'implantation (plaque de montage, flancs, fond)</text>
-<text x="20.0" y="60.0" font-size="14" text-anchor="start" font-weight="normal" fill="#555">Rév. G du 22 déc. 2026 · coffret Schneider Spacial S3D H 700 × L 500 × P 250 (NSYS3D7525P) · plaque fournie MESURÉE 450 × 650 · boutons dans le pupitre · bornier X7 ajouté (rail 4) · 1 mm = 1,25 px, cotes en mm · remplace les rév. E et F</text>
+<text x="20.0" y="60.0" font-size="14" text-anchor="start" font-weight="normal" fill="#555">Rév. H du 24 déc. 2026 · coffret Schneider Spacial S3D H 700 × L 500 × P 250 (NSYS3D7525P) · plaque fournie MESURÉE 450 × 650 · boutons dans le pupitre · bornier X7 ajouté (rail 4) · 1 mm = 1,25 px, cotes en mm · câble 230 V fixe · remplace les rév. E à G</text>
 <text x="90.0" y="100.0" font-size="16" text-anchor="start" font-weight="bold" fill="#222">Vue de face, porte ouverte (plaque de montage 450 de large × 650 de haut)</text>
 <rect x="58.8" y="138.8" width="625.0" height="875.0" rx="2" fill="none" stroke="#999" stroke-width="1.5" stroke-dasharray="8,5"/>
 <text x="62.8" y="132.8" font-size="11" text-anchor="start" font-weight="normal" fill="#777">coffret 500 × 700 (extérieur), plaque centrée</text>
@@ -435,11 +435,11 @@
 <text x="1415.0" y="428.5" font-size="13" text-anchor="start" font-weight="bold" fill="#222">Q0</text>
 <text x="1415.0" y="443.5" font-size="10" text-anchor="start" font-weight="normal" fill="#555">Ø 10 + 4 × Ø 4,2</text>
 <text x="1415.0" y="456.5" font-size="10" text-anchor="start" font-weight="normal" fill="#555">carré 48 × 48, y 210</text>
-<rect x="1345.6" y="736.2" width="38.8" height="30.0" rx="2" fill="#424242" stroke="#333" stroke-width="1.5"/>
-<rect x="1353.8" y="743.8" width="22.5" height="15.0" rx="1" fill="#9e9e9e" stroke="#222" stroke-width="1"/>
-<text x="1395.0" y="749.2" font-size="12" text-anchor="start" font-weight="bold" fill="#c62828">X0 embase C14</text>
-<text x="1395.0" y="764.2" font-size="10" text-anchor="start" font-weight="normal" fill="#555">découpe 27,5 × 19,9</text>
-<text x="1395.0" y="777.2" font-size="10" text-anchor="start" font-weight="normal" fill="#555">à encliqueter, y 465</text>
+<circle cx="1365.0" cy="751.2" r="13.8" fill="#424242" stroke="#333" stroke-width="1.5"/>
+<circle cx="1365.0" cy="751.2" r="5.6" fill="#9e9e9e" stroke="#222" stroke-width="1"/>
+<text x="1395.0" y="749.2" font-size="12" text-anchor="start" font-weight="bold" fill="#c62828">X0 câble 230 V fixe</text>
+<text x="1395.0" y="764.2" font-size="10" text-anchor="start" font-weight="normal" fill="#555">presse-étoupe M16</text>
+<text x="1395.0" y="777.2" font-size="10" text-anchor="start" font-weight="normal" fill="#555">Ø 16,2, y 465</text>
 <rect x="1348.8" y="875.6" width="32.5" height="38.8" rx="3" fill="#cfd8dc" stroke="#333" stroke-width="1.5"/>
 <circle cx="1365.0" cy="895.0" r="15.0" fill="#eceff1" stroke="#222" stroke-width="1.5"/>
 <rect x="1357.5" y="888.8" width="15.0" height="12.5" rx="1" fill="#555" stroke="#222" stroke-width="1"/>
@@ -448,8 +448,8 @@
 <text x="1365.0" y="593.2" font-size="11" text-anchor="middle" font-weight="normal" fill="#777">plus de boutons ici :</text>
 <text x="1365.0" y="609.2" font-size="11" text-anchor="middle" font-weight="normal" fill="#777">AU, S1 à S5 sont dans le pupitre</text>
 <text x="1240.0" y="1070.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">Tous à 150 du fond (100 de l'avant) : les corps</text>
-<text x="1240.0" y="1085.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">(Q0 44, C14 27) dépassent de ≈ 20 mm</text>
-<text x="1240.0" y="1100.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">sur le bord droit de la plaque.</text>
+<text x="1240.0" y="1085.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">(Q0 44) dépassent de ≈ 20 mm sur le bord</text>
+<text x="1240.0" y="1100.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">droit de la plaque.</text>
 <text x="1240.0" y="1115.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">Monter à blanc avant de percer.</text>
 <text x="1240.0" y="1130.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">Air : entre en bas à gauche, sort en haut à droite.</text>
 <text x="1600.0" y="100.0" font-size="16" text-anchor="start" font-weight="bold" fill="#222">Fond : plaque passe-câbles (vue de dessus)</text>
@@ -497,8 +497,8 @@
 <text x="1600.0" y="428.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">Orange : 36 V des moteurs (4 × M16).   Bleu : signaux des moteurs, blindés (4 × M16).</text>
 <text x="1600.0" y="444.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">W5 : câble du pupitre, M20 plastique.   B7 : palpeur (M16).</text>
 <text x="1600.0" y="460.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">Vert : capteurs B1 à B4 (4 × M16). B5 et B6 en pointillés : percer seulement s'ils sont montés.</text>
-<text x="1600.0" y="476.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">13 M16 utilisés, 15 avec B5 et B6 : les 15 achetés suffisent.</text>
-<text x="1600.0" y="492.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">Cotes de perçage : plan_percage_coffret. L'alimentation secteur arrive par l'embase C14 du flanc droit.</text>
+<text x="1600.0" y="476.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">13 M16 ici + 1 au flanc droit (230 V) = 14 sur 15. Avec B5 et B6 : 16, il en manquerait 1.</text>
+<text x="1600.0" y="492.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">Cotes de perçage : plan_percage_coffret. Le câble 230 V fixe entre par le flanc droit.</text>
 <text x="1600.0" y="557.0" font-size="11" text-anchor="start" font-weight="bold" fill="#6a1b9a">Toit : 1 trou Ø 6,5 pour l'antenne Wi-Fi PiBot (IPEX → SMA), au-dessus du rail 2,</text>
 <text x="1600.0" y="572.0" font-size="11" text-anchor="start" font-weight="bold" fill="#6a1b9a">car le coffret acier bloque le Wi-Fi. Le Pi n'a pas de prise d'antenne : Ethernet (X4).</text>
 <text x="1600.0" y="720.0" font-size="15" text-anchor="start" font-weight="bold" fill="#222">Dimensions utilisées (L × H × P, mm)</text>
@@ -552,9 +552,9 @@
 <text x="1770.0" y="991.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">65 × 65, corps 43 × 44</text>
 <text x="1980.0" y="991.0" font-size="11" text-anchor="start" font-weight="normal" fill="#2e7d32">fiche ✓</text>
 <rect x="1596.0" y="996.0" width="690.0" height="19.0" rx="0" fill="#f5f5f5" stroke="none" stroke-width="0"/>
-<text x="1600.0" y="1010.0" font-size="11" text-anchor="start" font-weight="bold" fill="#222">X0 embase C14</text>
-<text x="1770.0" y="1010.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">31 × 24, découpe 27,5 × 19,9</text>
-<text x="1980.0" y="1010.0" font-size="11" text-anchor="start" font-weight="normal" fill="#2e7d32">fiche ✓</text>
+<text x="1600.0" y="1010.0" font-size="11" text-anchor="start" font-weight="bold" fill="#222">X0 presse-étoupe M16</text>
+<text x="1770.0" y="1010.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">câble Ø 5 à 10, trou Ø 16,2</text>
+<text x="1980.0" y="1010.0" font-size="11" text-anchor="start" font-weight="normal" fill="#2e7d32">fiche Conrad ✓</text>
 <text x="1600.0" y="1029.0" font-size="11" text-anchor="start" font-weight="bold" fill="#222">E1 LV 80 / E2 GV 80</text>
 <text x="1770.0" y="1029.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">80 × 80, découpe 68 × 68</text>
 <text x="1980.0" y="1029.0" font-size="11" text-anchor="start" font-weight="normal" fill="#2e7d32">fiche Elmeko ✓</text>
@@ -570,5 +570,5 @@
 <text x="1600.0" y="1236.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">• PE : bornes PE de X1 + goujon de terre du coffret + tresse de porte.</text>
 <text x="1600.0" y="1253.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">  Blindages : barrette de terre dans la place libre du rail 3.</text>
 <text x="1600.0" y="1270.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">• Tout le 230 V à faire contrôler par un électricien avant la mise sous tension.</text>
-<text x="20.0" y="1485.0" font-size="11" text-anchor="start" font-weight="normal" fill="#777" font-style="italic">Plan de principe à l'échelle, non certifié. Repères identiques au schéma électrique (electronique/qet, rév. L). Rév. G : rails et goulottes identiques à la rév. E ; X7 ajouté, boutons retirés du flanc droit, fond refait.</text>
+<text x="20.0" y="1485.0" font-size="11" text-anchor="start" font-weight="normal" fill="#777" font-style="italic">Plan de principe à l'échelle, non certifié. Repères identiques au schéma électrique (electronique/qet, rév. L). Rév. H : rails et goulottes identiques à la rév. E ; X7 ajouté, boutons retirés du flanc droit, fond refait.</text>
 </svg>
