@@ -33,7 +33,7 @@ npm install
 npm start
 ```
 
-## Ce qui marche (v0.5)
+## Ce qui marche (v0.7)
 
 | Fonction | Détail |
 |---|---|
@@ -45,7 +45,8 @@ npm start
 | Broche | Marche M3 avec vitesse, arrêt M5 |
 | Programme | Chargement d'un fichier G-code, démarrer, pause, reprendre, arrêter (pause puis reset, sans perdre la position) |
 | Listing G-code | Le programme ligne par ligne (commentaires compris, numéros de ligne du fichier), ligne en cours surlignée, défilement automatique pendant l'usinage ; on peut faire défiler à la main (la liste reprend la ligne en cours après 5 s, ou bouton « Ligne en cours »). **Modifier** : éditeur de texte, « Appliquer » recharge le programme et la vue 3D, « Télécharger » enregistre le .nc (bloqué pendant l'usinage). **Démarrer à la ligne** : clic sur une ligne, puis remise en place sûre (voir plus bas) |
-| Vue 3D | Machine (course 700 × 520 × 100, plateau), parcours du programme avec les arcs, outil en direct, trace de l'outil, brut à dimensions réglables, pièce virtuelle du simulateur, vues iso / dessus / face |
+| Vue 3D | **Ta vraie machine** (modèle 3D du dossier `mecanique/bati_3d/`) qui bouge avec les axes, plateau et martyr, parcours du programme avec les arcs, outil en direct, trace de l'outil, brut à dimensions réglables **qui se creuse là où passe la fraise**, case **Fraise seule** (machine cachée, comme dans une CAO), vis à billes et fraise qui tournent, pièce virtuelle du simulateur, vues iso / dessus / face |
+| Simulation | Vérification automatique du programme avant de lancer (courses, chocs, rapides dans la matière), brides, aperçu de la machine à n'importe quelle ligne, vitesse du simulateur × 1 à × 20 (voir plus bas) |
 | Réglages en direct | Avance 10–200 %, broche 10–200 %, rapides 25/50/100 %, utilisables pendant l'usinage (commandes temps réel FluidNC) |
 | Palpage guidé | Zéro Z avec plaque, coin (4 coins, X+Y+Z), centre de trou, centre de bossage, voyant du palpeur |
 | Bibliothèque d'outils | Liste, ajout, modification, suppression, outil monté, temps de broche cumulé par outil, Z capteur de la dernière mesure |
@@ -55,7 +56,30 @@ npm start
 | Opérations rapides | Perçage (points, grille, cercle, débourrage), surfaçage, poche rectangulaire, poche ronde, filetage à la fraise intérieur/extérieur, **rainure** (droite ou en arc, descente en rampe), **contour** (rectangle à coins arrondis ou cercle, extérieur ou intérieur, rayon d’outil compté, passe de finition), **chanfrein** (fraise en V, rectangle / cercle / trou), **gravure de texte** (police à un trait `public/police.js`, en ligne ou en arc) : formulaire → G-code chargé et visible en 3D, ou téléchargé en .nc |
 | Console | Toutes les lignes échangées, champ pour taper du G-code ou des commandes `$` |
 
-### Panneau « Armoire »
+### Simuler la machine en 3D
+
+![Machine en 3D](apercu_simulation.png)
+
+1. **Connecter** le simulateur, puis **Origine**. La machine va à droite, à l'arrière, en haut.
+2. Charger le programme (panneau « Programme »), choisir l'outil monté (« Outils »).
+3. Dans « Vue 3D », **+ Ajouter un bloc** : il se pose sur le martyr, aux cotes du programme. Changer les trois cotes si besoin, le glisser à la souris, puis **OK**. Le zéro pièce est mis tout seul au coin avant gauche, sur le dessus (simulateur seulement : sur la vraie machine, on palpe). Ajouter les brides dans « Simulation ».
+4. La vérification se fait toute seule. Un clic sur une alerte montre la machine à cet endroit. Le curseur « Parcourir » fait défiler tout le programme sans rien lancer.
+5. **Démarrer** : la machine bouge à l'écran et la fraise creuse le bloc. **Fraise seule** cache la machine. Relancer le même programme repart d'un bloc neuf. S'il reste une alerte rouge, une confirmation est demandée.
+
+| Ce qui est contrôlé | Alerte |
+|---|---|
+| Courses | un déplacement sort de X 520 × Y 700 × Z 120 |
+| Brides, bâti | l'outil, la pince, le nez, la broche, le chariot ou le portique les touche (orange : l'outil ou la broche passe à moins de 2 mm d'une bride) |
+| Brut | la pince ou la broche le touche (outil trop court), G0 dans de la matière pas encore enlevée, usinage broche arrêtée, passe plus profonde que la longueur utile |
+| Martyr | l'outil y entre (orange) ou le traverse (rouge) |
+
+**Limites** : pas de vibrations, de fraise qui casse, ni de pièce mal serrée. Les pièces de la machine sont prises comme des boîtes droites, donc une alerte peut être un peu trop prudente. La broche et sa hauteur de montage sont celles du modèle (approchées), les câbles et chaînes ne sont pas contrôlés. Un seul outil est vérifié (celui qui est monté), et rien après un `G92`, `G10` ou `G38`. Sur la vraie machine, le bandeau rouge « CHOC » est seulement un affichage : **il n'arrête rien**.
+
+**Modèle détaillé (PC)** : la version légère (2 Mo, sans visserie) est dans le dépôt. La version détaillée (toute la visserie, modèles JLCMC) n'y est pas, car ces modèles ne doivent pas être republiés : poser `machine_detaillee.glb` et `machine_detaillee.json` dans `public/modele/`, l'interface les prend toute seule. Quand le STEP change, relancer `modele3d/convertir_machine.py` (mode d'emploi en tête du script).
+
+**À la mise en service** : mesurer les vraies courses et les reporter dans `COURSE` (`public/machine.js`). Ce fichier sert aussi au jog continu de la vraie machine.
+
+## Panneau « Armoire »
 
 Il n'affiche que ce que FluidNC peut vraiment voir (champ `Pn:` de l'état), d'après le schéma de l'armoire :
 
@@ -93,7 +117,7 @@ C'est refusé (message dans la console) si le début du programme contient du `G
 
 Choisir « Continu » dans la liste « Pas », puis maintenir un bouton (souris ou doigt) ou une flèche du clavier. Le serveur envoie un seul jog jusqu'au bout de la course (`$J=G53 …`, 0,5 mm avant la butée logicielle) et l'annule (0x85) au relâchement.
 Sécurité : la page envoie un signal toutes les 150 ms tant que le bouton est tenu ; sans signal pendant 0,5 s (onglet fermé, Wi-Fi coupé, page figée), le serveur arrête le jog tout seul. Échap ou ■ arrête aussi.
-La course utilisée est celle du simulateur (700 × 520 × 100, `COURSE` dans `simulateur.js`) : à mettre à jour si la vraie course est différente.
+La course utilisée est celle du simulateur (X 520 × Y 700 × Z 120, `COURSE` dans `public/machine.js`) : à mettre à jour si la vraie course est différente.
 
 ### Palpage guidé
 

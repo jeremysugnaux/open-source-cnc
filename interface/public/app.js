@@ -6,6 +6,8 @@ import { Vue3D } from './vue3d.js';
 import { analyser } from './gcode.js';
 import { initAtelier, majOutils, majEtatAtelier } from './atelier.js';
 import { initArmoire, majArmoire, resumeArmoire } from './armoire.js';
+import { initSimulation, majSimulation, programmeSimulation, outilSimulation, brutSimulation, peutDemarrer } from './simulation.js';
+import { initBloc, majBloc, programmeBloc, blocAvantDepart } from './bloc.js';
 import { initListing, chargerListing, majListing } from './listing.js';
 
 const $ = (sel) => document.querySelector(sel);
@@ -13,6 +15,7 @@ const $$ = (sel) => [...document.querySelectorAll(sel)];
 
 let ws;
 let etat = null;
+let programme = '';
 const vue = new Vue3D($('#vue3d'));
 let ongletPalpage = 'zeroZPlaque';
 let coin = 'AG';
@@ -28,12 +31,15 @@ function ouvrirWebSocket() {
     else if (m.type === 'console') ajouterConsole(m.sens, m.texte);
     else if (m.type === 'ports') afficherPorts(m.liste);
     else if (m.type === 'reglagesPalpage') remplirReglages(m.reglages);
-    else if (m.type === 'outils') majOutils(m);
+    else if (m.type === 'outils') { majOutils(m); outilSimulation(m); }
     else if (m.type === 'programme') {
       // Programme chargé sur le serveur (par cet onglet ou un autre) : on affiche toujours celui-là
       $('#nomFichier').textContent = m.nom;
       vue.majProgramme(analyser(m.gcode));
       chargerListing(m.gcode, m.nom);
+      programmeSimulation(m.gcode);
+      programme = m.gcode;
+      programmeBloc();
     }
     else if (m.type === 'palpageResultat') {
       const r = $('#resultatPalpage');
@@ -90,11 +96,14 @@ function afficherEtat(e) {
   for (const id of ['#deverrouiller', '#origine', '#reset', '#stopJog']) $(id).disabled = !e.connecte;
 
   vue.majPosition(m.mpos, m.wpos);
+  vue.majUsinage(m, t);
   vue.majAvancement(t.enCours || t.faites ? t.faites : 0);
   vue.majSimulateur(e.scene);
   majEtatAtelier(e);
   majArmoire(e);
   majListing(e);
+  majSimulation(e);
+  majBloc(e);
   majBandeau(e);
 
   // Overrides : on n'écrase pas le curseur pendant que l'utilisateur le tient
@@ -134,6 +143,7 @@ function majBandeau(e) {
   $('#piedOv').textContent = `Avance ${m.ov?.avance ?? 100} % · Broche ${m.ov?.broche ?? 100} % · Rapides ${m.ov?.rapide ?? 100} %`;
 }
 
+$('#piedVerif').onclick = () => montrer('carteSimulation');
 $('#piedArmoire').onclick = () => montrer('carteArmoire');
 $('#bandeauPause').onclick = () => {
   const enPause = /^(Hold|Door)/.test(etat?.machine.etat || '');
@@ -284,7 +294,8 @@ function chargerProgramme(nom, texte) {
 initAtelier({ envoyer, charger: chargerProgramme });
 initArmoire({ envoyer });
 initListing({ envoyer, charger: chargerProgramme });
-$('#demarrer').onclick = () => envoyer({ type: 'demarrer' });
+initSimulation({ envoyer, vue });
+$('#demarrer').onclick = () => { if (peutDemarrer()) { blocAvantDepart(programme); envoyer({ type: 'demarrer' }); } };
 $('#pause').onclick = () => envoyer({ type: 'pause' });
 $('#reprendre').onclick = () => envoyer({ type: 'reprendre' });
 $('#arreter').onclick = () => envoyer({ type: 'arreter' });
@@ -313,17 +324,21 @@ for (const b of $$('[data-rapide]')) b.onclick = () => envoyer({ type: 'override
 // ---------------------------------------------------------------- vue 3D
 for (const b of $$('[data-vue]')) b.onclick = () => vue.vue(b.dataset.vue);
 $('#effacerTrace').onclick = () => vue.effacerTrace();
-
-const CLE_BRUT = 'cnc.brut';
-const brut = { visible: false, longueur: 100, largeur: 80, hauteur: 20, ...JSON.parse(localStorage.getItem(CLE_BRUT) || '{}') };
-$('#brutVisible').checked = brut.visible;
-$('#brutL').value = brut.longueur; $('#brutW').value = brut.largeur; $('#brutH').value = brut.hauteur;
-function majBrut() {
-  Object.assign(brut, { visible: $('#brutVisible').checked, longueur: Number($('#brutL').value), largeur: Number($('#brutW').value), hauteur: Number($('#brutH').value) });
-  localStorage.setItem(CLE_BRUT, JSON.stringify(brut));
-  vue.majBrut(brut);
+// Cases à cocher de la vue, gardées d'une fois à l'autre
+for (const [id, cle, appliquer] of [
+  ['#fraiseSeule', 'cnc.fraiseSeule', (oui) => vue.montrerFraiseSeule(oui)],
+  ['#parcoursVisible', 'cnc.parcours', (oui) => vue.montrerParcours(oui)],
+]) {
+  const memo = localStorage.getItem(cle);
+  if (memo !== null) $(id).checked = memo === '1';
+  appliquer($(id).checked);
+  $(id).onchange = () => {
+    localStorage.setItem(cle, $(id).checked ? '1' : '0');
+    appliquer($(id).checked);
+    if (id === '#fraiseSeule') vue.vue($(id).checked ? 'programme' : 'iso');
+  };
 }
-for (const id of ['#brutVisible', '#brutL', '#brutW', '#brutH']) $(id).onchange = majBrut;
-vue.majBrut(brut);
+
+initBloc({ envoyer, vue, change: brutSimulation });
 
 ouvrirWebSocket();

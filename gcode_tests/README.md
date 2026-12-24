@@ -44,3 +44,11 @@ python3 sources/verifier_et_apercu.py test_gsender_usinage.nc apercu_usinage.svg
 ```
 
 `generer_gcode_test.py` contient en tête les paramètres (avances, vitesse, hauteur de sécurité). Le vérificateur contrôle les commentaires, les arcs (rayon cohérent) et l'encombrement.
+
+## Gravure en V : rose des vents
+
+![Rose des vents dans le simulateur](apercu_vcarve.png)
+
+`vcarve_rose_des_vents.nc` : V-carving dans un bloc de bois **220 × 220 × 20 mm**, fraise en V **60° Ø12,7 mm** (T4 de la bibliothèque d'exemple). La profondeur suit la largeur du motif, jusqu'à −8,4 mm, en 3 passes de 3 mm. M3 S16000, 1500 mm/min, plongée 500 mm/min, environ 5 minutes. Zéro : coin avant gauche, dessus.
+
+Fait par `sources/vcarve_rose_des_vents.py` (taille, angle de la fraise, passes et avances réglables en tête du fichier). Essayé **seulement dans le simulateur** : avant le vrai bois, contrôler l'angle et le diamètre de la fraise, et le dessus du bloc bien plat (0,2 mm d'écart se voit).

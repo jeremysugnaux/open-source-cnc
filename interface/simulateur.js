@@ -10,7 +10,8 @@
 //  - broche M3 / M4 / M5 avec S
 //  - temps réel : ? (état), ! (pause), ~ (reprise), Ctrl-X (reset)
 //  - overrides avance (0x90-0x94), rapides (0x95-0x97), broche (0x99-0x9D)
-//  - limites logicielles sur la course de la machine (700 x 520 x 100 mm)
+//  - G28 / G30 : retour au zéro machine (par le point intermédiaire)
+//  - limites logicielles sur la course de la machine (COURSE, dans public/machine.js)
 //  - palpage G38.2 / G38.3 sur une pièce virtuelle (voir SCENE plus bas)
 //  - G4 (attente de fin de mouvement), G10 L2 (décalage en coordonnées machine)
 //  - entrées de l'armoire (méthode entree()) : AU / K1 sur reset_pin (IN8) et sélecteur
@@ -18,8 +19,9 @@
 //    rapportées dans Pn: avec le palpeur (P)
 
 import { EventEmitter } from 'node:events';
+import { COURSE, TABLE_Z, SORTIE_REFERENCE } from './public/machine.js';
+export { COURSE };
 
-export const COURSE = { x: [-700, 0], y: [-520, 0], z: [-100, 0] }; // coordonnées machine
 const VITESSE_RAPIDE = 5000; // mm/min pour G0
 const TAMPON = 16;            // nombre de mouvements que le "planificateur" accepte
 const PAS_MS = 20;            // pas de simulation
@@ -30,15 +32,15 @@ const PAS_MS = 20;            // pas de simulation
 // pour tester le zéro Z, mets l'épaisseur de plaque à 0.
 export const SCENE = {
   rayonBille: 1,
-  // Bloc 200 x 150 x 30 posé sur la table, avec un trou débouchant Ø 30 au centre
-  bloc: { x: [-450, -250], y: [-350, -200], z: [-100, -70] },
+  // Bloc 200 x 150 posé sur la table, avec un trou débouchant Ø 30 au centre
+  bloc: { x: [-450, -250], y: [-350, -200], z: [TABLE_Z, -70] },
   trou: { cx: -350, cy: -275, r: 15 },
   // Bossage cylindrique Ø 40, dessus à Z -80
-  bossage: { cx: -150, cy: -100, r: 20, z: [-100, -80] },
+  bossage: { cx: -150, cy: -100, r: 20, z: [TABLE_Z, -80] },
   // Capteur d'outil fixe (tool setter) Ø 20, dessus à Z -60
-  capteur: { cx: -650, cy: -480, r: 10, z: [-100, -60] },
+  capteur: { cx: -480, cy: -480, r: 10, z: [TABLE_Z, -60] },
   // Longueur de l'outil de référence : un outil plus long touche plus haut
-  longueurReference: 30,
+  longueurReference: SORTIE_REFERENCE,
 };
 
 // Distance signée au solide (négative = dedans)
@@ -114,6 +116,7 @@ export class Simulateur extends EventEmitter {
     this.lignesEnAttente = [];           // lignes reçues mais pas encore acceptées (tampon plein)
     this.reste = '';
     this.timer = null;
+    this.acceleration = Number(process.env.SIM_ACCELERATION) || 1; // 10 = dix fois plus vite que la vraie machine
     this.ov = { f: 100, r: 100, s: 100 }; // overrides en %
     this.decalageOutil = 0;               // longueur outil - longueur de référence (mm)
     this.attente = null;                 // G38 ou G4 : le "ok" est envoyé à la fin du mouvement
@@ -164,7 +167,7 @@ export class Simulateur extends EventEmitter {
       this.#dire('');
       this.#dire("Grbl 3.9 [FluidNC v3.9 (simulateur) '$' for help]");
       this.#dire('[MSG:INFO: Simulateur prêt, aucune machine réelle connectée]');
-      this.#dire('[MSG:INFO: Pièce virtuelle : bloc X-450..-250 Y-350..-200 dessus Z-70, trou Ø30 en X-350 Y-275, bossage Ø40 en X-150 Y-100 dessus Z-80, capteur d\'outil Ø20 en X-650 Y-480 dessus Z-60 (coordonnées machine)]');
+      this.#dire('[MSG:INFO: Pièce virtuelle : bloc X-450..-250 Y-350..-200 dessus Z-70, trou Ø30 en X-350 Y-275, bossage Ø40 en X-150 Y-100 dessus Z-80, capteur d\'outil Ø20 en X-480 Y-480 dessus Z-60 (coordonnées machine)]');
       this.#dire("[MSG:'$H'|'$X' to unlock]");
     }, 100);
   }
@@ -350,7 +353,7 @@ export class Simulateur extends EventEmitter {
     if (!mots.length) return 'error:1';
 
     let absolu = this.absolu;
-    let machine = false;
+    let machine = false, retour = false;
     let g10 = false, g92 = false, p = 0, l = 0, palpage = null, g4 = false;
     let modeMvt = this.modeMvt;
     let pouces = this.pouces;
@@ -368,6 +371,7 @@ export class Simulateur extends EventEmitter {
           else if (v === 20) pouces = true;
           else if (v === 21) pouces = false;
           else if (v === 53) machine = true;
+          else if (v === 28 || v === 30) retour = true;
           else if (v === 10) g10 = true;
           else if (v === 4) g4 = true;
           else if (v === 38.2 || v === 38.3) palpage = v;
@@ -396,8 +400,8 @@ export class Simulateur extends EventEmitter {
     const offset = (a) => this.wco[a] + this.g92[a];
 
     if (g4) {
-      // la pause dure P secondes (divisées par SIM_ACCELERATION), après la fin des mouvements
-      this.attente = { type: 'G4', duree: (p * 1000) / (Number(process.env.SIM_ACCELERATION) || 1), debut: null };
+      // la pause dure P secondes (divisées par l'accélération du simulateur), après la fin des mouvements
+      this.attente = { type: 'G4', duree: (p * 1000) / this.acceleration, debut: null };
       return null;
     }
     if (g10) {
@@ -409,6 +413,18 @@ export class Simulateur extends EventEmitter {
     }
     if (g92) {
       for (const a of Object.keys(cible)) this.g92[a] = this.#posFin()[a] - this.wco[a] - cible[a];
+      return 'ok';
+    }
+    if (retour) {
+      // G28 / G30 : passe par le point donné, puis va au zéro machine sur les axes cités (tous si aucun)
+      if (jog) return 'error:20';
+      const passage = this.#posFin();
+      for (const a of Object.keys(cible)) passage[a] = absolu ? cible[a] + offset(a) : passage[a] + cible[a];
+      if (['x', 'y', 'z'].some((a) => passage[a] < COURSE[a][0] - 1e-6 || passage[a] > COURSE[a][1] + 1e-6)) return 'error:15';
+      const fin = { ...passage };
+      for (const a of Object.keys(cible).length ? Object.keys(cible) : ['x', 'y', 'z']) fin[a] = 0;
+      for (const q of [passage, fin]) this.file.push({ fin: q, f: VITESSE_RAPIDE, rapide: true });
+      if (this.etat === 'Idle') this.etat = 'Run';
       return 'ok';
     }
     if (!Object.keys(cible).length) return 'ok';
@@ -505,7 +521,7 @@ export class Simulateur extends EventEmitter {
   #tick() {
     if (this.enPause || this.door) return;
     // SIM_ACCELERATION=10 : le simulateur va 10 fois plus vite (utilisé par npm test)
-    let temps = (PAS_MS / 60000) * (Number(process.env.SIM_ACCELERATION) || 1); // minutes
+    let temps = (PAS_MS / 60000) * this.acceleration; // minutes
     while (temps > 0) {
       if (!this.mvt) {
         this.mvt = this.file.shift() || null;

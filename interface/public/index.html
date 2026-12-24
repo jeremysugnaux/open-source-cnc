@@ -38,6 +38,7 @@
     <span><i id="voyantPalpeurPied" class="voyant"></i>Palpeur</span>
     <span><i id="voyantFdc" class="voyant"></i>Fins de course <b id="texteFdc"></b></span>
     <span id="piedArmoire" class="cliquable" title="Ouvrir le panneau Armoire"><i id="voyantArmoire" class="voyant"></i><span id="texteArmoire">Armoire</span></span>
+    <span id="piedVerif" class="cliquable" title="Ouvrir le panneau Simulation"><i id="voyantVerif" class="voyant"></i><span id="texteVerif">Vérification</span></span>
     <span class="espace"></span>
     <span>Zéro G54 · mm · <span id="piedOv">Avance 100 % · Broche 100 %</span></span>
   </footer>
@@ -133,14 +134,62 @@
         <button data-vue="iso">Iso</button><button data-vue="dessus">Dessus</button><button data-vue="face">Face</button>
         <button data-vue="programme">Cadrer le programme</button>
         <button id="effacerTrace" title="Effacer la trace rouge laissée par l'outil">Effacer la trace</button>
-        <span class="espace"></span>
-        <label><input id="brutVisible" type="checkbox"> Brut</label>
-        <label><input id="brutL" type="number" step="1" title="Longueur X"> ×</label>
-        <label><input id="brutW" type="number" step="1" title="Largeur Y"> ×</label>
-        <label><input id="brutH" type="number" step="1" title="Hauteur Z"> mm</label>
+        <label title="Cache la machine : il ne reste que la fraise, la pièce et le parcours"><input id="fraiseSeule" type="checkbox"> Fraise seule</label>
+        <label title="Lignes du programme et trace de l'outil"><input id="parcoursVisible" type="checkbox" checked> Parcours</label>
       </div>
-      <div id="vue3d"></div>
-      <p class="petit">Clic gauche : tourner · clic droit : déplacer · molette : zoom. Bleu = coupe, gris = rapides, vert = déjà fait, rouge = trace de l'outil. Le brut est posé sous le zéro pièce (X0 Y0 = coin avant-gauche, Z0 = dessus).</p>
+      <div id="vue3d">
+        <div id="alerteChoc" hidden></div>
+        <div id="bloc">
+          <button id="blocAjouter" class="principal">+ Ajouter un bloc</button>
+          <button id="blocModifier" title="Changer les cotes ou déplacer le bloc" hidden></button>
+          <div id="blocPanneau" hidden>
+            <b>Bloc de matière</b>
+            <label>Longueur ↔ <span><input id="brutL" type="number" min="1" step="1"> mm</span></label>
+            <label>Largeur ↕ <span><input id="brutW" type="number" min="1" step="1"> mm</span></label>
+            <label>Épaisseur <span><input id="brutH" type="number" min="1" step="1"> mm</span></label>
+            <p id="blocAide" class="petit"></p>
+            <div class="boutons">
+              <button id="blocProgramme" title="Choisit des cotes assez grandes pour le programme chargé">Adapter au programme</button>
+              <button id="blocCentrer">Centrer sur le martyr</button>
+              <button id="blocNeuf" title="Efface l'usinage">Remettre à neuf</button>
+              <button id="blocRetirer">Retirer</button>
+              <button id="blocFermer" class="principal">OK</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="petit">Clic gauche : tourner · clic droit : déplacer · molette : zoom. Bleu = coupe, gris = rapides, vert = déjà fait, rouge = trace de l'outil. Zéro du programme : coin avant gauche du bloc, sur le dessus.</p>
+    </section>
+
+    <!-- Simulation -->
+    <section class="carte" id="carteSimulation">
+      <h2>Simulation</h2>
+      <p id="verifResultat" class="resultat"></p>
+      <ul id="verifListe" class="problemes"></ul>
+      <ul id="verifAvis" class="petit"></ul>
+      <label class="curseur" title="Déplace la machine à l'écran le long du programme, sans rien lancer">Parcourir <input id="verifCurseur" type="range" min="0" max="1000" value="0"> <b id="verifLigne">—</b></label>
+      <div class="ligne"><button id="verifRetour" hidden>Revenir à la position réelle</button></div>
+
+      <div id="simOutils" hidden>
+        <h3>Essai sur le simulateur</h3>
+        <div class="ligne">
+          <label>Vitesse <select id="simVitesse"><option value="1">× 1 (réelle)</option><option value="2">× 2</option><option value="5">× 5</option><option value="20">× 20</option></select></label>
+        </div>
+      </div>
+
+      <h3>Brides</h3>
+      <div class="ligne">
+        <button id="brides4">4 brides autour du brut</button><button id="bridePlus">+ Bride</button><button id="bridesVider">Tout enlever</button>
+      </div>
+      <table id="tableBrides"><thead><tr><th title="Centre, depuis le zéro pièce">X</th><th title="Centre, depuis le zéro pièce">Y</th><th title="Longueur selon X">Long.</th><th title="Largeur selon Y">Larg.</th><th title="Point le plus haut (vis comprise), depuis le Z0 pièce">Dessus Z</th><th></th></tr></thead><tbody></tbody></table>
+
+      <h3>Affichage</h3>
+      <div class="ligne">
+        <label>Machine <select id="modele3d"><option value="auto">Automatique</option><option value="detaillee">Détaillée (PC)</option><option value="legere">Légère (Raspberry Pi)</option><option value="aucun">Cachée</option></select></label>
+        <label><input id="voirVisserie" type="checkbox" checked> Visserie</label>
+      </div>
+      <p id="infoModele" class="petit"></p>
+      <p class="petit">La vérification connaît le brut (« Ajouter un bloc » dans la vue 3D), les brides de cette liste, le plateau, la machine et l'outil monté. Elle ne voit ni les vibrations, ni une fraise qui casse, ni une pièce mal serrée, ni ce que tu n'as pas dessiné ici.</p>
     </section>
 
     <!-- Palpage -->
@@ -219,6 +268,7 @@
         </label>
         <label>Ø <input name="diametre" type="number" step="0.001"> mm</label>
         <label>Dents <input name="dents" type="number" step="1"></label>
+        <label title="Fraise à chanfrein ou à graver : angle total de la pointe. Vide = 90°">Angle de pointe <input name="angle" type="number" min="10" max="170" step="1"> °</label>
         <label>Longueur utile <input name="longueur_coupe" type="number" step="0.1"> mm</label>
         <label>Sortie de pince <input name="longueur_sortie" type="number" step="0.1"> mm</label>
         <label>Matière <input name="matiere" size="10" placeholder="carbure"></label>

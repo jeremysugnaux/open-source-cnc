@@ -20,6 +20,7 @@ export const PANNEAUX = {
   carteCalcul: 'Calcul',
   carteArmoire: 'Armoire',
   carteGcode: 'G-code',
+  carteSimulation: 'Simulation',
 };
 
 const api = createDockview(document.getElementById('dock'), {
@@ -37,7 +38,7 @@ function dispositionParDefaut() {
   ajouter('dro', undefined, { initialWidth: 360 });
   ajouter('carte3d', { referencePanel: 'dro', direction: 'right' });
   ajouter('travail', { referencePanel: 'carte3d', direction: 'right' }, { initialWidth: 420 });
-  for (const id of ['palpage', 'carteOutils', 'carteOperations', 'carteCalcul', 'carteArmoire']) ajouter(id, { referencePanel: 'travail', direction: 'within' });
+  for (const id of ['carteSimulation', 'palpage', 'carteOutils', 'carteOperations', 'carteCalcul', 'carteArmoire']) ajouter(id, { referencePanel: 'travail', direction: 'within' });
   ajouter('jog', { referencePanel: 'dro', direction: 'below' });
   for (const id of ['overrides', 'broche']) ajouter(id, { referencePanel: 'jog', direction: 'within' });
   ajouter('zoneConsole', { referencePanel: 'carte3d', direction: 'below' }, { initialHeight: 220 });
@@ -48,7 +49,7 @@ function dispositionParDefaut() {
   taille('travail', { width: 440 });
   taille('dro', { height: Math.round(api.height * 0.5) });
   taille('zoneConsole', { height: 200 });
-  taille('travail', { height: 200 });
+  taille('travail', { height: Math.round(api.height * 0.55) });
   api.getPanel('jog').api.setActive();
   api.getPanel('travail').api.setActive();
   api.getPanel('carte3d').api.setActive();
