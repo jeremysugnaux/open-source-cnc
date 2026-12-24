@@ -623,7 +623,7 @@ for k in range(4):
 gAL, cAL = report(fpu, 700, 350, f5, 600, 70, "ALM → A1 IN10")
 fpu.wire(x7[0].t(1), gAL.t(0), "IN10", VI)
 f5.wire(cAL.t(0), a1.t("IN10"), "IN10", VI)
-gAG, cAG = report(fpu, 1120, 310, f5, 660 + PX(9) - 40, 370, "ALM- M5 → GND IN", ob=3, tb=(-14, 6))
+gAG, cAG = report(fpu, 1120, 310, f5, 660 + PX(9) - 40, 370, "ALM- M5 → GND IN", ob=3, tb=(10, -26))
 fpu.wire(cALM[3][1].t(0), gAG.t(0), "0V", VI)
 f5.wire(cAG.t(0), a1.t("GND IN"), "0V", VI)
 fpu.text(660, 425, "Tester UN moteur avant de relier X7 : la notice ne dit pas si ALM est fermé ou ouvert au repos", 9, True)
