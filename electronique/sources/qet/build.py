@@ -83,9 +83,9 @@ PIB_AX = custom("A1_PiBot_sorties_axes", "PiBot V5.88 Ultra : sorties drivers ex
                 + T(-480, 0, "Affectation des voies (X, Y, A=Y2, Z) = configuration FluidNC à choisir ; brochage des connecteurs à vérifier sur le wiki PiBot.", 7))
 
 def icl57(name):
-    return custom("M_iCL57-23", "Leadshine iCL57-23 (moteur pas à pas + driver intégré)", 180, 90,
-                  [(-50 + 20 * k, -65, "n", s, 1) for k, s in enumerate(["PUL+", "DIR+", "ENA+", "PUL-", "DIR-", "ENA-", "ALM-"])]
-                  + [(-20, 65, "s", "+V", 1), (20, 65, "s", "GND", 1), (70, 65, "s", "ALM+", 1)],
+    return custom("M_iCL57-23_v2", "Leadshine iCL57-23 (moteur pas à pas + driver intégré)", 180, 90,
+                  [(-50 + 20 * k, -65, "n", s, 1) for k, s in enumerate(["PUL+", "DIR+", "ENA+", "PUL-", "DIR-", "ENA-"])]
+                  + [(-20, 65, "s", "+V", 1), (20, 65, "s", "GND", 1), (50, 65, "s", "ALM+", 1), (80, 65, "s", "ALM-", 1)],
                   T(-85, 0, "iCL57-23", 9, True) + T(-85, 13, "driver intégré", 7) + T(-85, 25, "20–50 V DC", 7)
                   + '<ellipse x="45" y="-20" width="36" height="36" antialias="true" style="line-style:normal;line-weight:normal;filling:none;color:black"/>'
                   + T(56, 3, "M", 11, True))
@@ -111,8 +111,8 @@ LAMP = std(A + "380_signaling_operating/11_optical_signaling/lampe2.elmt")
 RES = std(A + "395_electronics_semiconductors/01_resistors/resistance.elmt")
 
 P = Project("Armoire électrique CNC Teys Cocset")
-INFO = dict(author="J.Sugnaux", date="20261222", filename="armoire_CNC.qet",
-            plant="CNC Teys Cocset", locmach="Armoire électrique", indexrev="K")
+INFO = dict(author="J.Sugnaux", date="20261224", filename="armoire_CNC.qet",
+            plant="CNC Teys Cocset", locmach="Armoire électrique", indexrev="L")
 
 f1 = P.folio("Page de garde, sommaire, points à vérifier")
 f0 = P.folio("Synthèse : vue d'ensemble de l'armoire", cols=26, rows=11)
@@ -372,7 +372,8 @@ f5.text(40, 714, "La coupure de puissance reste faite par K1. S3-2 → safety_do
 # =============================================================== F6 MOTEURS
 a1x = f6.add(PIB_AX, 640, 130, "A1", lpos=(-500, -60))
 x2p = [borne(f6, 60, 560, "X2:1", lp=(6, -14))]
-cALM = []
+cALM = []                                  # par moteur : renvois (ALM+, ALM-) vers le folio 12
+ALM_NET = ["IN10", "AL23", "AL34", "AL45", "0V"]   # potentiels de la chaîne d'alarme, de IN10 au GND IN
 x20 = [borne(f6, 100, 640, "X2:6", lp=(6, -14))]
 f6.wire(c36.t(0), x2p[0].t(0), "+36", OR)
 f6.wire(c036.t(0), x20[0].t(0), "0V36", BK)
@@ -382,14 +383,14 @@ for gi, ax in enumerate(AXES):
                texts=[(-90, 50, "axe %s" % ax)])
     f6.wire(a1x.t("%s STEP" % ax), m.t("PUL+"), "%s.STEP" % ax, VI)
     f6.wire(a1x.t("%s DIR" % ax), m.t("DIR+"), "%s.DIR" % ax, VI)
-    f6.wire(a1x.t("%s EN" % ax), m.t("ENA+"), "%s.EN" % ax, VI)
     f6.wire(a1x.t("%s GND" % ax), m.t("PUL-"), "%s.GND" % ax, VI)
     f6.wire(m.t("PUL-"), m.t("DIR-"), "", VI)
-    f6.wire(m.t("DIR-"), m.t("ENA-"), "", VI)
-    f6.wire(m.t("ENA-"), m.t("ALM-"), "", VI)
-    g, c = report(f6, xg + 90, 470, fpu, 800 + 90 * gi, 130, "ALM+ M%d" % (gi + 2))
-    f6.wire(m.t("ALM+"), g.t(0), "ALM%d" % (gi + 2), VI)
-    cALM.append(c)
+    pair = []
+    for j, s in enumerate(["ALM+", "ALM-"]):
+        g, c = report(f6, xg + 70 + 30 * j, 470, fpu, 700 + 120 * gi + 60 * j, 130, "%s M%d" % (s, gi + 2))
+        f6.wire(m.t(s), g.t(0), ALM_NET[gi + j], VI)
+        pair.append(c)
+    cALM.append(pair)
     bp = borne(f6, xg, 560, "X2:%d" % (2 + gi))
     b0 = borne(f6, xg + 40, 640, "X2:%d" % (7 + gi))
     f6.wire(m.t("+V"), bp.t(0), "+36", OR, "1 mm²")
@@ -397,8 +398,8 @@ for gi, ax in enumerate(AXES):
     f6.wire(x2p[-1].t(1) if gi == 0 else x2p[-1].t(1), bp.t(1), "+36", OR)
     f6.wire(x20[-1].t(1), b0.t(1), "0V36", BK)
     x2p.append(bp); x20.append(b0)
-f6.text(40, 690, "W3 alim moteurs : ÖLFLEX FD 810 2×1 mm², un presse-étoupe M16. W4 signaux : UNITRONIC FD CY 5×0,34 blindé (STEP, DIR, EN, GND, ALM+), blindage au PE côté armoire.", 8)
-f6.text(40, 706, "Entrées PUL, DIR, ENA en 5 V seulement (jamais 24 V). PUL-, DIR-, ENA-, ALM- ensemble au GND, côté moteur. Cavalier VDD de la PiBot sur 5 V (3,3 V par défaut). Logique de ENA : à tester.", 8)
+f6.text(40, 690, "W3 alim moteurs : ÖLFLEX FD 810 2×1 mm², un presse-étoupe M16. W4 signaux : UNITRONIC FD CY 5×0,34 blindé (STEP, DIR, GND, ALM+, ALM-), blindage au PE côté armoire.", 8)
+f6.text(40, 706, "PUL, DIR en 5 V seulement (jamais 24 V) ; cavalier VDD de la PiBot sur 5 V. Côté moteur : un pont PUL- → DIR- (embout double). ENA non branché : moteur toujours actif. ALM- a son propre fil, jamais sur ce GND.", 8)
 
 # =============================================================== F7 BROCHE
 u1 = f7.add(VFD, 330, 330, "U1", lpos=(-130, -110))
@@ -611,30 +612,47 @@ for k, t in enumerate(["• S0 : 12 → S2 entrée (fil 1 du folio 5).",
                        "Câble abîmé : +24 et 3 pourraient se toucher et l'AU ne couperait plus K1.",
                        "Le protéger, et tester l'AU au début de chaque séance."]):
     fpu.text(40, 442 + 15 * k, t, 8)
-fpu.text(700, 50, "Alarmes des 4 moteurs iCL57 → PiBot IN10", 11, True)
-fpu.text(700, 66, "Un moteur en défaut se met en roue libre : FluidNC doit tout arrêter.", 8)
-x7 = [borne(fpu, 800 + 90 * k, 260, "X7:%d" % (k + 1)) for k in range(4)]
+fpu.text(660, 50, "Alarmes des 4 moteurs iCL57 → PiBot IN10, en série sur X7", 11, True)
+fpu.text(660, 66, "Un moteur en défaut se met en roue libre : FluidNC doit tout arrêter. Un seul chemin traverse les 4 moteurs.", 8)
+# Borne X7:k : ALM+ du moteur k en haut, IN10 ou ALM- du moteur précédent en bas (contact fermé au repos)
+x7 = [borne(fpu, 700 + 120 * k, 260, "X7:%d" % (k + 1), lp=(8, -16)) for k in range(4)]
 for k in range(4):
-    fpu.wire(cALM[k].t(0), x7[k].t(0), "ALM%d" % (k + 2), VI)
+    fpu.wire(cALM[k][0].t(0), x7[k].t(0), ALM_NET[k], VI)
     if k:
-        fpu.wire(x7[k - 1].t(1), x7[k].t(1), "", VI)
-gAL, cAL = report(fpu, 800, 350, f5, 600, 70, "ALM → A1 IN10")
+        fpu.wire(cALM[k - 1][1].t(0), x7[k].t(1), ALM_NET[k], VI)
+gAL, cAL = report(fpu, 700, 350, f5, 600, 70, "ALM → A1 IN10")
 fpu.wire(x7[0].t(1), gAL.t(0), "IN10", VI)
 f5.wire(cAL.t(0), a1.t("IN10"), "IN10", VI)
-fpu.text(700, 425, "À tester avant de relier X7 : la notice ne dit pas le sens de ALM", 9, True)
-for k, t in enumerate(["Un moteur sous 36 V sans défaut, fils ALM en l'air, ohmmètre : rouge sur ALM+, noir sur ALM-.",
-                       "• ALM ouvert au repos (se ferme en défaut) : câbler comme dessiné, les 4 ALM+ ensemble.",
-                       "   FluidNC : fault_pin sur IN10 avec « :low ».",
-                       "• ALM fermé au repos (s'ouvre en défaut) : câbler les 4 en SÉRIE, pas ensemble :",
-                       "   le fil EN du câble sert alors pour ALM- (ENA est facultatif, moteur actif sans lui).",
-                       "   IN10 → M2 → M3 → M4 → M5 → 0 V, X7 sans pont ; fault_pin sans « :low ».",
-                       "Contrôle final : un défaut simulé (fil ALM ponté ou ouvert) doit donner une alarme FluidNC.",
-                       "ALM : 24 V et 30 mA au maximum (≈ 10 mA ici). X7 : 4 bornes PT2.5 pontées, sur le rail 4."]):
-    fpu.text(700, 442 + 15 * k, t, 8)
+gAG, cAG = report(fpu, 1120, 310, f5, 660 + PX(9) - 40, 370, "ALM- M5 → GND IN", ob=3, tb=(10, -26))
+fpu.wire(cALM[3][1].t(0), gAG.t(0), "0V", VI)
+f5.wire(cAG.t(0), a1.t("GND IN"), "0V", VI)
+fpu.text(660, 425, "Tester UN moteur avant de relier X7 : la notice ne dit pas si ALM est fermé ou ouvert au repos", 9, True)
+for k, t in enumerate(["Moteur sous 36 V, sans défaut, fils ALM en l'air. Multimètre en « test diode », rouge sur ALM+, noir sur ALM-.",
+                       "0,1 à 1,5 V = fermé au repos (probable) : tableau de gauche. OL = ouvert au repos : tableau de droite."]):
+    fpu.text(660, 442 + 14 * k, t, 7)
+fpu.text(660, 482, "Fermé au repos : en SÉRIE (dessin), sans pont", 9, True)
+fpu.text(950, 482, "Ouvert au repos : en PARALLÈLE, 2 ponts", 9, True)
+SER = [("X7:1", "IN10", "ALM+ X (M2)"), ("X7:2", "ALM- X (M2)", "ALM+ Y1 (M3)"), ("X7:3", "ALM- Y1 (M3)", "ALM+ Y2 (M4)"),
+       ("X7:4", "ALM- Y2 (M4)", "ALM+ Z (M5)"), ("GND IN", "ALM- Z (M5)", "direct sur la PiBot")]
+PAR = [("X7:1", "IN10 et ALM+ X", "ALM+ Y1"), ("X7:2", "ALM+ Y2", "ALM+ Z"), ("X7:3", "GND IN et ALM- X", "ALM- Y1"),
+       ("X7:4", "ALM- Y2", "ALM- Z"), ("Ponts", "X7:1–X7:2 et X7:3–X7:4, jamais 2–3", "")]
+for r in range(5):
+    for x0, rows, w in ((660, SER, 100), (950, PAR, 125)):
+        for c, dx in enumerate((0, 55, 55 + w)):
+            fpu.text(x0 + dx, 500 + 15 * r, rows[r][c], 8, bold=(c == 0))
+fpu.text(660, 578, "FluidNC : fault_pin SANS « :low »", 8, True)
+fpu.text(950, 578, "FluidNC : fault_pin AVEC « :low »", 8, True)
+for k, t in enumerate(["• Respecter + et - : ce sont des sorties à transistor, à un seul sens (24 V, 30 mA au maximum).",
+                       "• Chute de tension : même 4 × 1,2 V laissent ≈ 8 mA dans IN10 (24 V, 2,2 kΩ) : lu sans problème.",
+                       "   À condition que le cavalier SW-VCC de la PiBot soit sur Vmot-Main (24 V), pas sur 5 V.",
+                       "• En série, l'alarme est aussi active quand le 36 V est coupé : après Marche, faire Reset puis homing.",
+                       "• Contrôle final : débrancher un ALM+ à la fois sur X7 ; chacun des 4 doit donner l'alarme",
+                       "   (en parallèle : relier un ALM+ à la fois au GND IN). Deux fils dans un trou = embout double."]):
+    fpu.text(660, 598 + 14 * k, t, 8)
 
 # =============================================================== F1 PAGE DE GARDE
 f1.text(60, 80, "Armoire électrique — CNC Teys Cocset (fork jeremysugnaux/open-source-cnc)", 16, True)
-f1.text(60, 110, "Schéma QElectroTech du 22 décembre 2026 (rév. K : bouton Pause / Reprise S5 ; la rév. J, prises, est une option non retenue).", 9)
+f1.text(60, 110, "Schéma QElectroTech du 24 décembre 2026 (rév. L : alarmes moteurs en série sur X7, ENA non branché ; la rév. J, prises, est une option non retenue).", 9)
 f1.text(60, 126, "Repères identiques au plan d'implantation. Schéma de principe, non certifié.", 9)
 f1.text(60, 152, "Sommaire", 11, True)
 for k, s in enumerate([
@@ -649,7 +667,7 @@ for k, s in enumerate([
         "1. Brochage PiBot V5.88 Ultra : sérigraphie des entrées (GPIO), bornes 0–10 V, carte relais du kit, connecteurs des sorties drivers.",
         "    Wiki PiBot (pinout V5.88) : entrées pull-low vers GND, NPN seulement, cavalier SW-VCC sur Vmot-Main (24 V), cavalier VDD des sorties drivers sur 5 V.",
         "2. Variateur U1 : bornes (X4, COM, VL1) et réglages (P10, P11, P65) = Vevor AT1-2200X. Modèle à confirmer sur l'étiquette avant de câbler.",
-        "3. Capteurs IWF12-04NO-L22 : doivent être NPN (PNP non compatible PiBot) ; iCL57-23 : entrées 5 V seulement ; logique de ENA et sens de ALM à tester (folio 12).",
+        "3. Capteurs IWF12-04NO-L22 : doivent être NPN (PNP non compatible PiBot) ; iCL57-23 : entrées 5 V seulement ; sens de ALM à tester (folio 12).",
         "4. Marquage des bornes de puissance du Finder 22.32 et repères 11-12 / 21-22 du Pizzato : suivre les étiquettes.",
         "5. F1 est dessiné avec un symbole 2 pôles de la collection standard ; le disjoncteur réel est un 1P+N (N coupé, non protégé).",
         "6. Après Arrêt/AU, l'axe Z n'a plus de couple : vérifier qu'il ne descend pas seul (vis 16×5).",

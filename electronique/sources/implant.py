@@ -99,7 +99,7 @@ T(249, 445, "CNCjs, boîtier DIN", 9, anchor="middle"); T(249, 457, "Joy-it RB-C
 T(249, 469, "≈ 105 × 90 (estimé)", 9, anchor="middle", fill=RD); T(249, 482, "ports USB/RJ45 →", 9, anchor="middle")
 R(307, 405, 139, 90, fill="none", stroke="#999", dash="4,3"); T(311, 425, "câbles USB", 9, fill="#777")
 T(311, 438, "+ RJ45 du Pi,", 9, fill="#777"); T(311, 451, "réserve ≈ 70", 9, fill="#777")
-terms(385, 450, ["#bdbdbd"] * 4, "X7 alarmes")   # 4 bornes, une par moteur, pontées
+terms(385, 450, ["#bdbdbd"] * 4, "X7 alarmes")   # 4 bornes, alarmes en série, sans pont
 R(430, 405, 10, 90, fill="#bbdefb", stroke="#1565c0"); T(435, 401, "K2", 9, anchor="middle", bold=True, fill="#1565c0")
 
 # Rail 3 (y axe 560) : X1 230 V, X3 24 V, X2 36 V
@@ -284,5 +284,5 @@ s.lines(NX, NY + 22, [
     "• PE : bornes PE de X1 + goujon de terre du coffret + tresse de porte.",
     "  Blindages : barrette de terre dans la place libre du rail 3.",
     "• Tout le 230 V à faire contrôler par un électricien avant la mise sous tension."], 12, lh=17)
-s.text(20, H - 15, "Plan de principe à l'échelle, non certifié. Repères identiques au schéma électrique (electronique/qet, rév. K). Rév. G : rails et goulottes identiques à la rév. E ; X7 ajouté, boutons retirés du flanc droit, fond refait.", 11, fill="#777", italic=True)
+s.text(20, H - 15, "Plan de principe à l'échelle, non certifié. Repères identiques au schéma électrique (electronique/qet, rév. L). Rév. G : rails et goulottes identiques à la rév. E ; X7 ajouté, boutons retirés du flanc droit, fond refait.", 11, fill="#777", italic=True)
 s.save(sys.argv[1])

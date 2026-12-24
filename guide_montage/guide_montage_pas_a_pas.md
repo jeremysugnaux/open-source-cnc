@@ -353,7 +353,7 @@ Dès que les chaînes sont posées :
 
 ⏱ Peut commencer dès réception du colis Conrad, en parallèle de la mécanique.
 
-📄 `electronique/qet/apercu/` (schéma rév. K) · `electronique/implantation_armoire_CNC.png` (rév. G) · `electronique/plan_percage_coffret.png` · `electronique/armoire_3d/` (vues 3D, PR #26) · `electronique/qet/armoire_CNC.qet` · `electronique/controle_armoire.md` · `electronique/commande_marche_arret.md` · `electronique/raspberry_pi.md`.
+📄 `electronique/qet/apercu/` (schéma rév. L) · `electronique/implantation_armoire_CNC.png` (rév. G) · `electronique/plan_percage_coffret.png` · `electronique/armoire_3d/` (vues 3D, PR #26) · `electronique/qet/armoire_CNC.qet` · `electronique/controle_armoire.md` · `electronique/commande_marche_arret.md` · `electronique/raspberry_pi.md`.
 
 ### 7.1 Mesurer avant de percer
 
@@ -441,7 +441,7 @@ Règles : **embout serti sur chaque fil souple**, embouts doubles quand deux fil
 
 1. ☐ Câbles « spécial chaîne » seulement dans les chaînes. Les poser **à plat, sans croisement ni torsion**, les plus lourds (broche) sur les côtés, ne pas dépasser ≈ 60 % de remplissage, et laisser du mou au fond de la boucle.
 2. ☐ Séparer le câble **broche** (puissance VFD, parasites) des câbles signaux autant que possible (compartiments ou côtés opposés de la chaîne).
-3. ☐ **Moteurs** : alim FD 810 2 × 1 (36 V) et signaux UNITRONIC 5 × 0,34 (PUL, DIR, ENA, commun, ALM+). Entrées iCL57 en **5 V seulement**, jamais 24 V. Alarmes ALM → X7 → IN10 : **tester le sens d'ALM avant** (folio 12 du QET).
+3. ☐ **Moteurs** : alim FD 810 2 × 1 (36 V) et signaux UNITRONIC 5 × 0,34 (PUL+, DIR+, commun, ALM+, ALM-), identique sur les 4 moteurs. Côté moteur : commun sur PUL-, avec un pont PUL- → DIR- (embout double) ; ENA non branché. Entrées iCL57 en **5 V seulement**, jamais 24 V. Alarmes ALM → X7 → IN10 : **tester un moteur avant de relier X7** (folio 12 du QET).
 4. ☐ **Blindages** : signaux moteurs, capteurs et AU → tresse sur les bornes PE Degson **côté armoire seulement**. Câble broche 4G1 → tresse reprise **à 360° dans le M20 CEM** côté armoire et, si le connecteur le permet, côté broche ; le vert-jaune au PE du VFD et de la broche.
 5. ☐ Capteurs : brun → SW-VCC (+24), bleu → GND, noir → signal (capteurs NPN). Un M16 par câble.
 6. ☐ Arrêt d'urgence S0 déporté sur la machine, accessible depuis la position de travail : 2 NF (vers bobine K1 et vers la PiBot).

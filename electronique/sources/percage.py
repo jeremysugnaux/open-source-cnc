@@ -32,7 +32,7 @@ def dessin(sortie):
             s.text(x1 - 6, (y1 + y2) / 2, t, 12, anchor="middle", rot=-90)
 
     s.text(30, 40, "Plan de perçage du coffret CNC", 24, bold=True)
-    s.text(30, 64, "Rév. B du 22 déc. 2026 (presse-étoupes, remplace la rév. A à prises) · coffret Schneider S3D 700 × 500 × 250 · cotes en mm · d'accord avec le schéma rév. K et l'implantation rév. G · avant de percer : pièce en main, monter à blanc", 13, fill="#555")
+    s.text(30, 64, "Rév. B du 22 déc. 2026 (presse-étoupes, remplace la rév. A à prises) · coffret Schneider S3D 700 × 500 × 250 · cotes en mm · d'accord avec le schéma rév. L et l'implantation rév. G · avant de percer : pièce en main, monter à blanc", 13, fill="#555")
 
     # ---------------------------------------------------------------- plaque passe-câbles
     X, Y, k = 110, 190, 2.2
@@ -92,7 +92,7 @@ def dessin(sortie):
     for u in (-24, 24):
         for v in (-24, 24): s.circle(a + u * f, b + v * f, 2.1 * f, sw=1.5)
     rep(210, "Q0 interrupteur général", "Ø 10 au centre + 4 × Ø 4,2 sur un carré de 48", 30 * f)
-    a, b = F(150, 465); s.rect(a - 13.75 * f, b - 9.95 * f, 27.5 * f, 19.9 * f, sw=2, rx=1); rep(465, "X0 embase C14", "27,5 de large × 19,9 de haut, coins R1, à la lime, juste", 14 * f)
+    a, b = F(150, 465); s.rect(a - 13.75 * f, b - 9.95 * f, 27.5 * f, 19.9 * f, sw=2, rx=1); rep(465, "X0 embase C14 : NE PAS PERCER ENCORE", "câble fixe à l'étude ; sinon 27,5 × 19,9, coins R1, à la lime", 14 * f)
     a, b = F(150, 580); s.circle(a, b, 12 * f, sw=2); rep(580, "X4 RJ45 Neutrik", "Ø 24 + 2 trous M3 en diagonale : pointer avec la pièce", 12 * f)
     a, b = F(150, 345); s.text(a - 4, b, "aucun bouton ici : pupitre", 11, anchor="middle", fill="#777", italic=True)
     xb = F(150, 0)[0]; s.pl([(xb, H0 + 700 * f), (xb, H0 + 6)], "#ccc", 1, dash="10,4,2,4")
