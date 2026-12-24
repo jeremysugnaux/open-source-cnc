@@ -166,3 +166,4 @@ Elle mettait un mini PC (Shuttle DL40N) à la place du Raspberry Pi. jéjé y a 
 - **À confirmer avant de couper** : 3G1,5 mm² imprimé sur la gaine, et le diamètre extérieur, qui décide du presse-étoupe.
 - Les limites ne changent pas : fiche T12 et F1 C10 = 10 A pour toute la machine. Tout le 230 V est à contrôler par un électricien avant la première mise sous tension.
 - L'embase C14 et le cordon T12 → C13, déjà achetés, ne servent plus.
+- **G1** : le schéma indiquait la XDR-240E-36, mais la commande Conrad payée contient la **XDR-480E-36** (36 V, 13,3 A). Corrigé aux folios 2, 4 et 11, le câblage ne change pas.

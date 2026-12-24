@@ -42,7 +42,7 @@ S.wire(bU1.t("U V W PE"), bM1.t("U V W PE"), "U V W PE blindé", BK)
 # ------------------------------------------------------------------ alimentations (milieu)
 bG2 = S.add(blk("G2", "Alimentation 24 V", ["Mean Well HDR-60-24, 60 W", "AVANT K1 : reste sous tension"], 170, 60,
                 [("n", 0, "L N PE"), ("s", 0, "+24 0V")]), 720, 330, "G2", lpos=(-85, -50))
-bG1 = S.add(blk("G1", "Alimentation moteurs 36 V", ["Mean Well XDR-240E-36", "240 W, APRÈS K1"], 170, 60,
+bG1 = S.add(blk("G1", "Alimentation moteurs 36 V", ["Mean Well XDR-480E-36", "480 W, APRÈS K1"], 170, 60,
                 [("n", 0, "L' N' PE"), ("s", 0, "+36 0V")]), 1420, 330, "G1", lpos=(-85, -50))
 S.wire(bX1.t("vers G2"), bG2.t("L N PE"), "L N", BR)
 S.wire(bK1.t("vers G1"), bG1.t("L' N' PE"), "L' N' + PE3", BR)

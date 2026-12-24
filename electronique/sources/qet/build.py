@@ -42,7 +42,7 @@ def alim(name, title, sub, pe=True):
                   T(-70, -8, title, 8, True) + T(-70, 6, sub, 7) + T(-70, 30, "AC → DC" if pe else "classe II : pas de PE", 7))
 
 
-G1 = alim("G1_XDR-240E-36", "Mean Well XDR-240E-36", "36 V 6,66 A 240 W")
+G1 = alim("G1_XDR-480E-36", "Mean Well XDR-480E-36", "36 V 13,3 A 480 W")
 G2 = alim("G2_HDR-60-24", "Mean Well HDR-60-24", "24 V 2,5 A 60 W", pe=False)
 
 VFD = custom("U1_VFD_Vevor", "Variateur Vevor 2,2 kW (AT1-2200X à confirmer)", 260, 170,
@@ -549,7 +549,7 @@ rows9 = [
     ("S1", "1", "Bouton Marche vert, 1 NO", "Schneider XB5AA31", "Conrad", "4"),
     ("S2", "1", "Bouton Arrêt rouge, 1 NF", "Schneider XB5AA42", "Conrad", "4"),
     ("S3", "1", "Sélecteur BROCHE 2 positions fixes, 2 NO", "Schneider XB5AD21 + ZBE101", "Conrad", "5, 7"),
-    ("G1", "1", "Alimentation 36 V 6,66 A rail DIN", "Mean Well XDR-240E-36", "Conrad", "3"),
+    ("G1", "1", "Alimentation 36 V 13,3 A rail DIN", "Mean Well XDR-480E-36", "Conrad 3431216", "3"),
     ("G2", "1", "Alimentation 24 V 60 W rail DIN", "Mean Well HDR-60-24", "Conrad", "3"),
     ("G3", "1", "Convertisseur 24 V → 5 V 3 A isolé (alim du Pi)", "Mean Well DDR-15G-5", "Conrad", "3"),
     ("B8", "1", "Thermostat d'armoire 1 NO (ferme à chaud)", "TRU COMPONENTS TC-NTL42-F01-NO", "Conrad 3594056", "3"),
