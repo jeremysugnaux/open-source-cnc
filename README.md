@@ -5,6 +5,7 @@ Ce fork ajoute tout ce qui a servi à préparer ma machine (le reste du README e
 | Dossier / fichier | Contenu |
 |---|---|
 | [`guide_montage/guide_montage_pas_a_pas.md`](guide_montage/guide_montage_pas_a_pas.md) | **Guide de montage pas à pas** : réception des colis, mécanique (ordre du manuel + écarts du fork), armoire, câblage, contrôles, électricien, mise sous tension, FluidNC, homing, broche, premiers tests |
+| [`Docs/manuel_fr/`](Docs/manuel_fr/) | **Manuel de montage traduit en français** (non officiel) : PDF [`Docs/CNC Manuel de montage - V1.0 (français).pdf`](<Docs/CNC Manuel de montage - V1.0 (français).pdf>), mêmes numéros de page que l'original, notes du traducteur |
 | [`NOTES_PROJET.md`](NOTES_PROJET.md) | Décisions prises, écarts avec le manuel et la BOM, points à vérifier |
 | [`achats/`](achats/) | **Liste d'achat v2** (`liste_achat_v2.md` / `.html`, générées par `sources/liste_v2.py`), checklist finale, BOM JLCMC (`JLCMC_BOM_CNC.xlsx`, `jlcmc_bom_panier.csv`), budget (`frais_CNC.xlsx`), comparatifs : broche, coût vs CNC du commerce, écran tactile 27", aspiration, laser croix / palpeur, laser de gravure, 4e axe, mini-tour à métaux. `liste_achat.md/.html` = ancienne liste v1 avec variantes |
 | [`mecanique/`](mecanique/) | Pièces MP001…MP018 pour JLCCNC (`jlccnc/`), plan de taraudage corrigé en RH, chaînes porte-câbles, plateau martyr (`martyr/`), base en profilés alu (`base_alu/`), plateau + capot (`plateau_capot/`, rév. A alu/PC, B 20×20 + plexi, C bois), broche ronde Ø80 à eau (`broche_ronde/`) |
