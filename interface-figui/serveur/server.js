@@ -14,7 +14,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { WebSocketServer } from 'ws';
-import { Liaison, SIMULATEUR, listerPorts } from './liaison.js';
+import { Liaison, SIMULATEUR } from './liaison.js';
+import { SANS_RAPPORT, brancherCommandes, brancherProgrammes, commandeHttp, identite, texteRecu } from './protocole.js';
 import { Fichiers } from './fichiers.js';
 
 const ICI = path.dirname(fileURLToPath(import.meta.url));
@@ -39,66 +40,19 @@ export async function creerServeur({
   const partout = (texte) => { for (const ws of wss.clients) page(ws, texte); };
 
   // ------------------------------------------------------------ messages de la machine vers les pages
-  let dernierRapport = '<Unknown|MPos:0.000,0.000,0.000|FS:0,0>';
+  let dernierRapport = SANS_RAPPORT;
   liaison.on('ligne', (texte, source) => (source ? page(source, texte) : partout(texte)));
   liaison.on('rapport', (texte) => { dernierRapport = texte; partout(texte); });
   liaison.on('coupure', () => {
     // On ferme les pages : FigUI arrête alors un programme en cours d'envoi, puis se reconnecte
-    dernierRapport = '<Unknown|MPos:0.000,0.000,0.000|FS:0,0>';
+    dernierRapport = SANS_RAPPORT;
     for (const ws of wss.clients) ws.close(1012, 'liaison machine coupee');
   });
   // Sans machine, on dit « Unknown » plutôt que rien : la page reste ouverte et le plugin peut choisir le port
   const sansMachine = setInterval(() => { if (!liaison.connecte) partout(dernierRapport); }, 1000);
 
-  liaison.on('programme', async ({ fs: memoire, chemin, source, fin }) => {
-    const nom = `/${memoire}/${chemin.replace(/^\/+/, '').replace(/^(sd|localfs)\//i, '')}`;
-    let texte;
-    try { texte = (await fichiers.lire(memoire, nom.slice(memoire.length + 1))).toString('utf8'); } catch {
-      liaison.emit('ligne', `[MSG:ERR: Fichier introuvable : ${nom}]`, source);
-      return fin('error:60');
-    }
-    liaison.lancer({ nom, texte, source, fin });
-  });
-
-  // ------------------------------------------------------------ commandes $CNC/... (plugin Armoire)
-  liaison.on('passerelle', async ({ ligne, repondre, fin }) => {
-    const [, nom, valeur = ''] = /^\$CNC\/(\w+)(?:=(.*))?$/i.exec(ligne) ?? [];
-    switch (nom?.toLowerCase()) {
-      case 'etat':
-        repondre(JSON.stringify({
-          port: liaison.port, simulation: liaison.simulation, connecte: liaison.connecte, erreur: liaison.erreur,
-          programme: liaison.travail?.nom ?? null, vitesse: liaison.simulateur?.acceleration ?? null,
-          ports: await listerPorts(),
-        }));
-        return fin('ok');
-      case 'port':
-        if (liaison.travail || ['Run', 'Hold', 'Jog', 'Home', 'Door'].includes(liaison.etatMachine)) {
-          repondre('[MSG:ERR: Machine en mouvement : arrête-la avant de changer de liaison]');
-          return fin('error:8');
-        }
-        if (!(await listerPorts()).some((p) => p.chemin === valeur)) {
-          repondre(`[MSG:ERR: Port inconnu : ${valeur}]`);
-          return fin('error:3');
-        }
-        fin('ok');
-        // la réponse part d'abord : changer de port ferme les pages
-        setTimeout(() => liaison.connecter(valeur).catch(() => { /* affiché par $CNC/Etat */ }), 100);
-        return;
-      case 'simuler': {
-        const [entree, actif] = valeur.split(',');
-        if (!liaison.simulateur || !['au', 'porte'].includes(entree)) return fin('error:3');
-        liaison.simulateur.entree(entree, actif === '1');
-        return fin('ok');
-      }
-      case 'vitesse': {
-        const v = Number(valeur);
-        if (!liaison.simulateur || !(v >= 1 && v <= 20)) return fin('error:3');
-        liaison.simulateur.acceleration = v;
-        return fin('ok');
-      }
-      default: return fin('error:3');
-    }
-  });
+  brancherProgrammes(liaison, async (memoire, chemin) => (await fichiers.lire(memoire, chemin)).toString('utf8'));
+  brancherCommandes(liaison);
 
   // ------------------------------------------------------------ sécurité
   // Un site web ouvert dans un autre onglet ne doit pas pouvoir envoyer du G-code à la machine :
@@ -126,22 +80,10 @@ export async function creerServeur({
 
   function commande(req, res, params) {
     const texte = (params.get('plain') ?? params.get('cmd') ?? '').trim();
-    if (texte.startsWith('[ESP800]')) {
-      const port = String(req.socket.localPort);
-      return json(res, { cmd: '800', status: 'ok', data: {
-        FWVersion: liaison.simulation ? 'FluidNC v3.9.0 (simulateur)' : 'FluidNC (USB)',
-        HostName: liaison.simulation ? 'CNC : SIMULATEUR' : `CNC : ${liaison.port ?? 'pas de machine'}`,
-        Authentication: 'Disabled', WebCommunication: 'Asynchronous', WebSocketPort: port, WebSocketIP: '', Axisletters: 'XYZ',
-      } });
-    }
-    const lignes = [];
+    if (texte.startsWith('[ESP800]')) return json(res, identite(liaison, String(req.socket.localPort)));
     const source = { http: true };
     res.on('close', () => { if (!res.writableEnded) liaison.quitter(source); });
-    liaison.envoyer(texte, { source, collecte: (l) => lignes.push(l), fin: (r) => {
-      if (res.writableEnded) return;
-      const donnees = r === 'ok' && lignes[0]?.startsWith('{'); // JSON : pas de « ok » à la fin
-      repondre(res, 200, 'text/plain; charset=utf-8', (donnees ? lignes : [...lignes, r ?? '']).join('\n') + '\n');
-    } });
+    commandeHttp(liaison, texte, source, (reponse) => { if (!res.writableEnded) repondre(res, 200, 'text/plain; charset=utf-8', reponse); });
   }
 
   async function recevoirFichiers(req, memoire) {
@@ -221,13 +163,7 @@ export async function creerServeur({
         if (donnees[0] === 0x3f) return page(ws, dernierRapport); // « ? » : le dernier rapport suffit
         return liaison.tempsReel(donnees[0], ws);
       }
-      for (const brute of donnees.toString('utf8').split('\n')) {
-        const ligne = brute.trim();
-        if (!ligne) continue;
-        if (ligne === '?') page(ws, dernierRapport);
-        else if (ligne === '!' || ligne === '~') liaison.tempsReel(ligne.charCodeAt(0), ws);
-        else liaison.envoyer(ligne, { source: ws, fin: (r) => { if (r) page(ws, r); } });
-      }
+      texteRecu(liaison, donnees.toString('utf8'), ws, (r) => page(ws, r), dernierRapport);
     });
     page(ws, `currentID:${numero++}`);
     page(ws, dernierRapport);

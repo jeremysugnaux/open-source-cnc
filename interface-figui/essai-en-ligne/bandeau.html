@@ -1,0 +1,36 @@
+<style>
+  /* La place du bandeau, prise sous l'interface */
+  body { padding-bottom: 44px !important; }
+  nav.fixed.bottom-0 { bottom: 44px; }
+  .h-\[calc\(100dvh-3rem\)\] { height: calc(100dvh - 3rem - 44px); }
+  #essai { position: fixed; inset: auto 0 0; z-index: 9000; box-sizing: border-box; width: auto; height: 44px; margin: 0; display: flex; align-items: center; gap: 8px; padding: 0 12px; background: #1c1c1e; color: #f2f2f3; border: 0; border-top: 1px solid #48484c; font: 14px/1.3 system-ui, sans-serif; }
+  #essai p { margin: 0 auto 0 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #essai button, #essai-infos button { height: 32px; padding: 0 14px; border: 1px solid #6b6b70; border-radius: 4px; background: #2c2c2f; color: inherit; font: inherit; white-space: nowrap; cursor: pointer; }
+  #essai #essai-pause { background: #f2f2f3; color: #1c1c1e; }
+  #essai #essai-depart { background: #17386b; border-color: #3568b5; color: #c9dcfa; }
+  #essai #essai-depart.allume { background: #2f7bf0; border-color: #b9d4ff; color: #fff; box-shadow: 0 0 12px #2f7bf0; }
+  #essai button:focus-visible, #essai-infos :focus-visible { outline: 2px solid #8fbaff; outline-offset: 2px; }
+  #essai-avis { position: fixed; left: 50%; bottom: 60px; transform: translateX(-50%); z-index: 9001; max-width: min(90vw, 520px); padding: 12px 16px; border-radius: 4px; background: #f2f2f3; color: #1c1c1e; font: 15px/1.4 system-ui, sans-serif; }
+  #essai-avis[hidden] { display: none; }
+  #essai-infos { margin: auto; max-width: min(92vw, 560px); padding: 24px; border: 1px solid #6b6b70; border-radius: 6px; background: #1c1c1e; color: #f2f2f3; font: 15px/1.5 system-ui, sans-serif; }
+  #essai-infos::backdrop { background: rgb(0 0 0 / .6); }
+  #essai-infos h2 { margin: 0 0 12px; font-size: 20px; }
+  #essai-infos p { margin: 0 0 12px; }
+  #essai-infos a { color: #8fbaff; }
+  @media (max-width: 640px) { #essai .long { display: none; } }
+</style>
+<div id="essai" popover="manual" role="region" aria-label="Page d'essai">
+  <p>Simulateur<span class="long"> : aucune machine ne bouge</span></p>
+  <button id="essai-pause" title="Bouton blanc du pupitre">Pause</button>
+  <button id="essai-depart" title="Bouton bleu du pupitre">Bouton bleu</button>
+  <button id="essai-apropos">À propos</button>
+</div>
+<div id="essai-avis" role="status" hidden></div>
+<dialog id="essai-infos" aria-labelledby="essai-titre">
+  <h2 id="essai-titre">Page d'essai</h2>
+  <p>Tout tourne dans cette page : l'interface, un simulateur de la machine (courses 520 × 700 × 120 mm) et les plugins Armoire et Opérations. Les fichiers ajoutés disparaissent quand la page est fermée. La Boutique de plugins et les téléchargements ne marchent pas ici.</p>
+  <p>Les boutons « Pause » et « Bouton bleu » du bas remplacent ceux du pupitre. Le bleu s'allume quand la machine attend.</p>
+  <p>L'interface est <a href="https://github.com/figamore/FigUI">FigUI</a>, par figamore et ses contributeurs, sous licence <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU GPL 3.0</a>, sans garantie. Sources exactes : <a href="https://github.com/figamore/FigUI/tree/@@COMMIT@@">version @@COURT@@</a>, construite en français ; seuls le bandeau du bas et le simulateur sont ajoutés autour.</p>
+  <p>Le simulateur, les plugins et cette page : <a href="https://github.com/jeremysugnaux/open-source-cnc/tree/@@BRANCHE@@/interface-figui">dépôt open-source-cnc</a>.</p>
+  <button id="essai-fermer">Fermer</button>
+</dialog>

@@ -8,9 +8,16 @@
 |---|---|---|
 | `plugins/armoire/` | Plugin FigUI : arrêt d'urgence, puissance, sélecteur broche, alarmes moteurs, palpeur, fins de course | MIT |
 | `plugins/operations/` | Plugin FigUI : programmes simples sans FAO (surfaçage, poches, rainure, contour, perçages, filetage, chanfrein, texte) | MIT |
+| `essai-en-ligne/` | Construit une page d'essai unique, avec simulateur | MIT (la page construite : GPL-3.0) |
 | `plugins-src/` | Sources des plugins à construire, dont la machine 3D mise de côté | MIT |
 | `serveur/` | Passerelle pour le PC : relie FigUI au simulateur ou à la PiBot en USB | MIT |
 | `figui/` | FigUI, téléchargé par `demarrer.bat`, absent de ce dépôt | GPL-3.0 |
+
+## Essayer sans rien installer
+
+`essai-en-ligne/` construit une page unique qui contient FigUI, le simulateur et nos deux plugins : elle s'ouvre dans n'importe quel navigateur, sans serveur. Le bandeau du bas remplace les boutons Pause et bleu du pupitre. Pas de Boutique ni de téléchargement dedans, et les fichiers ajoutés disparaissent à la fermeture. Elle ne peut pas piloter la vraie machine.
+
+Pour la refaire : FigUI construit dans `figui/` (`demarrer.bat` le fait), `npm install` dans `plugins-src/`, puis `node essai-en-ligne/construire.js`. Résultat : `essai-en-ligne/dist/index.html`. Cette page contient FigUI, elle est donc sous GPL-3.0 : garder les mentions si tu la partages.
 
 ## Essayer sur le PC (simulateur)
 

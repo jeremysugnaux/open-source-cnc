@@ -2,3 +2,5 @@ node_modules/
 donnees/
 # FigUI vit dans son propre dépôt (voir README.md)
 figui/
+# Page d’essai construite
+essai-en-ligne/dist/
