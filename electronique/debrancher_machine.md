@@ -1,6 +1,6 @@
 # Débrancher la machine, la déplacer, la rebrancher
 
-Pour un déplacement unique. Pas de prises : on défait les fils aux bornes **dans l'armoire**, puis on sort les câbles par les presse-étoupes. Les câbles restent sur la machine et dans ses chaînes. Schéma de référence : `qet/armoire_CNC.qet`, **rév. M**.
+Pour un déplacement unique. Pas de prises : on défait les fils aux bornes **dans l'armoire**, puis on sort les câbles par les presse-étoupes. Les câbles restent sur la machine et dans ses chaînes. Schéma de référence : `qet/armoire_CNC.qet`, **rév. N**.
 
 Matériel : étiquettes, ruban, petit tournevis pour les bornes, clés des presse-étoupes, multimètre, téléphone pour les photos.
 
@@ -12,7 +12,7 @@ Matériel : étiquettes, ruban, petit tournevis pour les bornes, clés des press
 |---|---|
 | 36 V X, Y1, Y2, Z | + : X2:2, 3, 4, 5 · 0 V : X2:7, 8, 9, 10 |
 | Signaux X, Y1, Y2, Z | PiBot STEP, DIR, GND de l'axe · ALM+ : X à X7:1, Y1 à X7:2, Y2 à X7:3, Z à X7:4 · ALM- : X à X7:2, Y1 à X7:3, Y2 à X7:4, Z au GND IN de la PiBot · blindage : borne PE blindages |
-| Capteurs B1 à B6 | brun : X3:4 à 9 · bleu : X3:14 à 19 · noir : PiBot IN1 à IN6 |
+| Capteurs B1 à B4 | brun : X3:4 à 7 · bleu : X3:14 à 17 · noir : PiBot IN1 à IN4 |
 | Palpeur B7 | PiBot IN7 et GND IN |
 | Broche | U1 : U, V, W, PE · blindage dans le M20 CEM |
 | Terre de la machine | X1:PE7, par le boulon M6 |
@@ -30,7 +30,7 @@ Laisser ≈ 30 cm de mou dans l'armoire pour pouvoir refaire un embout.
 5. ☐ Défaire dans cet ordre : capteurs et palpeur, signaux et X7, 36 V, broche.
 6. ☐ Desserrer les presse-étoupes et tirer chaque câble doucement, sans abîmer les embouts ni la tresse. Protéger chaque bout avec du ruban.
 7. ☐ Défaire la **terre de la machine en dernier**.
-8. ☐ Enrouler les câbles en grandes boucles sur la machine. Laisser le pupitre et le câble 230 V branchés dans l'armoire et les enrouler autour. Retirer le câble RJ45 et l'antenne.
+8. ☐ Enrouler les câbles en grandes boucles sur la machine. Laisser le pupitre et le câble 230 V branchés dans l'armoire et les enrouler autour. Retirer l'antenne.
 9. ☐ Porter la machine par les profilés du bâti, portique et Z bloqués, à deux.
 
 ## 3. Rebrancher

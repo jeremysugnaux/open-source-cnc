@@ -52,32 +52,31 @@ S.wire(bX1.t("PE"), bPE.t("PE"), "PE", GN)
 
 # ------------------------------------------------------------------ commande 24 V
 bX3 = S.add(blk("X3", "Bornier 24 V", ["+24 : X3:1…10", "0 V : X3:11…20"], 150, 60,
-                [("n", 0, "in"), ("e", 0, "commande"), ("s", 0, "A1"), ("s", -55, "capteurs"), ("w", -20, "E1"), ("w", 15, "A2")]), 720, 520, "X3", lpos=(-75, -50))
+                [("n", 0, "in"), ("e", 0, "commande"), ("s", 0, "A1"), ("s", -55, "capteurs"), ("w", -20, "E1")]), 720, 520, "X3", lpos=(-75, -50))
 S.wire(bG2.t("+24 0V"), bX3.t("in"), "+24 0V · 0,75 mm²", RD)
 bCMD = S.add(blk("CMD", "Commande Marche / Arrêt / AU", ["S0 AU Pizzato (11-12, NF)", "S2 Arrêt XB5AA42 (NF)", "S1 Marche XB5AA31 (NO)",
-                                                        "K1 aux. 022.33 : auto-maintien", "S3 sélecteur broche → FOR", "dans le pupitre, câble W5"], 190, 90,
-                 [("w", 0, "+24 0V"), ("n", -70, "bobine K1"), ("s", 0, "S0 21-22")]), 940, 540, "S0 S1 S2 S3", lpos=(-95, -60))
+                                                        "K1 aux. 022.33 : auto-maintien", "S3 sélecteur broche → FOR", "S5 Pause, S4 Play + LED → PiBot", "dans le pupitre, câble W5"], 190, 104,
+                 [("w", 0, "+24 0V"), ("n", -70, "bobine K1"), ("s", 0, "S0 21-22")]), 940, 540, "S0 S1 S2 S3 S4 S5", lpos=(-95, -72))
 S.wire(bX3.t("commande"), bCMD.t("+24 0V"), "", RD)
 S.wire(bCMD.t("bobine K1"), bK1.t("bobine"), "K1 A1-A2", RD, dash=True)
 bE1 = S.add(blk("E1", "Ventilateur 24 V", ["LV 80 + GV 80 · thermostat B8"], 160, 40,
                 [("e", 0, "+ -")]), 470, 500, "E1", lpos=(-80, -40))
 S.wire(bX3.t("E1"), bE1.t("+ -"), "+24 0V", RD)
-bA2 = S.add(blk("A2", "Raspberry Pi 4 + G3", ["G3 DDR-15G-5 : 24 V → 5 V isolé", "Ethernet : traversée RJ45 X4"], 190, 50,
-                [("n", 0, "+24 0V"), ("s", 0, "USB")]), 200, 640, "A2 G3", lpos=(-95, -45))
-S.wire(bX3.t("A2"), bA2.t("+24 0V"), "+24 0V", RD)
+bPC = S.add(blk("PC", "Laptop, hors de l'armoire", ["navigateur : FigUI, servi par la PiBot", "secours : USB sur la PiBot"], 190, 50,
+                [("s", 0, "Wi-Fi")]), 200, 640, "", lpos=(0, 0))
 
 # ------------------------------------------------------------------ PiBot et terrain (bas)
 bA1 = S.add(blk("A1", "PiBot V5.88 Ultra (FluidNC)", ["alim 12–24 V · 10 entrées isolées", "4 sorties STEP/DIR/EN 5 V",
                                                          "0–10 V + relais broche", "antenne Wi-Fi hors coffret (SMA)",
                                                          "brochage : à vérifier (wiki PiBot)"], 220, 100,
-                [("n", 0, "alim"), ("n", 90, "AU"), ("w", -30, "entrées"), ("w", 30, "USB"), ("e", 30, "broche"), ("s", 0, "axes")]), 720, 730, "A1", lpos=(-110, -65))
+                [("n", 0, "alim"), ("n", 90, "AU"), ("w", -30, "entrées"), ("w", 30, "Wi-Fi"), ("e", 30, "broche"), ("s", 0, "axes")]), 720, 730, "A1", lpos=(-110, -65))
 S.wire(bX3.t("A1"), bA1.t("alim"), "+24 0V", RD)
-S.wire(bCMD.t("S0 21-22"), bA1.t("AU"), "AU 2e NF", VI, dash=True)
-S.wire(bA2.t("USB"), bA1.t("USB"), "USB", VI, dash=True)
+S.wire(bCMD.t("S0 21-22"), bA1.t("AU"), "AU, S3, Pause, Play, LED", VI, dash=True)
+S.wire(bPC.t("Wi-Fi"), bA1.t("Wi-Fi"), "Wi-Fi", VI, dash=True)
 S.wire(bA1.t("broche"), bU1.t("commande"), "X4 COM VL1 · UNITRONIC 5×0,34", VI, dash=True)
-bB = S.add(blk("B", "Capteurs inductifs + palpeur", ["IWF12-04NO-L22, M12, 24 V", "fins de course X Y1 Y2 Z (+2)", "NPN obligatoire (PiBot)",
-                                                 "B7 palpeur d'outil (option) · 6 + 1 signaux"], 200, 70,
-               [("e", 0, "signaux"), ("n", 0, "+24 0V")]), 480, 640, "B1…B7", lpos=(-100, -55))
+bB = S.add(blk("B", "Capteurs inductifs + palpeur", ["IWF12-04NO-L22, M12, 24 V", "fins de course X Y1 Y2 Z", "NPN obligatoire (PiBot)",
+                                                 "B7 palpeur d'outil (option) · 4 + 1 signaux"], 200, 70,
+               [("e", 0, "signaux"), ("n", 0, "+24 0V")]), 480, 640, "B1…B4 B7", lpos=(-100, -55))
 S.wire(bB.t("signaux"), bA1.t("entrées"), "", VI, dash=True)
 S.wire(bX3.t("capteurs"), bB.t("+24 0V"), "+24 0V", RD)
 bX2 = S.add(blk("X2", "Bornier 36 V", ["+36 : X2:1…5", "0 V : X2:6…10"], 150, 50,
@@ -89,11 +88,11 @@ for k, ax in enumerate(["X", "Y1", "Y2", "Z"]):
     S.wire(bA1.t("axes"), m.t("signaux"), "STEP DIR GND ALM" if k == 0 else "", VI, dash=True)
     S.wire(bX2.t("moteurs"), m.t("+36 0V"), "+36 0V" if k == 3 else "", OR)
 
-S.text(40, 60, "Synthèse : vue d'ensemble de l'armoire (un trait = une liaison, le détail fil à fil est aux folios 3 à 8)", 12, True)
+S.text(40, 60, "Synthèse : vue d'ensemble de l'armoire (un trait = une liaison, le détail fil à fil est aux folios 3 à 12)", 12, True)
 S.text(40, 78, "Brun : 230 V · rouge : 24 V · orange : 36 V · violet pointillé : signaux et commande · noir : broche · vert : terre", 8)
 S.text(40, 366, "Ce que coupe K1 (AU ou Arrêt) :", 9, True)
 for k, l in enumerate(["• G1 → plus de 36 V : les moteurs perdent le couple", "• U1 → la broche s'arrête",
-                       "Ce qui reste alimenté : G2 → PiBot, Raspberry Pi, capteurs, ventilateur",
+                       "Ce qui reste alimenté : G2 → PiBot, capteurs, ventilateur",
                        "(la PiBot voit AU et Arrêt : S0 21-22 + K1 23-24)",
                        "Changement de fraise : S3 sur OUTIL (FOR coupé, pause FluidNC), moteurs tenus"]):
     S.text(40, 384 + 15 * k, l, 8)

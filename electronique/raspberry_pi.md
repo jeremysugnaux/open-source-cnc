@@ -1,5 +1,7 @@
 # Raspberry Pi (CNCjs) dans l'armoire
 
+> **Plus utilisé depuis le 24 déc. 2026** (schéma rév. N) : FigUI est dans la PiBot, en Wi-Fi. S4 est devenu le bouton Play et S5 le bouton Pause, branchés sur la PiBot (folio 10 du schéma). Gardé pour mémoire, **ne pas câbler d'après cette page**.
+
 Étude du 10 déc. 2026. Rien n'est commandé. Plan à jour : [`implantation_armoire_CNC.png`](implantation_armoire_CNC.png) rév. C (repères **A2** Pi, **G3** alim 5 V, **X4** traversée RJ45).
 
 Légende : ✅ lu sur une fiche ou la page du fabricant · 🟡 page revendeur · 🔴 estimé.

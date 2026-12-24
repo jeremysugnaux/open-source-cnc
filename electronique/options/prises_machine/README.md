@@ -1,6 +1,6 @@
 # OPTION NON RETENUE : prises entre l'armoire et la machine
 
-> **Ne pas câbler d'après ce dossier.** Écarté le 22 déc. 2026 : la machine ne sera déplacée qu'une fois, et l'option coûte ≈ 84 CHF (≈ 123 avec la prise de broche) et une cinquantaine de soudures. La version à suivre : schéma **rév. M** (`../../qet/`), [plan de perçage](../../plan_percage_coffret.png), [procédure de débranchement](../../debrancher_machine.md).
+> **Ne pas câbler d'après ce dossier.** Écarté le 22 déc. 2026 : la machine ne sera déplacée qu'une fois, et l'option coûte ≈ 84 CHF (≈ 123 avec la prise de broche) et une cinquantaine de soudures. La version à suivre : schéma **rév. N** (`../../qet/`), [plan de perçage](../../plan_percage_coffret.png), [procédure de débranchement](../../debrancher_machine.md).
 > Fichiers de l'option : `armoire_CNC_revJ_option_prises.qet` et `.pdf`, `schema_revJ_folio_13.png`, `plan_percage_option_prises.png`.
 
 But : séparer la machine de l'armoire pour la déplacer, avec le moins de prises possible. Version du 22 déc. 2026, d'accord avec le schéma **rév. J** (folio 13) de ce dossier.

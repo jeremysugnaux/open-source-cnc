@@ -15,7 +15,7 @@ FOND = (
     + [("36 " + t, 110 + 30 * i, 40, 16.2, 22, OR, True) for i, t in enumerate(("X", "Y1", "Y2", "Z"))]
     + [("S " + t, 270 + 30 * i, 40, 16.2, 22, BL, True) for i, t in enumerate(("X", "Y1", "Y2", "Z"))]
     + [("PE", 45, 92, 6.5, 12, GY, True), ("W5", 170, 92, 20.5, 26, DK, True), ("B7", 240, 92, 16.2, 22, RD, True)]
-    + [("B%d" % (i + 1), 270 + 30 * i, 92, 16.2, 22, GY, i < 4) for i in range(6)]
+    + [("B%d" % (i + 1), 270 + 30 * i, 92, 16.2, 22, GY, True) for i in range(4)]
 )
 
 
@@ -32,7 +32,7 @@ def dessin(sortie):
             s.text(x1 - 6, (y1 + y2) / 2, t, 12, anchor="middle", rot=-90)
 
     s.text(30, 40, "Plan de perçage du coffret CNC", 24, bold=True)
-    s.text(30, 64, "Rév. C du 24 déc. 2026 (câble 230 V fixe, remplace les rév. A et B) · coffret Schneider S3D 700 × 500 × 250 · cotes en mm · d'accord avec le schéma rév. M et l'implantation rév. H · avant de percer : pièce en main, monter à blanc", 13, fill="#555")
+    s.text(30, 64, "Rév. D du 24 déc. 2026 (sans Raspberry Pi, remplace les rév. A à C) · coffret Schneider S3D 700 × 500 × 250 · cotes en mm · d'accord avec le schéma rév. N et l'implantation rév. I · avant de percer : pièce en main, monter à blanc", 13, fill="#555")
 
     # ---------------------------------------------------------------- plaque passe-câbles
     X, Y, k = 110, 190, 2.2
@@ -61,13 +61,12 @@ def dessin(sortie):
               ("PE", "45", "92", "6,5", "Boulon M6, terre de la machine (métal gratté, rondelle éventail), relié à X1:PE7", GY),
               ("W5", "170", "92", "20,5", "Câble du pupitre : presse-étoupe M20 en plastique", DK),
               ("B7", "240", "92", "16,2", "Palpeur (1 × M16)", RD),
-              ("B1 à B4", "270 · 300 · 330 · 360", "92", "16,2", "Capteurs X, Y1, Y2, Z (4 × M16)", GY),
-              ("B5, B6", "390 · 420", "92", "16,2", "En pointillés : percer SEULEMENT si ces capteurs sont montés (2 × M16)", GY)]
+              ("B1 à B4", "270 · 300 · 330 · 360", "92", "16,2", "Capteurs X, Y1, Y2, Z (4 × M16)", GY)]
     for i, (r_, x_, y_, d_, t_, c_) in enumerate(lignes):
         for j, v in zip((0, 130, 420, 500, 600), (r_, x_, y_, "Ø " + d_, t_)):
             s.text(110 + j, y0 + 20 + 18 * i, v, 12, bold=(j == 0), fill=c_ if j == 0 else "#222")
     s.lines(110, y0 + 20 + 18 * 8 + 10, [
-        "M16 : 13 ici + 1 pour le câble 230 V (flanc droit) = 14 utilisés sur les 15 achetés. Avec B5 ET B6 : 16, il en manquerait 1.",
+        "M16 : 13 ici + 1 pour le câble 230 V (flanc droit) = 14 utilisés sur les 15 achetés, 1 en réserve.",
         "Entraxe 30 mm : contrôler que la clé passe entre deux écrous. Un trou percé et pas utilisé doit être bouché.",
         "Serrage : mesurer le câble du capteur. Plus fin que la plage du presse-étoupe : une épaisseur de gaine thermo."], 12, lh=17)
 
@@ -94,7 +93,7 @@ def dessin(sortie):
     rep(210, "Q0 interrupteur général", "Ø 10 au centre + 4 × Ø 4,2 sur un carré de 48", 30 * f)
     a, b = F(150, 465); s.circle(a, b, 8.1 * f, sw=2); rep(465, "X0 câble 230 V fixe", "MESURER LE CÂBLE AVANT DE PERCER", 8.1 * f)
     s.text(110 + 250 * f + 20, b + 30, "Ø 5 à 10 : M16, trou Ø 16,2 · Ø 10 à 14 : M20, trou Ø 20,5", 12, fill="#444")
-    a, b = F(150, 580); s.circle(a, b, 12 * f, sw=2); rep(580, "X4 RJ45 Neutrik", "Ø 24 + 2 trous M3 en diagonale : pointer avec la pièce", 12 * f)
+    a, b = F(150, 580); s.circle(a, b, 12 * f, stroke="#999", sw=2, dash="5,4"); rep(580, "Réserve : NE PAS PERCER", "place d'une traversée USB (Ø 24), seulement si le Wi-Fi décroche", 12 * f)
     a, b = F(150, 345); s.text(a - 4, b, "aucun bouton ici : pupitre", 11, anchor="middle", fill="#777", italic=True)
     xb = F(150, 0)[0]; s.pl([(xb, H0 + 700 * f), (xb, H0 + 6)], "#ccc", 1, dash="10,4,2,4")
     cote(xb, H0 + 700 * f - 14, 110 + 250 * f, H0 + 700 * f - 14, "150")
@@ -114,8 +113,9 @@ def dessin(sortie):
     s.circle(a, b, 5, fill="#fff", stroke=PU, sw=2.5); s.text(a + 12, b - 4, "antenne SMA, Ø 6,5", 13, bold=True, fill=PU)
     cote(TX, b + 40, a, b + 40, "300 depuis la gauche"); cote(a - 30, TY, a - 30, b, "150")
     s.lines(TX, TY + 250 * t + 26, [
-        "Percer ce trou seulement avec la rallonge en main : il faut",
-        "≈ 40 cm entre la PiBot et le toit. Trop courte : percer le flanc",
+        "Antenne OBLIGATOIRE : l'acier bloque le Wi-Fi. Percer avec",
+        "le câble IPEX → SMA en main, il faut",
+        "≈ 40 cm entre la PiBot et le toit. Trop court : percer le flanc",
         "droit à la place, à la hauteur de la PiBot (y ≈ 330).",
         "", "Ordre de travail",
         "1. Sortir la plaque de montage et la plaque passe-câbles.",
