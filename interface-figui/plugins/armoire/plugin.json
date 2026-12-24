@@ -1,0 +1,7 @@
+{
+  "name": "Armoire",
+  "description": "État de l'armoire (AU, puissance, sélecteur broche, palpeur, fins de course) et choix machine ou simulateur.",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "files": ["index.html", "armoire.js", "icon.png"]
+}

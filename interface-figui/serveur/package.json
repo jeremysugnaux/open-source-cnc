@@ -1,0 +1,15 @@
+{
+  "name": "cnc-passerelle-figui",
+  "version": "0.1.0",
+  "description": "Passerelle entre FigUI et la CNC : FluidNC en USB, ou simulateur",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/passerelle.test.js"
+  },
+  "engines": { "node": ">=22.13" },
+  "dependencies": { "ws": "^8.18.0" },
+  "optionalDependencies": { "serialport": "^12.0.0" },
+  "license": "MIT"
+}

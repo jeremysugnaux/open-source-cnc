@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<style>
+  :root { color-scheme: var(--plugin-color-scheme, dark); }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; padding: 16px; background: var(--surface, #12172a); color: var(--text-primary, #e2e6f4); font: 14px/1.45 ui-sans-serif, system-ui, sans-serif; }
+  h2 { margin: 0 0 8px; font-size: 14px; font-weight: 600; }
+  section + section { margin-top: 20px; }
+  .rangee { display: flex; gap: 8px; align-items: center; }
+  select, button { min-height: 36px; padding: 6px 12px; border: 1px solid var(--border-strong); border-radius: 4px; background: var(--elevated); color: inherit; font: inherit; }
+  select { flex: 1; min-width: 0; }
+  button { cursor: pointer; }
+  button:hover:not(:disabled) { border-color: var(--accent); }
+  button:disabled { opacity: .5; cursor: default; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); }
+  li { padding: 9px 0; border-bottom: 1px solid var(--border); }
+  .ligne { display: flex; justify-content: space-between; gap: 12px; }
+  .repere { color: var(--text-muted); font-size: 12px; }
+  .valeur { font-weight: 600; text-align: right; color: var(--text-muted); }
+  .ok { color: var(--ok); } .attention { color: var(--warn); } .danger { color: var(--danger); }
+  .aide, .note { margin: 4px 0 0; color: var(--text-muted); font-size: 13px; }
+  label { display: flex; align-items: center; gap: 8px; min-height: 32px; }
+  input { accent-color: var(--accent); width: 16px; height: 16px; }
+</style>
+</head>
+<body>
+  <section id="liaison" hidden>
+    <h2 id="titreLiaison">Liaison</h2>
+    <div class="rangee">
+      <select id="ports" aria-label="Machine ou simulateur"></select>
+      <button id="changer" disabled>Connecter</button>
+    </div>
+    <p class="note" id="noteLiaison" role="status"></p>
+  </section>
+  <section>
+    <h2>Armoire</h2>
+    <ul id="lignes"></ul>
+    <p class="note">Pas surveillés, car non reliés à la PiBot : ventilateur et thermostat, défaut du variateur, alimentation 36 V.</p>
+  </section>
+  <section id="simulation" hidden>
+    <h2>Essayer sans machine</h2>
+    <label><input type="checkbox" id="simAu"> Arrêt d’urgence enfoncé (ou puissance coupée)</label>
+    <label><input type="checkbox" id="simPorte"> Sélecteur broche sur OUTIL</label>
+    <label>Vitesse du simulateur
+      <select id="simVitesse" style="flex:0 0 auto"><option value="1">× 1</option><option value="5">× 5</option><option value="20">× 20</option></select>
+    </label>
+  </section>
+  <script src="armoire.js"></script>
+</body>
+</html>

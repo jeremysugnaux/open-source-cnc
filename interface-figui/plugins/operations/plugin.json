@@ -1,0 +1,9 @@
+{
+  "name": "Opérations",
+  "description": "Programmes simples sans FAO : surfaçage, poches, rainure, contour, perçages, filetage, chanfrein, texte.",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "layout": "controls",
+  "layoutMobile": "full",
+  "files": ["index.html", "operations.js", "icon.png"]
+}
