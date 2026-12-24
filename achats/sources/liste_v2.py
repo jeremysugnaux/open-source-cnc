@@ -191,7 +191,7 @@ DATA = [
 ("Câbles", "Tous chez Conrad (vérifié le 6 déc 2026 : prix TTC, stock et caractéristiques lus sur les fiches conrad.ch). Les notes expliquent le rôle de chaque câble.", [
  ("Câble signaux Lapp UNITRONIC FD CY 5 × 0,34 mm², blindé, spécial chaîne, au mètre (27443/1)", CONRAD, "https://www.conrad.ch/fr/p/609288.html", "≈ 14 m (à mesurer)", 49.56, "CHF",
   "Remplace le 4 × 0,25 (609214) le 22 déc : il faut un 5e fil pour l'alarme du moteur. Longueur à mesurer une fois la machine montée, estimation 14 m × 3.54 CHF (prix dès 10 m). Conrad n° 609288 (274 m en stock). Ø 6,8 mm, rayon de courbure en mouvement 7,5 × Ø = 51 mm : OK pour les chaînes R75. "
-  "Passe dans les presse-étoupes M16 (4–8 mm). Couleurs DIN 47100. "
+  "Passe dans les presse-étoupes M16 (5–10 mm). Couleurs DIN 47100. "
   "À quoi il sert : les ordres de la PiBot vers chaque moteur (pas, direction, activation), le 0 V commun et l'alarme du moteur ; + 1 m pour la commande du VFD (W1). "
   "Blindé car il passe à côté des câbles moteurs et du câble broche qui créent des parasites. Les 6 capteurs gardent leur câble d'origine."),
  ("Câble de terre pour les chaînes Lapp ÖLFLEX FD CLASSIC 810 3 G 1,5 mm², au mètre (26150/1)", CONRAD, "https://www.conrad.ch/fr/p/602051.html", "≈ 5 m (à mesurer)", 14.50, "CHF",
