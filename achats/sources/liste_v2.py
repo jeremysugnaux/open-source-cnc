@@ -78,12 +78,13 @@ DATA = [
  ("Embase secteur C14 TRU COMPONENTS TC-10088384, mâle, 10 A, à encliqueter", CONRAD,
   "https://www.conrad.ch/fr/p/tru-components-tc-10088384-connectique-pour-appareils-refrigerants-c14-embase-male-verticale-nombre-total-de-poles-3-10-2522096.html",
   "2", 3.50, "CHF",
+  "PLUS UTILISÉE depuis le 24 déc. : le 230 V arrive par un câble fixe (rallonge T12 de jéjé, coupée). Déjà achetée. "
   "Choisie par jéjé, 2 pièces (1 de réserve, voulu). Remplace le câble secteur fixe et son presse-étoupe : on branche la machine avec un cordon amovible. "
   "Sans fusible ni interrupteur : pas besoin, l'interrupteur Q0 coupe et le disjoncteur C10 protège. 10 A, comme le C10. "
   "À encliqueter (pas de vis) : découpe 27,5 × 19,9 mm pour une tôle de 1,5 mm (fiche Conrad), en bas du flanc droit. "
   "Découpe dans la tôle : percer aux coins, scier, limer. Conrad n° 2522096."),
  ("Cordon d'alimentation Value 19.99.1220, fiche T12 → C13, 10 A, 1,8 m", CONRAD, "https://www.conrad.ch/fr/p/2341708.html", "1", 4.25, "CHF",
-  "Le cordon amovible entre la prise murale suisse (fiche T12) et l'embase C14. 10 A indiqué sur la fiche Conrad (vérifié 6 déc, 91 en stock). Conrad n° 2341708. "
+  "PLUS UTILISÉ depuis le 24 déc. (câble fixe), déjà acheté. Le cordon amovible entre la prise murale suisse (fiche T12) et l'embase C14. 10 A indiqué sur la fiche Conrad (vérifié 6 déc, 91 en stock). Conrad n° 2341708. "
   "Section des fils non indiquée sur la fiche. Plus long : Value T12 → C13 3 m, Conrad n° 2887681, 8.40 CHF (10 A non écrit sur sa fiche, mais sur la version 0,8 m de la même série)."),
  ("Ventilateur à filtre Elmeko LV 80, 24 V DC, 80 × 80 mm", CONRAD,
   "https://www.conrad.ch/de/p/elmeko-lv-80-24v-dc-filterluefter-24-v-dc-2-6-w-b-x-h-x-t-80-x-80-x-44-5-mm-piece-1-st-2267197.html",
