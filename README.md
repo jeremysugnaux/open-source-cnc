@@ -11,6 +11,7 @@ Ce fork ajoute tout ce qui a servi à préparer ma machine (le reste du README e
 | [`electronique/`](electronique/) | Armoire : **schéma rév. F** (SVG + QElectroTech), implantation rév. D, logique marche/arrêt/AU, Raspberry Pi, modèle 3D, pendant FluidNC maison, **pack de relecture pour un autre LLM** (`dossier_revue_llm/`) |
 | [`logiciel/cncjs/`](logiciel/cncjs/) | CNCjs sur PC Windows + simulateur FluidNC (sans machine) |
 | [`interface/`](interface/) | **Interface web de contrôle maison** (JavaScript + Node.js) avec simulateur FluidNC intégré et palpage guidé : lancer `interface/demarrer.bat` sur Windows |
+| [`interface-figui/`](interface-figui/) | **Essai de FigUI** (interface web pour FluidNC) : plugin Armoire, passerelle PC et simulateur, installation sur la PiBot : lancer `interface-figui/demarrer.bat` sur Windows |
 | [`outillage/`](outillage/) | Fraises, forets, pinces ER20 : analyse de cncfraises.fr, liste d'achat de départ, paramètres de coupe (paramCoupe), conversion des bibliothèques Fusion 360 vers l'interface |
 | [`gcode_tests/`](gcode_tests/) | G-codes de test pour gSender / CNCjs : essai à vide et usinage léger |
 

@@ -1,0 +1,4 @@
+node_modules/
+donnees/
+# FigUI vit dans son propre dépôt (voir README.md)
+figui/
