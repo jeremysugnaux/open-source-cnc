@@ -1,0 +1,7 @@
+{
+  "name": "Machine 3D",
+  "description": "Notre machine en 3D : position en direct, matière enlevée, chocs et courses vérifiés avant de lancer.",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "files": ["index.html", "machine3d.js", "modele.js", "icon.png", "LICENCE-THREE.txt"]
+}

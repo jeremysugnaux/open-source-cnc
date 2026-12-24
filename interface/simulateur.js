@@ -283,11 +283,23 @@ export class Simulateur extends EventEmitter {
   }
 
   #executer(brut) {
+    // (MSG, texte) : FluidNC renvoie le texte aux interfaces
+    const message = brut.match(/\(MSG,(.*?)\)/i);
+    if (message) this.#dire(`[MSG:INFO: MSG,${message[1]}]`);
     const ligne = brut.replace(/\(.*?\)/g, '').replace(/;.*$/, '').trim().toUpperCase();
     if (!ligne) return 'ok';
 
     if (ligne.startsWith('$')) return this.#commandeDollar(ligne);
     if (this.etat === 'Alarm') return 'error:9'; // G-code bloqué en alarme
+    // M0 : finit les mouvements, puis pause jusqu'à la reprise (~, ou bouton câblé sur cycle_start_pin).
+    // Comme dans FluidNC, le « ok » n'arrive qu'après la reprise.
+    if (/M0*(?![\d.])/.test(ligne)) {
+      const reste = ligne.replace(/M0*(?![\d.])/, '').trim();
+      const r = reste ? this.#gcode(reste, false) : 'ok';
+      if (r !== 'ok') return r;
+      this.attente = { type: 'M0', arretee: false };
+      return null;
+    }
     return this.#gcode(ligne, false);
   }
 
@@ -313,7 +325,7 @@ export class Simulateur extends EventEmitter {
     }
     if (l.startsWith('$J=')) {
       if (this.etat === 'Alarm') return 'error:9';
-      if ((this.etat !== 'Idle' && this.etat !== 'Jog') || this.door) return 'error:8';
+      if ((this.etat !== 'Idle' && this.etat !== 'Jog') || this.door || this.enPause) return 'error:8';
       return this.#gcode(l.slice(3), true);
     }
     // Commande propre au simulateur : monter un outil de longueur L (mm sortie de pince)
@@ -513,6 +525,10 @@ export class Simulateur extends EventEmitter {
           this.attente.debut ??= Date.now();
           if (Date.now() - this.attente.debut < this.attente.duree) return; // pause en cours
           this.attente = null; this.#dire('ok');
+        }
+        if (!this.mvt && this.attente?.type === 'M0') {
+          if (!this.attente.arretee) { this.attente.arretee = this.enPause = true; return; }
+          this.attente = null; this.#dire('ok'); // reprise demandée
         }
         this.#accepterLignes();
         if (!this.mvt) this.mvt = this.file.shift() || null; // lignes acceptées après un G4

@@ -171,6 +171,7 @@ export class Liaison extends EventEmitter {
     }
     const refus = (message, code = 'error:8') => {
       const texteRefus = `[MSG:ERR: ${message}]`;
+      if (collecte) { collecte(texteRefus); return void fin(code); } // par HTTP : tout de suite, sans attendre la file
       this.#file.push({ source, fin, collecte, local: () => { this.#rendre({ collecte, source }, texteRefus); return code; } });
       this.#suivante();
     };
@@ -298,7 +299,8 @@ export class Liaison extends EventEmitter {
     for (const brute of texte.split('\n')) {
       numero++;
       position += brute.length + 1;
-      const t = brute.replace(/\(.*?\)/g, '').replace(/;.*$/, '').trim();
+      // (MSG, texte) reste : FigUI affiche ce texte quand le programme se met en pause (M0)
+      const t = /\((?:MSG|PRINT),/i.test(brute) ? brute.trim() : brute.replace(/\(.*?\)/g, '').replace(/;.*$/, '').trim();
       if (!t || t === '%') continue;
       lignes.push({ texte: t, numero, position });
       if (/^(?:N\d+\s*)?M0*(?:2|30)\b/i.test(t)) break; // fin de programme

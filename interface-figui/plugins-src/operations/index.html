@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<style>
+  :root { color-scheme: var(--plugin-color-scheme, dark); }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { height: 100%; }
+  body { margin: 0; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; background: var(--surface, #12172a); color: var(--text-primary, #e2e6f4); font: 14px/1.4 ui-sans-serif, system-ui, sans-serif; }
+  .tete, .pied { padding: 12px; }
+  .tete { border-bottom: 1px solid var(--border); }
+  .pied { border-top: 1px solid var(--border); }
+  .corps { overflow: auto; padding: 12px; }
+  select, input, button { width: 100%; min-height: 36px; padding: 5px 9px; border: 1px solid var(--border-strong); border-radius: 4px; background: var(--elevated); color: inherit; font: inherit; }
+  button { cursor: pointer; }
+  button:hover:not(:disabled) { border-color: var(--accent); }
+  button:disabled { opacity: .5; cursor: default; }
+  #voir { min-height: 44px; border-color: var(--accent); background: var(--accent); color: #fff; font-weight: 600; }
+  #voir:hover:not(:disabled) { background: var(--accent-hover); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  svg { display: block; width: 100%; height: 170px; margin-top: 10px; border: 1px solid var(--border); border-radius: 4px; background: var(--bg); }
+  svg * { vector-effect: non-scaling-stroke; fill: none; }
+  .rapide { stroke: var(--text-dim); stroke-dasharray: 3 3; }
+  .coupe { stroke: var(--accent); stroke-width: 1.5; }
+  .axeX { stroke: var(--danger); stroke-width: 2; } .axeY { stroke: var(--ok); stroke-width: 2; }
+  h2 { margin: 18px 0 8px; font-size: 14px; }
+  h2:first-child { margin-top: 0; }
+  .champs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: end; }
+  .champs .large { grid-column: 1 / -1; }
+  label { display: grid; gap: 3px; color: var(--text-muted); font-size: 13px; }
+  label :is(select, input) { color: var(--text-primary); font-size: 14px; }
+  .case { display: flex; align-items: center; gap: 8px; min-height: 36px; margin-bottom: 8px; color: inherit; font-size: 14px; }
+  .case input { flex: none; width: 16px; min-height: 16px; height: 16px; accent-color: var(--accent); }
+  .note { margin: 8px 0 0; color: var(--text-muted); font-size: 13px; }
+  #etat { margin: 0 0 8px; }
+  .erreur { color: var(--danger); } .attention { color: var(--warn); }
+</style>
+</head>
+<body>
+  <div class="tete">
+    <select id="operation" aria-label="Opération"></select>
+    <svg id="apercu" role="img" aria-label="Aperçu du parcours, vu de dessus" preserveAspectRatio="xMidYMid meet"></svg>
+  </div>
+  <div class="corps">
+    <h2>Outil et matière</h2>
+    <div class="champs" id="outil">
+      <label>Diamètre de la fraise (mm) <input type="number" min="0.1" step="any" data-cle="diametre"></label>
+      <label>Dents <input type="number" min="1" max="8" step="1" data-cle="dents"></label>
+      <label class="large">Matière <select data-cle="matiere"></select></label>
+      <button class="large" id="calculer">Proposer vitesse et avances</button>
+    </div>
+    <p class="note" id="conseil" hidden></p>
+    <h2>Forme</h2>
+    <div class="champs" id="forme"></div>
+    <h2>Coupe</h2>
+    <div class="champs" id="coupe"></div>
+    <p class="note" id="aide"></p>
+    <p class="note">X et Y partent du zéro de la pièce. Z0 est le dessus de la pièce.</p>
+  </div>
+  <div class="pied">
+    <p id="etat" role="status"></p>
+    <label class="case"><input type="checkbox" id="attendre" checked> Attendre le bouton bleu avant la broche</label>
+    <button id="voir" disabled>Voir le programme</button>
+  </div>
+  <script src="operations.js"></script>
+</body>
+</html>

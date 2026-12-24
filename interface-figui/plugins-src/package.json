@@ -1,0 +1,14 @@
+{
+  "name": "cnc-plugins-figui",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Construit nos plugins FigUI à partir du code de ../../interface",
+  "type": "module",
+  "scripts": {
+    "build": "node operations/construire.js",
+    "build:machine3d": "node machine3d/construire.js",
+    "test": "node --test operations/programme.test.js"
+  },
+  "devDependencies": { "esbuild": "^0.25.0", "three": "^0.187.0" },
+  "license": "MIT"
+}

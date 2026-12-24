@@ -212,3 +212,29 @@ test('état modal envoyé aux pages quand la broche démarre et s\'arrête', asy
   await repos();
   p.ws.close();
 });
+
+test('M0 en tête : la machine attend le bouton, avec le message, broche arrêtée', async () => {
+  await repos();
+  const p = page();
+  await p.ouverte;
+  await depose('m0.nc', 'G21 G90\n(MSG, Pret : bouton bleu)\nM0\nM3 S10000\nG4 P5\nM30\n');
+  p.envoyer('$SD/Run=/m0.nc');
+  await attendre(() => etat() === 'Hold', 'pause sur M0');
+  assert.ok(p.lignes.includes('[MSG:INFO: MSG, Pret : bouton bleu]'));
+  await new Promise((r) => setTimeout(r, 300));
+  assert.equal(etat(), 'Hold');
+  assert.ok(!p.rapports.at(-1).includes('|A:'), 'broche encore arrêtée');
+  assert.match(await cmd('$J=G91 G21 X-5 F1000'), /error:8/);
+  p.octet(0x7e);
+  await attendre(() => p.rapports.at(-1).includes('|A:S'), 'broche en marche après le bouton');
+  await attendre(() => p.reponses().includes('ok'), 'programme terminé');
+  await repos();
+
+  // arrêter pendant l'attente ne met pas la machine en alarme
+  p.envoyer('$SD/Run=/m0.nc');
+  await attendre(() => etat() === 'Hold', 'deuxième pause');
+  p.octet(0x18);
+  await repos();
+  assert.equal(s.liaison.travail, null);
+  p.ws.close();
+});

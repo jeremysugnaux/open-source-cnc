@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<style>
+  :root { color-scheme: var(--plugin-color-scheme, dark); }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { height: 100%; }
+  body { margin: 0; display: grid; grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr); background: var(--surface, #12172a); color: var(--text-primary, #e2e6f4); font: 14px/1.4 ui-sans-serif, system-ui, sans-serif; }
+  .barre { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 8px; border-bottom: 1px solid var(--border); }
+  select, button, input[type=number] { min-height: 34px; padding: 4px 10px; border: 1px solid var(--border-strong); border-radius: 4px; background: var(--elevated); color: inherit; font: inherit; }
+  #programme { flex: 1 1 180px; min-width: 0; }
+  button { cursor: pointer; }
+  button:hover:not(:disabled) { border-color: var(--accent); }
+  button:disabled { opacity: .5; cursor: default; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  #scene { position: relative; min-height: 0; overflow: hidden; }
+  #scene canvas { display: block; }
+  #vues { position: absolute; left: 8px; bottom: 8px; display: flex; gap: 4px; }
+  #message, #choc { position: absolute; inset: 8px 8px auto; padding: 8px 10px; border-radius: 4px; background: var(--elevated); border: 1px solid var(--border-strong); }
+  #choc { background: var(--danger); border-color: var(--danger); color: #fff; font-weight: 600; }
+  #bas { max-height: 46vh; overflow: auto; border-top: 1px solid var(--border); }
+  details { border-bottom: 1px solid var(--border); }
+  summary { padding: 9px 12px; cursor: pointer; font-weight: 600; }
+  .contenu { padding: 0 12px 12px; }
+  .ok { color: var(--ok); } .attention { color: var(--warn); } .ko { color: var(--danger); }
+  ul { margin: 0; padding: 0; list-style: none; }
+  #problemes button { width: 100%; margin-bottom: 4px; text-align: left; }
+  #problemes .grave { border-color: var(--danger); }
+  .note, #avis li { margin: 6px 0 0; color: var(--text-muted); font-size: 13px; }
+  .champs { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 8px; margin-bottom: 8px; }
+  .champs label { display: grid; gap: 3px; color: var(--text-muted); font-size: 13px; }
+  .champs :is(select, input) { width: 100%; color: var(--text-primary); }
+  .case { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; margin-right: 14px; }
+  input[type=checkbox] { accent-color: var(--accent); width: 16px; height: 16px; }
+  @media (min-width: 860px) {
+    body { grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) 340px; }
+    .barre { grid-column: 1 / -1; }
+    #bas { max-height: none; border-top: 0; border-left: 1px solid var(--border); }
+  }
+</style>
+</head>
+<body>
+  <div class="barre">
+    <select id="programme" aria-label="Programme de la carte SD"><option value="">Choisir un programme…</option></select>
+    <button id="relire">Actualiser</button>
+  </div>
+  <div id="scene">
+    <div id="message" role="status">Chargement de la machine…</div>
+    <div id="choc" role="alert" hidden></div>
+    <div id="vues">
+      <button data-vue="iso">3D</button><button data-vue="dessus">Dessus</button><button data-vue="face">Face</button><button data-vue="programme">Pièce</button>
+    </div>
+  </div>
+  <div id="bas">
+    <details id="verification">
+      <summary id="bilan">Choisis un programme pour le vérifier</summary>
+      <div class="contenu">
+        <ul id="problemes"></ul>
+        <button id="retour" hidden>Revenir à la vraie position</button>
+        <ul id="avis"></ul>
+        <p class="note">Ce contrôle prévient, il n’empêche pas « Démarrer ».</p>
+      </div>
+    </details>
+    <details>
+      <summary>Outil</summary>
+      <div class="contenu champs" id="outil">
+        <label>Forme <select data-cle="type"><option value="plate">Plate</option><option value="hemispherique">Boule</option><option value="gravure">En V</option><option value="foret">Foret</option></select></label>
+        <label>Diamètre (mm) <input type="number" min="0.1" step="0.1" data-cle="diametre"></label>
+        <label>Longueur sortie (mm) <input type="number" min="1" step="0.5" data-cle="longueur_sortie"></label>
+        <label>Longueur utile (mm) <input type="number" min="1" step="0.5" data-cle="longueur_coupe"></label>
+        <label>Dents <input type="number" min="1" max="8" step="1" data-cle="dents"></label>
+        <label id="champAngle">Angle du V (°) <input type="number" min="10" max="170" step="1" data-cle="angle"></label>
+      </div>
+    </details>
+    <details>
+      <summary>Bloc et brides</summary>
+      <div class="contenu">
+        <div class="champs" id="brut">
+          <label>Longueur X (mm) <input type="number" min="1" data-cle="longueur"></label>
+          <label>Largeur Y (mm) <input type="number" min="1" data-cle="largeur"></label>
+          <label>Hauteur Z (mm) <input type="number" min="0.5" step="0.5" data-cle="hauteur"></label>
+        </div>
+        <label class="case"><input type="checkbox" id="avecBrut"> Montrer le bloc</label>
+        <label class="case"><input type="checkbox" id="avecBrides"> Quatre brides</label>
+        <button id="neuf">Bloc neuf</button>
+        <p class="note">Zéro du programme : coin avant gauche, sur le dessus du bloc. Les brides tiennent le bloc à gauche et à droite.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Affichage</summary>
+      <div class="contenu">
+        <label class="case"><input type="checkbox" id="fraiseSeule"> Fraise seule</label>
+        <label class="case"><input type="checkbox" id="parcours" checked> Parcours</label>
+        <button id="effacer">Effacer la trace</button>
+        <p class="note" id="duree"></p>
+      </div>
+    </details>
+  </div>
+  <script src="machine3d.js"></script>
+</body>
+</html>

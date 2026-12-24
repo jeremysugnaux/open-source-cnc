@@ -7,6 +7,8 @@
 | Dossier | Rôle | Licence |
 |---|---|---|
 | `plugins/armoire/` | Plugin FigUI : arrêt d'urgence, puissance, sélecteur broche, alarmes moteurs, palpeur, fins de course | MIT |
+| `plugins/operations/` | Plugin FigUI : programmes simples sans FAO (surfaçage, poches, rainure, contour, perçages, filetage, chanfrein, texte) | MIT |
+| `plugins-src/` | Sources des plugins à construire, dont la machine 3D mise de côté | MIT |
 | `serveur/` | Passerelle pour le PC : relie FigUI au simulateur ou à la PiBot en USB | MIT |
 | `figui/` | FigUI, téléchargé par `demarrer.bat`, absent de ce dépôt | GPL-3.0 |
 
@@ -21,6 +23,30 @@ Dans Plugins > Armoire, on choisit simulateur ou port USB, on règle la vitesse 
 
 Pour l'avoir comme une application de bureau : dans Chrome ou Edge, menu > « Installer la page en tant qu'application ». `demarrer.bat` doit rester lancé.
 
+## Faire un programme simple (plugin Opérations)
+
+![Gravure de texte](images/figui_operations.png)
+
+1. Plugins > Opérations. Le formulaire prend la colonne de gauche ; fermer le plugin remet les positions et les déplacements manuels.
+2. Choisir l'opération, la fraise et la matière. « Proposer vitesse et avances » donne un point de départ prudent.
+3. « Voir le programme » l'enregistre sur la carte SD (`op_….nc`, remplacé à chaque fois) et l'ouvre dans la vue 2D/3D de FigUI.
+4. Vérifier, puis « Démarrer ». Le plugin ne lance jamais rien lui-même.
+
+Le programme monte d'abord l'outil à Z-5 machine, donc **« Origine » doit être faite**. Le plugin signale une sortie de course, mais **pas les chocs avec les brides**. L'aperçu montre le centre de la fraise.
+
+## Départ au bouton bleu (M0)
+
+Deux lignes en tête du programme, avant l'allumage de la broche :
+
+```gcode
+(MSG, Verifie la piece et la fraise, puis appuie sur le bouton bleu)
+M0
+```
+
+Après « Démarrer », la machine passe en pause sans bouger et FigUI affiche ce texte dans une fenêtre. Le bouton bleu (`cycle_start_pin`) ou le bouton de la fenêtre lance la suite. Le plugin Opérations ajoute ces lignes tout seul. Sans la ligne `MSG`, la pause marche aussi, mais sans fenêtre.
+
+Essai sans fraise : [`../gcode_tests/test_bouton_depart.nc`](../gcode_tests/test_bouton_depart.nc). Vérifié sur le simulateur et dans le code de FluidNC, pas encore sur la carte ni avec le vrai bouton.
+
 ## Installer sur la PiBot (Wi-Fi)
 
 C'est l'usage prévu par FigUI : la PiBot sert la page et lit le G-code sur sa carte SD. L'usinage continue donc si la page se ferme. **Pas encore essayé sur notre carte.** Ce qui suit vient du code source de FluidNC et de la documentation de FigUI.
@@ -29,7 +55,7 @@ C'est l'usage prévu par FigUI : la PiBot sert la page et lit le G-code sur sa c
 2. Se connecter au Wi-Fi de la carte. Réglages d'usine de FluidNC : réseau `FluidNC`, mot de passe `12345678`, adresse <http://192.168.0.1>. PiBot a pu les changer. **Changer ce mot de passe.**
 3. Construire la version pour la carte, dans `figui/` : `set VITE_FIGUI_LOCALE=fr` puis `npm run build:esp32`.
 4. Dans l'interface d'origine, envoyer `dist/index.html.gz` dans la mémoire interne, puis recharger la page.
-5. Copier `plugins/armoire/` sur la carte SD, dans `/plugins/armoire/`.
+5. Copier `plugins/armoire/` et `plugins/operations/` sur la carte SD, dans `/plugins/`.
 
 **Pendant un mouvement, FluidNC ne sert aucun fichier** (réglage `HTTP/BlockDuringMotion`, actif d'origine). Il faut donc ouvrir la page et les plugins *avant* de lancer un programme, et ne pas recharger la page pendant l'usinage.
 
@@ -45,7 +71,7 @@ Version essayée : `96861b1`. Quand notre fork existera, mettre son adresse dans
 - **Nouveau panneau** : un dossier dans `plugins/` avec `plugin.json`, une page et ses scripts. Modèle : `plugins/armoire/`. Guide : `plugins/PLUGIN_GUIDE.md` dans FigUI.
 - **Boutons** : l'onglet Macros, sans code.
 
-Notre machine 3D (collisions, matière enlevée) paraît faisable en plugin, mais n'est pas faite. Tout doit tenir dans des scripts classiques, modèle compris (environ 2,7 Mo), chargés avant l'usinage. Le temps de chargement depuis la carte SD n'est pas mesuré.
+Notre machine 3D (chocs, matière enlevée) marche en plugin sur le simulateur, mais elle est **mise de côté** : pas installée. Pour la construire : `npm install` puis `npm run build:machine3d` dans `plugins-src/`, et copier `machine3d/dist/` dans `/plugins/machine3d/` (1,4 Mo). Temps de chargement depuis la vraie carte SD pas mesuré.
 
 ## À savoir avant la vraie machine
 
@@ -53,11 +79,10 @@ Notre machine 3D (collisions, matière enlevée) paraît faisable en plugin, mai
 - Le bouton « Arrêt d'urgence » de FigUI est logiciel. Le vrai est le bouton rouge du pupitre.
 - Par la passerelle, le G-code est envoyé ligne par ligne depuis le PC : si le PC s'éteint, l'usinage s'arrête. Avec la carte SD de la PiBot, il continue.
 - La passerelle n'écoute que sur ce PC. `HOST=0.0.0.0` l'ouvre à tout le réseau, sans mot de passe.
-- Le bouton physique Pause S5 relié au Pi n'est pas géré ici.
-- Restent seulement dans l'interface actuelle : simulation 3D avec collisions, bibliothèque d'outils, opérations sans FAO et palpage guidé maison (FigUI a son propre panneau Palpage).
+- Restent seulement dans l'interface actuelle : simulation 3D avec collisions, bibliothèque d'outils et palpage guidé maison (FigUI a son propre panneau Palpage).
 
 ## Tests
 
-`npm test` dans `serveur/` : 13 essais sur le simulateur.
+`npm test` dans `serveur/` (14 essais sur le simulateur) et dans `plugins-src/` (11 essais des programmes écrits par le plugin Opérations).
 
 Réglages par variables d'environnement : `PORT` (8010), `HOST` (127.0.0.1), `PORT_CNC` (`simulateur` ou `COM3`), `DONNEES`, `FIGUI`.
