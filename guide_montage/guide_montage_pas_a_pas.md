@@ -6,7 +6,7 @@ Rév. A, 10 déc. 2026. Pour la CNC Teys Cocset (version 900 mm, course 700 × 5
 
 Légende : ☐ à cocher · ⚠️ point de sécurité ou piège · 🔧 outil · 📄 document de référence · ⏱ peut se faire en parallèle.
 
-> ⚠️ **Sécurité, à lire avant tout.** Tout le câblage 230 V (embase C14, Q0, F1, K1, alimentations, variateur, terre) doit être **contrôlé par un électricien avant la première mise sous tension** (mesure d'isolement, continuité de terre, test du disjoncteur différentiel). Prends rendez-vous tôt, c'est souvent ce qui fait attendre. Pendant tout le montage mécanique, rien n'est branché au secteur (manuel § 2.3).
+> ⚠️ **Sécurité, à lire avant tout.** Tout le câblage 230 V (câble d'arrivée, Q0, F1, K1, alimentations, variateur, terre) doit être **contrôlé par un électricien avant la première mise sous tension** (mesure d'isolement, continuité de terre, test du disjoncteur différentiel). Prends rendez-vous tôt, c'est souvent ce qui fait attendre. Pendant tout le montage mécanique, rien n'est branché au secteur (manuel § 2.3).
 
 ---
 
@@ -107,11 +107,11 @@ Pour **chaque** pièce (manuel § 3.2) : géométrie générale, trous / lamages
 | ☐ | Contrôle |
 |---|---|
 | ☐ | Coffret **Schneider S3D NSYS3D7525P** H 700 × L 500 × P 250 (reçu le 17 déc., remplace le 600 × 500 prévu) : porte, joint, clés, **plaque de montage** et **plaque passe-câbles** présentes ; tôle non bosselée. Plaque de montage mesurée : **450 × 650** ✓ (plan rév. E). |
-| ☐ | Alims Mean Well **XDR-240E-36** et **HDR-60-24** |
+| ☐ | Alims Mean Well **XDR-480E-36** et **HDR-60-24** |
 | ☐ | **K1** Finder 22.32.0.024 + **bloc 022.33** ; boutons XB5AA31 (vert), XB5AA42 (rouge), **sélecteur XB5AD21 + bloc ZBE101** (S3, rév. F) ; Q0 TC-LW26-20 |
 | ☐ | Arrêt d'urgence Pizzato ES AC31003 + **2e bloc NF E2 CF01G2V1** ; noter le taraudage d'entrée du boîtier (M20 ou M16) |
 | ☐ | Disjoncteur **ABB SN201-C10** (1P+N, courbe C) — livraison annoncée vers le 20 janv. |
-| ☐ | 2 embases C14 + cordon T12 → C13 ; ventilateur LV 80 24 V + grille GV 80 |
+| ☐ | Rallonge 230 V T12 3 × 1,5 mm² (câble d'arrivée fixe ; les embases C14 et leur cordon ne servent plus) ; ventilateur LV 80 24 V + grille GV 80 |
 | ☐ | Câble broche ÖLFLEX CHAIN 809 CY 4G1 (5 m) ; fils 1,5 mm² brun / bleu / vert-jaune, 0,75 mm² rouge / noir, 2,5 mm² vert-jaune |
 | ☐ | 15 presse-étoupes M16 ; presse-étoupe **CEM M20 laiton** (Conrad ou AliExpress : en avoir **un**, plage de serrage compatible avec le Ø du câble 4G1) |
 | ☐ | Cosses (assortiment TC-12888380, œillets M6 / M8), rondelles éventail, 6 bornes PE Degson, embouts doubles, gaine thermo, repères |
@@ -353,11 +353,11 @@ Dès que les chaînes sont posées :
 
 ⏱ Peut commencer dès réception du colis Conrad, en parallèle de la mécanique.
 
-📄 `electronique/schema_armoire_CNC.png` (rév. F) · `electronique/implantation_armoire_CNC.png` (rév. E, coffret 700 × 500) · `electronique/armoire_3d/` (vues 3D, PR #26) · `electronique/qet/armoire_CNC.qet` · `electronique/controle_armoire.md` · `electronique/commande_marche_arret.md` · `electronique/raspberry_pi.md`.
+📄 `electronique/qet/apercu/` (schéma rév. N) · `electronique/implantation_armoire_CNC.png` (rév. N) · `electronique/plan_percage_coffret.png` (rév. K) · `electronique/armoire_3d/` (vues 3D, PR #26) · `electronique/qet/armoire_CNC.qet` · `electronique/controle_armoire.md` · `electronique/commande_marche_arret.md`.
 
 ### 7.1 Mesurer avant de percer
 
-1. ☐ Mesurer les composants réels et comparer au plan : plaque de montage, plaque passe-câbles, **VFD** (≈ 130 × 175 × 170 estimé), boîtier PiBot (≈ 160 × 100 estimé), boîtier du Pi, profondeur utile devant la plaque. Les cotes marquées « estimé » dans `armoire_3d/README.md` sont à remplacer par les vraies.
+1. ☐ Mesurer les composants réels et comparer au plan : plaque de montage, plaque passe-câbles, **VFD** (≈ 130 × 175 × 170 estimé), boîtier PiBot (≈ 160 × 100 estimé), profondeur utile devant la plaque. Les cotes marquées « estimé » dans `armoire_3d/README.md` sont à remplacer par les vraies.
 2. ☐ Si une cote change beaucoup : corriger le plan d'implantation **avant** de percer.
 
 ### 7.2 Perçage du coffret (tout avant d'y mettre l'électronique)
@@ -366,14 +366,14 @@ Dès que les chaînes sont posées :
 
 | ☐ | Où | Quoi | Outil |
 |---|---|---|---|
-| ☐ | Flanc droit | Q0 (Ø 10 + 4 × Ø 4,2 sur carré 48), S2 Arrêt, S1 Marche, **S3 sélecteur** (Ø 22,5 chacun), embase C14 (27,5 × 19,9 à la lime, ajustée juste), traversée **RJ45 X4** (≈ Ø 22, y ≈ 580). Hauteurs depuis le haut du coffret, tout à 150 du fond : grille 90, Q0 210, S2 290, S1 345, S3 400, C14 465, (S4 520), X4 580, (X5 635), grille E2 GV 80 en haut (68 × 68) | foret étagé, scie sauteuse, limes |
-| ☐ | Flanc gauche | Ventilateur E1 LV 80 (68 × 68), centre y 450 depuis le haut, à 150 du fond (sous le VFD) | scie sauteuse |
-| ☐ | Toit | Traversée SMA de l'antenne PiBot (Ø 6,5) | foret étagé |
-| ☐ | Plaque passe-câbles (dessous) | 1 × **M20 CEM laiton** (broche, Ø 20,2) + 14 × M16 (Ø 16,2) | foret étagé |
+| ☐ | Flanc gauche | Ventilateur **E1** LV 80 (68 × 68), centre y 450 depuis le haut, sous le VFD, et **Q0** (Ø 10 + 4 × Ø 4,2 sur carré 48), centre y 545, sous le ventilateur. Les deux à 150 du fond. Il reste 22 mm entre les deux façades : tracer les deux avant de percer | foret étagé, scie sauteuse, limes |
+| ☐ | Flanc droit | Grille E2 GV 80 (68 × 68), centre y 90, à 150 du fond. Rien d'autre : **ne pas percer** l'ancien X4 (RJ45) à y 580, place gardée pour une traversée USB | scie sauteuse, limes |
+| ☐ | Toit | Traversée SMA de l'antenne PiBot (Ø 6,5), **obligatoire** : essayer d'abord la longueur du câble IPEX → SMA, de la PiBot au toit | foret étagé |
+| ☐ | Plaque passe-câbles (dessous) | 2 × M20 (Ø 20,5 : broche CEM laiton, pupitre plastique) + 15 × M16 (Ø 16,2), dont le câble 230 V fixe **X0** à x 87,5, y 90, et une réserve à x 222,5, y 90 (boucher le presse-étoupe avec une tige pleine) + boulon de terre M6 (Ø 6,5) à x 65, y 65, tête à l'intérieur. Le trou de 16 percé par erreur à x 42,5, y 90 se ferme avec un boulon et deux grandes rondelles. Cotes : `electronique/plan_percage_coffret.png` | foret étagé |
 
 1. ☐ Masquer au ruban, tracer, pointer, percer, ébavurer.
 2. ☐ Retouche zinc sur les chants **sauf** sous les goujons de terre.
-3. ☐ Monter les appareils des flancs (Q0, boutons, S3, C14, RJ45, ventilateur, grille), les presse-étoupes et l'antenne.
+3. ☐ Monter les appareils des flancs (Q0, ventilateur, grille), les presse-étoupes et l'antenne.
 
 ### 7.3 Équiper la plaque de montage (à plat, sur l'établi)
 
@@ -382,18 +382,18 @@ Dès que les chaînes sont posées :
    | Élément | Axe | Étendue (longueur) | Vis proposées |
    |---|---|---|---|
    | GT1 goulotte 35 | y 17,5 | x 0 → 450 (450) | x 25 / 225 / 425 |
-   | Rail 1 (G1 G2 F1 K1 G3 B8) | y 140 | x 192 → 448 (256) | x 205 / 320 / 435 |
+   | Rail 1 (G1 G2 F1 K1 B8) | y 140 | x 192 → 448 (256) | x 205 / 320 / 435 |
    | GT2 goulotte 35 | y 242,5 | x 190 → 450 (260) | x 215 / 425 |
    | Rail 2 (PiBot) | y 335 | x 192 → 448 (256) | x 205 / 320 / 435 |
-   | Rail 4 (Pi) | y 450 | x 192 → 448 (256) | x 205 / 320 / 435 |
+   | Rail 4 (X7 x 385–427, reste libre) | y 450 | x 192 → 448 (256) | x 205 / 320 / 435 |
    | Rail 3 (un seul morceau) : X1 x 28–117, rail nu x 117–195 (passage des câbles), X3 + X2 + 6 PE blindages x 195–432 | y 560 | x 25 → 445 (420) | x 40 / 160 / 430 |
    | GT3 goulotte 35 | y 632,5 | x 0 → 450 (450) | x 25 / 225 / 425 |
    | GV goulotte verticale 35 | x 172,5 | x 155 → 190, y 35 → 525 (490), s'arrête au-dessus du rail 3 | y 60 / 280 / 500 |
    | U1 VFD Vevor 125 × 186 × 126 | centre x 80, y 203 | x 17,5 → 142,5, y 110 → 296 | entraxe à mesurer à réception |
 
    Rails : 1188 mm dans 2 × 1 m (420 + 256 + 256 | 256). Goulottes (35 de large) : 1650 mm dans 2 × 1 m (GT1 + GT3 | GT2 + GV). Câbles PiBot → machine : sortie gauche du boîtier, GV, enjambent le rail nu sous la GV, GT3, presse-étoupes M16 du fond. Avant de visser GT1 et GT3, repérer les 4 trous de fixation de la plaque et entailler le fond de la goulotte s'ils tombent dessous.
-2. ☐ **Rail 1** : G1 XDR-240E-36, G2 HDR-60-24, F1 C10, K1 + bloc 022.33, avec butées. Respecter les dégagements des alims (40 mm dessus, 20 mm dessous).
-3. ☐ **Rail 2** : PiBot dans son boîtier (+ carte relais). **Rail 4** : libre (plus de Raspberry Pi).
+2. ☐ **Rail 1** : G1 XDR-480E-36, G2 HDR-60-24, F1 C10, K1 + bloc 022.33, avec butées. Respecter les dégagements des alims (40 mm dessus, 20 mm dessous).
+3. ☐ **Rail 2** : PiBot dans son boîtier (+ carte relais). **Rail 4** : bornier X7, le reste est libre (plus de Raspberry Pi).
 4. ☐ **Rail 3** : X1 (230 V + PE) à gauche, puis rail nu sous la GV (x 117–195, butée de chaque côté), puis X3 (24 V), X2 (36 V), PE blindages, couvercles ; une butée entre chaque groupe (partagée). Gris = L, +24, +36 (repérer les + avec les étiquettes) ; bleus = N, 0 V ; vert-jaune = PE ; 6 bornes PE Degson pour les blindages.
 5. ☐ **VFD** U1 (Vevor 125 × 186 × 126) dans sa colonne (x 17,5–142,5, y 110–296) : 80 mm libres dessus, ≈ 240 dessous (convection).
 6. ☐ Remettre la plaque dans le coffret (écrous sur les goujons).
@@ -402,7 +402,7 @@ Dès que les chaînes sont posées :
 
 ## 8. Armoire électrique : câblage
 
-Règles : **embout serti sur chaque fil souple**, embouts doubles quand deux fils vont dans la même borne, **repère aux deux bouts** de chaque fil (numéros du schéma), 230 V dans GT2 / GV / couloir du flanc droit, très basse tension dans GT1 / GV, câbles machine par GT3. Couleurs : brun L, bleu N, vert-jaune PE (1,5 mm²) ; rouge +24 V, noir 0 V (0,75 mm²). Rien n'est branché au secteur pendant le câblage.
+Règles : **embout serti sur chaque fil souple**, embouts doubles quand deux fils vont dans la même borne, **repère aux deux bouts** de chaque fil (numéros du schéma), 230 V dans GT2 / GV / couloir du flanc gauche, très basse tension dans GT1 / GV, câbles machine par GT3. Couleurs : brun L, bleu N, vert-jaune PE (1,5 mm²) ; rouge +24 V, noir 0 V (0,75 mm²). Rien n'est branché au secteur pendant le câblage.
 
 ### 8.1 Terre (en premier)
 
@@ -412,10 +412,16 @@ Règles : **embout serti sur chaque fil souple**, embouts doubles quand deux fil
 
 ### 8.2 Puissance 230 V (schéma rév. H, folio 3 du QET)
 
-1. ☐ C14 (X0) → Q0 (L et N) → F1 C10 → X1.
+1. ☐ **Câble 230 V fixe (X0)**, fiche hors de la prise pendant tout le travail :
+   - Lire la gaine **avant de couper** : **3G1** au minimum (3 × 1 mm² avec vert-jaune), 3G1,5 convient aussi. F1 C10 limite le courant à 10 A, ce que supporte un câble souple de 1 mm² déroulé. Un 3 × 0,75 ne convient pas.
+   - Couper la **prise femelle** et garder la **fiche T12**. Presse-étoupe **M16** (serre 5 à 10 mm). La rallonge de jéjé fait Ø 7.
+   - Passer le câble par **le dessous** (presse-étoupe X0), l'amener au **flanc gauche** puis le monter jusqu'à Q0, sans couvrir les bornes de X1. L'attacher. Garder la gaine jusqu'à Q0. Sertir des embouts de la section du câble (1 ou 1,5 mm²).
+   - Brun (L) et bleu (N) → Q0. Vert-jaune → **X1:PE1**, sans passer par Q0 : il ressort de la gaine près de Q0 et va à X1, juste à côté. Le couper ≈ 5 cm plus long que nécessaire, L et N plus courts : s'il y a une traction, la terre lâche en dernier.
+   - **Arrêt de traction** : serrer le presse-étoupe sur la gaine, jamais sur les fils, puis un collier serré sur la gaine juste derrière lui, à l'intérieur. Tirer fort depuis l'extérieur : rien ne doit glisser.
+   - Q0 → GV (fils attachés à la plaque, juste au-dessus de X1) → GT2 → F1 C10 → X1.
 2. ☐ X1 → **G2 24 V directement** (avant K1 : PiBot, capteurs, ventilateur restent alimentés).
 3. ☐ X1 → **K1** (pôles de puissance) → **G1 36 V** et **VFD U1** (L, N, PE).
-4. ☐ Cosses 230 V de la C14 sous gaine thermo.
+4. ☐ En service, **dérouler le câble en entier** : enroulé, il chauffe. L'enrouler seulement pour le transport.
 
 ### 8.3 Basse tension et commande 24 V
 
@@ -447,7 +453,7 @@ Règles : **embout serti sur chaque fil souple**, embouts doubles quand deux fil
 4. ☐ **Blindages** : signaux moteurs, capteurs et AU → tresse sur les bornes PE Degson **côté armoire seulement**. Câble broche 4G1 → tresse reprise **à 360° dans le M20 CEM** côté armoire et, si le connecteur le permet, côté broche ; le vert-jaune au PE du VFD et de la broche.
 5. ☐ Capteurs : brun → SW-VCC (+24), bleu → GND, noir → signal (capteurs NPN). Un M16 par câble.
 6. ☐ Arrêt d'urgence S0 déporté sur la machine, accessible depuis la position de travail : 2 NF (vers bobine K1 et vers la PiBot).
-7. ☐ Hors chaîne : gaine tressée, colliers sur embases, pas de câble qui frotte ou qui pend dans une zone de mouvement. Faire toute la course X / Y / Z **à la main** pour vérifier.
+7. ☐ Hors chaîne : gaine tressée, colliers sur embases, pas de câble qui frotte ou qui pend dans une zone de mouvement. Pour déplacer la machine plus tard : `electronique/debrancher_machine.md`. Faire toute la course X / Y / Z **à la main** pour vérifier.
 
 ---
 

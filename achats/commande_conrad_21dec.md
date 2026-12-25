@@ -26,6 +26,8 @@ Conrad ne reprend pas le câble coupé au mètre : **mesurer avant de commander*
 
 L'AU Pizzato se démonte, mais son 2e bloc de contacts se monte peut-être au fond du boîtier : regarder la photo avant de commander.
 
+Pas de prises entre l'armoire et la machine : les câbles passent par les 15 presse-étoupes M16 et le M20 CEM **déjà achetés**.
+
 **Ne plus acheter** (24 déc., plus de Raspberry Pi) : relais K2 et son socle, résistance R1, traversée RJ45 X4 et son câble patch. Retirés le 22 déc. avec le mini PC : traversées HDMI et USB, câbles courts HDMI et USB, diode 1N4148.
 
 ## Optionnel

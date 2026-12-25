@@ -1,0 +1,277 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="1540" viewBox="0 0 1900 1540" font-family="DejaVu Sans, Helvetica, Arial, sans-serif">
+<defs><marker id="arr" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#333"/></marker></defs>
+<rect x="0" y="0" width="1900" height="1540" fill="#fff"/>
+<text x="30.0" y="40.0" font-size="24" text-anchor="start" font-weight="bold" fill="#222">Plan de perçage du coffret CNC</text>
+<text x="30.0" y="64.0" font-size="13" text-anchor="start" font-weight="normal" fill="#555">Rév. K du 25 déc. 2026 (Q0 à GAUCHE SOUS LE VENTILATEUR, 230 V par le DESSOUS, remplace les rév. A à J) · coffret Schneider S3D 700 × 500 × 250 · cotes en mm · d'accord avec le schéma rév. N et l'implantation rév. N · avant de percer : pièce en main, monter à blanc</text>
+<text x="30.0" y="110.0" font-size="17" text-anchor="start" font-weight="bold" fill="#222">1. Plaque passe-câbles (dessous) : plaque sortie, face INTÉRIEURE vers toi, bord du fond en haut</text>
+<text x="30.0" y="130.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2e7d32">Plaque 445 × 130 : confirmée par jéjé le 25 déc. Tracer le MILIEU (222,5), puis un trou tous les 45 mm de chaque côté. Chiffres noirs : mm depuis le bord gauche.</text>
+<rect x="110.0" y="190.0" width="979.0" height="286.0" rx="3" fill="#f5f5f5" stroke="#333" stroke-width="2"/>
+<text x="611.6" y="204.0" font-size="11" text-anchor="start" font-weight="normal" fill="#777">bord côté FOND (plaque de montage)</text>
+<text x="664.4" y="470.0" font-size="11" text-anchor="middle" font-weight="normal" fill="#777">bord côté PORTE</text>
+<text x="114.0" y="470.0" font-size="11" text-anchor="start" font-weight="normal" fill="#777">GAUCHE du coffret</text>
+<text x="1085.0" y="470.0" font-size="11" text-anchor="end" font-weight="normal" fill="#777">DROITE</text>
+<polyline points="110.0,278.0 1089.0,278.0" fill="none" stroke="#bbb" stroke-width="1" stroke-linejoin="round" stroke-dasharray="12,4,3,4"/>
+<polyline points="110.0,388.0 1089.0,388.0" fill="none" stroke="#bbb" stroke-width="1" stroke-linejoin="round" stroke-dasharray="12,4,3,4"/>
+<circle cx="203.5" cy="278.0" r="28.6" fill="#fff" stroke="#90a4ae" stroke-width="1" stroke-dasharray="3,3"/>
+<circle cx="203.5" cy="278.0" r="22.6" fill="#fff" stroke="#6a1b9a" stroke-width="2.2"/>
+<polyline points="198.5,278.0 208.5,278.0" fill="none" stroke="#6a1b9a" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="203.5,273.0 203.5,283.0" fill="none" stroke="#6a1b9a" stroke-width="1" stroke-linejoin="round"/>
+<text x="203.5" y="244.4" font-size="13" text-anchor="middle" font-weight="bold" fill="#6a1b9a">W2</text>
+<text x="203.5" y="320.6" font-size="12" text-anchor="middle" font-weight="bold" fill="#222">42,5</text>
+<circle cx="302.5" cy="278.0" r="24.2" fill="#fff" stroke="#90a4ae" stroke-width="1" stroke-dasharray="3,3"/>
+<circle cx="302.5" cy="278.0" r="17.8" fill="#fff" stroke="#ef6c00" stroke-width="2.2"/>
+<polyline points="297.5,278.0 307.5,278.0" fill="none" stroke="#ef6c00" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="302.5,273.0 302.5,283.0" fill="none" stroke="#ef6c00" stroke-width="1" stroke-linejoin="round"/>
+<text x="302.5" y="248.8" font-size="13" text-anchor="middle" font-weight="bold" fill="#ef6c00">36 X</text>
+<text x="302.5" y="316.2" font-size="12" text-anchor="middle" font-weight="bold" fill="#222">87,5</text>
+<circle cx="401.5" cy="278.0" r="24.2" fill="#fff" stroke="#90a4ae" stroke-width="1" stroke-dasharray="3,3"/>
+<circle cx="401.5" cy="278.0" r="17.8" fill="#fff" stroke="#ef6c00" stroke-width="2.2"/>
+<polyline points="396.5,278.0 406.5,278.0" fill="none" stroke="#ef6c00" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="401.5,273.0 401.5,283.0" fill="none" stroke="#ef6c00" stroke-width="1" stroke-linejoin="round"/>
+<text x="401.5" y="248.8" font-size="13" text-anchor="middle" font-weight="bold" fill="#ef6c00">36 Y1</text>
+<text x="401.5" y="316.2" font-size="12" text-anchor="middle" font-weight="bold" fill="#222">132,5</text>
+<circle cx="500.5" cy="278.0" r="24.2" fill="#fff" stroke="#90a4ae" stroke-width="1" stroke-dasharray="3,3"/>
+<circle cx="500.5" cy="278.0" r="17.8" fill="#fff" stroke="#ef6c00" stroke-width="2.2"/>
+<polyline points="495.5,278.0 505.5,278.0" fill="none" stroke="#ef6c00" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="500.5,273.0 500.5,283.0" fill="none" stroke="#ef6c00" stroke-width="1" stroke-linejoin="round"/>
+<text x="500.5" y="248.8" font-size="13" text-anchor="middle" font-weight="bold" fill="#ef6c00">36 Y2</text>
+<text x="500.5" y="316.2" font-size="12" text-anchor="middle" font-weight="bold" fill="#222">177,5</text>
+<circle cx="599.5" cy="278.0" r="24.2" fill="#fff" stroke="#90a4ae" stroke-width="1" stroke-dasharray="3,3"/>
+<circle cx="599.5" cy="278.0" r="17.8" fill="#fff" stroke="#ef6c00" stroke-width="2.2"/>
+<polyline points="594.5,278.0 604.5,278.0" fill="none" stroke="#ef6c00" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="599.5,273.0 599.5,283.0" fill="none" stroke="#ef6c00" stroke-width="1" stroke-linejoin="round"/>
+<text x="599.5" y="248.8" font-size="13" text-anchor="middle" font-weight="bold" fill="#ef6c00">36 Z</text>
+<text x="599.5" y="316.2" font-size="12" text-anchor="middle" font-weight="bold" fill="#222">222,5</text>
+<circle cx="698.5" cy="278.0" r="24.2" fill="#fff" stroke="#90a4ae" stroke-width="1" stroke-dasharray="3,3"/>
+<circle cx="698.5" cy="278.0" r="17.8" fill="#fff" stroke="#1565c0" stroke-width="2.2"/>
+<polyline points="693.5,278.0 703.5,278.0" fill="none" stroke="#1565c0" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="698.5,273.0 698.5,283.0" fill="none" stroke="#1565c0" stroke-width="1" stroke-linejoin="round"/>
+<text x="698.5" y="248.8" font-size="13" text-anchor="middle" font-weight="bold" fill="#1565c0">S X</text>
+<text x="698.5" y="316.2" font-size="12" text-anchor="middle" font-weight="bold" fill="#222">267,5</text>
+<circle cx="797.5" cy="278.0" r="24.2" fill="#fff" stroke="#90a4ae" stroke-width="1" stroke-dasharray="3,3"/>
+<circle cx="797.5" cy="278.0" r="17.8" fill="#fff" stroke="#1565c0" stroke-width="2.2"/>
+<polyline points="792.5,278.0 802.5,278.0" fill="none" stroke="#1565c0" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="797.5,273.0 797.5,283.0" fill="none" stroke="#1565c0" stroke-width="1" stroke-linejoin="round"/>
+<text x="797.5" y="248.8" font-size="13" text-anchor="middle" font-weight="bold" fill="#1565c0">S Y1</text>
+<text x="797.5" y="316.2" font-size="12" text-anchor="middle" font-weight="bold" fill="#222">312,5</text>
+<circle cx="896.5" cy="278.0" r="24.2" fill="#fff" stroke="#90a4ae" stroke-width="1" stroke-dasharray="3,3"/>
+<circle cx="896.5" cy="278.0" r="17.8" fill="#fff" stroke="#1565c0" stroke-width="2.2"/>
+<polyline points="891.5,278.0 901.5,278.0" fill="none" stroke="#1565c0" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="896.5,273.0 896.5,283.0" fill="none" stroke="#1565c0" stroke-width="1" stroke-linejoin="round"/>
+<text x="896.5" y="248.8" font-size="13" text-anchor="middle" font-weight="bold" fill="#1565c0">S Y2</text>
+<text x="896.5" y="316.2" font-size="12" text-anchor="middle" font-weight="bold" fill="#222">357,5</text>
+<circle cx="995.5" cy="278.0" r="24.2" fill="#fff" stroke="#90a4ae" stroke-width="1" stroke-dasharray="3,3"/>
+<circle cx="995.5" cy="278.0" r="17.8" fill="#fff" stroke="#1565c0" stroke-width="2.2"/>
+<polyline points="990.5,278.0 1000.5,278.0" fill="none" stroke="#1565c0" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="995.5,273.0 995.5,283.0" fill="none" stroke="#1565c0" stroke-width="1" stroke-linejoin="round"/>
+<text x="995.5" y="248.8" font-size="13" text-anchor="middle" font-weight="bold" fill="#1565c0">S Z</text>
+<text x="995.5" y="316.2" font-size="12" text-anchor="middle" font-weight="bold" fill="#222">402,5</text>
+<circle cx="253.0" cy="333.0" r="13.2" fill="#fff" stroke="#90a4ae" stroke-width="1" stroke-dasharray="3,3"/>
+<circle cx="253.0" cy="333.0" r="7.2" fill="#fff" stroke="#2e7d32" stroke-width="2.2"/>
+<polyline points="248.0,333.0 258.0,333.0" fill="none" stroke="#2e7d32" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="253.0,328.0 253.0,338.0" fill="none" stroke="#2e7d32" stroke-width="1" stroke-linejoin="round"/>
+<text x="253.0" y="314.8" font-size="13" text-anchor="middle" font-weight="bold" fill="#2e7d32">PE</text>
+<text x="253.0" y="360.2" font-size="12" text-anchor="middle" font-weight="bold" fill="#222">65</text>
+<circle cx="203.5" cy="388.0" r="27.5" fill="#fff" stroke="#90a4ae" stroke-width="1" stroke-dasharray="3,3"/>
+<circle cx="203.5" cy="388.0" r="17.8" fill="#fff" stroke="#777" stroke-width="2.2"/>
+<polyline points="198.5,388.0 208.5,388.0" fill="none" stroke="#777" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="203.5,383.0 203.5,393.0" fill="none" stroke="#777" stroke-width="1" stroke-linejoin="round"/>
+<text x="203.5" y="355.5" font-size="13" text-anchor="middle" font-weight="bold" fill="#777">bouché</text>
+<text x="203.5" y="429.5" font-size="12" text-anchor="middle" font-weight="bold" fill="#222">42,5</text>
+<circle cx="302.5" cy="388.0" r="24.2" fill="#fff" stroke="#90a4ae" stroke-width="1" stroke-dasharray="3,3"/>
+<circle cx="302.5" cy="388.0" r="17.8" fill="#fff" stroke="#c62828" stroke-width="2.2"/>
+<polyline points="297.5,388.0 307.5,388.0" fill="none" stroke="#c62828" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="302.5,383.0 302.5,393.0" fill="none" stroke="#c62828" stroke-width="1" stroke-linejoin="round"/>
+<text x="302.5" y="358.8" font-size="13" text-anchor="middle" font-weight="bold" fill="#c62828">X0</text>
+<text x="302.5" y="426.2" font-size="12" text-anchor="middle" font-weight="bold" fill="#222">87,5</text>
+<circle cx="401.5" cy="388.0" r="28.6" fill="#fff" stroke="#90a4ae" stroke-width="1" stroke-dasharray="3,3"/>
+<circle cx="401.5" cy="388.0" r="22.6" fill="#fff" stroke="#333" stroke-width="2.2"/>
+<polyline points="396.5,388.0 406.5,388.0" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="401.5,383.0 401.5,393.0" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
+<text x="401.5" y="354.4" font-size="13" text-anchor="middle" font-weight="bold" fill="#333">W5</text>
+<text x="401.5" y="430.6" font-size="12" text-anchor="middle" font-weight="bold" fill="#222">132,5</text>
+<circle cx="500.5" cy="388.0" r="24.2" fill="#fff" stroke="#90a4ae" stroke-width="1" stroke-dasharray="3,3"/>
+<circle cx="500.5" cy="388.0" r="17.8" fill="#fff" stroke="#c62828" stroke-width="2.2"/>
+<polyline points="495.5,388.0 505.5,388.0" fill="none" stroke="#c62828" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="500.5,383.0 500.5,393.0" fill="none" stroke="#c62828" stroke-width="1" stroke-linejoin="round"/>
+<text x="500.5" y="358.8" font-size="13" text-anchor="middle" font-weight="bold" fill="#c62828">B7</text>
+<text x="500.5" y="426.2" font-size="12" text-anchor="middle" font-weight="bold" fill="#222">177,5</text>
+<circle cx="599.5" cy="388.0" r="24.2" fill="#fff" stroke="#90a4ae" stroke-width="1" stroke-dasharray="3,3"/>
+<circle cx="599.5" cy="388.0" r="17.8" fill="#fff" stroke="#777" stroke-width="2.2"/>
+<polyline points="594.5,388.0 604.5,388.0" fill="none" stroke="#777" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="599.5,383.0 599.5,393.0" fill="none" stroke="#777" stroke-width="1" stroke-linejoin="round"/>
+<text x="599.5" y="358.8" font-size="13" text-anchor="middle" font-weight="bold" fill="#777">RES</text>
+<text x="599.5" y="426.2" font-size="12" text-anchor="middle" font-weight="bold" fill="#222">222,5</text>
+<circle cx="698.5" cy="388.0" r="24.2" fill="#fff" stroke="#90a4ae" stroke-width="1" stroke-dasharray="3,3"/>
+<circle cx="698.5" cy="388.0" r="17.8" fill="#fff" stroke="#2e7d32" stroke-width="2.2"/>
+<polyline points="693.5,388.0 703.5,388.0" fill="none" stroke="#2e7d32" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="698.5,383.0 698.5,393.0" fill="none" stroke="#2e7d32" stroke-width="1" stroke-linejoin="round"/>
+<text x="698.5" y="358.8" font-size="13" text-anchor="middle" font-weight="bold" fill="#2e7d32">B1</text>
+<text x="698.5" y="426.2" font-size="12" text-anchor="middle" font-weight="bold" fill="#222">267,5</text>
+<circle cx="797.5" cy="388.0" r="24.2" fill="#fff" stroke="#90a4ae" stroke-width="1" stroke-dasharray="3,3"/>
+<circle cx="797.5" cy="388.0" r="17.8" fill="#fff" stroke="#2e7d32" stroke-width="2.2"/>
+<polyline points="792.5,388.0 802.5,388.0" fill="none" stroke="#2e7d32" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="797.5,383.0 797.5,393.0" fill="none" stroke="#2e7d32" stroke-width="1" stroke-linejoin="round"/>
+<text x="797.5" y="358.8" font-size="13" text-anchor="middle" font-weight="bold" fill="#2e7d32">B2</text>
+<text x="797.5" y="426.2" font-size="12" text-anchor="middle" font-weight="bold" fill="#222">312,5</text>
+<circle cx="896.5" cy="388.0" r="24.2" fill="#fff" stroke="#90a4ae" stroke-width="1" stroke-dasharray="3,3"/>
+<circle cx="896.5" cy="388.0" r="17.8" fill="#fff" stroke="#2e7d32" stroke-width="2.2"/>
+<polyline points="891.5,388.0 901.5,388.0" fill="none" stroke="#2e7d32" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="896.5,383.0 896.5,393.0" fill="none" stroke="#2e7d32" stroke-width="1" stroke-linejoin="round"/>
+<text x="896.5" y="358.8" font-size="13" text-anchor="middle" font-weight="bold" fill="#2e7d32">B3</text>
+<text x="896.5" y="426.2" font-size="12" text-anchor="middle" font-weight="bold" fill="#222">357,5</text>
+<circle cx="995.5" cy="388.0" r="24.2" fill="#fff" stroke="#90a4ae" stroke-width="1" stroke-dasharray="3,3"/>
+<circle cx="995.5" cy="388.0" r="17.8" fill="#fff" stroke="#2e7d32" stroke-width="2.2"/>
+<polyline points="990.5,388.0 1000.5,388.0" fill="none" stroke="#2e7d32" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="995.5,383.0 995.5,393.0" fill="none" stroke="#2e7d32" stroke-width="1" stroke-linejoin="round"/>
+<text x="995.5" y="358.8" font-size="13" text-anchor="middle" font-weight="bold" fill="#2e7d32">B4</text>
+<text x="995.5" y="426.2" font-size="12" text-anchor="middle" font-weight="bold" fill="#222">402,5</text>
+<text x="110.0" y="182.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">x = 0</text>
+<polyline points="88.0,190.0 88.0,278.0" fill="none" stroke="#555" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="83.0,190.0 93.0,190.0" fill="none" stroke="#555" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="83.0,278.0 93.0,278.0" fill="none" stroke="#555" stroke-width="1" stroke-linejoin="round"/>
+<text x="82.0" y="234.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" transform="rotate(-90 82.0 234.0)">40</text>
+<polyline points="62.0,190.0 62.0,388.0" fill="none" stroke="#555" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="57.0,190.0 67.0,190.0" fill="none" stroke="#555" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="57.0,388.0 67.0,388.0" fill="none" stroke="#555" stroke-width="1" stroke-linejoin="round"/>
+<text x="56.0" y="289.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" transform="rotate(-90 56.0 289.0)">90</text>
+<polyline points="599.5,186.0 599.5,476.0" fill="none" stroke="#bbb" stroke-width="1" stroke-linejoin="round" stroke-dasharray="12,4,3,4"/>
+<text x="599.5" y="181.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#222">milieu 222,5</text>
+<polyline points="110.0,496.0 1089.0,496.0" fill="none" stroke="#555" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="110.0,491.0 110.0,501.0" fill="none" stroke="#555" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="1089.0,491.0 1089.0,501.0" fill="none" stroke="#555" stroke-width="1" stroke-linejoin="round"/>
+<text x="599.5" y="491.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">445</text>
+<text x="110.0" y="522.0" font-size="12" text-anchor="start" font-weight="bold" fill="#222">Repère</text>
+<text x="240.0" y="522.0" font-size="12" text-anchor="start" font-weight="bold" fill="#222">x (mm, depuis la gauche)</text>
+<text x="530.0" y="522.0" font-size="12" text-anchor="start" font-weight="bold" fill="#222">y</text>
+<text x="610.0" y="522.0" font-size="12" text-anchor="start" font-weight="bold" fill="#222">Ø trou</text>
+<text x="710.0" y="522.0" font-size="12" text-anchor="start" font-weight="bold" fill="#222">Pour</text>
+<text x="110.0" y="542.0" font-size="12" text-anchor="start" font-weight="bold" fill="#6a1b9a">W2</text>
+<text x="240.0" y="542.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">42,5</text>
+<text x="530.0" y="542.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">40</text>
+<text x="610.0" y="542.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Ø 20,5</text>
+<text x="710.0" y="542.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Câble de la broche : presse-étoupe CEM M20 laiton, peinture grattée sous l'écrou</text>
+<text x="110.0" y="560.0" font-size="12" text-anchor="start" font-weight="bold" fill="#ef6c00">36 X, Y1, Y2, Z</text>
+<text x="240.0" y="560.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">87,5 · 132,5 · 177,5 · 222,5</text>
+<text x="530.0" y="560.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">40</text>
+<text x="610.0" y="560.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Ø 16,2</text>
+<text x="710.0" y="560.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">36 V des moteurs (4 × M16)</text>
+<text x="110.0" y="578.0" font-size="12" text-anchor="start" font-weight="bold" fill="#1565c0">S X, Y1, Y2, Z</text>
+<text x="240.0" y="578.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">267,5 · 312,5 · 357,5 · 402,5</text>
+<text x="530.0" y="578.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">40</text>
+<text x="610.0" y="578.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Ø 16,2</text>
+<text x="710.0" y="578.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Signaux blindés des moteurs (4 × M16)</text>
+<text x="110.0" y="596.0" font-size="12" text-anchor="start" font-weight="bold" fill="#2e7d32">PE</text>
+<text x="240.0" y="596.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">65</text>
+<text x="530.0" y="596.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">65</text>
+<text x="610.0" y="596.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Ø 6,5</text>
+<text x="710.0" y="596.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Boulon M6, terre de la machine (métal gratté, rondelle éventail), relié à X1:PE7. Tête à l'intérieur</text>
+<text x="110.0" y="614.0" font-size="12" text-anchor="start" font-weight="bold" fill="#777">bouché</text>
+<text x="240.0" y="614.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">42,5</text>
+<text x="530.0" y="614.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">90</text>
+<text x="610.0" y="614.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Ø 16</text>
+<text x="710.0" y="614.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Percé par erreur à la place de PE : fermer avec un boulon et 2 grandes rondelles (Ø 25), ou un bouchon M16</text>
+<text x="110.0" y="632.0" font-size="12" text-anchor="start" font-weight="bold" fill="#c62828">X0</text>
+<text x="240.0" y="632.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">87,5</text>
+<text x="530.0" y="632.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">90</text>
+<text x="610.0" y="632.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Ø 16,2</text>
+<text x="710.0" y="632.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Câble 230 V fixe : presse-étoupe M16 (serre 5 à 10). Lire la gaine : 3G1 au minimum</text>
+<text x="110.0" y="650.0" font-size="12" text-anchor="start" font-weight="bold" fill="#333">W5</text>
+<text x="240.0" y="650.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">132,5</text>
+<text x="530.0" y="650.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">90</text>
+<text x="610.0" y="650.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Ø 20,5</text>
+<text x="710.0" y="650.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Câble du pupitre : presse-étoupe M20 en plastique</text>
+<text x="110.0" y="668.0" font-size="12" text-anchor="start" font-weight="bold" fill="#c62828">B7</text>
+<text x="240.0" y="668.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">177,5</text>
+<text x="530.0" y="668.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">90</text>
+<text x="610.0" y="668.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Ø 16,2</text>
+<text x="710.0" y="668.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Palpeur (1 × M16)</text>
+<text x="110.0" y="686.0" font-size="12" text-anchor="start" font-weight="bold" fill="#777">RES</text>
+<text x="240.0" y="686.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">222,5</text>
+<text x="530.0" y="686.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">90</text>
+<text x="610.0" y="686.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Ø 16,2</text>
+<text x="710.0" y="686.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Réserve pour un câble futur : M16 bouché par une tige pleine</text>
+<text x="110.0" y="704.0" font-size="12" text-anchor="start" font-weight="bold" fill="#2e7d32">B1 à B4</text>
+<text x="240.0" y="704.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">267,5 · 312,5 · 357,5 · 402,5</text>
+<text x="530.0" y="704.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">90</text>
+<text x="610.0" y="704.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Ø 16,2</text>
+<text x="710.0" y="704.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Capteurs X, Y1, Y2, Z (4 × M16)</text>
+<text x="110.0" y="736.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">M16 : les 15 achetés sont utilisés, réserve comprise. M20 en plastique : 2 sur 4 (pupitre, un à chaque bout).</text>
+<text x="110.0" y="753.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">19 trous : 16 × Ø 16,2 (dont 1 à boucher) + 2 × Ø 20,5 + 1 × Ø 6,5. Plaque percée par jéjé le 25 déc. Un trou percé et pas utilisé doit être bouché.</text>
+<text x="110.0" y="770.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Serrage : mesurer le câble du capteur. Plus fin que la plage du presse-étoupe : une épaisseur de gaine thermo.</text>
+<text x="110.0" y="802.0" font-size="16" text-anchor="start" font-weight="bold" fill="#222">2. Flanc DROIT, vu de l'extérieur</text>
+<rect x="110.0" y="840.0" width="237.5" height="665.0" rx="2" fill="#f5f5f5" stroke="#333" stroke-width="2"/>
+<text x="113.0" y="833.0" font-size="11" text-anchor="start" font-weight="normal" fill="#555">← avant (porte)</text>
+<text x="344.5" y="833.0" font-size="11" text-anchor="end" font-weight="normal" fill="#555">fond →</text>
+<rect x="172.7" y="893.2" width="64.6" height="64.6" rx="0" fill="#fff" stroke="#333" stroke-width="2"/>
+<polyline points="237.3,925.5 361.5,925.5" fill="none" stroke="#aaa" stroke-width="1" stroke-linejoin="round" stroke-dasharray="3,3"/>
+<text x="367.5" y="923.5" font-size="13" text-anchor="start" font-weight="bold" fill="#222">E2 grille GV 80</text>
+<text x="367.5" y="939.5" font-size="12" text-anchor="start" font-weight="normal" fill="#444">carré 68 × 68</text>
+<text x="100.0" y="929.5" font-size="12" text-anchor="end" font-weight="bold" fill="#222">y 90</text>
+<polyline points="104.0,925.5 172.7,925.5" fill="none" stroke="#aaa" stroke-width="1" stroke-linejoin="round" stroke-dasharray="3,3"/>
+<circle cx="205.0" cy="1391.0" r="11.4" fill="#fff" stroke="#999" stroke-width="2" stroke-dasharray="5,4"/>
+<polyline points="216.4,1391.0 361.5,1391.0" fill="none" stroke="#aaa" stroke-width="1" stroke-linejoin="round" stroke-dasharray="3,3"/>
+<text x="367.5" y="1389.0" font-size="13" text-anchor="start" font-weight="bold" fill="#222">Réserve : NE PAS PERCER</text>
+<text x="367.5" y="1405.0" font-size="12" text-anchor="start" font-weight="normal" fill="#444">place d'une traversée USB (Ø 24), seulement si le Wi-Fi décroche</text>
+<text x="100.0" y="1395.0" font-size="12" text-anchor="end" font-weight="bold" fill="#222">y 580</text>
+<polyline points="104.0,1391.0 193.6,1391.0" fill="none" stroke="#aaa" stroke-width="1" stroke-linejoin="round" stroke-dasharray="3,3"/>
+<text x="201.0" y="1159.8" font-size="12" text-anchor="middle" font-weight="normal" fill="#777">rien d'autre ici :</text>
+<text x="201.0" y="1176.8" font-size="12" text-anchor="middle" font-weight="normal" fill="#777">Q0 à gauche, 230 V dessous</text>
+<polyline points="205.0,1505.0 205.0,846.0" fill="none" stroke="#ccc" stroke-width="1" stroke-linejoin="round" stroke-dasharray="10,4,2,4"/>
+<polyline points="205.0,1491.0 347.5,1491.0" fill="none" stroke="#555" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="205.0,1486.0 205.0,1496.0" fill="none" stroke="#555" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="347.5,1486.0 347.5,1496.0" fill="none" stroke="#555" stroke-width="1" stroke-linejoin="round"/>
+<text x="276.2" y="1486.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">150</text>
+<text x="860.0" y="802.0" font-size="16" text-anchor="start" font-weight="bold" fill="#222">3. Flanc GAUCHE, vu de l'extérieur</text>
+<rect x="860.0" y="840.0" width="237.5" height="665.0" rx="2" fill="#f5f5f5" stroke="#333" stroke-width="2"/>
+<text x="863.0" y="833.0" font-size="11" text-anchor="start" font-weight="normal" fill="#555">← fond</text>
+<text x="1094.5" y="833.0" font-size="11" text-anchor="end" font-weight="normal" fill="#555">avant (porte) →</text>
+<rect x="970.2" y="1235.2" width="64.6" height="64.6" rx="0" fill="#fff" stroke="#333" stroke-width="2"/>
+<polyline points="1002.5,1505.0 1002.5,846.0" fill="none" stroke="#ccc" stroke-width="1" stroke-linejoin="round" stroke-dasharray="10,4,2,4"/>
+<polyline points="860.0,1491.0 1002.5,1491.0" fill="none" stroke="#555" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="860.0,1486.0 860.0,1496.0" fill="none" stroke="#555" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="1002.5,1486.0 1002.5,1496.0" fill="none" stroke="#555" stroke-width="1" stroke-linejoin="round"/>
+<text x="931.2" y="1486.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">150</text>
+<text x="850.0" y="1271.5" font-size="12" text-anchor="end" font-weight="bold" fill="#222">y 450</text>
+<text x="1117.5" y="1265.5" font-size="13" text-anchor="start" font-weight="bold" fill="#222">E1 ventilateur LV 80</text>
+<text x="1117.5" y="1281.5" font-size="12" text-anchor="start" font-weight="normal" fill="#444">carré 68 × 68</text>
+<circle cx="1002.5" cy="1357.8" r="4.8" fill="#fff" stroke="#333" stroke-width="2"/>
+<circle cx="979.7" cy="1335.0" r="2.0" fill="#fff" stroke="#333" stroke-width="1.5"/>
+<circle cx="979.7" cy="1380.5" r="2.0" fill="#fff" stroke="#333" stroke-width="1.5"/>
+<circle cx="1025.3" cy="1335.0" r="2.0" fill="#fff" stroke="#333" stroke-width="1.5"/>
+<circle cx="1025.3" cy="1380.5" r="2.0" fill="#fff" stroke="#333" stroke-width="1.5"/>
+<rect x="971.6" y="1326.9" width="61.8" height="61.8" rx="0" fill="none" stroke="#90a4ae" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="850.0" y="1361.8" font-size="12" text-anchor="end" font-weight="bold" fill="#222">y 545</text>
+<text x="1117.5" y="1339.8" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Ø 10 au centre + 4 × Ø 4,2</text>
+<text x="1117.5" y="1354.8" font-size="12" text-anchor="start" font-weight="normal" fill="#222">sur un carré de 48</text>
+<text x="1117.5" y="1369.8" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Pointillé : façade 65 × 65</text>
+<text x="1117.5" y="1323.8" font-size="13" text-anchor="start" font-weight="bold" fill="#222">Q0 interrupteur général</text>
+<text x="1360.0" y="802.0" font-size="16" text-anchor="start" font-weight="bold" fill="#222">4. Toit, vu de dessus</text>
+<text x="1363.0" y="833.0" font-size="11" text-anchor="start" font-weight="normal" fill="#555">fond (côté mur) en haut</text>
+<rect x="1360.0" y="840.0" width="475.0" height="237.5" rx="2" fill="#f5f5f5" stroke="#333" stroke-width="2"/>
+<circle cx="1645.0" cy="982.5" r="5.0" fill="#fff" stroke="#6a1b9a" stroke-width="2.5"/>
+<text x="1657.0" y="978.5" font-size="13" text-anchor="start" font-weight="bold" fill="#6a1b9a">antenne SMA, Ø 6,5</text>
+<polyline points="1360.0,1022.5 1645.0,1022.5" fill="none" stroke="#555" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="1360.0,1017.5 1360.0,1027.5" fill="none" stroke="#555" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="1645.0,1017.5 1645.0,1027.5" fill="none" stroke="#555" stroke-width="1" stroke-linejoin="round"/>
+<text x="1502.5" y="1017.5" font-size="12" text-anchor="middle" font-weight="normal" fill="#222">300 depuis la gauche</text>
+<polyline points="1615.0,840.0 1615.0,982.5" fill="none" stroke="#555" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="1610.0,840.0 1620.0,840.0" fill="none" stroke="#555" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="1610.0,982.5 1620.0,982.5" fill="none" stroke="#555" stroke-width="1" stroke-linejoin="round"/>
+<text x="1609.0" y="911.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" transform="rotate(-90 1609.0 911.2)">150</text>
+<text x="1360.0" y="1103.5" font-size="13" text-anchor="start" font-weight="normal" fill="#222">Antenne OBLIGATOIRE : l'acier bloque le Wi-Fi. Percer avec</text>
+<text x="1360.0" y="1122.5" font-size="13" text-anchor="start" font-weight="normal" fill="#222">le câble IPEX → SMA en main, il faut</text>
+<text x="1360.0" y="1141.5" font-size="13" text-anchor="start" font-weight="normal" fill="#222">≈ 40 cm entre la PiBot et le toit. Trop court : percer le flanc</text>
+<text x="1360.0" y="1160.5" font-size="13" text-anchor="start" font-weight="normal" fill="#222">droit à la place, à la hauteur de la PiBot (y ≈ 330).</text>
+<text x="1360.0" y="1179.5" font-size="13" text-anchor="start" font-weight="normal" fill="#222"></text>
+<text x="1360.0" y="1198.5" font-size="13" text-anchor="start" font-weight="normal" fill="#222">Ordre de travail</text>
+<text x="1360.0" y="1217.5" font-size="13" text-anchor="start" font-weight="normal" fill="#222">1. Sortir la plaque de montage et la plaque passe-câbles.</text>
+<text x="1360.0" y="1236.5" font-size="13" text-anchor="start" font-weight="normal" fill="#222">2. Coller du ruban, tracer, contrôler chaque pièce sur son tracé.</text>
+<text x="1360.0" y="1255.5" font-size="13" text-anchor="start" font-weight="normal" fill="#222">3. Pointer, percer Ø 3, puis foret étagé. Lunettes et gants.</text>
+<text x="1360.0" y="1274.5" font-size="13" text-anchor="start" font-weight="normal" fill="#222">4. Ébavurer, aspirer TOUS les copeaux, retoucher les chants au zinc.</text>
+<text x="1360.0" y="1293.5" font-size="13" text-anchor="start" font-weight="normal" fill="#222">5. Gratter la peinture autour du boulon PE et sous le M20 CEM.</text>
+<text x="1360.0" y="1312.5" font-size="13" text-anchor="start" font-weight="normal" fill="#222"></text>
+<text x="1360.0" y="1331.5" font-size="13" text-anchor="start" font-weight="normal" fill="#222">Hauteurs y : depuis le haut du coffret. 150 : depuis la paroi du fond.</text>
+<text x="1360.0" y="1350.5" font-size="13" text-anchor="start" font-weight="normal" fill="#222">Les trous de la plaque de montage (rails, goulottes) sont dans</text>
+<text x="1360.0" y="1369.5" font-size="13" text-anchor="start" font-weight="normal" fill="#222">implantation_armoire_CNC. Trous du variateur : le mesurer d'abord.</text>
+</svg>

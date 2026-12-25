@@ -168,6 +168,10 @@ Elle mettait un mini PC (Shuttle DL40N) à la place du Raspberry Pi. jéjé y a 
 - L'embase C14 et le cordon T12 → C13, déjà achetés, ne servent plus.
 - **G1** : le schéma indiquait la XDR-240E-36, mais la commande Conrad payée contient la **XDR-480E-36** (36 V, 13,3 A). Corrigé aux folios 2, 4 et 11, le câblage ne change pas.
 
+## Rév. J du 22 déc. 2026 : non retenue
+
+Elle ajoutait un boîtier de jonction et 3 prises vers la machine. La machine ne sera déplacée qu'une fois : la **rév. N est la version à câbler**. Étude gardée dans `../options/prises_machine/`.
+
 ## Rév. N du 24 déc. 2026 : sans Raspberry Pi, Pause et Play sur la PiBot
 
 La **rév. N est la version à câbler**. L'interface FigUI est dans la PiBot, le laptop s'y connecte en Wi-Fi.

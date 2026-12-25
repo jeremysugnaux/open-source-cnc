@@ -17,7 +17,7 @@ Journal des choix faits pendant la préparation de la machine (déc. 2026). À r
 - Alim moteurs Mean Well XDR-480E-36 (G1, modèle réellement acheté, après K1), alim 24 V HDR-60-24 (G2, avant K1 : PiBot, capteurs toujours sous tension).
 - Broche 2,2 kW air + VFD Vevor (AT1-2200X à confirmer sur l'étiquette ; option broche ronde Ø80 à eau : `mecanique/broche_ronde/`), câble Lapp ÖLFLEX CHAIN 809 CY 4G1.
 - Coffret Schneider Spacial S3D H 700 × L 500 × P 250, plaque 450 × 650 (plan d'implantation rév. E, 17 déc.). Arrivée 230 V par câble fixe (rallonge T12 coupée, presse-étoupe).
-- Q0 (TC-LW26-20) sur le flanc droit. Dans un pupitre séparé (boîte 5 ou 6 trous à choisir, câble W5) : Marche XB5AA31, Arrêt XB5AA42 (= fin de séance), sélecteur broche S3 XB5AD21 + ZBE101 (S3-1 dans le circuit de commande, S3-2 → IN9 `safety_door_pin`). AU Pizzato 2 NF déporté.
+- Q0 (TC-LW26-20) sur le flanc gauche, câble 230 V fixe X0 par la plaque du dessous (25 déc.). Dans un pupitre séparé (boîte 5 ou 6 trous à choisir, câble W5) : Marche XB5AA31, Arrêt XB5AA42 (= fin de séance), sélecteur broche S3 XB5AD21 + ZBE101 (S3-1 dans le circuit de commande, S3-2 → IN9 `safety_door_pin`). AU Pizzato 2 NF déporté.
 - K1 Finder 22.32.0.024.4320 + bloc auxiliaire Finder 022.33 (13-14 auto-maintien, 23-24 en série avec S0 21-22 → IN8). Le relais KA1 (38.51) a été retiré.
 - F1 = ABB SN201-C10 1P+N, pas de FI dans l'armoire (FI 30 mA de l'installation ; type F/B si le VFD le fait déclencher).
 - Ventilation : Elmeko LV 80 24 V en bas d'un flanc, grille GV 80 en haut de l'autre.
