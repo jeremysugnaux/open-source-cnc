@@ -413,9 +413,9 @@ Règles : **embout serti sur chaque fil souple**, embouts doubles quand deux fil
 ### 8.2 Puissance 230 V (schéma rév. H, folio 3 du QET)
 
 1. ☐ **Câble 230 V fixe (X0)**, fiche hors de la prise pendant tout le travail :
-   - Lire la gaine : il faut **3G1,5** (ou 3 × 1,5 avec vert-jaune). Un 3 × 0,75 ou 3 × 1,0 ne convient pas ici.
-   - Couper la **prise femelle** et garder la **fiche T12**. Presse-étoupe **M16** (serre 5 à 10 mm). La rallonge de jéjé fait Ø 7 : c'est mince pour du 3G1,5 (≈ 8 à 9 mm), lire la gaine **avant de couper**.
-   - Passer le câble par **le dessous** (presse-étoupe X0), l'amener au **flanc gauche** puis le monter jusqu'à Q0, sans couvrir les bornes de X1. L'attacher. Garder la gaine jusqu'à Q0. Sertir des embouts 1,5 mm².
+   - Lire la gaine **avant de couper** : **3G1** au minimum (3 × 1 mm² avec vert-jaune), 3G1,5 convient aussi. F1 C10 limite le courant à 10 A, ce que supporte un câble souple de 1 mm² déroulé. Un 3 × 0,75 ne convient pas.
+   - Couper la **prise femelle** et garder la **fiche T12**. Presse-étoupe **M16** (serre 5 à 10 mm). La rallonge de jéjé fait Ø 7.
+   - Passer le câble par **le dessous** (presse-étoupe X0), l'amener au **flanc gauche** puis le monter jusqu'à Q0, sans couvrir les bornes de X1. L'attacher. Garder la gaine jusqu'à Q0. Sertir des embouts de la section du câble (1 ou 1,5 mm²).
    - Brun (L) et bleu (N) → Q0. Vert-jaune → **X1:PE1**, sans passer par Q0 : il ressort de la gaine près de Q0 et va à X1, juste à côté. Le couper ≈ 5 cm plus long que nécessaire, L et N plus courts : s'il y a une traction, la terre lâche en dernier.
    - **Arrêt de traction** : serrer le presse-étoupe sur la gaine, jamais sur les fils, puis un collier serré sur la gaine juste derrière lui, à l'intérieur. Tirer fort depuis l'extérieur : rien ne doit glisser.
    - Q0 → GV (fils attachés à la plaque, juste au-dessus de X1) → GT2 → F1 C10 → X1.

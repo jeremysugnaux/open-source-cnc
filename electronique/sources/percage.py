@@ -59,7 +59,7 @@ def dessin(sortie):
               ("36 X, Y1, Y2, Z", "110 · 140 · 170 · 200", "40", "16,2", "36 V des moteurs (4 × M16)", OR),
               ("S X, Y1, Y2, Z", "270 · 300 · 330 · 360", "40", "16,2", "Signaux blindés des moteurs (4 × M16)", BL),
               ("PE", "45", "92", "6,5", "Boulon M6, terre de la machine (métal gratté, rondelle éventail), relié à X1:PE7", GY),
-              ("X0", "100", "92", "16,2", "Câble 230 V fixe : presse-étoupe M16 (serre 5 à 10). Lire la gaine : 3G1,5 obligatoire", RD),
+              ("X0", "100", "92", "16,2", "Câble 230 V fixe : presse-étoupe M16 (serre 5 à 10). Lire la gaine : 3G1 au minimum", RD),
               ("W5", "170", "92", "20,5", "Câble du pupitre : presse-étoupe M20 en plastique", DK),
               ("B7", "240", "92", "16,2", "Palpeur (1 × M16)", RD),
               ("B1 à B4", "270 · 300 · 330 · 360", "92", "16,2", "Capteurs X, Y1, Y2, Z (4 × M16)", GY)]

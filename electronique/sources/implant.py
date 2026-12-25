@@ -240,7 +240,7 @@ s.lines(GPX, GPY + 130 * gk + 40, [
     "Orange : 36 V des moteurs (4 × M16).   Bleu : signaux des moteurs, blindés (4 × M16).",
     "W5 : câble du pupitre, M20 plastique.   B7 : palpeur (M16).",
     "Vert : capteurs B1 à B4 (4 × M16). B5 et B6 ne sont pas montés : pas de trou.",
-    "X0 : câble 230 V fixe 3G1,5, M16. 14 M16 sur les 15 achetés.",
+    "X0 : câble 230 V fixe (3G1 au minimum), M16. 14 M16 sur les 15 achetés.",
     "Cotes de perçage : plan_percage_coffret.",
     "X0 : rejoint le flanc gauche, puis monte à Q0. Vert-jaune à X1:PE1."], 11, lh=16)
 s.text(GPX, GPY + 130 * gk + 185, "Toit : 1 trou Ø 6,5 pour l'antenne Wi-Fi PiBot (IPEX → SMA), au-dessus du rail 2,", 11, fill=PU, bold=True)
