@@ -7,7 +7,7 @@ Comparaison des variantes étudiées : `circuit_marche_arret_variantes.png`.
 
 | Organe | Où | Ce qu'il fait |
 |---|---|---|
-| **Q0** interrupteur général | flanc droit | Coupe tout. Sur ON : l'alim 24 V (G2) démarre tout de suite → PiBot, capteurs, ventilateur. |
+| **Q0** interrupteur général | flanc gauche | Coupe tout. Sur ON : l'alim 24 V (G2) démarre tout de suite → PiBot, capteurs, ventilateur. |
 | **S1** Marche (vert) | pupitre | Fait coller K1 → alim 36 V des moteurs (G1) et variateur (U1) sous tension. |
 | **K1** contacteur Finder 22.32 + bloc **022.33** | rail 1 | Pôles de puissance : L/N vers G1 et U1. Contact 13-14 : auto-maintien (K1 reste collé quand on lâche le vert). Contact 23-24 : dit à la PiBot si la puissance est là. |
 | **S2** Arrêt (rouge) | pupitre | **Fin de séance.** Fait retomber K1 : moteurs sans couple, variateur coupé. La PiBot le voit (K1 23-24 ouvert = entrée AU ouverte) et arrête le programme. |

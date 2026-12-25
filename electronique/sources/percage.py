@@ -14,7 +14,7 @@ FOND = (
     [("W2", 45, 40, 20.5, 26, PU, True)]
     + [("36 " + t, 110 + 30 * i, 40, 16.2, 22, OR, True) for i, t in enumerate(("X", "Y1", "Y2", "Z"))]
     + [("S " + t, 270 + 30 * i, 40, 16.2, 22, BL, True) for i, t in enumerate(("X", "Y1", "Y2", "Z"))]
-    + [("PE", 45, 92, 6.5, 12, GY, True), ("W5", 170, 92, 20.5, 26, DK, True), ("B7", 240, 92, 16.2, 22, RD, True)]
+    + [("PE", 45, 92, 6.5, 12, GY, True), ("X0", 100, 92, 16.2, 22, RD, True), ("W5", 170, 92, 20.5, 26, DK, True), ("B7", 240, 92, 16.2, 22, RD, True)]
     + [("B%d" % (i + 1), 270 + 30 * i, 92, 16.2, 22, GY, True) for i in range(4)]
 )
 
@@ -32,7 +32,7 @@ def dessin(sortie):
             s.text(x1 - 6, (y1 + y2) / 2, t, 12, anchor="middle", rot=-90)
 
     s.text(30, 40, "Plan de perçage du coffret CNC", 24, bold=True)
-    s.text(30, 64, "Rév. D du 24 déc. 2026 (sans Raspberry Pi, remplace les rév. A à C) · coffret Schneider S3D 700 × 500 × 250 · cotes en mm · d'accord avec le schéma rév. N et l'implantation rév. I · avant de percer : pièce en main, monter à blanc", 13, fill="#555")
+    s.text(30, 64, "Rév. E du 25 déc. 2026 (Q0 à GAUCHE, 230 V par le DESSOUS, remplace les rév. A à D) · coffret Schneider S3D 700 × 500 × 250 · cotes en mm · d'accord avec le schéma rév. N et l'implantation rév. J · avant de percer : pièce en main, monter à blanc", 13, fill="#555")
 
     # ---------------------------------------------------------------- plaque passe-câbles
     X, Y, k = 110, 190, 2.2
@@ -53,20 +53,21 @@ def dessin(sortie):
     s.text(X, Y - 8, "x = 0", 12, anchor="middle")
     cote(X - 22, Y, X - 22, Y + 40 * k, "40"); cote(X - 48, Y, X - 48, Y + 92 * k, "92")
     cote(X, Y + 130 * k + 20, X + 445 * k, Y + 130 * k + 20, "≈ 445")
-    y0 = Y + 130 * k + 50
+    y0 = Y + 130 * k + 46
     for j, h in zip((0, 130, 420, 500, 600), ("Repère", "x (mm, depuis la gauche)", "y", "Ø trou", "Pour")): s.text(110 + j, y0, h, 12, bold=True)
     lignes = [("W2", "45", "40", "20,5", "Câble de la broche : presse-étoupe CEM M20 laiton, peinture grattée sous l'écrou", PU),
               ("36 X, Y1, Y2, Z", "110 · 140 · 170 · 200", "40", "16,2", "36 V des moteurs (4 × M16)", OR),
               ("S X, Y1, Y2, Z", "270 · 300 · 330 · 360", "40", "16,2", "Signaux blindés des moteurs (4 × M16)", BL),
               ("PE", "45", "92", "6,5", "Boulon M6, terre de la machine (métal gratté, rondelle éventail), relié à X1:PE7", GY),
+              ("X0", "100", "92", "16,2 *", "Câble 230 V fixe. * MESURER LE CÂBLE : Ø 5 à 10 = M16, trou Ø 16,2 · Ø 10 à 14 = M20, trou Ø 20,5", RD),
               ("W5", "170", "92", "20,5", "Câble du pupitre : presse-étoupe M20 en plastique", DK),
               ("B7", "240", "92", "16,2", "Palpeur (1 × M16)", RD),
               ("B1 à B4", "270 · 300 · 330 · 360", "92", "16,2", "Capteurs X, Y1, Y2, Z (4 × M16)", GY)]
     for i, (r_, x_, y_, d_, t_, c_) in enumerate(lignes):
         for j, v in zip((0, 130, 420, 500, 600), (r_, x_, y_, "Ø " + d_, t_)):
             s.text(110 + j, y0 + 20 + 18 * i, v, 12, bold=(j == 0), fill=c_ if j == 0 else "#222")
-    s.lines(110, y0 + 20 + 18 * 8 + 10, [
-        "M16 : 13 ici + 1 pour le câble 230 V (flanc droit) = 14 utilisés sur les 15 achetés, 1 en réserve.",
+    s.lines(110, y0 + 20 + 18 * 9 + 6, [
+        "M16 : 14 ici, câble 230 V compris = 14 utilisés sur les 15 achetés, 1 en réserve.",
         "Entraxe 30 mm : contrôler que la clé passe entre deux écrous. Un trou percé et pas utilisé doit être bouché.",
         "Serrage : mesurer le câble du capteur. Plus fin que la plage du presse-étoupe : une épaisseur de gaine thermo."], 12, lh=17)
 
@@ -87,14 +88,8 @@ def dessin(sortie):
         s.text(100, b + 4, "y %d" % y, 12, anchor="end", bold=True)
         s.pl([(104, b), (a - larg, b)], "#aaa", 1, dash="3,3")
     a, b = F(150, 90); s.rect(a - 34 * f, b - 34 * f, 68 * f, 68 * f, sw=2, rx=0); rep(90, "E2 grille GV 80", "carré 68 × 68", 34 * f)
-    a, b = F(150, 210); s.circle(a, b, 5 * f, sw=2)
-    for u in (-24, 24):
-        for v in (-24, 24): s.circle(a + u * f, b + v * f, 2.1 * f, sw=1.5)
-    rep(210, "Q0 interrupteur général", "Ø 10 au centre + 4 × Ø 4,2 sur un carré de 48", 30 * f)
-    a, b = F(150, 465); s.circle(a, b, 8.1 * f, sw=2); rep(465, "X0 câble 230 V fixe", "MESURER LE CÂBLE AVANT DE PERCER", 8.1 * f)
-    s.text(110 + 250 * f + 20, b + 30, "Ø 5 à 10 : M16, trou Ø 16,2 · Ø 10 à 14 : M20, trou Ø 20,5", 12, fill="#444")
     a, b = F(150, 580); s.circle(a, b, 12 * f, stroke="#999", sw=2, dash="5,4"); rep(580, "Réserve : NE PAS PERCER", "place d'une traversée USB (Ø 24), seulement si le Wi-Fi décroche", 12 * f)
-    a, b = F(150, 345); s.text(a - 4, b, "aucun bouton ici : pupitre", 11, anchor="middle", fill="#777", italic=True)
+    a, b = F(150, 345); s.text(a - 4, b - 8, "rien d'autre ici :", 12, anchor="middle", fill="#777"); s.text(a - 4, b + 9, "Q0 à gauche, 230 V dessous", 12, anchor="middle", fill="#777")
     xb = F(150, 0)[0]; s.pl([(xb, H0 + 700 * f), (xb, H0 + 6)], "#ccc", 1, dash="10,4,2,4")
     cote(xb, H0 + 700 * f - 14, 110 + 250 * f, H0 + 700 * f - 14, "150")
 
@@ -103,7 +98,14 @@ def dessin(sortie):
     s.pl([(a, H0 + 700 * f), (a, H0 + 6)], "#ccc", 1, dash="10,4,2,4")
     cote(860, H0 + 700 * f - 14, a, H0 + 700 * f - 14, "150")
     s.text(850, b + 4, "y 450", 12, anchor="end", bold=True)
-    s.text(860 + 250 * f + 20, b - 2, "E1 ventilateur LV 80", 13, bold=True); s.text(860 + 250 * f + 20, b + 14, "carré 68 × 68, seul trou de ce flanc", 12, fill="#444")
+    s.text(860 + 250 * f + 20, b - 2, "E1 ventilateur LV 80", 13, bold=True); s.text(860 + 250 * f + 20, b + 14, "carré 68 × 68", 12, fill="#444")
+    a, b = G(150, 365); s.circle(a, b, 5 * f, sw=2)
+    for u in (-24, 24):
+        for v in (-24, 24): s.circle(a + u * f, b + v * f, 2.1 * f, sw=1.5)
+    s.rect(a - 32.5 * f, b - 32.5 * f, 65 * f, 65 * f, fill="none", stroke="#90a4ae", sw=1, rx=0, dash="3,3")
+    s.text(850, b + 4, "y 365", 12, anchor="end", bold=True)
+    s.lines(860 + 250 * f + 20, b - 18, ["Ø 10 au centre + 4 × Ø 4,2", "sur un carré de 48", "Pointillé : façade 65 × 65"], 12, lh=15)
+    s.text(860 + 250 * f + 20, b - 34, "Q0 interrupteur général", 13, bold=True)
 
     TX, TY, t = 1360, 840, 0.95
     s.text(TX, TY - 38, "4. Toit, vu de dessus", 16, bold=True)
