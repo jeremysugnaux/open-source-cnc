@@ -14,7 +14,7 @@ FOND = (
     [("W2", 45, 40, 20.5, 26, PU, True)]
     + [("36 " + t, 110 + 30 * i, 40, 16.2, 22, OR, True) for i, t in enumerate(("X", "Y1", "Y2", "Z"))]
     + [("S " + t, 270 + 30 * i, 40, 16.2, 22, BL, True) for i, t in enumerate(("X", "Y1", "Y2", "Z"))]
-    + [("PE", 45, 92, 6.5, 12, GY, True), ("X0", 100, 92, 16.2, 22, RD, True), ("W5", 170, 92, 20.5, 26, DK, True), ("B7", 240, 92, 16.2, 22, RD, True)]
+    + [("PE", 45, 92, 6.5, 12, GY, True), ("X0", 100, 92, 20.5, 26, RD, True), ("W5", 170, 92, 20.5, 26, DK, True), ("B7", 240, 92, 16.2, 22, RD, True)]
     + [("B%d" % (i + 1), 270 + 30 * i, 92, 16.2, 22, GY, True) for i in range(4)]
 )
 
@@ -32,7 +32,7 @@ def dessin(sortie):
             s.text(x1 - 6, (y1 + y2) / 2, t, 12, anchor="middle", rot=-90)
 
     s.text(30, 40, "Plan de perçage du coffret CNC", 24, bold=True)
-    s.text(30, 64, "Rév. F du 25 déc. 2026 (Q0 à GAUCHE SOUS LE VENTILATEUR, 230 V par le DESSOUS, remplace les rév. A à E) · coffret Schneider S3D 700 × 500 × 250 · cotes en mm · d'accord avec le schéma rév. N et l'implantation rév. K · avant de percer : pièce en main, monter à blanc", 13, fill="#555")
+    s.text(30, 64, "Rév. G du 25 déc. 2026 (Q0 à GAUCHE SOUS LE VENTILATEUR, 230 V par le DESSOUS, remplace les rév. A à F) · coffret Schneider S3D 700 × 500 × 250 · cotes en mm · d'accord avec le schéma rév. N et l'implantation rév. K · avant de percer : pièce en main, monter à blanc", 13, fill="#555")
 
     # ---------------------------------------------------------------- plaque passe-câbles
     X, Y, k = 110, 190, 2.2
@@ -59,7 +59,7 @@ def dessin(sortie):
               ("36 X, Y1, Y2, Z", "110 · 140 · 170 · 200", "40", "16,2", "36 V des moteurs (4 × M16)", OR),
               ("S X, Y1, Y2, Z", "270 · 300 · 330 · 360", "40", "16,2", "Signaux blindés des moteurs (4 × M16)", BL),
               ("PE", "45", "92", "6,5", "Boulon M6, terre de la machine (métal gratté, rondelle éventail), relié à X1:PE7", GY),
-              ("X0", "100", "92", "16,2 *", "Câble 230 V fixe. * MESURER LE CÂBLE : Ø 5 à 10 = M16, trou Ø 16,2 · Ø 10 à 14 = M20, trou Ø 20,5", RD),
+              ("X0", "100", "92", "20,5", "Câble 230 V fixe, Ø 12 mesuré par jéjé : presse-étoupe M20 en plastique (serre 10 à 14)", RD),
               ("W5", "170", "92", "20,5", "Câble du pupitre : presse-étoupe M20 en plastique", DK),
               ("B7", "240", "92", "16,2", "Palpeur (1 × M16)", RD),
               ("B1 à B4", "270 · 300 · 330 · 360", "92", "16,2", "Capteurs X, Y1, Y2, Z (4 × M16)", GY)]
@@ -67,7 +67,7 @@ def dessin(sortie):
         for j, v in zip((0, 130, 420, 500, 600), (r_, x_, y_, "Ø " + d_, t_)):
             s.text(110 + j, y0 + 20 + 18 * i, v, 12, bold=(j == 0), fill=c_ if j == 0 else "#222")
     s.lines(110, y0 + 20 + 18 * 9 + 6, [
-        "M16 : 14 ici, câble 230 V compris = 14 utilisés sur les 15 achetés, 1 en réserve.",
+        "M16 : 13 utilisés sur les 15 achetés. M20 en plastique : 3 sur 4 (230 V, pupitre côté armoire, pupitre côté boîte).",
         "Entraxe 30 mm : contrôler que la clé passe entre deux écrous. Un trou percé et pas utilisé doit être bouché.",
         "Serrage : mesurer le câble du capteur. Plus fin que la plage du presse-étoupe : une épaisseur de gaine thermo."], 12, lh=17)
 
