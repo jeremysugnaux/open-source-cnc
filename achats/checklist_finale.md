@@ -106,7 +106,7 @@ Tout percer et découper **avant** de monter l'électronique (copeaux d'acier = 
 | ❓ | Panier AliExpress : borniers PT2.5 gris/bleus/PE, couvercles, ponts, butées, pince à embouts, chaîne Cloudray, tresse de masse porte, colliers + embases, gaine tressée, repères de fils | Confirmer que la commande est passée. |
 | ❓ | Panier Galaxus : rail DIN Delock 1 m + goulotte Delock 30 × 40 × 2 | Confirmer la commande. |
 | ❓ | Visserie de fixation rails DIN / goulotte (M4 × 10 + écrous freinés, ou autoforeuses 4,2 × 13) | Bauhaus, ≈ 5 CHF. Pas vu dans un panier. |
-| 🕓 | **Câbles de chaîne** UNITRONIC FD CY 4 × 0,25 (≈ 25 m) + ÖLFLEX FD 810 2 × 1 (≈ 15 m) | À mesurer machine montée (≈ 110 CHF). Ajouter à la mesure : AU déporté, palpeur plus tard. Sans eux pas de mise en route : à commander **dès que la mécanique est montée**. |
+| 🕓 | **Câbles de chaîne** UNITRONIC FD CY 5 × 0,34 (≈ 14 m, Conrad 609288) + ÖLFLEX FD 810 2 × 1 (≈ 15 m) | À mesurer machine montée (≈ 110 CHF). Ajouter à la mesure : AU déporté, palpeur plus tard. Sans eux pas de mise en route : à commander **dès que la mécanique est montée**. |
 | ❓ | Rallonge d'antenne SMA du kit PiBot | Le coffret acier bloque le Wi-Fi : antenne à l'extérieur (traversée Ø 6,5 au toit). Vérifier que le kit a une rallonge assez longue, sinon ≈ 5–10 CHF. |
 | ❓ | Carte microSD / câble USB-C données | Pour flasher et dialoguer avec la PiBot (selon le modèle, la config est sur la flash interne ; un câble USB-C **data**, pas seulement charge). |
 | ❓ | Paramètres du VFD | Le manuel du VFD Huanyang : régler 400 Hz / 24 000 tr/min, tension, accélération, commande 0–10 V ou RS485. Récupérer le PDF chez le vendeur. |

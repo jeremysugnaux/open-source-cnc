@@ -1,6 +1,10 @@
 # Schéma de l'armoire dans QElectroTech
 
-`armoire_CNC.qet` est le schéma électrique de l'armoire au format QElectroTech (projet de 10 folios, en français). Il reprend le schéma rév. F (`../schema_armoire_CNC.svg`, coffret Schneider S3D 600×500, sélecteur broche S3) et la liste d'achat v2 (`../../achats/liste_achat_v2.md`), avec les mêmes repères que le plan d'implantation.
+`armoire_CNC.qet` est le schéma électrique de l'armoire au format QElectroTech (projet de 12 folios, en français, rév. H). Il reprend le schéma rév. F (`../schema_armoire_CNC.svg`, coffret Schneider S3D 600×500, sélecteur broche S3) et la liste d'achat v2 (`../../achats/liste_achat_v2.md`), avec les mêmes repères que le plan d'implantation.
+
+## Repérage des fils sur place (20 décembre 2026)
+
+Sur les fils et dans le carnet de câblage, l'apostrophe est remplacée par un K (« après K1 ») : **LK = L'** et **NK = N'** (départs de K1 vers G1 et U1). Le schéma garde les noms L' et N'. Câblage retenu : K1:2 et K1:4 alimentent G1 et U1 en direct, deux fils par borne avec embouts doubles (pas de bornier L'/N' sur X1).
 
 ## Lisibilité de tous les folios (14 décembre 2026)
 
@@ -53,7 +57,7 @@ Ajout des points à vérifier notés le 13 décembre (schéma inchangé, seuleme
 
 - **Folio 1** (points 7 à 10) et **folio 3** : l'embase X0 C14 10 A, le cordon T12 et F1 C10 suffisent seulement si le variateur ne tire pas plus de 10 A. Lire le courant d'entrée sur la plaque du VFD 2,2 kW. S'il dépasse 10 A : embase C20 16 A, F1 C16 et prise 16 A (T23/T25).
 - **Folio 5** : K1 Finder 22.32.0.024.4320 a une bobine AC/DC, alimentée ici en 24 V DC. Pas de pont redresseur externe ; une diode seulement si la fiche Finder indique une bobine DC pure.
-- **Folio 6** : l'AU est un contact NF (S0 21-22 + K1 23-24). Dans FluidNC, l'inverser par `:low` sur la pin, pas par `$10`. La coupure de puissance reste faite par K1. S3-2 → `safety_door_pin` : tester à vide (pause puis redémarrage de la broche par FluidNC) avant le premier usinage.
+- **Folio 6** : l'AU est un contact NF (S0 21-22 + K1 23-24). (Corrigé en rév. H : PAS de `:low`, voir plus bas.) La coupure de puissance reste faite par K1. S3-2 → `safety_door_pin` : tester à vide (pause puis redémarrage de la broche par FluidNC) avant le premier usinage.
 
 ## Ouvrir le fichier
 
@@ -71,24 +75,26 @@ Testé avec QElectroTech 0.90 (Linux) le 14 décembre 2026 : le fichier s'ouvre 
 |---|---|
 | 1 | Page de garde, sommaire, points à vérifier, sécurité |
 | 2 | **Synthèse** : vue d'ensemble de toute l'armoire sur une page (blocs et liaisons : 230 V, alims, AU/K1, PiBot, moteurs, broche) |
-| 3 | Puissance 230 V : embase C14 (X0), Q0, F1, bornier X1, contacteur K1, terre PE1…PE9 |
-| 4 | Alimentations G2 24 V (avant K1) et G1 36 V (après K1), bornier X3, ventilateur E1, convertisseur G3 24 → 5 V, Raspberry Pi A2, traversée RJ45 X4 |
+| 3 | Puissance 230 V : câble secteur fixe (X0), Q0, F1, bornier X1, contacteur K1, terre PE1…PE9 |
+| 4 | Alimentations G2 24 V (avant K1), G1 36 V (après K1), bornier X3, ventilateur E1 |
 | 5 | Commande 24 V : arrêt d'urgence S0 (11-12), Arrêt S2, Marche S1, auto-maintien par le bloc 022.33 de K1 (13-14), bobine K1 ; S0 21-22 + K1 23-24 vers la PiBot |
-| 6 | PiBot A1 : alimentation et entrées, capteurs B1…B6, palpeur B7, entrée AU ; **sortie broche** (RELAIS NO/COM, 0-10V, GND) avec renvois vers U1 au folio 8 |
+| 6 | PiBot A1 : alimentation et entrées, capteurs B1…B4, palpeur B7, entrée AU, Pause et Play ; **sortie broche** (RELAIS NO/COM, 0-10V, GND) avec renvois vers U1 au folio 8 |
 | 7 | PiBot A1 : sorties drivers, moteurs M2…M5 (iCL57-23), bornier X2 |
-| 8 | Variateur U1, broche M1 ; commande FOR, DCM, VI, ACM arrivant de la PiBot (renvois du folio 6, câble W1) |
+| 8 | Variateur U1, broche M1 ; commande X4, COM, VL1 arrivant de la PiBot (renvois du folio 6, câble W1) |
 | 9 | Liste des bornes X1, X2, X3 |
-| 10 | Nomenclature |
+| 10 | Bouton Pause S5, bouton Play S4 et sa LED H4, extrait de `config.yaml` |
+| 11 | Nomenclature |
+| 12 | Câble du pupitre W5 fil par fil (12 fils), alarmes des moteurs (X7 → IN10) |
 
 Les renvois entre folios (petites flèches) sont liés : QElectroTech affiche le folio et la case de l'autre bout (ex. « 3-B2 »). La bobine K1 est liée à ses contacts (pôles et bloc 022.33) (références croisées).
 
 ## Limites (à lire)
 
 - **Brochage PiBot V5.88 Ultra** : les noms IN1…IN9, GND IN, RELAIS NO/COM, 0-10V, X STEP… sont des noms logiques, pas la sérigraphie de la carte. Entrées pull-low (NPN ou contact vers GND), cavaliers SW-VCC et VDD : voir le wiki PiBot (pinout reference) avant de câbler.
-- **Bornes du variateur** (FOR, DCM, VI, ACM) et paramètres PD001/PD002 : selon la version du Huanyang, à confirmer sur la notice livrée.
+- **Variateur** : bornes X4, COM, VL1 et réglages P10, P11, P65 du Vevor AT1-2200X ; modèle à confirmer sur l'étiquette.
 - **Capteurs** IWF12-04NO-L22 : NPN ou PNP à vérifier ; le symbole utilisé est un capteur inductif 3 fils générique.
-- **iCL57-23** : niveau d'entrée (5 V ou 24 V) et logique de ENA à vérifier.
-- **Symboles standard** de la collection QElectroTech pour Q0, F1, K1, S0, S1, S2, S3, bornes, terre, broche, ventilateur, capteurs et renvois. Les appareils sans symbole adapté (embase C14, alimentations Mean Well, variateur, PiBot, iCL57-23) sont dessinés comme des rectangles avec leurs bornes nommées.
+- **iCL57-23** : entrées 5 V seulement ; ENA non branché ; sens de ALM à tester.
+- **Symboles standard** de la collection QElectroTech pour Q0, F1, K1, S0, S1, S2, S3, bornes, terre, broche, ventilateur, capteurs et renvois. Les appareils sans symbole adapté (câble secteur, alimentations Mean Well, variateur, PiBot, iCL57-23) sont dessinés comme des rectangles avec leurs bornes nommées.
 - F1 est dessiné avec le symbole 2 pôles de la collection ; le disjoncteur réel est un 1P+N.
 - Les tableaux des folios 8 et 9 sont du texte simple (pas les tableaux automatiques de QElectroTech) : à mettre à jour à la main si le schéma change.
 - Schéma de principe, non certifié : tout le 230 V doit être contrôlé par un électricien avant la première mise sous tension.
@@ -113,3 +119,64 @@ Dessiné en pointillés, à monter plus tard :
 - **X5** : traversée USB vers le Pi.
 
 X4 (RJ45 Neutrik NE8FDX-P6) est ferme. Script et installation de la LED d'état : `electronique/raspberry_pi/`.
+
+## Rév. G du 20 déc. 2026 : abandonnée
+
+Elle mettait un mini PC (Shuttle DL40N) à la place du Raspberry Pi. jéjé y a renoncé le 22 déc. (PR #51, non fusionnée).
+
+## Rév. H du 22 déc. 2026 : relecture
+
+- **Folio 3, 4** : G2 (Mean Well HDR-60) est de classe II, sans borne de terre. PE2 et PE9 sont libres.
+- **Folio 5** : K1 a une varistance intégrée ([fiche Finder](https://cdn.findernet.com/app/uploads/IB2232EN.pdf)) : ni diode ni pont redresseur. Les boutons sont dans le pupitre.
+- **Folio 6** : l'AU et S3-2 sont fermés en marche, donc l'entrée PiBot est basse quand tout va bien : **pas de `:low`** dans FluidNC (l'ancienne note disait l'inverse). `:low` est pour un contact qui se ferme quand il agit. IN10 reçoit l'alarme des moteurs (`fault_pin`).
+- **Folio 7** : sortie ALM des quatre iCL57 câblée. Câble W4 en 5 × 0,34 : ALM- partage le GND avec PUL-, DIR- et ENA- (changé en rév. L). Un moteur en défaut se met en roue libre ; sur Y, l'autre moteur mettrait le portique de travers.
+- **Folio 8** : Vevor à la place du Huanyang, bornes et réglages de l'AT1-2200X ([notice](https://images.thdstatic.com/catalog/pdfImages/ef/ef937054-ec86-5557-9ccb-ccc21d8b8078.pdf)). **Le modèle reste à confirmer sur l'étiquette.**
+- **Folio 12 (nouveau)** : câble du pupitre W5 fil par fil, et bornier X7 des alarmes. La notice iCL57 ne dit pas si ALM est ouvert ou fermé au repos : test et câblage dans les deux cas.
+- À surveiller : l'entrée PiBot tire ≈ 10 mA (≈ 0,25 W), sous la charge minimale du bloc Finder 022.33 (1 W). En cas de fausses alarmes AU : 470 Ω 3 W entre +24 et IN8.
+- Pas mis à jour : `../schema_armoire_CNC.svg` (rév. F) et le plan d'implantation (boutons encore sur le flanc, X7 sur le rail 4 à ajouter).
+
+## Rév. I du 22 déc. 2026 : retour du Raspberry Pi, sans mini PC
+
+- **Folio 3** : X1:L3 / X1:N3 et l'alim G4 supprimées. X1 revient à 13 bornes.
+- **Folio 4** : G3 (DDR-15G-5, 24 V → 5 V) revient sur X3:10 / X3:20.
+- **Folio 10** : Raspberry Pi A2, réseau vers X4. Le bouton bleu **S4** n'est plus une option : appui court = allumer, appui de 3 s = éteindre (GPIO3). K2 allume sa LED 24 V (GPIO17). La diode V1 et les traversées USB X5 et HDMI X6 sont supprimées. Installation : `../raspberry_pi/`.
+- **Folio 12** : les fils 10 et 11 du pupitre vont au Pi (broches 5 et 6).
+
+## Rév. K du 22 déc. 2026 : bouton Pause / Reprise S5
+
+- **Folio 10** : S5 (Schneider XB5AA115, blanc, à rappel, 1 NO) entre **GPIO27 (broche 13)** et le GND du Pi. GPIO17 est déjà pris par la LED de S4.
+- **Folio 12** : fil 13 du câble W5 = GPIO27. Le GND passe par un pont S4:14 → S5:14 dans le pupitre. Restent 4 fils de réserve (14 à 17).
+- Appui court = pause, appui de 1 s = reprendre, géré par l'interface du Pi. Si le Pi est planté, S5 ne fait rien : **ce n'est pas un arrêt d'urgence**.
+- La boîte du pupitre (5 ou 6 trous) n'est pas encore choisie.
+- La lettre J est sautée : elle désigne l'option « prises », non retenue.
+
+## Rév. L du 24 déc. 2026 : alarmes moteurs en série, ENA non branché
+
+- **Folio 7** : câble W4 identique sur les 4 moteurs : PUL+, DIR+, GND (sur PUL-, avec un pont PUL- → DIR-), ALM+, ALM-. ENA+ et ENA- ne sont pas branchés : le moteur est toujours actif, on le relâche en coupant le 36 V.
+- **Folio 12** : alarmes en série sur X7 : IN10 → X → Y1 → Y2 → Z → GND IN, sans pont. `fault_pin` sans `:low`. Un fil coupé donne aussi l'alarme.
+- La notice iCL ne dit pas si ALM est fermé ou ouvert au repos. La [notice du CL57](https://www.steppermotor.fr/images/upload/File/CL57.pdf), de la même famille, dit basse impédance en marche normale : fermé est donc probable, pas prouvé. **Tester un moteur au multimètre (test diode) avant de relier X7.** S'il est ouvert au repos : variante en parallèle, tableau de droite du folio 12, `fault_pin` avec `:low`. Le câblage côté moteur ne change pas.
+- Les **4 bornes** de X7 suffisent dans les deux cas. En série, ALM- du moteur Z va directement au GND IN de la PiBot. En parallèle, il faut 2 ponts et 2 embouts doubles.
+- **Chute de tension (calculée, pas mesurée)** : chaque entrée PiBot a 2,2 kΩ en série ([wiki](https://wiki.pibot.com/doku.php?id=pibot_cnc_laser_series:v588_ultra:pinout_reference:start)). Avec 1,2 V perdus par sortie (hypothèse prudente, la notice ne donne pas la valeur), il reste (24 - 1,2 - 4,8) / 2,2 kΩ ≈ 8 mA, contre ≈ 10 mA sans rien. C'est largement assez, **si le cavalier SW-VCC est sur Vmot-Main (24 V)**. Sur 5 V, l'entrée pourrait ne rien lire.
+- En série, l'alarme est aussi active tant que le 36 V est coupé : voir `../commande_marche_arret.md`.
+
+## Rév. M du 24 déc. 2026 : arrivée 230 V par câble fixe
+
+- **Folio 3** : X0 n'est plus une embase C14, mais une rallonge T12 10 A coupée. On garde le côté avec la **fiche mâle**. Le câble entre par un presse-étoupe et va sans intermédiaire à Q0 (brun, bleu) et à X1:PE1 (vert-jaune).
+- Laisser le vert-jaune plus long que les deux autres dans l'armoire, mettre des embouts, et vérifier que le presse-étoupe serre bien la gaine.
+- **À lire sur la gaine avant de couper** : 3G1 mm² au minimum (F1 est un C10), 3G1,5 convient aussi, 0,75 non. Diamètre donné par jéjé le 25 déc. : 7 mm, donc presse-étoupe M16 (serrage 5–10 mm). Les fils internes de l'armoire restent en 1,5 mm².
+- Les limites ne changent pas : fiche T12 et F1 C10 = 10 A pour toute la machine. Tout le 230 V est à contrôler par un électricien avant la première mise sous tension.
+- L'embase C14 et le cordon T12 → C13, déjà achetés, ne servent plus.
+- **G1** : le schéma indiquait la XDR-240E-36, mais la commande Conrad payée contient la **XDR-480E-36** (36 V, 13,3 A). Corrigé aux folios 2, 4 et 11, le câblage ne change pas.
+
+## Rév. N du 24 déc. 2026 : sans Raspberry Pi, Pause et Play sur la PiBot
+
+La **rév. N est la version à câbler**. L'interface FigUI est dans la PiBot, le laptop s'y connecte en Wi-Fi.
+
+- **Retirés** : Raspberry Pi A2, alim G3 (DDR-15G-5), relais K2, résistance R1, traversée RJ45 X4. La PiBot n'a pas de prise réseau, X4 ne sert donc plus à rien. X5 (USB) n'était plus au schéma depuis la rév. I. Leur place dans l'armoire reste libre.
+- **Folio 6** : B5 et B6 ne sont pas montés. IN5 et IN6 vont aux boutons. X3:8, 9, 18 et 19 sont libres.
+- **Folio 10** : S5 blanc = Pause (IN5), S4 bleu = Play (IN6), contacts NO vers GND IN. La LED H4 est entre le +24 V et `io.5-MOS-GND`, sortie 24 V de la PiBot qui commute le **côté 0 V** ([wiki](https://wiki.pibot.com/doku.php?id=pibot_cnc_laser_series:v588_ultra:pinout_reference:start)). Elle s'allume en pause.
+- **Folio 12** : fil 7 = 0 V vers GND IN (il allait à X3:22), fil 10 = IN5, fil 11 = IN6, fil 12 = LED, fil 13 en réserve. X3:21 et X3:22 disparaissent.
+- La sortie io.5 était prévue pour le micro-brouillard (M8). S'il vient un jour, il faudra déplacer la LED ou ajouter un relais.
+- **L'antenne Wi-Fi au toit devient obligatoire**, car le coffret en acier bloque le Wi-Fi.
+- **Secours USB** : le laptop se branche sur le port CP2102 de la PiBot, armoire ouverte, donc Q0 sur OFF et 5 min d'attente. Si le Wi-Fi décroche souvent, une traversée USB sur le flanc évitera d'ouvrir (Neutrik NAUSB-W, même trou Ø 24 que X4). Rien à acheter avant les essais.
+- Numéros GPIO, réglages FluidNC et limites : `../commande_marche_arret.md`.

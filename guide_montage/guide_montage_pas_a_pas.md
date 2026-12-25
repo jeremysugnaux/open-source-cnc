@@ -1,6 +1,6 @@
 # Guide de montage pas à pas : de la réception des colis au premier usinage
 
-Rév. A, 10 déc. 2026. Pour la CNC Teys Cocset (version 900 mm, course 700 × 520 × 100) telle qu'elle est commandée dans ce fork : pièces JLCMC + JLCCNC, armoire Schneider 600 × 500, PiBot V5.88 Ultra (FluidNC), 4 moteurs Leadshine iCL57-23, broche 2,2 kW air + VFD Huanyang, Raspberry Pi 4 avec CNCjs.
+Rév. A, 10 déc. 2026. Pour la CNC Teys Cocset (version 900 mm, course 700 × 520 × 100) telle qu'elle est commandée dans ce fork : pièces JLCMC + JLCCNC, armoire Schneider 600 × 500, PiBot V5.88 Ultra (FluidNC), 4 moteurs Leadshine iCL57-23, broche 2,2 kW air + VFD Huanyang, interface FigUI en Wi-Fi.
 
 **Comment lire ce guide.** Il suit l'ordre du manuel de l'auteur (`Docs/CNC Assembly Manual - V1.0.pdf`, cité « manuel § x.y ») pour la mécanique, et nos documents pour tout ce que le manuel ne couvre pas (électricité, commande, mise en service). Il ne remplace pas le manuel : il dit **dans quel ordre** faire les choses, **quoi contrôler** et **où sont nos écarts**. Pour chaque étape de mécanique, ouvre la page du manuel indiquée et suis ses figures.
 
@@ -26,7 +26,7 @@ Légende : ☐ à cocher · ⚠️ point de sécurité ou piège · 🔧 outil �
 11. [Mise sous tension progressive](#11-mise-sous-tension-progressive)
 12. [FluidNC, moteurs, homing](#12-fluidnc-moteurs-homing)
 13. [Broche et variateur](#13-broche-et-variateur)
-14. [Raspberry Pi, CNCjs et pendant](#14-raspberry-pi-cncjs-et-pendant)
+14. [Interface FigUI et pendant](#14-interface-figui-et-pendant)
 15. [Premiers tests et premier usinage](#15-premiers-tests-et-premier-usinage)
 16. [Ensuite](#16-ensuite)
 17. [Annexes : couples, frein-filet, graisse, documents](#17-annexes)
@@ -107,7 +107,7 @@ Pour **chaque** pièce (manuel § 3.2) : géométrie générale, trous / lamages
 | ☐ | Contrôle |
 |---|---|
 | ☐ | Coffret **Schneider S3D NSYS3D7525P** H 700 × L 500 × P 250 (reçu le 17 déc., remplace le 600 × 500 prévu) : porte, joint, clés, **plaque de montage** et **plaque passe-câbles** présentes ; tôle non bosselée. Plaque de montage mesurée : **450 × 650** ✓ (plan rév. E). |
-| ☐ | Alims Mean Well **XDR-240E-36** et **HDR-60-24**, convertisseur **DDR-15G-5** |
+| ☐ | Alims Mean Well **XDR-240E-36** et **HDR-60-24** |
 | ☐ | **K1** Finder 22.32.0.024 + **bloc 022.33** ; boutons XB5AA31 (vert), XB5AA42 (rouge), **sélecteur XB5AD21 + bloc ZBE101** (S3, rév. F) ; Q0 TC-LW26-20 |
 | ☐ | Arrêt d'urgence Pizzato ES AC31003 + **2e bloc NF E2 CF01G2V1** ; noter le taraudage d'entrée du boîtier (M20 ou M16) |
 | ☐ | Disjoncteur **ABB SN201-C10** (1P+N, courbe C) — livraison annoncée vers le 20 janv. |
@@ -116,7 +116,7 @@ Pour **chaque** pièce (manuel § 3.2) : géométrie générale, trous / lamages
 | ☐ | 15 presse-étoupes M16 ; presse-étoupe **CEM M20 laiton** (Conrad ou AliExpress : en avoir **un**, plage de serrage compatible avec le Ø du câble 4G1) |
 | ☐ | Cosses (assortiment TC-12888380, œillets M6 / M8), rondelles éventail, 6 bornes PE Degson, embouts doubles, gaine thermo, repères |
 | ☐ | 16 vis fraisées Torx M5 × 12 DIN 965 (pour MP-018) |
-| ☐ | Support DIN Joy-it pour le Raspberry Pi |
+| ☐ | Support DIN Joy-it et DDR-15G-5 : plus utilisés (pas de Raspberry Pi), à garder |
 
 ### 1.4 PiBot (contrôleur)
 
@@ -143,11 +143,11 @@ Pour **chaque** pièce (manuel § 3.2) : géométrie générale, trous / lamages
 |---|---|
 | ☐ | **Bride** : 2 rangées de 4 trous, **entraxe des rangées 95 mm, pas 35 mm**, passages pour M6 (posée à blanc sur MP-014 : les 8 trous doivent tomber en face). |
 | ☐ | La broche tourne à la main, sans point dur ni jeu ; flèche du sens de rotation repérée. |
-| ☐ | VFD Huanyang 2,2 kW, entrée 220–230 V monophasé, **notice** (paramètres PD…), connecteur côté broche (prise aviation) ; pinces ER20 + écrou + clé (sinon à commander). |
+| ☐ | VFD Vevor 2,2 kW (modèle AT1-2200X à confirmer sur l'étiquette), entrée 220–230 V monophasé, **notice** (paramètres P…), connecteur côté broche (prise aviation) ; pinces ER20 + écrou + clé (sinon à commander). |
 
 ### 1.7 Ce qui n'est pas encore commandé (rappel)
 
-- **Câbles de chaîne** (UNITRONIC FD CY 4 × 0,25 ≈ 25 m, ÖLFLEX FD 810 2 × 1 ≈ 15 m) : à mesurer pendant le § 5.4, puis commander tout de suite chez Conrad (sans eux, pas de mise en route).
+- **Câbles de chaîne** (UNITRONIC FD CY 5 × 0,34 ≈ 14 m, ÖLFLEX FD 810 2 × 1 ≈ 15 m) : à mesurer pendant le § 5.4, puis commander tout de suite chez Conrad (sans eux, pas de mise en route).
 - Broche + VFD si pas encore fait ; fraises, plateau martyr, bridage, palpeur, aspiration : `achats/checklist_finale.md` § 5.
 
 ---
@@ -318,8 +318,8 @@ Pour X, Y1, Y2 avec **MP-009**, pour Z avec **MP-015** :
 Dès que les chaînes sont posées :
 
 1. ☐ Avec une ficelle, suivre le trajet réel de chaque câble, **portique et chariot en bout de course défavorable**, depuis la future position de l'armoire (§ 6) jusqu'à chaque moteur / capteur. Ajouter ≈ 0,5 m par câble (boucle dans l'armoire, raccordement).
-2. ☐ Liste à mesurer : 4 alim moteurs (FD 810 2 × 1), 4 signaux moteurs (UNITRONIC FD CY 4 × 0,25), 6 capteurs (câble d'origine si le capteur est fixe sur le bâti, UNITRONIC s'il bouge avec le portique ou le chariot), **arrêt d'urgence** déporté (UNITRONIC, 4 fils pour 2 NF), palpeur plus tard. Broche : le 5 m 4G1 suffit-il ?
-3. ☐ Commander chez Conrad (n° 609214 et 600775), avec 10 % de marge.
+2. ☐ Liste à mesurer : 4 alim moteurs (FD 810 2 × 1), 4 signaux moteurs (UNITRONIC FD CY 5 × 0,34), 6 capteurs (câble d'origine si le capteur est fixe sur le bâti, UNITRONIC s'il bouge avec le portique ou le chariot), **arrêt d'urgence** déporté (UNITRONIC, 4 fils pour 2 NF), palpeur plus tard. Broche : le 5 m 4G1 suffit-il ?
+3. ☐ Commander chez Conrad (n° 609288 et 600775), avec 10 % de marge.
 
 ### 5.5 Capteurs de fin de course (non couverts par le manuel)
 
@@ -392,8 +392,8 @@ Dès que les chaînes sont posées :
    | U1 VFD Vevor 125 × 186 × 126 | centre x 80, y 203 | x 17,5 → 142,5, y 110 → 296 | entraxe à mesurer à réception |
 
    Rails : 1188 mm dans 2 × 1 m (420 + 256 + 256 | 256). Goulottes (35 de large) : 1650 mm dans 2 × 1 m (GT1 + GT3 | GT2 + GV). Câbles PiBot → machine : sortie gauche du boîtier, GV, enjambent le rail nu sous la GV, GT3, presse-étoupes M16 du fond. Avant de visser GT1 et GT3, repérer les 4 trous de fixation de la plaque et entailler le fond de la goulotte s'ils tombent dessous.
-2. ☐ **Rail 1** : G1 XDR-240E-36, G2 HDR-60-24, F1 C10, K1 + bloc 022.33, G3 DDR-15G-5, avec butées. Respecter les dégagements des alims (40 mm dessus, 20 mm dessous).
-3. ☐ **Rail 2** : PiBot dans son boîtier (+ carte relais). **Rail 4** : Raspberry Pi sur son support DIN.
+2. ☐ **Rail 1** : G1 XDR-240E-36, G2 HDR-60-24, F1 C10, K1 + bloc 022.33, avec butées. Respecter les dégagements des alims (40 mm dessus, 20 mm dessous).
+3. ☐ **Rail 2** : PiBot dans son boîtier (+ carte relais). **Rail 4** : libre (plus de Raspberry Pi).
 4. ☐ **Rail 3** : X1 (230 V + PE) à gauche, puis rail nu sous la GV (x 117–195, butée de chaque côté), puis X3 (24 V), X2 (36 V), PE blindages, couvercles ; une butée entre chaque groupe (partagée). Gris = L, +24, +36 (repérer les + avec les étiquettes) ; bleus = N, 0 V ; vert-jaune = PE ; 6 bornes PE Degson pour les blindages.
 5. ☐ **VFD** U1 (Vevor 125 × 186 × 126) dans sa colonne (x 17,5–142,5, y 110–296) : 80 mm libres dessus, ≈ 240 dessous (convection).
 6. ☐ Remettre la plaque dans le coffret (écrous sur les goujons).
@@ -410,10 +410,10 @@ Règles : **embout serti sur chaque fil souple**, embouts doubles quand deux fil
 2. ☐ Châssis de la machine : fil vert-jaune **2,5 mm²** jusqu'au bornier PE (PE7).
 3. ☐ **0 V du 24 V relié au PE en un seul point** (PELV, X1:PE8 au schéma), nulle part ailleurs.
 
-### 8.2 Puissance 230 V (schéma rév. F, folio 3 du QET)
+### 8.2 Puissance 230 V (schéma rév. H, folio 3 du QET)
 
 1. ☐ C14 (X0) → Q0 (L et N) → F1 C10 → X1.
-2. ☐ X1 → **G2 24 V directement** (avant K1 : PiBot, Pi, capteurs, ventilateur restent alimentés).
+2. ☐ X1 → **G2 24 V directement** (avant K1 : PiBot, capteurs, ventilateur restent alimentés).
 3. ☐ X1 → **K1** (pôles de puissance) → **G1 36 V** et **VFD U1** (L, N, PE).
 4. ☐ Cosses 230 V de la C14 sous gaine thermo.
 
@@ -421,17 +421,19 @@ Règles : **embout serti sur chaque fil souple**, embouts doubles quand deux fil
 
 📄 `electronique/commande_marche_arret.md` (rév. F) et schéma folios 4 à 6.
 
-1. ☐ G2 → X3 (+24 / 0 V) → PiBot (alim), G3 DDR-15G-5 (→ Pi en 5 V), ventilateur E1, capteurs, pendant.
+1. ☐ G2 → X3 (+24 / 0 V) → PiBot (alim), ventilateur E1, capteurs, pendant.
 2. ☐ G1 → X2 (+36 / 0 V) pour les 4 moteurs (chute de FD 810 2 × 1 entre G1 et X2).
 3. ☐ Chaîne de la bobine K1 : +24 → **S0 NF 11-12 (AU)** → **S2 Arrêt NF** → [**S1 Marche NO** en parallèle avec **K1 13-14** (auto-maintien)] → bobine K1 → 0 V.
-4. ☐ Entrée AU de la PiBot (IN8 au schéma) : **S0 21-22 en série avec K1 23-24** entre l'entrée et COM.
-5. ☐ Sélecteur broche **S3** : S3-1 (13-14) en série entre le relais NO de la PiBot et **FOR** du VFD ; S3-2 (23-24) vers l'entrée « porte » (IN9).
-6. ☐ Commande du VFD (câble W1 UNITRONIC) : FOR / DCM (marche), VI / ACM (consigne 0–10 V) depuis la sortie broche de la PiBot. Blindage au PE côté armoire.
+4. ☐ Entrée AU de la PiBot (IN8 au schéma) : **S0 21-22 en série avec K1 23-24** entre l'entrée et GND IN (0 V).
+5. ☐ Sélecteur broche **S3** : S3-1 (13-14) en série entre le relais NO de la PiBot et la borne **X4** (marche avant) du VFD ; S3-2 (23-24) vers l'entrée « porte » (IN9).
+6. ☐ ⚠️ Lire d'abord l'étiquette du VFD. Vevor AT1-2200X (câble W1 UNITRONIC) : X4 / COM (marche), VL1 / COM (consigne 0–10 V) depuis la sortie broche de la PiBot. Blindage au PE côté armoire.
 7. ☐ ⚠️ Avant de câbler les entrées PiBot : vérifier sur le **wiki PiBot** le connecteur réel (Signal / GND / SW-VCC), le **cavalier SW-VCC** (→ 24 V) et que les entrées acceptent **NPN ou contact sec** (pas PNP).
 
-### 8.4 Raspberry Pi
+### 8.4 Boutons Pause et Play, antenne Wi-Fi
 
-1. ☐ G3 (5 V) → Pi (câble USB-C ou bornier vers USB-C), USB-A → USB-C court avec ferrite vers le port **CP2102** de la PiBot, câble réseau vers la traversée RJ45 X4. 📄 `electronique/raspberry_pi.md`.
+1. ☐ **S5 Pause** (blanc) entre IN5 et GND IN, **S4 Play** (bleu) entre IN6 et GND IN, par le câble du pupitre W5 (fil par fil : folio 12 du QET).
+2. ☐ **LED de S4** : + pris sur S0:11 (+24 V) dans le pupitre, − vers `io.5-MOS-GND` de la PiBot. Ne jamais mettre le +24 V en direct sur cette borne. 📄 folio 10 du QET, `electronique/commande_marche_arret.md`.
+3. ☐ **Antenne** : câble IPEX → SMA de la PiBot jusqu'au toit du coffret. Obligatoire, l'acier bloque le Wi-Fi.
 
 ---
 
@@ -441,7 +443,7 @@ Règles : **embout serti sur chaque fil souple**, embouts doubles quand deux fil
 
 1. ☐ Câbles « spécial chaîne » seulement dans les chaînes. Les poser **à plat, sans croisement ni torsion**, les plus lourds (broche) sur les côtés, ne pas dépasser ≈ 60 % de remplissage, et laisser du mou au fond de la boucle.
 2. ☐ Séparer le câble **broche** (puissance VFD, parasites) des câbles signaux autant que possible (compartiments ou côtés opposés de la chaîne).
-3. ☐ **Moteurs** : alim FD 810 2 × 1 (36 V) et signaux UNITRONIC 4 × 0,25 (PUL, DIR, ENA, commun). Le niveau des entrées iCL57 (5 V ou 24 V) et la logique ENA sont **à vérifier sur la notice iCL57** avant de brancher.
+3. ☐ **Moteurs** : alim FD 810 2 × 1 (36 V) et signaux UNITRONIC 5 × 0,34 (PUL+, DIR+, commun, ALM+, ALM-), identique sur les 4 moteurs. Côté moteur : commun sur PUL-, avec un pont PUL- → DIR- (embout double) ; ENA non branché. Entrées iCL57 en **5 V seulement**, jamais 24 V. Alarmes ALM → X7 → IN10 : **tester un moteur avant de relier X7** (folio 12 du QET).
 4. ☐ **Blindages** : signaux moteurs, capteurs et AU → tresse sur les bornes PE Degson **côté armoire seulement**. Câble broche 4G1 → tresse reprise **à 360° dans le M20 CEM** côté armoire et, si le connecteur le permet, côté broche ; le vert-jaune au PE du VFD et de la broche.
 5. ☐ Capteurs : brun → SW-VCC (+24), bleu → GND, noir → signal (capteurs NPN). Un M16 par câble.
 6. ☐ Arrêt d'urgence S0 déporté sur la machine, accessible depuis la position de travail : 2 NF (vers bobine K1 et vers la PiBot).
@@ -462,7 +464,7 @@ Avec le multimètre, **cordon secteur débranché** :
 | ☐ | Vis des borniers et des appareils resserrées (les push-in : tirer sur chaque fil) | — |
 | ☐ | Pas de copeaux, chutes de fil, vis dans le coffret | — |
 
-☐ ⚠️ **Contrôle par l'électricien** : présenter le schéma rév. F imprimé, la liste des bornes (folio 9 du QET) et l'armoire ouverte. Il mesure l'isolement, la continuité de terre, la boucle de défaut et vérifie le comportement du disjoncteur différentiel de la prise (un VFD peut faire déclencher un FI 30 mA : on en parle avec lui, on ne le contourne pas).
+☐ ⚠️ **Contrôle par l'électricien** : présenter le schéma rév. H imprimé, la liste des bornes (folio 9 du QET) et l'armoire ouverte. Il mesure l'isolement, la continuité de terre, la boucle de défaut et vérifie le comportement du disjoncteur différentiel de la prise (un VFD peut faire déclencher un FI 30 mA : on en parle avec lui, on ne le contourne pas).
 
 ---
 
@@ -472,10 +474,10 @@ Avec le multimètre, **cordon secteur débranché** :
 
 | Étape | ☐ | Montage | Ce qu'on vérifie |
 |---|---|---|---|
-| 1 | ☐ | **Moteurs, broche et PiBot débranchés** (connecteurs sortis), Pi débranché | Q0 sur ON : ventilateur tourne, **24 V** sur X3 (G2), **5 V** en sortie G3 |
+| 1 | ☐ | **Moteurs, broche et PiBot débranchés** (connecteurs sortis) | Q0 sur ON : ventilateur tourne, **24 V** sur X3 (G2) |
 | 2 | ☐ | idem | **Marche** : K1 colle et **reste collé** (auto-maintien), **36 V** sur X2, le VFD s'allume |
 | 3 | ☐ | idem | **Arrêt** : K1 retombe, 36 V et VFD coupés, 24 V toujours là. **AU** enfoncé : Marche ne colle plus. AU relâché (rotation) : Marche refonctionne. Coupure Q0 puis ON : rien ne redémarre seul |
-| 4 | ☐ | Brancher la **PiBot** (et le Pi) | LED de la PiBot, port USB vu par le PC ou le Pi |
+| 4 | ☐ | Brancher la **PiBot** | LED de la PiBot, port USB vu par le PC. Essayer S5 Pause, S4 Play et la LED (folio 10) |
 | 5 | ☐ | Brancher **un seul moteur** (X) | Voir § 12 |
 | 6 | ☐ | Les autres moteurs un par un | Voir § 12 |
 | 7 | ☐ | Broche | Voir § 13 |
@@ -495,7 +497,7 @@ Avec le multimètre, **cordon secteur débranché** :
    - `control:` `reset_pin` (AU : S0 21-22 + K1 23-24) et `safety_door_pin` (S3-2), polarités à régler à l'essai.
    - Sortie broche : relais (FOR via S3) + 0–10 V (consigne de vitesse), `speed_map` 0 → 24 000 tr/min.
    - Pendant : `uart1` + `uart_channel1` (RJ12).
-3. ☐ Vérifier les entrées **moteurs débranchés** : commande `?` (ou WebUI). Approcher une pièce métallique de chaque capteur → l'état change (`Pn:X`, `Y`, `Z`…). AU → alarme. S3 sur OUTIL → état « Door ». Corriger les polarités (`:low`) si inversé.
+3. ☐ Vérifier les entrées **moteurs débranchés** : commande `?` (ou WebUI). Approcher une pièce métallique de chaque capteur → l'état change (`Pn:X`, `Y`, `Z`…). AU → alarme. S3 sur OUTIL → état « Door ». AU et S3 (contacts NF ou fermés en marche) : sans `:low`. Corriger si inversé.
 
 ### 12.2 Premier moteur (X)
 
@@ -529,7 +531,7 @@ Avec le multimètre, **cordon secteur débranché** :
 
 📄 Notice du VFD livré · `achats/notes_broche.md` · schéma folio 8.
 
-1. ☐ **Paramètres du VFD** avant de brancher la broche (valeurs courantes pour Huanyang + broche 2,2 kW 400 Hz, **à confirmer avec la notice et la plaque de la broche**) : fréquence max 400 Hz, fréquence de base 400 Hz, fréquence min ≈ 100 à 120 Hz (une broche refroidie par air chauffe à bas régime), tension 220 V, courant nominal de la broche, 2 pôles, rampes 5 à 10 s, **marche par bornes** (FOR) et **consigne par entrée analogique** 0–10 V.
+1. ☐ **Paramètres du VFD** avant de brancher la broche (sur un Vevor AT1-2200X : P11 = 2, P10 = 2, P65 = 1 ; valeurs courantes pour une broche 2,2 kW 400 Hz, **à confirmer avec la notice et la plaque de la broche**) : fréquence max 400 Hz, fréquence de base 400 Hz, fréquence min ≈ 100 à 120 Hz (une broche refroidie par air chauffe à bas régime), tension 220 V, courant nominal de la broche, 2 pôles, rampes 5 à 10 s, **marche par bornes** (FOR) et **consigne par entrée analogique** 0–10 V.
 2. ☐ Brancher la broche **hors tension** (K1 retombé, Q0 sur OFF).
 3. ☐ Premier essai : S3 sur USINAGE, `M3 S6000` (bas régime). ⚠️ **Sens de rotation** : celui de la flèche de la broche (en général horaire vu de dessus, le ventilateur en dépend). S'il est faux : tout couper et inverser deux phases U/V côté VFD, ou par paramètre.
 4. ☐ Montée en régime par paliers jusqu'à 24 000, 10 à 15 min (rodage) ; contrôler que la vitesse affichée par le VFD suit la consigne (0–10 V).
@@ -538,10 +540,10 @@ Avec le multimètre, **cordon secteur débranché** :
 
 ---
 
-## 14. Raspberry Pi, CNCjs et pendant
+## 14. Interface FigUI et pendant
 
-1. ☐ Pi 4 : Raspberry Pi OS (Lite suffit), réseau en Ethernet, **CNCjs** installé. Port `/dev/ttyUSB0` (CP2102), contrôleur **Grbl**, 115 200 bauds. 📄 `electronique/raspberry_pi.md`.
-2. ☐ Tester depuis le PC ou la tablette : état, jog, homing depuis CNCjs.
+1. ☐ **FigUI** installé dans la PiBot, laptop connecté en Wi-Fi. En secours : laptop en USB sur le port CP2102 (Q0 sur OFF et 5 min d'attente avant d'ouvrir l'armoire).
+2. ☐ Tester depuis le PC ou la tablette : état, jog, homing. Broche en marche, vérifier que le Wi-Fi ne décroche pas.
 3. ☐ Pendant (quand il est fait) sur le RJ12 : jogs et zéro ; FluidNC refuse les jogs pendant un programme, pas de conflit. 📄 `electronique/pendant/` (PR #21 / #22).
 
 ---
