@@ -1,4 +1,4 @@
-"""Plan d'implantation de l'armoire CNC (rév. K, coffret Schneider Spacial S3D H 700 × L 500 × P 250, plaque mesurée 450 × 650).
+"""Plan d'implantation de l'armoire CNC (rév. L, coffret Schneider Spacial S3D H 700 × L 500 × P 250, plaque mesurée 450 × 650).
 
 Usage : python3 electronique/sources/implant.py electronique/implantation_armoire_CNC.svg
 """
@@ -12,8 +12,8 @@ RD = "#c62828"; BL = "#1565c0"; GY = "#2e7d32"; OR = "#ef6c00"; PU = "#6a1b9a"; 
 k = 1.25  # px par mm (vues de face et flancs)
 
 s.text(20, 36, "Armoire électrique CNC : plan d'implantation (plaque de montage, flancs, fond)", 24, bold=True)
-s.text(20, 60, "Rév. K du 25 déc. 2026 · coffret Schneider Spacial S3D H 700 × L 500 × P 250 (NSYS3D7525P) · "
-       "plaque fournie MESURÉE 450 × 650 · boutons dans le pupitre · bornier X7 ajouté (rail 4) · 1 mm = 1,25 px, cotes en mm · Q0 à GAUCHE SOUS LE VENTILATEUR, 230 V par le DESSOUS · remplace les rév. E à J",
+s.text(20, 60, "Rév. L du 25 déc. 2026 · coffret Schneider Spacial S3D H 700 × L 500 × P 250 (NSYS3D7525P) · "
+       "plaque fournie MESURÉE 450 × 650 · boutons dans le pupitre · bornier X7 ajouté (rail 4) · 1 mm = 1,25 px, cotes en mm · Q0 à GAUCHE SOUS LE VENTILATEUR, 230 V par le DESSOUS · remplace les rév. E à K",
        14, fill="#555")
 
 # ------------------------------------------------------------------ VUE DE FACE
@@ -124,9 +124,9 @@ T(80, 414, "(ventilateur en face, flanc gauche)", 9, anchor="middle", fill=OR)
 # corps de Q0 et câble X0 vus de face (le flanc gauche du coffret est à x = -25, son fond à y = 675)
 R(-25, 498.5, 44, 43, fill="#ffeb3b", stroke=RD, sw=1.5); T(-3, 524, "Q0", 12, anchor="middle", bold=True)
 R(-25, 391, 40.5, 68, fill="none", stroke="#777", sw=1, dash="4,3"); T(3, 429, "E1", 11, anchor="middle", fill="#777")
-s.pl([P(102, 675), P(102, 655), P(-16, 655), P(-16, 541.5)], RD, 3)
+s.pl([P(90, 675), P(90, 655), P(-16, 655), P(-16, 541.5)], RD, 3)
 s.pl([P(19, 512), P(155, 512)], RD, 2)
-T(26, 507, "Q0 → GV → F1", 10, fill=RD, bold=True); T(108, 666, "X0 230 V", 11, fill=RD, bold=True)
+T(26, 507, "Q0 → GV → F1", 10, fill=RD, bold=True); T(96, 666, "X0 230 V", 11, fill=RD, bold=True)
 
 def hdim(x1, x2, y, t):
     a, b = P(x1, y); c, d = P(x2, y)
@@ -283,5 +283,5 @@ s.lines(NX, NY + 22, [
     "• PE : bornes PE de X1 + goujon de terre du coffret + tresse de porte.",
     "  Blindages : barrette de terre dans la place libre du rail 3.",
     "• Tout le 230 V à faire contrôler par un électricien avant la mise sous tension."], 12, lh=17)
-s.text(20, H - 15, "Plan de principe à l'échelle, non certifié. Repères identiques au schéma électrique (electronique/qet, rév. N). Rév. K : Q0 au flanc gauche sous le ventilateur, X0 au fond ; rails et goulottes identiques à la rév. E ; plaque de montage inchangée depuis la rév. I.", 11, fill="#777", italic=True)
+s.text(20, H - 15, "Plan de principe à l'échelle, non certifié. Repères identiques au schéma électrique (electronique/qet, rév. N). Rév. L : passe-câbles symétrique ; Q0 au flanc gauche sous le ventilateur, X0 au fond ; rails et goulottes identiques à la rév. E ; plaque de montage inchangée depuis la rév. I.", 11, fill="#777", italic=True)
 s.save(sys.argv[1])

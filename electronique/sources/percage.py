@@ -10,12 +10,15 @@ RD, BL, GY, OR, PU, DK = "#c62828", "#1565c0", "#2e7d32", "#ef6c00", "#6a1b9a", 
 
 # Plaque passe-câbles, vue de l'intérieur : x depuis le bord gauche, y depuis le bord du fond (mm)
 # (repère, x, y, Ø perçage, Ø écrou, couleur, percer maintenant ?)
+# Symétrique : 9 colonnes tous les 45 mm autour du milieu (222,5), rangées à 40 et 90 (40 mm de marge devant et derrière).
+COL = [222.5 + 45 * n for n in range(-4, 5)]
 FOND = (
-    [("W2", 45, 40, 20.5, 26, PU, True)]
-    + [("36 " + t, 110 + 30 * i, 40, 16.2, 22, OR, True) for i, t in enumerate(("X", "Y1", "Y2", "Z"))]
-    + [("S " + t, 270 + 30 * i, 40, 16.2, 22, BL, True) for i, t in enumerate(("X", "Y1", "Y2", "Z"))]
-    + [("PE", 45, 92, 6.5, 12, GY, True), ("X0", 100, 92, 16.2, 22, RD, True), ("W5", 170, 92, 20.5, 26, DK, True), ("B7", 240, 92, 16.2, 22, RD, True)]
-    + [("B%d" % (i + 1), 270 + 30 * i, 92, 16.2, 22, GY, True) for i in range(4)]
+    [("W2", COL[0], 40, 20.5, 26, PU, True)]
+    + [("36 " + t, COL[1 + i], 40, 16.2, 22, OR, True) for i, t in enumerate(("X", "Y1", "Y2", "Z"))]
+    + [("S " + t, COL[5 + i], 40, 16.2, 22, BL, True) for i, t in enumerate(("X", "Y1", "Y2", "Z"))]
+    + [("PE", COL[0], 90, 6.5, 12, GY, True), ("X0", COL[1], 90, 16.2, 22, RD, True),
+       ("W5", COL[2], 90, 20.5, 26, DK, True), ("B7", COL[3], 90, 16.2, 22, RD, True)]
+    + [("B%d" % (i + 1), COL[5 + i], 90, 16.2, 22, GY, True) for i in range(4)]
 )
 
 
@@ -32,43 +35,44 @@ def dessin(sortie):
             s.text(x1 - 6, (y1 + y2) / 2, t, 12, anchor="middle", rot=-90)
 
     s.text(30, 40, "Plan de perçage du coffret CNC", 24, bold=True)
-    s.text(30, 64, "Rév. H du 25 déc. 2026 (Q0 à GAUCHE SOUS LE VENTILATEUR, 230 V par le DESSOUS, remplace les rév. A à G) · coffret Schneider S3D 700 × 500 × 250 · cotes en mm · d'accord avec le schéma rév. N et l'implantation rév. K · avant de percer : pièce en main, monter à blanc", 13, fill="#555")
+    s.text(30, 64, "Rév. I du 25 déc. 2026 (Q0 à GAUCHE SOUS LE VENTILATEUR, 230 V par le DESSOUS, remplace les rév. A à H) · coffret Schneider S3D 700 × 500 × 250 · cotes en mm · d'accord avec le schéma rév. N et l'implantation rév. L · avant de percer : pièce en main, monter à blanc", 13, fill="#555")
 
     # ---------------------------------------------------------------- plaque passe-câbles
     X, Y, k = 110, 190, 2.2
     s.text(30, 110, "1. Plaque passe-câbles (dessous) : plaque sortie, face INTÉRIEURE vers toi, bord du fond en haut", 17, bold=True)
-    s.text(30, 130, "Plaque 445 × 130 : confirmée par jéjé le 25 déc. Garder au moins 25 mm entre un centre et le bord.", 12, fill=GY)
+    s.text(30, 130, "Plaque 445 × 130 : confirmée par jéjé le 25 déc. Tracer le MILIEU (222,5), puis un trou tous les 45 mm de chaque côté. Chiffres noirs : mm depuis le bord gauche.", 12, fill=GY)
     s.rect(X, Y, 445 * k, 130 * k, fill="#f5f5f5", stroke=DK, sw=2, rx=3)
-    s.text(X + 222 * k, Y + 14, "bord côté FOND (plaque de montage)", 11, anchor="middle", fill="#777")
-    s.text(X + 222 * k, Y + 130 * k - 6, "bord côté PORTE", 11, anchor="middle", fill="#777")
+    s.text(X + 228 * k, Y + 14, "bord côté FOND (plaque de montage)", 11, anchor="start", fill="#777")
+    s.text(X + 252 * k, Y + 130 * k - 6, "bord côté PORTE", 11, anchor="middle", fill="#777")
     s.text(X + 4, Y + 130 * k - 6, "GAUCHE du coffret", 11, fill="#777"); s.text(X + 445 * k - 4, Y + 130 * k - 6, "DROITE", 11, anchor="end", fill="#777")
-    for y in (40, 92): s.pl([(X, Y + y * k), (X + 445 * k, Y + y * k)], "#bbb", 1, dash="12,4,3,4")
+    for y in (40, 90): s.pl([(X, Y + y * k), (X + 445 * k, Y + y * k)], "#bbb", 1, dash="12,4,3,4")
     for nom, x, y, d, ec, c, oui in FOND:
         a, b = X + x * k, Y + y * k
         s.circle(a, b, ec / 2 * k, fill="#fff", stroke="#90a4ae", sw=1, dash="3,3")
         s.circle(a, b, d / 2 * k, fill="#fff", stroke=c, sw=2.2, dash=None if oui else "5,4")
         s.pl([(a - 5, b), (a + 5, b)], c, 1); s.pl([(a, b - 5), (a, b + 5)], c, 1)
         s.text(a, b - ec / 2 * k - 5, nom, 13, anchor="middle", bold=True, fill=c)
-        s.text(a, b + ec / 2 * k + 14, str(x), 12, anchor="middle", bold=True)
+        s.text(a, b + ec / 2 * k + 14, ("%g" % x).replace(".", ","), 12, anchor="middle", bold=True)
     s.text(X, Y - 8, "x = 0", 12, anchor="middle")
-    cote(X - 22, Y, X - 22, Y + 40 * k, "40"); cote(X - 48, Y, X - 48, Y + 92 * k, "92")
+    cote(X - 22, Y, X - 22, Y + 40 * k, "40"); cote(X - 48, Y, X - 48, Y + 90 * k, "90")
+    xm = X + 222.5 * k; s.pl([(xm, Y - 4), (xm, Y + 130 * k)], "#bbb", 1, dash="12,4,3,4"); s.text(xm, Y - 9, "milieu 222,5", 12, anchor="middle", bold=True)
     cote(X, Y + 130 * k + 20, X + 445 * k, Y + 130 * k + 20, "445")
     y0 = Y + 130 * k + 46
     for j, h in zip((0, 130, 420, 500, 600), ("Repère", "x (mm, depuis la gauche)", "y", "Ø trou", "Pour")): s.text(110 + j, y0, h, 12, bold=True)
-    lignes = [("W2", "45", "40", "20,5", "Câble de la broche : presse-étoupe CEM M20 laiton, peinture grattée sous l'écrou", PU),
-              ("36 X, Y1, Y2, Z", "110 · 140 · 170 · 200", "40", "16,2", "36 V des moteurs (4 × M16)", OR),
-              ("S X, Y1, Y2, Z", "270 · 300 · 330 · 360", "40", "16,2", "Signaux blindés des moteurs (4 × M16)", BL),
-              ("PE", "45", "92", "6,5", "Boulon M6, terre de la machine (métal gratté, rondelle éventail), relié à X1:PE7", GY),
-              ("X0", "100", "92", "16,2", "Câble 230 V fixe : presse-étoupe M16 (serre 5 à 10). Lire la gaine : 3G1 au minimum", RD),
-              ("W5", "170", "92", "20,5", "Câble du pupitre : presse-étoupe M20 en plastique", DK),
-              ("B7", "240", "92", "16,2", "Palpeur (1 × M16)", RD),
-              ("B1 à B4", "270 · 300 · 330 · 360", "92", "16,2", "Capteurs X, Y1, Y2, Z (4 × M16)", GY)]
+    lignes = [("W2", "42,5", "40", "20,5", "Câble de la broche : presse-étoupe CEM M20 laiton, peinture grattée sous l'écrou", PU),
+              ("36 X, Y1, Y2, Z", "87,5 · 132,5 · 177,5 · 222,5", "40", "16,2", "36 V des moteurs (4 × M16)", OR),
+              ("S X, Y1, Y2, Z", "267,5 · 312,5 · 357,5 · 402,5", "40", "16,2", "Signaux blindés des moteurs (4 × M16)", BL),
+              ("PE", "42,5", "90", "6,5", "Boulon M6, terre de la machine (métal gratté, rondelle éventail), relié à X1:PE7", GY),
+              ("X0", "87,5", "90", "16,2", "Câble 230 V fixe : presse-étoupe M16 (serre 5 à 10). Lire la gaine : 3G1 au minimum", RD),
+              ("W5", "132,5", "90", "20,5", "Câble du pupitre : presse-étoupe M20 en plastique", DK),
+              ("B7", "177,5", "90", "16,2", "Palpeur (1 × M16)", RD),
+              ("B1 à B4", "267,5 · 312,5 · 357,5 · 402,5", "90", "16,2", "Capteurs X, Y1, Y2, Z (4 × M16)", GY)]
     for i, (r_, x_, y_, d_, t_, c_) in enumerate(lignes):
         for j, v in zip((0, 130, 420, 500, 600), (r_, x_, y_, "Ø " + d_, t_)):
             s.text(110 + j, y0 + 20 + 18 * i, v, 12, bold=(j == 0), fill=c_ if j == 0 else "#222")
     s.lines(110, y0 + 20 + 18 * 9 + 6, [
         "M16 : 14 utilisés sur les 15 achetés, câble 230 V compris. M20 en plastique : 2 sur 4 (pupitre, un à chaque bout).",
-        "Entraxe 30 mm : contrôler que la clé passe entre deux écrous. Un trou percé et pas utilisé doit être bouché.",
+        "17 trous : 14 × Ø 16,2 + 2 × Ø 20,5 + 1 × Ø 6,5. Rien au milieu de la rangée 90. Un trou percé et pas utilisé doit être bouché.",
         "Serrage : mesurer le câble du capteur. Plus fin que la plage du presse-étoupe : une épaisseur de gaine thermo."], 12, lh=17)
 
     # ---------------------------------------------------------------- flancs
