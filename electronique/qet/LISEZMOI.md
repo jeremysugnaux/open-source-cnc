@@ -163,7 +163,7 @@ Elle mettait un mini PC (Shuttle DL40N) à la place du Raspberry Pi. jéjé y a 
 
 - **Folio 3** : X0 n'est plus une embase C14, mais une rallonge T12 10 A coupée. On garde le côté avec la **fiche mâle**. Le câble entre par un presse-étoupe et va sans intermédiaire à Q0 (brun, bleu) et à X1:PE1 (vert-jaune).
 - Laisser le vert-jaune plus long que les deux autres dans l'armoire, mettre des embouts, et vérifier que le presse-étoupe serre bien la gaine.
-- **À confirmer avant de couper** : 3G1,5 mm² imprimé sur la gaine, et le diamètre extérieur, qui décide du presse-étoupe.
+- **À lire sur la gaine avant de couper** : 3G1 mm² au minimum (F1 est un C10), 3G1,5 convient aussi, 0,75 non. Diamètre donné par jéjé le 25 déc. : 7 mm, donc presse-étoupe M16 (serrage 5–10 mm). Les fils internes de l'armoire restent en 1,5 mm².
 - Les limites ne changent pas : fiche T12 et F1 C10 = 10 A pour toute la machine. Tout le 230 V est à contrôler par un électricien avant la première mise sous tension.
 - L'embase C14 et le cordon T12 → C13, déjà achetés, ne servent plus.
 - **G1** : le schéma indiquait la XDR-240E-36, mais la commande Conrad payée contient la **XDR-480E-36** (36 V, 13,3 A). Corrigé aux folios 2, 4 et 11, le câblage ne change pas.

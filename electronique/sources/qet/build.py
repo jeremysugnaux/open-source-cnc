@@ -29,9 +29,9 @@ COMING = std(A + "100_folio_referencing/01coming_arrow.elmt")
 BR, BL, GN, RD, DB, OR, VI, BK = "#8b4513", "#1e50dc", "#2e8b57", "#d00000", "#303030", "#e07000", "#7b1fa2", "#000000"
 
 # --------------------------------------------------------------- éléments dessinés
-CORDON = custom("X0_cable_fixe_T12", "Câble secteur fixe 3G1,5, fiche T12", 80, 50,
+CORDON = custom("X0_cable_fixe_T12", "Câble secteur fixe 3G1 min., fiche T12", 80, 50,
              [(-20, 40, "s", "L", 1), (0, 40, "s", "N", 1), (20, 40, "s", "PE", 1)],
-             T(-34, -6, "Fiche T12", 8, True) + T(-34, 6, "câble fixe 3G1,5", 7))
+             T(-34, -6, "Fiche T12", 8, True) + T(-34, 6, "3G1 min., Ø 7", 7))
 
 
 def alim(name, title, sub, pe=True):
@@ -138,7 +138,7 @@ def borne(d, x, y, lab, desc=None, lp=(6, -14)):
 
 # =============================================================== F2 PUISSANCE 230 V
 xs0 = f2.add(CORDON, 140, 110, "X0", lpos=(-80, -20),
-             texts=[(50, -20, "Rallonge T12 10 A coupée, côté fiche MÂLE gardé"), (50, -8, "entre par un presse-étoupe, sans embase"), (50, 4, "3G1,5 mm² : à lire sur la gaine")])
+             texts=[(50, -20, "Rallonge T12 10 A coupée, côté fiche MÂLE gardé"), (50, -8, "entre par un presse-étoupe, sans embase"), (50, 4, "3G1 mm² au minimum : à lire sur la gaine (Ø 7 mm)")])
 q0 = f2.add(SECT, 140, 230, "Q0", lpos=(-80, -22), texts=[(15, 2, "Interrupteur général TRU TC-LW26-20, 20 A"), (15, 13, "rouge/jaune, sur le flanc · 2 pôles : L et N")])
 f1d = f2.add(DISJ, 140, 370, "F1", lpos=(-75, -10),
              texts=[(20, -8, "Disjoncteur C10 1P+N (rail DIN)"), (20, 3, "symbole 2 pôles : le N est coupé, non protégé"), (20, 14, "pas de FI ici : FI 30 mA de la maison")])
@@ -526,7 +526,7 @@ for k, line in enumerate([
 # =============================================================== F9 NOMENCLATURE
 rows9 = [
     ("Repère", "Qté", "Désignation", "Référence", "Fournisseur", "Folio"),
-    ("X0", "1", "Câble secteur fixe + presse-étoupe", "Rallonge T12 10 A coupée, 3G1,5 (à confirmer)", "déjà là", "2"),
+    ("X0", "1", "Câble secteur fixe + presse-étoupe", "Rallonge T12 10 A coupée, 3G1 min., Ø 7 mm", "déjà là", "2"),
     ("Q0", "1", "Interrupteur général 20 A, rouge/jaune", "TRU COMPONENTS TC-LW26-20", "Conrad", "2"),
     ("F1", "1", "Disjoncteur C10 1P+N", "à choisir", "Jumbo / Galaxus", "2"),
     ("K1", "1", "Contacteur 2 NO 25 A, bobine 24 V", "Finder 22.32.0.024.4320", "Conrad", "2, 4"),
