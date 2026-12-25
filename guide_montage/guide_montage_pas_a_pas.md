@@ -353,7 +353,7 @@ Dès que les chaînes sont posées :
 
 ⏱ Peut commencer dès réception du colis Conrad, en parallèle de la mécanique.
 
-📄 `electronique/qet/apercu/` (schéma rév. N) · `electronique/implantation_armoire_CNC.png` (rév. K) · `electronique/plan_percage_coffret.png` (rév. G) · `electronique/armoire_3d/` (vues 3D, PR #26) · `electronique/qet/armoire_CNC.qet` · `electronique/controle_armoire.md` · `electronique/commande_marche_arret.md`.
+📄 `electronique/qet/apercu/` (schéma rév. N) · `electronique/implantation_armoire_CNC.png` (rév. K) · `electronique/plan_percage_coffret.png` (rév. H) · `electronique/armoire_3d/` (vues 3D, PR #26) · `electronique/qet/armoire_CNC.qet` · `electronique/controle_armoire.md` · `electronique/commande_marche_arret.md`.
 
 ### 7.1 Mesurer avant de percer
 
@@ -369,7 +369,7 @@ Dès que les chaînes sont posées :
 | ☐ | Flanc gauche | Ventilateur **E1** LV 80 (68 × 68), centre y 450 depuis le haut, sous le VFD, et **Q0** (Ø 10 + 4 × Ø 4,2 sur carré 48), centre y 545, sous le ventilateur. Les deux à 150 du fond. Il reste 22 mm entre les deux façades : tracer les deux avant de percer | foret étagé, scie sauteuse, limes |
 | ☐ | Flanc droit | Grille E2 GV 80 (68 × 68), centre y 90, à 150 du fond. Rien d'autre : **ne pas percer** l'ancien X4 (RJ45) à y 580, place gardée pour une traversée USB | scie sauteuse, limes |
 | ☐ | Toit | Traversée SMA de l'antenne PiBot (Ø 6,5), **obligatoire** : essayer d'abord la longueur du câble IPEX → SMA, de la PiBot au toit | foret étagé |
-| ☐ | Plaque passe-câbles (dessous) | 3 × M20 (Ø 20,5 : broche CEM laiton, pupitre plastique, câble 230 V fixe **X0** plastique à x 100, y 92) + 13 × M16 (Ø 16,2) + boulon de terre M6 (Ø 6,5). Cotes : `electronique/plan_percage_coffret.png` | foret étagé |
+| ☐ | Plaque passe-câbles (dessous) | 2 × M20 (Ø 20,5 : broche CEM laiton, pupitre plastique) + 14 × M16 (Ø 16,2), dont le câble 230 V fixe **X0** à x 100, y 92 + boulon de terre M6 (Ø 6,5). Cotes : `electronique/plan_percage_coffret.png` | foret étagé |
 
 1. ☐ Masquer au ruban, tracer, pointer, percer, ébavurer.
 2. ☐ Retouche zinc sur les chants **sauf** sous les goujons de terre.
@@ -414,7 +414,7 @@ Règles : **embout serti sur chaque fil souple**, embouts doubles quand deux fil
 
 1. ☐ **Câble 230 V fixe (X0)**, fiche hors de la prise pendant tout le travail :
    - Lire la gaine : il faut **3G1,5** (ou 3 × 1,5 avec vert-jaune). Un 3 × 0,75 ou 3 × 1,0 ne convient pas ici.
-   - Couper la **prise femelle** et garder la **fiche T12**. Gaine mesurée à Ø 12 : presse-étoupe **M20** plastique (serre 10 à 14 mm). Si elle est marquée 3G2,5, c'est bon aussi, avec des embouts 2,5 mm².
+   - Couper la **prise femelle** et garder la **fiche T12**. Presse-étoupe **M16** (serre 5 à 10 mm). La rallonge de jéjé fait Ø 7 : c'est mince pour du 3G1,5 (≈ 8 à 9 mm), lire la gaine **avant de couper**.
    - Passer le câble par **le dessous** (presse-étoupe X0), l'amener au **flanc gauche** puis le monter jusqu'à Q0, sans couvrir les bornes de X1. L'attacher. Garder la gaine jusqu'à Q0. Sertir des embouts 1,5 mm².
    - Brun (L) et bleu (N) → Q0. Vert-jaune → **X1:PE1**, sans passer par Q0 : il ressort de la gaine près de Q0 et va à X1, juste à côté. Le couper ≈ 5 cm plus long que nécessaire, L et N plus courts : s'il y a une traction, la terre lâche en dernier.
    - **Arrêt de traction** : serrer le presse-étoupe sur la gaine, jamais sur les fils, puis un collier serré sur la gaine juste derrière lui, à l'intérieur. Tirer fort depuis l'extérieur : rien ne doit glisser.

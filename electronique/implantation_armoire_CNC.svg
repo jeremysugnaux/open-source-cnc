@@ -466,7 +466,7 @@
 <text x="2104.0" y="250.0" font-size="9" text-anchor="middle" font-weight="bold" fill="#1565c0">Z</text>
 <circle cx="1663.0" cy="318.8" r="4.5" fill="#fff" stroke="#2e7d32" stroke-width="2"/>
 <text x="1663.0" y="309.8" font-size="9" text-anchor="middle" font-weight="bold" fill="#2e7d32">PE</text>
-<circle cx="1740.0" cy="318.8" r="14.3" fill="#fff" stroke="#c62828" stroke-width="2"/>
+<circle cx="1740.0" cy="318.8" r="11.3" fill="#fff" stroke="#c62828" stroke-width="2"/>
 <text x="1740.0" y="322.8" font-size="9" text-anchor="middle" font-weight="bold" fill="#c62828">X0</text>
 <circle cx="1838.0" cy="318.8" r="14.3" fill="#fff" stroke="#333" stroke-width="2"/>
 <text x="1838.0" y="322.8" font-size="9" text-anchor="middle" font-weight="bold" fill="#333">W5</text>
@@ -484,7 +484,7 @@
 <text x="1600.0" y="428.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">Orange : 36 V des moteurs (4 × M16).   Bleu : signaux des moteurs, blindés (4 × M16).</text>
 <text x="1600.0" y="444.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">W5 : câble du pupitre, M20 plastique.   B7 : palpeur (M16).</text>
 <text x="1600.0" y="460.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">Vert : capteurs B1 à B4 (4 × M16). B5 et B6 ne sont pas montés : pas de trou.</text>
-<text x="1600.0" y="476.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">X0 : câble 230 V fixe Ø 12, M20 plastique. 13 M16 sur les 15 achetés.</text>
+<text x="1600.0" y="476.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">X0 : câble 230 V fixe 3G1,5, M16. 14 M16 sur les 15 achetés.</text>
 <text x="1600.0" y="492.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">Cotes de perçage : plan_percage_coffret.</text>
 <text x="1600.0" y="508.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">X0 : rejoint le flanc gauche, puis monte à Q0. Vert-jaune à X1:PE1.</text>
 <text x="1600.0" y="557.0" font-size="11" text-anchor="start" font-weight="bold" fill="#6a1b9a">Toit : 1 trou Ø 6,5 pour l'antenne Wi-Fi PiBot (IPEX → SMA), au-dessus du rail 2,</text>
@@ -533,8 +533,8 @@
 <text x="1770.0" y="953.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">65 × 65, corps 43 × 44</text>
 <text x="1980.0" y="953.0" font-size="11" text-anchor="start" font-weight="normal" fill="#2e7d32">fiche ✓</text>
 <rect x="1596.0" y="958.0" width="690.0" height="19.0" rx="0" fill="#f5f5f5" stroke="none" stroke-width="0"/>
-<text x="1600.0" y="972.0" font-size="11" text-anchor="start" font-weight="bold" fill="#222">X0 presse-étoupe M20</text>
-<text x="1770.0" y="972.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">câble Ø 10 à 14, trou Ø 20,5</text>
+<text x="1600.0" y="972.0" font-size="11" text-anchor="start" font-weight="bold" fill="#222">X0 presse-étoupe M16</text>
+<text x="1770.0" y="972.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">câble Ø 5 à 10, trou Ø 16,2</text>
 <text x="1980.0" y="972.0" font-size="11" text-anchor="start" font-weight="normal" fill="#2e7d32">fiche Conrad ✓</text>
 <text x="1600.0" y="991.0" font-size="11" text-anchor="start" font-weight="bold" fill="#222">E1 LV 80 / E2 GV 80</text>
 <text x="1770.0" y="991.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">80 × 80, découpe 68 × 68</text>

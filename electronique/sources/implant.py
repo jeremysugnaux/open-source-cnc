@@ -240,7 +240,7 @@ s.lines(GPX, GPY + 130 * gk + 40, [
     "Orange : 36 V des moteurs (4 × M16).   Bleu : signaux des moteurs, blindés (4 × M16).",
     "W5 : câble du pupitre, M20 plastique.   B7 : palpeur (M16).",
     "Vert : capteurs B1 à B4 (4 × M16). B5 et B6 ne sont pas montés : pas de trou.",
-    "X0 : câble 230 V fixe Ø 12, M20 plastique. 13 M16 sur les 15 achetés.",
+    "X0 : câble 230 V fixe 3G1,5, M16. 14 M16 sur les 15 achetés.",
     "Cotes de perçage : plan_percage_coffret.",
     "X0 : rejoint le flanc gauche, puis monte à Q0. Vert-jaune à X1:PE1."], 11, lh=16)
 s.text(GPX, GPY + 130 * gk + 185, "Toit : 1 trou Ø 6,5 pour l'antenne Wi-Fi PiBot (IPEX → SMA), au-dessus du rail 2,", 11, fill=PU, bold=True)
@@ -261,7 +261,7 @@ rows = [("Coffret S3D NSYS3D7525P", "L 500 × H 700 × P 250", "reçu ✓"),
         ("B8 TC-NTL42-F01-NO", "17 × 83 × 48", "fiche Conrad ✓"),
         ("U1 VFD Vevor 2,2 kW", "125 × 186 × 126", "photo vendeur, trous à mesurer"),
         ("Q0 TC-LW26-20", "65 × 65, corps 43 × 44", "fiche ✓"),
-        ("X0 presse-étoupe M20", "câble Ø 10 à 14, trou Ø 20,5", "fiche Conrad ✓"),
+        ("X0 presse-étoupe M16", "câble Ø 5 à 10, trou Ø 16,2", "fiche Conrad ✓"),
         ("E1 LV 80 / E2 GV 80", "80 × 80, découpe 68 × 68", "fiche Elmeko ✓")]
 for i, (a1, b1, c1) in enumerate(rows):
     y = TY + 24 + i * 19

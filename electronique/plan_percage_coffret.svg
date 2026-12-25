@@ -2,7 +2,7 @@
 <defs><marker id="arr" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#333"/></marker></defs>
 <rect x="0" y="0" width="1900" height="1540" fill="#fff"/>
 <text x="30.0" y="40.0" font-size="24" text-anchor="start" font-weight="bold" fill="#222">Plan de perçage du coffret CNC</text>
-<text x="30.0" y="64.0" font-size="13" text-anchor="start" font-weight="normal" fill="#555">Rév. G du 25 déc. 2026 (Q0 à GAUCHE SOUS LE VENTILATEUR, 230 V par le DESSOUS, remplace les rév. A à F) · coffret Schneider S3D 700 × 500 × 250 · cotes en mm · d'accord avec le schéma rév. N et l'implantation rév. K · avant de percer : pièce en main, monter à blanc</text>
+<text x="30.0" y="64.0" font-size="13" text-anchor="start" font-weight="normal" fill="#555">Rév. H du 25 déc. 2026 (Q0 à GAUCHE SOUS LE VENTILATEUR, 230 V par le DESSOUS, remplace les rév. A à G) · coffret Schneider S3D 700 × 500 × 250 · cotes en mm · d'accord avec le schéma rév. N et l'implantation rév. K · avant de percer : pièce en main, monter à blanc</text>
 <text x="30.0" y="110.0" font-size="17" text-anchor="start" font-weight="bold" fill="#222">1. Plaque passe-câbles (dessous) : plaque sortie, face INTÉRIEURE vers toi, bord du fond en haut</text>
 <text x="30.0" y="130.0" font-size="12" text-anchor="start" font-weight="normal" fill="#2e7d32">Plaque 445 × 130 : confirmée par jéjé le 25 déc. Garder au moins 25 mm entre un centre et le bord.</text>
 <rect x="110.0" y="190.0" width="979.0" height="286.0" rx="3" fill="#f5f5f5" stroke="#333" stroke-width="2"/>
@@ -72,12 +72,12 @@
 <polyline points="209.0,387.4 209.0,397.4" fill="none" stroke="#2e7d32" stroke-width="1" stroke-linejoin="round"/>
 <text x="209.0" y="374.2" font-size="13" text-anchor="middle" font-weight="bold" fill="#2e7d32">PE</text>
 <text x="209.0" y="419.6" font-size="12" text-anchor="middle" font-weight="bold" fill="#222">45</text>
-<circle cx="330.0" cy="392.4" r="28.6" fill="#fff" stroke="#90a4ae" stroke-width="1" stroke-dasharray="3,3"/>
-<circle cx="330.0" cy="392.4" r="22.6" fill="#fff" stroke="#c62828" stroke-width="2.2"/>
+<circle cx="330.0" cy="392.4" r="24.2" fill="#fff" stroke="#90a4ae" stroke-width="1" stroke-dasharray="3,3"/>
+<circle cx="330.0" cy="392.4" r="17.8" fill="#fff" stroke="#c62828" stroke-width="2.2"/>
 <polyline points="325.0,392.4 335.0,392.4" fill="none" stroke="#c62828" stroke-width="1" stroke-linejoin="round"/>
 <polyline points="330.0,387.4 330.0,397.4" fill="none" stroke="#c62828" stroke-width="1" stroke-linejoin="round"/>
-<text x="330.0" y="358.8" font-size="13" text-anchor="middle" font-weight="bold" fill="#c62828">X0</text>
-<text x="330.0" y="435.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#222">100</text>
+<text x="330.0" y="363.2" font-size="13" text-anchor="middle" font-weight="bold" fill="#c62828">X0</text>
+<text x="330.0" y="430.6" font-size="12" text-anchor="middle" font-weight="bold" fill="#222">100</text>
 <circle cx="484.0" cy="392.4" r="28.6" fill="#fff" stroke="#90a4ae" stroke-width="1" stroke-dasharray="3,3"/>
 <circle cx="484.0" cy="392.4" r="22.6" fill="#fff" stroke="#333" stroke-width="2.2"/>
 <polyline points="479.0,392.4 489.0,392.4" fill="none" stroke="#333" stroke-width="1" stroke-linejoin="round"/>
@@ -155,8 +155,8 @@
 <text x="110.0" y="614.0" font-size="12" text-anchor="start" font-weight="bold" fill="#c62828">X0</text>
 <text x="240.0" y="614.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">100</text>
 <text x="530.0" y="614.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">92</text>
-<text x="610.0" y="614.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Ø 20,5</text>
-<text x="710.0" y="614.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Câble 230 V fixe, Ø 12 mesuré par jéjé : presse-étoupe M20 en plastique (serre 10 à 14)</text>
+<text x="610.0" y="614.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Ø 16,2</text>
+<text x="710.0" y="614.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Câble 230 V fixe : presse-étoupe M16 (serre 5 à 10). Lire la gaine : 3G1,5 obligatoire</text>
 <text x="110.0" y="632.0" font-size="12" text-anchor="start" font-weight="bold" fill="#333">W5</text>
 <text x="240.0" y="632.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">170</text>
 <text x="530.0" y="632.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">92</text>
@@ -172,7 +172,7 @@
 <text x="530.0" y="668.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">92</text>
 <text x="610.0" y="668.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Ø 16,2</text>
 <text x="710.0" y="668.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Capteurs X, Y1, Y2, Z (4 × M16)</text>
-<text x="110.0" y="710.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">M16 : 13 utilisés sur les 15 achetés. M20 en plastique : 3 sur 4 (230 V, pupitre côté armoire, pupitre côté boîte).</text>
+<text x="110.0" y="710.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">M16 : 14 utilisés sur les 15 achetés, câble 230 V compris. M20 en plastique : 2 sur 4 (pupitre, un à chaque bout).</text>
 <text x="110.0" y="727.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Entraxe 30 mm : contrôler que la clé passe entre deux écrous. Un trou percé et pas utilisé doit être bouché.</text>
 <text x="110.0" y="744.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Serrage : mesurer le câble du capteur. Plus fin que la plage du presse-étoupe : une épaisseur de gaine thermo.</text>
 <text x="110.0" y="802.0" font-size="16" text-anchor="start" font-weight="bold" fill="#222">2. Flanc DROIT, vu de l'extérieur</text>
