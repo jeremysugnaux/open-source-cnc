@@ -1,4 +1,4 @@
-"""Plan d'implantation de l'armoire CNC (rév. M, coffret Schneider Spacial S3D H 700 × L 500 × P 250, plaque mesurée 450 × 650).
+"""Plan d'implantation de l'armoire CNC (rév. N, coffret Schneider Spacial S3D H 700 × L 500 × P 250, plaque mesurée 450 × 650).
 
 Usage : python3 electronique/sources/implant.py electronique/implantation_armoire_CNC.svg
 """
@@ -12,8 +12,8 @@ RD = "#c62828"; BL = "#1565c0"; GY = "#2e7d32"; OR = "#ef6c00"; PU = "#6a1b9a"; 
 k = 1.25  # px par mm (vues de face et flancs)
 
 s.text(20, 36, "Armoire électrique CNC : plan d'implantation (plaque de montage, flancs, fond)", 24, bold=True)
-s.text(20, 60, "Rév. M du 25 déc. 2026 · coffret Schneider Spacial S3D H 700 × L 500 × P 250 (NSYS3D7525P) · "
-       "plaque fournie MESURÉE 450 × 650 · boutons dans le pupitre · bornier X7 ajouté (rail 4) · 1 mm = 1,25 px, cotes en mm · Q0 à GAUCHE SOUS LE VENTILATEUR, 230 V par le DESSOUS · remplace les rév. E à L",
+s.text(20, 60, "Rév. N du 25 déc. 2026 · coffret Schneider Spacial S3D H 700 × L 500 × P 250 (NSYS3D7525P) · "
+       "plaque fournie MESURÉE 450 × 650 · boutons dans le pupitre · bornier X7 ajouté (rail 4) · 1 mm = 1,25 px, cotes en mm · Q0 à GAUCHE SOUS LE VENTILATEUR, 230 V par le DESSOUS · remplace les rév. E à M",
        14, fill="#555")
 
 # ------------------------------------------------------------------ VUE DE FACE
@@ -233,14 +233,14 @@ s.text(a + 222 * gk, b + 130 * gk + 14, "avant (porte)", 10, anchor="middle", fi
 from percage import FOND
 for nom, x, y, d, ecrou, c, oui in FOND:
     a, b = G(x, y); s.circle(a, b, d / 2 * gk, fill="#fff", stroke=c, sw=2, dash=None if oui else "4,3")
-    t = nom.split(" ")[-1]
+    t = nom.split(" ")[-1].replace("bouché", "×")
     s.text(a, b + 4 if nom != "PE" else b - 9, t, 9, anchor="middle", bold=True, fill=c)
 s.lines(GPX, GPY + 130 * gk + 40, [
     "W2 : broche, M20 CEM laiton (sous le VFD).   PE : boulon M6, terre de la machine.",
     "Orange : 36 V des moteurs (4 × M16).   Bleu : signaux des moteurs, blindés (4 × M16).",
     "W5 : câble du pupitre, M20 plastique.   B7 : palpeur (M16).",
     "Vert : capteurs B1 à B4 (4 × M16). B5 et B6 ne sont pas montés : pas de trou.",
-    "X0 : câble 230 V fixe (3G1 au minimum), M16.   RES : réserve, M16 bouché.   15 M16 en tout.",
+    "X0 : câble 230 V fixe (3G1 au minimum), M16.   RES : réserve, M16 bouché.   × : trou à fermer.   15 M16 en tout.",
     "Cotes de perçage : plan_percage_coffret.",
     "X0 : rejoint le flanc gauche, puis monte à Q0. Vert-jaune à X1:PE1."], 11, lh=16)
 s.text(GPX, GPY + 130 * gk + 185, "Toit : 1 trou Ø 6,5 pour l'antenne Wi-Fi PiBot (IPEX → SMA), au-dessus du rail 2,", 11, fill=PU, bold=True)
@@ -283,5 +283,5 @@ s.lines(NX, NY + 22, [
     "• PE : bornes PE de X1 + goujon de terre du coffret + tresse de porte.",
     "  Blindages : barrette de terre dans la place libre du rail 3.",
     "• Tout le 230 V à faire contrôler par un électricien avant la mise sous tension."], 12, lh=17)
-s.text(20, H - 15, "Plan de principe à l'échelle, non certifié. Repères identiques au schéma électrique (electronique/qet, rév. N). Rév. M : passe-câbles symétrique avec une réserve ; Q0 au flanc gauche sous le ventilateur, X0 au fond ; rails et goulottes identiques à la rév. E ; plaque de montage inchangée depuis la rév. I.", 11, fill="#777", italic=True)
+s.text(20, H - 15, "Plan de principe à l'échelle, non certifié. Repères identiques au schéma électrique (electronique/qet, rév. N). Rév. N : passe-câbles symétrique avec une réserve ; Q0 au flanc gauche sous le ventilateur, X0 au fond ; rails et goulottes identiques à la rév. E ; plaque de montage inchangée depuis la rév. I.", 11, fill="#777", italic=True)
 s.save(sys.argv[1])
