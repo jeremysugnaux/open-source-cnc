@@ -32,12 +32,12 @@ def dessin(sortie):
             s.text(x1 - 6, (y1 + y2) / 2, t, 12, anchor="middle", rot=-90)
 
     s.text(30, 40, "Plan de perçage du coffret CNC", 24, bold=True)
-    s.text(30, 64, "Rév. E du 25 déc. 2026 (Q0 à GAUCHE, 230 V par le DESSOUS, remplace les rév. A à D) · coffret Schneider S3D 700 × 500 × 250 · cotes en mm · d'accord avec le schéma rév. N et l'implantation rév. J · avant de percer : pièce en main, monter à blanc", 13, fill="#555")
+    s.text(30, 64, "Rév. F du 25 déc. 2026 (Q0 à GAUCHE SOUS LE VENTILATEUR, 230 V par le DESSOUS, remplace les rév. A à E) · coffret Schneider S3D 700 × 500 × 250 · cotes en mm · d'accord avec le schéma rév. N et l'implantation rév. K · avant de percer : pièce en main, monter à blanc", 13, fill="#555")
 
     # ---------------------------------------------------------------- plaque passe-câbles
     X, Y, k = 110, 190, 2.2
     s.text(30, 110, "1. Plaque passe-câbles (dessous) : plaque sortie, face INTÉRIEURE vers toi, bord du fond en haut", 17, bold=True)
-    s.text(30, 130, "Plaque ≈ 445 × 130 : cote catalogue, à MESURER. Si elle est différente, garder les cotes depuis la gauche et au moins 25 mm entre un centre et le bord.", 12, fill=RD)
+    s.text(30, 130, "Plaque 445 × 130 : confirmée par jéjé le 25 déc. Garder au moins 25 mm entre un centre et le bord.", 12, fill=GY)
     s.rect(X, Y, 445 * k, 130 * k, fill="#f5f5f5", stroke=DK, sw=2, rx=3)
     s.text(X + 222 * k, Y + 14, "bord côté FOND (plaque de montage)", 11, anchor="middle", fill="#777")
     s.text(X + 222 * k, Y + 130 * k - 6, "bord côté PORTE", 11, anchor="middle", fill="#777")
@@ -52,7 +52,7 @@ def dessin(sortie):
         s.text(a, b + ec / 2 * k + 14, str(x), 12, anchor="middle", bold=True)
     s.text(X, Y - 8, "x = 0", 12, anchor="middle")
     cote(X - 22, Y, X - 22, Y + 40 * k, "40"); cote(X - 48, Y, X - 48, Y + 92 * k, "92")
-    cote(X, Y + 130 * k + 20, X + 445 * k, Y + 130 * k + 20, "≈ 445")
+    cote(X, Y + 130 * k + 20, X + 445 * k, Y + 130 * k + 20, "445")
     y0 = Y + 130 * k + 46
     for j, h in zip((0, 130, 420, 500, 600), ("Repère", "x (mm, depuis la gauche)", "y", "Ø trou", "Pour")): s.text(110 + j, y0, h, 12, bold=True)
     lignes = [("W2", "45", "40", "20,5", "Câble de la broche : presse-étoupe CEM M20 laiton, peinture grattée sous l'écrou", PU),
@@ -99,11 +99,11 @@ def dessin(sortie):
     cote(860, H0 + 700 * f - 14, a, H0 + 700 * f - 14, "150")
     s.text(850, b + 4, "y 450", 12, anchor="end", bold=True)
     s.text(860 + 250 * f + 20, b - 2, "E1 ventilateur LV 80", 13, bold=True); s.text(860 + 250 * f + 20, b + 14, "carré 68 × 68", 12, fill="#444")
-    a, b = G(150, 365); s.circle(a, b, 5 * f, sw=2)
+    a, b = G(150, 545); s.circle(a, b, 5 * f, sw=2)
     for u in (-24, 24):
         for v in (-24, 24): s.circle(a + u * f, b + v * f, 2.1 * f, sw=1.5)
     s.rect(a - 32.5 * f, b - 32.5 * f, 65 * f, 65 * f, fill="none", stroke="#90a4ae", sw=1, rx=0, dash="3,3")
-    s.text(850, b + 4, "y 365", 12, anchor="end", bold=True)
+    s.text(850, b + 4, "y 545", 12, anchor="end", bold=True)
     s.lines(860 + 250 * f + 20, b - 18, ["Ø 10 au centre + 4 × Ø 4,2", "sur un carré de 48", "Pointillé : façade 65 × 65"], 12, lh=15)
     s.text(860 + 250 * f + 20, b - 34, "Q0 interrupteur général", 13, bold=True)
 

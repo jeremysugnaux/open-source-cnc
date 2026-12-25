@@ -2,7 +2,7 @@
 <defs><marker id="arr" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#333"/></marker></defs>
 <rect x="0" y="0" width="2300" height="1500" fill="#fff"/>
 <text x="20.0" y="36.0" font-size="24" text-anchor="start" font-weight="bold" fill="#222">Armoire électrique CNC : plan d'implantation (plaque de montage, flancs, fond)</text>
-<text x="20.0" y="60.0" font-size="14" text-anchor="start" font-weight="normal" fill="#555">Rév. J du 25 déc. 2026 · coffret Schneider Spacial S3D H 700 × L 500 × P 250 (NSYS3D7525P) · plaque fournie MESURÉE 450 × 650 · boutons dans le pupitre · bornier X7 ajouté (rail 4) · 1 mm = 1,25 px, cotes en mm · Q0 à GAUCHE, 230 V par le DESSOUS · remplace les rév. E à I</text>
+<text x="20.0" y="60.0" font-size="14" text-anchor="start" font-weight="normal" fill="#555">Rév. K du 25 déc. 2026 · coffret Schneider Spacial S3D H 700 × L 500 × P 250 (NSYS3D7525P) · plaque fournie MESURÉE 450 × 650 · boutons dans le pupitre · bornier X7 ajouté (rail 4) · 1 mm = 1,25 px, cotes en mm · Q0 à GAUCHE SOUS LE VENTILATEUR, 230 V par le DESSOUS · remplace les rév. E à J</text>
 <text x="90.0" y="100.0" font-size="16" text-anchor="start" font-weight="bold" fill="#222">Vue de face, porte ouverte (plaque de montage 450 de large × 650 de haut)</text>
 <rect x="58.8" y="138.8" width="625.0" height="875.0" rx="2" fill="none" stroke="#999" stroke-width="1.5" stroke-dasharray="8,5"/>
 <text x="62.8" y="132.8" font-size="11" text-anchor="start" font-weight="normal" fill="#777">coffret 500 × 700 (extérieur), plaque centrée</text>
@@ -279,13 +279,13 @@
 <text x="190.0" y="252.5" font-size="10" text-anchor="middle" font-weight="bold" fill="#ef6c00">air chaud ↑ 75 libres</text>
 <text x="190.0" y="676.2" font-size="10" text-anchor="middle" font-weight="bold" fill="#ef6c00">air frais ↑ 240 libres</text>
 <text x="190.0" y="687.5" font-size="9" text-anchor="middle" font-weight="normal" fill="#ef6c00">(ventilateur en face, flanc gauche)</text>
-<rect x="58.8" y="568.1" width="55.0" height="53.8" rx="1" fill="#ffeb3b" stroke="#c62828" stroke-width="1.5"/>
-<text x="86.2" y="600.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#222">Q0</text>
+<rect x="58.8" y="793.1" width="55.0" height="53.8" rx="1" fill="#ffeb3b" stroke="#c62828" stroke-width="1.5"/>
+<text x="86.2" y="825.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#222">Q0</text>
 <rect x="58.8" y="658.8" width="50.6" height="85.0" rx="1" fill="none" stroke="#777" stroke-width="1" stroke-dasharray="4,3"/>
 <text x="93.8" y="706.2" font-size="11" text-anchor="middle" font-weight="normal" fill="#777">E1</text>
-<polyline points="217.5,1013.8 217.5,988.8 70.0,988.8 70.0,621.9" fill="none" stroke="#c62828" stroke-width="3" stroke-linejoin="round"/>
-<polyline points="113.8,607.5 283.8,607.5" fill="none" stroke="#c62828" stroke-width="2" stroke-linejoin="round"/>
-<text x="122.5" y="601.2" font-size="10" text-anchor="start" font-weight="bold" fill="#c62828">Q0 → GV → F1</text>
+<polyline points="217.5,1013.8 217.5,988.8 70.0,988.8 70.0,846.9" fill="none" stroke="#c62828" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="113.8,810.0 283.8,810.0" fill="none" stroke="#c62828" stroke-width="2" stroke-linejoin="round"/>
+<text x="122.5" y="803.8" font-size="10" text-anchor="start" font-weight="bold" fill="#c62828">Q0 → GV → F1</text>
 <text x="225.0" y="1002.5" font-size="11" text-anchor="start" font-weight="bold" fill="#c62828">X0 230 V</text>
 <polyline points="90.0,120.0 652.5,120.0" fill="none" stroke="#555" stroke-width="1" stroke-linejoin="round"/>
 <polyline points="90.0,115.0 90.0,125.0" fill="none" stroke="#555" stroke-width="1" stroke-linejoin="round"/>
@@ -403,21 +403,21 @@
 <text x="1208.5" y="164.0" font-size="11" text-anchor="end" font-weight="normal" fill="#555">avant (porte) →</text>
 <rect x="1037.5" y="682.5" width="100.0" height="100.0" rx="4" fill="#e0e0e0" stroke="#333" stroke-width="1.5"/>
 <circle cx="1087.5" cy="732.5" r="42.5" fill="#fff" stroke="#777" stroke-width="1.5"/>
-<text x="1087.5" y="796.5" font-size="12" text-anchor="middle" font-weight="bold" fill="#222">E1 ventilateur Elmeko LV 80</text>
-<text x="1087.5" y="810.5" font-size="10" text-anchor="middle" font-weight="normal" fill="#555">découpe 68 × 68, centre y 450, à 150 du fond</text>
-<text x="1087.5" y="824.5" font-size="10" text-anchor="middle" font-weight="normal" fill="#ef6c00">souffle vers l'intérieur, sous le VFD</text>
-<rect x="1046.9" y="585.6" width="81.2" height="81.2" rx="3" fill="#ffeb3b" stroke="#333" stroke-width="1.8"/>
-<circle cx="1087.5" cy="626.2" r="22.5" fill="#c62828" stroke="#333" stroke-width="1.5"/>
-<polyline points="1067.5,626.2 1107.5,626.2" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>
-<text x="1087.5" y="551.6" font-size="12" text-anchor="middle" font-weight="bold" fill="#222">Q0 interrupteur général</text>
-<text x="1087.5" y="565.6" font-size="10" text-anchor="middle" font-weight="normal" fill="#555">Ø 10 + 4 × Ø 4,2 sur un carré de 48</text>
-<text x="1087.5" y="578.6" font-size="10" text-anchor="middle" font-weight="normal" fill="#555">centre y 365, à 150 du fond</text>
+<text x="1087.5" y="646.5" font-size="12" text-anchor="middle" font-weight="bold" fill="#222">E1 ventilateur Elmeko LV 80</text>
+<text x="1087.5" y="660.5" font-size="10" text-anchor="middle" font-weight="normal" fill="#555">découpe 68 × 68, centre y 450, à 150 du fond</text>
+<text x="1087.5" y="674.5" font-size="10" text-anchor="middle" font-weight="normal" fill="#ef6c00">souffle vers l'intérieur, sous le VFD</text>
+<rect x="1046.9" y="810.6" width="81.2" height="81.2" rx="3" fill="#ffeb3b" stroke="#333" stroke-width="1.8"/>
+<circle cx="1087.5" cy="851.2" r="22.5" fill="#c62828" stroke="#333" stroke-width="1.5"/>
+<polyline points="1067.5,851.2 1107.5,851.2" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>
+<text x="1087.5" y="907.9" font-size="12" text-anchor="middle" font-weight="bold" fill="#222">Q0 interrupteur général</text>
+<text x="1087.5" y="921.9" font-size="10" text-anchor="middle" font-weight="normal" fill="#555">Ø 10 + 4 × Ø 4,2 sur un carré de 48</text>
+<text x="1087.5" y="934.9" font-size="10" text-anchor="middle" font-weight="normal" fill="#555">centre y 545, à 150 du fond</text>
 <text x="912.0" y="210.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">Cotes : y depuis le haut du coffret,</text>
 <text x="912.0" y="225.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">distance depuis la paroi du FOND.</text>
 <text x="912.0" y="240.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">Profondeur dans le coffret :</text>
-<text x="912.0" y="255.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">ventilateur 40,5, Q0 44 : il s'arrête au ras</text>
-<text x="912.0" y="270.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">du VFD, 22 mm plus bas que lui.</text>
-<text x="912.0" y="285.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">12 mm entre les façades de Q0 et de E1.</text>
+<text x="912.0" y="255.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">ventilateur 40,5, Q0 44 (à gauche de X1</text>
+<text x="912.0" y="270.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">et en avant de lui).</text>
+<text x="912.0" y="285.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">22 mm entre les façades de E1 et de Q0.</text>
 <text x="1240.0" y="130.0" font-size="16" text-anchor="start" font-weight="bold" fill="#222">Flanc DROIT (vu de l'extérieur)</text>
 <rect x="1240.0" y="170.0" width="312.5" height="875.0" rx="2" fill="#f5f5f5" stroke="#333" stroke-width="2"/>
 <text x="1244.0" y="164.0" font-size="11" text-anchor="start" font-weight="normal" fill="#555">← avant (porte)</text>
@@ -442,7 +442,7 @@
 <text x="1240.0" y="1100.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">Monter à blanc avant de percer.</text>
 <text x="1240.0" y="1115.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">Air : entre en bas à gauche, sort en haut à droite.</text>
 <text x="1600.0" y="100.0" font-size="16" text-anchor="start" font-weight="bold" fill="#222">Fond : plaque passe-câbles (vue de dessus)</text>
-<text x="1600.0" y="120.0" font-size="11" text-anchor="start" font-weight="normal" fill="#555">≈ 445 × 130 mm (plaque Schneider fournie, cote catalogue NSYTLE : à mesurer)</text>
+<text x="1600.0" y="120.0" font-size="11" text-anchor="start" font-weight="normal" fill="#555">445 × 130 mm (plaque Schneider fournie, cotes confirmées par jéjé)</text>
 <rect x="1600.0" y="190.0" width="623.0" height="182.0" rx="2" fill="#f5f5f5" stroke="#333" stroke-width="2"/>
 <text x="1910.8" y="184.0" font-size="10" text-anchor="middle" font-weight="normal" fill="#555">fond (côté plaque de montage)</text>
 <text x="1910.8" y="386.0" font-size="10" text-anchor="middle" font-weight="normal" fill="#555">avant (porte)</text>
@@ -486,7 +486,7 @@
 <text x="1600.0" y="460.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">Vert : capteurs B1 à B4 (4 × M16). B5 et B6 ne sont pas montés : pas de trou.</text>
 <text x="1600.0" y="476.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">X0 : câble 230 V fixe, M16 (Ø 5 à 10) ou M20 (Ø 10 à 14). 14 M16 sur les 15 achetés.</text>
 <text x="1600.0" y="492.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">Cotes de perçage : plan_percage_coffret.</text>
-<text x="1600.0" y="508.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">X0 : longe le flanc gauche, derrière le ventilateur, jusqu'à Q0. Vert-jaune à X1:PE1.</text>
+<text x="1600.0" y="508.0" font-size="11" text-anchor="start" font-weight="normal" fill="#222">X0 : rejoint le flanc gauche, puis monte à Q0. Vert-jaune à X1:PE1.</text>
 <text x="1600.0" y="557.0" font-size="11" text-anchor="start" font-weight="bold" fill="#6a1b9a">Toit : 1 trou Ø 6,5 pour l'antenne Wi-Fi PiBot (IPEX → SMA), au-dessus du rail 2,</text>
 <text x="1600.0" y="572.0" font-size="11" text-anchor="start" font-weight="bold" fill="#6a1b9a">car le coffret acier bloque le Wi-Fi. Obligatoire : essayer la longueur du câble d'abord.</text>
 <text x="1600.0" y="720.0" font-size="15" text-anchor="start" font-weight="bold" fill="#222">Dimensions utilisées (L × H × P, mm)</text>
@@ -551,5 +551,5 @@
 <text x="1600.0" y="1236.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">• PE : bornes PE de X1 + goujon de terre du coffret + tresse de porte.</text>
 <text x="1600.0" y="1253.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">  Blindages : barrette de terre dans la place libre du rail 3.</text>
 <text x="1600.0" y="1270.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">• Tout le 230 V à faire contrôler par un électricien avant la mise sous tension.</text>
-<text x="20.0" y="1485.0" font-size="11" text-anchor="start" font-weight="normal" fill="#777" font-style="italic">Plan de principe à l'échelle, non certifié. Repères identiques au schéma électrique (electronique/qet, rév. N). Rév. J : Q0 passe au flanc gauche et X0 au fond ; rails et goulottes identiques à la rév. E ; plaque de montage inchangée depuis la rév. I.</text>
+<text x="20.0" y="1485.0" font-size="11" text-anchor="start" font-weight="normal" fill="#777" font-style="italic">Plan de principe à l'échelle, non certifié. Repères identiques au schéma électrique (electronique/qet, rév. N). Rév. K : Q0 au flanc gauche sous le ventilateur, X0 au fond ; rails et goulottes identiques à la rév. E ; plaque de montage inchangée depuis la rév. I.</text>
 </svg>

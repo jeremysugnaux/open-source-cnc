@@ -1,4 +1,4 @@
-"""Plan d'implantation de l'armoire CNC (rév. J, coffret Schneider Spacial S3D H 700 × L 500 × P 250, plaque mesurée 450 × 650).
+"""Plan d'implantation de l'armoire CNC (rév. K, coffret Schneider Spacial S3D H 700 × L 500 × P 250, plaque mesurée 450 × 650).
 
 Usage : python3 electronique/sources/implant.py electronique/implantation_armoire_CNC.svg
 """
@@ -12,8 +12,8 @@ RD = "#c62828"; BL = "#1565c0"; GY = "#2e7d32"; OR = "#ef6c00"; PU = "#6a1b9a"; 
 k = 1.25  # px par mm (vues de face et flancs)
 
 s.text(20, 36, "Armoire électrique CNC : plan d'implantation (plaque de montage, flancs, fond)", 24, bold=True)
-s.text(20, 60, "Rév. J du 25 déc. 2026 · coffret Schneider Spacial S3D H 700 × L 500 × P 250 (NSYS3D7525P) · "
-       "plaque fournie MESURÉE 450 × 650 · boutons dans le pupitre · bornier X7 ajouté (rail 4) · 1 mm = 1,25 px, cotes en mm · Q0 à GAUCHE, 230 V par le DESSOUS · remplace les rév. E à I",
+s.text(20, 60, "Rév. K du 25 déc. 2026 · coffret Schneider Spacial S3D H 700 × L 500 × P 250 (NSYS3D7525P) · "
+       "plaque fournie MESURÉE 450 × 650 · boutons dans le pupitre · bornier X7 ajouté (rail 4) · 1 mm = 1,25 px, cotes en mm · Q0 à GAUCHE SOUS LE VENTILATEUR, 230 V par le DESSOUS · remplace les rév. E à J",
        14, fill="#555")
 
 # ------------------------------------------------------------------ VUE DE FACE
@@ -122,11 +122,11 @@ T(80, 405, "air frais ↑ 240 libres", 10, anchor="middle", fill=OR, bold=True)
 T(80, 414, "(ventilateur en face, flanc gauche)", 9, anchor="middle", fill=OR)
 
 # corps de Q0 et câble X0 vus de face (le flanc gauche du coffret est à x = -25, son fond à y = 675)
-R(-25, 318.5, 44, 43, fill="#ffeb3b", stroke=RD, sw=1.5); T(-3, 344, "Q0", 12, anchor="middle", bold=True)
+R(-25, 498.5, 44, 43, fill="#ffeb3b", stroke=RD, sw=1.5); T(-3, 524, "Q0", 12, anchor="middle", bold=True)
 R(-25, 391, 40.5, 68, fill="none", stroke="#777", sw=1, dash="4,3"); T(3, 429, "E1", 11, anchor="middle", fill="#777")
-s.pl([P(102, 675), P(102, 655), P(-16, 655), P(-16, 361.5)], RD, 3)
-s.pl([P(19, 350), P(155, 350)], RD, 2)
-T(26, 345, "Q0 → GV → F1", 10, fill=RD, bold=True); T(108, 666, "X0 230 V", 11, fill=RD, bold=True)
+s.pl([P(102, 675), P(102, 655), P(-16, 655), P(-16, 541.5)], RD, 3)
+s.pl([P(19, 512), P(155, 512)], RD, 2)
+T(26, 507, "Q0 → GV → F1", 10, fill=RD, bold=True); T(108, 666, "X0 230 V", 11, fill=RD, bold=True)
 
 def hdim(x1, x2, y, t):
     a, b = P(x1, y); c, d = P(x2, y)
@@ -192,20 +192,20 @@ def flank(X0, Y0, title, front_left):
         return (X0 + (FW - d) * k if front_left else X0 + d * k), Y0 + y * k
     return F
 
-# Flanc GAUCHE : Q0 sous le VFD, ventilateur en bas
+# Flanc GAUCHE : ventilateur sous le VFD, Q0 sous le ventilateur
 LX, LY = 900, 170
 F = flank(LX, LY, "Flanc GAUCHE (vu de l'extérieur)", False)
 a, b = F(150, 450); s.rect(a - 40 * k, b - 40 * k, 80 * k, 80 * k, fill="#e0e0e0", stroke=DK, sw=1.5); s.circle(a, b, 34 * k, fill="#fff", stroke="#777")
-s.text(a, b + 40 * k + 14, "E1 ventilateur Elmeko LV 80", 12, anchor="middle", bold=True)
-s.text(a, b + 40 * k + 28, "découpe 68 × 68, centre y 450, à 150 du fond", 10, anchor="middle", fill="#555")
-s.text(a, b + 40 * k + 42, "souffle vers l'intérieur, sous le VFD", 10, anchor="middle", fill=OR)
-a, b = F(150, 365); s.rect(a - 32.5 * k, b - 32.5 * k, 65 * k, 65 * k, fill="#ffeb3b", stroke=DK, sw=1.8, rx=3)
+s.text(a, b - 40 * k - 36, "E1 ventilateur Elmeko LV 80", 12, anchor="middle", bold=True)
+s.text(a, b - 40 * k - 22, "découpe 68 × 68, centre y 450, à 150 du fond", 10, anchor="middle", fill="#555")
+s.text(a, b - 40 * k - 8, "souffle vers l'intérieur, sous le VFD", 10, anchor="middle", fill=OR)
+a, b = F(150, 545); s.rect(a - 32.5 * k, b - 32.5 * k, 65 * k, 65 * k, fill="#ffeb3b", stroke=DK, sw=1.8, rx=3)
 s.circle(a, b, 18 * k, fill=RD, stroke=DK); s.pl([(a - 16 * k, b), (a + 16 * k, b)], "#fff", 4)
-s.text(a, b - 32.5 * k - 34, "Q0 interrupteur général", 12, anchor="middle", bold=True)
-s.text(a, b - 32.5 * k - 20, "Ø 10 + 4 × Ø 4,2 sur un carré de 48", 10, anchor="middle", fill="#555")
-s.text(a, b - 32.5 * k - 7, "centre y 365, à 150 du fond", 10, anchor="middle", fill="#555")
+s.text(a, b + 32.5 * k + 16, "Q0 interrupteur général", 12, anchor="middle", bold=True)
+s.text(a, b + 32.5 * k + 30, "Ø 10 + 4 × Ø 4,2 sur un carré de 48", 10, anchor="middle", fill="#555")
+s.text(a, b + 32.5 * k + 43, "centre y 545, à 150 du fond", 10, anchor="middle", fill="#555")
 s.lines(LX + 12, LY + 40, ["Cotes : y depuis le haut du coffret,", "distance depuis la paroi du FOND.", "Profondeur dans le coffret :",
-                               "ventilateur 40,5, Q0 44 : il s'arrête au ras", "du VFD, 22 mm plus bas que lui.", "12 mm entre les façades de Q0 et de E1."], 11, lh=15)
+                               "ventilateur 40,5, Q0 44 (à gauche de X1", "et en avant de lui).", "22 mm entre les façades de E1 et de Q0."], 11, lh=15)
 
 # Flanc DROIT : grille en haut, rien d'autre
 RX, RY = 1240, 170
@@ -225,7 +225,7 @@ s.lines(RX, RY + FH * k + 25, ["Grille à 150 du fond (100 de l'avant).",
 GPX, GPY = 1600, 190
 gk = 1.4
 s.text(GPX, GPY - 90, "Fond : plaque passe-câbles (vue de dessus)", 16, bold=True)
-s.text(GPX, GPY - 70, "≈ 445 × 130 mm (plaque Schneider fournie, cote catalogue NSYTLE : à mesurer)", 11, fill="#555")
+s.text(GPX, GPY - 70, "445 × 130 mm (plaque Schneider fournie, cotes confirmées par jéjé)", 11, fill="#555")
 def G(x, y): return GPX + x * gk, GPY + y * gk
 a, b = G(0, 0); s.rect(a, b, 445 * gk, 130 * gk, fill="#f5f5f5", stroke=DK, sw=2, rx=2)
 s.text(a + 222 * gk, b - 6, "fond (côté plaque de montage)", 10, anchor="middle", fill="#555")
@@ -242,7 +242,7 @@ s.lines(GPX, GPY + 130 * gk + 40, [
     "Vert : capteurs B1 à B4 (4 × M16). B5 et B6 ne sont pas montés : pas de trou.",
     "X0 : câble 230 V fixe, M16 (Ø 5 à 10) ou M20 (Ø 10 à 14). 14 M16 sur les 15 achetés.",
     "Cotes de perçage : plan_percage_coffret.",
-    "X0 : longe le flanc gauche, derrière le ventilateur, jusqu'à Q0. Vert-jaune à X1:PE1."], 11, lh=16)
+    "X0 : rejoint le flanc gauche, puis monte à Q0. Vert-jaune à X1:PE1."], 11, lh=16)
 s.text(GPX, GPY + 130 * gk + 185, "Toit : 1 trou Ø 6,5 pour l'antenne Wi-Fi PiBot (IPEX → SMA), au-dessus du rail 2,", 11, fill=PU, bold=True)
 s.text(GPX, GPY + 130 * gk + 200, "car le coffret acier bloque le Wi-Fi. Obligatoire : essayer la longueur du câble d'abord.", 11, fill=PU, bold=True)
 
@@ -283,5 +283,5 @@ s.lines(NX, NY + 22, [
     "• PE : bornes PE de X1 + goujon de terre du coffret + tresse de porte.",
     "  Blindages : barrette de terre dans la place libre du rail 3.",
     "• Tout le 230 V à faire contrôler par un électricien avant la mise sous tension."], 12, lh=17)
-s.text(20, H - 15, "Plan de principe à l'échelle, non certifié. Repères identiques au schéma électrique (electronique/qet, rév. N). Rév. J : Q0 passe au flanc gauche et X0 au fond ; rails et goulottes identiques à la rév. E ; plaque de montage inchangée depuis la rév. I.", 11, fill="#777", italic=True)
+s.text(20, H - 15, "Plan de principe à l'échelle, non certifié. Repères identiques au schéma électrique (electronique/qet, rév. N). Rév. K : Q0 au flanc gauche sous le ventilateur, X0 au fond ; rails et goulottes identiques à la rév. E ; plaque de montage inchangée depuis la rév. I.", 11, fill="#777", italic=True)
 s.save(sys.argv[1])
