@@ -19,7 +19,7 @@ S = f0
 # ------------------------------------------------------------------ chaîne 230 V (haut)
 bX0 = S.add(blk("X0", "Arrivée 230 V", ["fiche T12 10 A", "câble fixe 3G1,5"], 140, 60,
                 [("e", 0, "L N"), ("s", 30, "PE")]), 110, 150, "X0", lpos=(-70, -50))
-bQ0 = S.add(blk("Q0", "Interrupteur général", ["TRU TC-LW26-20, 20 A", "flanc droit, coupe L et N"], 150, 60,
+bQ0 = S.add(blk("Q0", "Interrupteur général", ["TRU TC-LW26-20, 20 A", "flanc gauche, coupe L et N"], 150, 60,
                 [("w", 0, "in"), ("e", 0, "out")]), 300, 150, "Q0", lpos=(-75, -50))
 bF1 = S.add(blk("F1", "Disjoncteur C10", ["1P+N, rail DIN", "FI 30 mA : celui de la maison"], 150, 60,
                 [("w", 0, "in"), ("e", 0, "out")]), 490, 150, "F1", lpos=(-75, -50))
