@@ -19,7 +19,7 @@ L = ['(footprint "Legion_MFR01_PCB_10pos" (version 20221018) (generator pendant_
 def pad(num, x, y, ang):
     L.append('  (pad "%s" thru_hole oval (at %.3f %.3f %.1f) (size 3.2 1.8) (drill oval 2.4 1.0) (layers "*.Cu" "*.Mask"))' % (num, x, y, ang))
 pad("C", 0, 0, 90)
-for k in range(10):
+for k in range(6):   # 6 positions : trous 6 à 9 retirés = détrompeur (le sélecteur ne rentre que dans le bon sens)
     a = math.radians(36 * k)
     # pad allongé tangentiellement : l'axe long de l'ovale est perpendiculaire au rayon
     pad(str(k), 14 * math.sin(a), -14 * math.cos(a), -36 * k)

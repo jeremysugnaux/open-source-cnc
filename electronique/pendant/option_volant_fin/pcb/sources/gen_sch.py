@@ -120,7 +120,7 @@ text("LED CMS rouges de pas sous la face, lumière amenée par une tige acryliqu
 text("Tout est soudé par JLCPCB (Economic) ; trous M2,5 aux coins", 15.24, 205.74, 1.5)
 
 sch = ('(kicad_sch (version 20230121) (generator eeschema) (uuid %s) (paper "A3")\n'
-  '(title_block (title "Pendant FluidNC volant fin - carte unique sous la face (rév. C)") (date "2026-12-26") (rev "C") (company "open-source-cnc (jeremysugnaux)") (comment 1 "Volant 60 mm + sélecteur d\'axe + boutons pas/zéro/pause + 3 LED, ESP32-S3-Zero enfichable, UART + 5 V par la prise RJ12 de la PiBot V5.88") (comment 2 "Généré par electronique/pendant/option_volant_fin/pcb/sources/gen_sch.py"))\n'
+  '(title_block (title "Pendant FluidNC volant fin - carte unique sous la face (rév. C3)") (date "2026-12-26") (rev "C3") (company "open-source-cnc (jeremysugnaux)") (comment 1 "Volant 60 mm + sélecteur d\'axe + boutons pas/zéro/pause + 3 LED, ESP32-S3-Zero enfichable, UART + 5 V par la prise RJ12 de la PiBot V5.88") (comment 2 "Généré par electronique/pendant/option_volant_fin/pcb/sources/gen_sch.py"))\n'
   '(lib_symbols\n%s\n)\n%s\n(sheet_instances (path "/" (page "1")))\n)\n') % (ROOT, "\n".join(libsyms.values()), "\n".join(body))
 open(os.path.join(OUT, "pendant_pcb.kicad_sch"), "w").write(sch)
 print("schéma écrit", len(body))

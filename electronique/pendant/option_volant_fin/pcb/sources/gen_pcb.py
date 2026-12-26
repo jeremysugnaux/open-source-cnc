@@ -127,7 +127,7 @@ txt("AXE : 0 X Y Z A 0", SEL[0], SEL[1] - 18.6, 1.0)
 txt("VOLANT", 155.0, 102.0, 0.8)
 txt("5V 0V TX RX", 139.0, 162.4, 0.8)
 B = pcbnew.B_SilkS
-for t, yy in [("PENDANT CNC volant fin rév. C  (open-source-cnc, 26.12.2026)", 172.0),
+for t, yy in [("PENDANT CNC volant fin rév. C3  (open-source-cnc, 26.12.2026)", 172.0),
               ("ESP32-S3-Zero sur l'autre face, USB vers le bas", 176.0)]:
     s_ = pcbnew.PCB_TEXT(b); s_.SetText(t); s_.SetPosition(pcbnew.VECTOR2I(mm(139), mm(yy)))
     s_.SetTextSize(pcbnew.VECTOR2I(mm(1.0), mm(1.0))); s_.SetTextThickness(mm(0.15)); s_.SetLayer(B); s_.SetMirrored(True); b.Add(s_)
