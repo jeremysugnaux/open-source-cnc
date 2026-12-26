@@ -112,7 +112,7 @@ for net, x, y in [("GND", 254.0, 20.32), ("+5V", 266.7, 20.32), ("+3V3", 279.4, 
 
 text("CÂBLE vers la prise RJ12 de la PiBot V5.88 : 3 = +5 V, 1 et 6 = 0 V, 4 = TX PiBot (GPIO0) -> RX_CABLE, 5 = RX PiBot (GPIO35) <- TX_CABLE", 15.24, 15.24, 1.8)
 text("FluidNC : uart2 + uart_channel2, 1 000 000 bauds 8N1, niveaux 3,3 V", 15.24, 20.32, 1.5)
-text("ESP32 = carte Waveshare ESP32-S3-Zero-M enfichée SOUS le PCB (J4, J5 côté dos), achetée à part", 15.24, 180.34, 1.5)
+text("ESP32 = carte Waveshare ESP32-S3-Zero-M enfichée SUR le PCB (J4, J5, même face que le reste), achetée à part", 15.24, 180.34, 1.5)
 text("VOLANT MPG 60 mm 100 PPR (5 V) : B5819W cathode côté volant + pull-up 4k7 vers 3,3 V", 15.24, 185.42, 1.5)
 text("SÉLECTEUR D'AXE Legion MFR01 6 positions : 0 ARRÊT, 1 X, 2 Y, 3 Z, 4 A, 5 ARRÊT ; commun 0 V, pull-up internes", 15.24, 190.50, 1.5)
 text("POUSSOIRS 12 x 12 x 12 (traversants), commun 0 V, pull-up internes", 15.24, 195.58, 1.5)

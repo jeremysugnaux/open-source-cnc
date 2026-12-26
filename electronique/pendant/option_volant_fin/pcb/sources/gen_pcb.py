@@ -31,28 +31,28 @@ def net(name):
 
 X0, Y0, W, H = 100.0, 100.0, 78.0, 80.0
 # repère boîtier (X centré, Y depuis le bas = côté câble) -> KiCad : kx = 139 + X, ky = 190 - Y
-# Face avant du PCB (côté face du boîtier) : CMS, sélecteur, poussoirs, prises JST. Dos : 2 barrettes de l'ESP32-S3-Zero.
+# Face avant du PCB (côté face du boîtier) : CMS, sélecteur, poussoirs, prises JST. Tout est sur cette face (Economic = une seule face), y compris les 2 barrettes de l'ESP32-S3-Zero.
 def K(X, Y): return (139.0 + X, 190.0 - Y)
 SEL = K(-20.0, 64.0)                                     # axe du sélecteur d'axe
 SWC = {"SW2": K(12.0, 70.0), "SW3": K(-22.0, 33.0), "SW4": K(22.0, 33.0)}
 POS = {k: (x - 6.25, y - 2.5, 0) for k, (x, y) in SWC.items()}
 POS["SW1"] = (SEL[0], SEL[1], 0)
-LEDC = [K(2.0, 57.0), K(12.0, 57.0), K(22.0, 57.0)]
+LEDC = [K(2.0, 59.5), K(12.0, 59.5), K(22.0, 59.5)]   # Y 59,5 : la tige Ø3 passe à 2 mm du bord de la Zero
 for i, (x, y) in enumerate(LEDC):
     POS["D%d" % (11 + i)] = (x, y, 0)
     POS["R%d" % (11 + i)] = (x + 0.6, y - 2.8, 0)
-ZERO_C = (3.0, 44.0)                                     # centre de la carte ESP32-S3-Zero (sous le PCB, USB vers le bas)
-J4X, J5X = K(ZERO_C[0] + 7.62, 0)[0], K(ZERO_C[0] - 7.62, 0)[0]   # vue de dessus la Zero est retournée : rangée 5V à droite
+ZERO_C = (4.0, 44.0)                                     # centre de la carte ESP32-S3-Zero (enfichée dessus, USB vers le bas = côté câble)
+J4X, J5X = K(ZERO_C[0] + 7.62, 0)[0], K(ZERO_C[0] - 7.62, 0)[0]   # Zero vue de dessus, USB vers le bas : rangée 5V à droite
 PIN1_KY = K(0, ZERO_C[1] - 10.16)[1]
 POS.update({
- "J4": (J4X, PIN1_KY, 0), "J5": (J5X, PIN1_KY, 0),
- "J2": (168.0, 110.2, 180), "J1": (135.25, 165.8, 0),
+ "J4": (J4X, PIN1_KY, 180), "J5": (J5X, PIN1_KY, 180),
+ "J2": (166.4, 110.2, 180), "J1": (135.25, 165.8, 0),
  "D5": K(17.0, 43.0) + (0,), "C5": K(17.0, 46.5) + (0,), "C1": K(22.5, 43.5) + (90,), "C2": K(25.5, 43.5) + (90,),
  "R6": K(-11.0, 38.0) + (0,), "R7": K(-11.0, 41.0) + (0,),
  "D2": K(28.0, 64.0) + (0,), "D3": K(28.0, 67.5) + (0,), "R8": K(33.5, 64.0) + (0,), "R9": K(33.5, 67.5) + (0,),
  "H1": (103.5, 103.5, 0), "H2": (174.5, 103.5, 0), "H3": (106.0, 170.0, 0), "H4": (172.0, 170.0, 0),
 })
-DOS = ("J4", "J5")
+DOS = ()   # plus rien au dos
 for ref, lib_id, value, fpid, pn, _, lcsc, desc in PARTS:
     lib, name = fpid.split(":")
     path = os.path.join(OUT, "pendant.pretty") if lib == "pendant" else os.path.join(FPLIB, lib + ".pretty")
@@ -120,7 +120,7 @@ def txt(t, x, y, size=1.0, layer=pcbnew.F_SilkS, rot=0):
     s.SetTextSize(pcbnew.VECTOR2I(mm(size), mm(size))); s.SetTextThickness(mm(size * 0.15)); s.SetLayer(layer)
     s.SetTextAngleDegrees(rot); b.Add(s)
 for (x, y), t in zip(LEDC, [".01", ".1", "1"]):
-    txt(t, x, y + 2.2, 1.0)
+    txt(t, x - 2.8, y + 0.4, 0.9)
 for k, (x, y) in SWC.items():
     txt({"SW2": "PAS", "SW3": "ZERO", "SW4": "PAUSE"}[k], x, y + 7.6, 1.0)
 txt("AXE : 0 X Y Z A 0", SEL[0], SEL[1] - 18.6, 1.0)
@@ -128,13 +128,13 @@ txt("VOLANT", 155.0, 102.0, 0.8)
 txt("5V 0V TX RX", 139.0, 162.4, 0.8)
 B = pcbnew.B_SilkS
 for t, yy in [("PENDANT CNC volant fin rév. C  (open-source-cnc, 26.12.2026)", 172.0),
-              ("ESP32-S3-Zero ici, USB vers le bas", 176.0)]:
+              ("ESP32-S3-Zero sur l'autre face, USB vers le bas", 176.0)]:
     s_ = pcbnew.PCB_TEXT(b); s_.SetText(t); s_.SetPosition(pcbnew.VECTOR2I(mm(139), mm(yy)))
     s_.SetTextSize(pcbnew.VECTOR2I(mm(1.0), mm(1.0))); s_.SetTextThickness(mm(0.15)); s_.SetLayer(B); s_.SetMirrored(True); b.Add(s_)
-# contour de la carte ESP32-S3-Zero (18 × 23,5) en sérigraphie dos
+# contour de la carte ESP32-S3-Zero (18 × 23,5) en sérigraphie dessus
 zx, zy = K(*ZERO_C)
 for (xa, ya, xb, yb) in [(-9, -11.75, 9, -11.75), (9, -11.75, 9, 11.75), (9, 11.75, -9, 11.75), (-9, 11.75, -9, -11.75)]:
-    seg(zx + xa, zy + ya, zx + xb, zy + yb, B, 0.12)
+    seg(zx + xa, zy + ya, zx + xb, zy + yb, pcbnew.F_SilkS, 0.12)
 open(os.path.join(OUT, "pos.py"), "w").write(repr(POS))
 pcbnew.SaveBoard(os.path.join(OUT, "pendant_pcb.kicad_pcb"), b)
 print("pcb ok", len(nets))

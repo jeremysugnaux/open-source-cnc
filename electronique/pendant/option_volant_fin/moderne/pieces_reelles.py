@@ -109,7 +109,7 @@ def selecteur_mfr01():
              .union(cyl(32.0, 1.5, 12.5)))
     corps = corps.cut(cyl(7.6, 1, 13.6))
     ergots = cyl(4.0, 1.5, 14.0, 0, 11.0).union(cyl(4.0, 1.5, 14.0, 0, -11.0))
-    canon = cq.Workplane("XY").workplane(offset=14.0).polygon(6, 13.0).extrude(1.5).union(cyl(10.0, 4.0, 15.5))
+    canon = cyl(10.0, 5.5, 14.0)                 # canon fileté M10 de 5,5 directement sur le corps (pas d embase, fiche Legion)
     axe = cyl(6.0, 14.0, 14.0).cut(cq.Workplane("XY").box(6, 2, 6.5, centered=(True, False, False)).translate((0, 1.5, 21.5)))
     broches = None
     for k in range(6):

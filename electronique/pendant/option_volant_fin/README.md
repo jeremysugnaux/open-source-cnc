@@ -2,7 +2,7 @@
 
 Version fine du pendant sans écran. Un **vrai volant 60 mm** (100 crans), un **vrai sélecteur d'axe rotatif**,
 3 boutons (PAS, ZÉRO, PAUSE) et 3 LED de pas. Tout est sur **un seul PCB vissé sous la face**, que **JLCPCB livre
-entièrement soudé** (sélecteur compris). On enfiche dessous une petite carte **ESP32-S3-Zero** achetée à part.
+entièrement soudé** (sélecteur compris). On enfiche dessus une petite carte **ESP32-S3-Zero** achetée à part.
 Un seul câble va à la prise **RJ12 de la PiBot** : il porte le 5 V et les données.
 
 ![carte 3D](moderne/sortie/vue_carte_revC.png)
@@ -23,7 +23,7 @@ Les anciens Gerber/BOM/CPL de la rév. A sont remplacés : utiliser seulement ce
 |---|---|
 | `pcb/fabrication/gerber_jlcpcb.zip` | Gerber + perçages pour JLCPCB |
 | `pcb/fabrication/bom_jlcpcb.csv` | Composants avec références LCSC (pour l'assemblage) |
-| `pcb/fabrication/cpl_jlcpcb.csv` | Position de chaque composant (dessus, et dessous pour les 2 barrettes J4/J5) |
+| `pcb/fabrication/cpl_jlcpcb.csv` | Position de chaque composant (tous sur le dessus) |
 | `pcb/fabrication/drc.txt` | Contrôle KiCad : 0 erreur, 0 liaison manquante (seulement des avertissements de sérigraphie) |
 | `pcb/kicad/` | Projet KiCad 7 (schéma + PCB) |
 | `pcb/schema_pcb.pdf/.png`, `pcb/pcb_face_composants.png`, `pcb/pcb_dessous.png` | Schéma et vues du PCB |
@@ -39,7 +39,8 @@ Les anciens Gerber/BOM/CPL de la rév. A sont remplacés : utiliser seulement ce
 
 - **Câble PiBot :** prise JST XH J1 (1 = +5 V, 2 = 0 V, 3 = TX du pendant, 4 = RX du pendant). Le 5 V passe par une diode
   Schottky vers la carte Zero (protection si on branche aussi l'USB).
-- **ESP32-S3-Zero-M** enfichée **sous** la carte dans 2 barrettes femelles 1 × 9 (J4, J5), USB-C vers le bas du boîtier.
+- **ESP32-S3-Zero-M** enfichée **sur** la carte (même face que le reste) dans 2 barrettes femelles 1 × 9 (J4, J5), USB-C
+  vers le câble. L'assemblage Economic de JLCPCB ne monte qu'**une seule face** (CMS et traversants) : tout est donc dessus.
 - **Volant :** prise JST XH J2 (+5 V, 0 V, A, B). Diode Schottky + résistance de tirage 4,7 kΩ vers 3,3 V sur chaque voie :
   l'ESP32 ne voit jamais le 5 V.
 - **Sélecteur d'axe** Legion MFR01, 6 positions : 0 ARRÊT, 1 X, 2 Y, 3 Z, 4 A, 5 ARRÊT. Avec 3 axes (`NB_AXES = 3`), la position A vaut ARRÊT.
@@ -66,9 +67,8 @@ entre 4 et 1. Config FluidNC : `uart2` + `uart_channel2`, 1 000 000 bauds (`../f
 2. Activer **« PCB Assembly »** : type **Economic**, quantité **2**, « Confirm Parts Placement » coché.
 3. Charger **`bom_jlcpcb.csv`** puis **`cpl_jlcpcb.csv`**. Chaque ligne doit trouver sa pièce LCSC en stock
    (le sélecteur C312620 avait 90 pièces en stock le 26 déc.).
-4. Dans l'aperçu, **regarder** : les 2 barrettes J4/J5 doivent être **dessous** (côté opposé aux boutons) ; les LED,
-   les prises JST (ouvertures vers les bords) et le sélecteur. JLCPCB corrige les rotations si besoin à la confirmation.
-   Si l'option Economic refuse les barrettes dessous, les retirer de la commande (2 barrettes à souder soi-même, 18 points).
+4. Dans l'aperçu, **regarder** les LED, les prises JST (ouvertures vers les bords), les 2 barrettes et le sélecteur.
+   JLCPCB corrige les rotations si besoin à la confirmation.
 5. Les pièces traversantes (sélecteur, 3 poussoirs, 2 prises JST, 2 barrettes) sont soudées à la main par JLCPCB.
 
 | Poste (estimation déc. 2026) | ≈ USD |
@@ -98,13 +98,15 @@ entre 4 et 1. Config FluidNC : `uart2` + `uart_channel2`, 1 000 000 bauds (`../f
 
 Redessiné directement dans Fusion 360 à partir de `moderne/sortie/carte_pendant_revC.step` et des cotes de
 `moderne/cotes_boitier_revC.md`. Points clés : la face est amincie à ≤ 3 mm sur Ø 34 autour du sélecteur (écrou M10 dessus),
-l'ESP32 enfichée descend ≈ 15 mm sous la carte, son USB-C reste accessible en ouvrant le couvercle.
+l'ESP32 enfichée monte à 15,2 mm au-dessus de la carte : la face est creusée par l'intérieur à cet endroit
+(il reste ≈ 2,5 mm de bois sous l'USB-C). L'USB-C n'est pas accessible couvercle ouvert : programmer la Zero avant le
+montage ; pour une mise à jour, dévisser la carte (4 vis) et déficher la Zero.
 Les boîtiers 37 mm de la rév. A (`boitier/` en bois et `moderne/` « rév. B ») ne conviennent plus à cette carte.
 
 ## 5. Montage et utilisation
 
 1. Charger le programme dans la carte Zero par son USB-C (voir l'en-tête de `pendant_volant_fin.ino`), régler `NB_AXES`.
-2. Enficher la Zero sous la carte (USB-C du côté du câble), tester sur la table avec le câble PiBot.
+2. Enficher la Zero sur la carte (USB-C du côté du câble, rangée 5V du côté des poussoirs de droite), tester sur la table avec le câble PiBot.
 3. Coller les 3 tiges acryliques, visser le volant, le sélecteur (écrou M10) et la carte, brancher les 2 fiches JST.
 
 **SÉLECTEUR** : ARRÊT / X / Y / Z / A. **PAS** : 0,01 → 0,1 → 1 mm. **ZÉRO** (appui 1 s) : zéro de l'axe choisi.

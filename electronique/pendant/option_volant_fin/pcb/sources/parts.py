@@ -3,9 +3,9 @@
 #  - volant MPG 60 mm (J2), sélecteur d'axe rotatif Legion MFR01 version PCB (SW1, 6 positions : ARRÊT X Y Z A ARRÊT),
 #    boutons PAS / ZÉRO / PAUSE (12 × 12), 3 LED de pas ;
 #  - alimentation 5 V par le câble (contact 3 de la prise RJ12 de la PiBot) : plus de convertisseur dans le pendant ;
-#  - ESP32 = petite carte toute faite Waveshare ESP32-S3-Zero-M (broches déjà soudées, achetée à part) enfichée SOUS le PCB
+#  - ESP32 = petite carte toute faite Waveshare ESP32-S3-Zero-M (broches déjà soudées, achetée à part) enfichée SUR le PCB (même face que le reste)
 #    sur 2 barrettes femelles (le module ESP32-S3-WROOM-1 de la rév. A n'est soudé par JLCPCB qu'en « Standard »).
-# CMS côté face ; traversants : SW1-SW4, J1, J2 côté face ; J4, J5 (barrettes) côté dos.
+# CMS côté face ; traversants : SW1-SW4, J1, J2 côté face ; J4, J5 (barrettes) aussi côté face : JLCPCB Economic ne monte qu une seule face.
 # (ref, lib_id, valeur, empreinte, {pin: net}, position schéma (x, y), LCSC, description)
 R0603 = "Resistor_SMD:R_0603_1608Metric"
 C0603 = "Capacitor_SMD:C_0603_1608Metric"
@@ -33,9 +33,9 @@ PARTS = [
  ("D5", "Device:D_Schottky", "B5819W", SOD123, {"1": "5V_ZERO", "2": "+5V"}, (93.98, 30.48), "C8598", "Schottky : le 5 V du câble alimente l'ESP32 ; l'USB de l'ESP32 ne remonte pas vers la PiBot"),
  ("C5", "Device:C", "10µF", C0805, {"1": "5V_ZERO", "2": "GND"}, (106.68, 45.72), "C15850", "Réserve 5 V de l'ESP32"),
  ("J4", "Connector_Generic:Conn_01x09", "ZERO 5V-IO6", FP_SOCK, {"1": "5V_ZERO", "2": "GND", "3": "+3V3", "4": "IO1_TX", "5": "IO2_RX",
-   "6": "ENC_A", "7": "ENC_B", "8": "BTN_PAUSE", "9": "BTN_PAS"}, (139.7, 50.8), "C39576", "Barrette femelle 1 × 9 pas 2,54 (côté dos) : ESP32-S3-Zero 5V GND 3V3 GPIO1-6"),
+   "6": "ENC_A", "7": "ENC_B", "8": "BTN_PAUSE", "9": "BTN_PAS"}, (139.7, 50.8), "C39576", "Barrette femelle 1 × 9 pas 2,54 : ESP32-S3-Zero 5V GND 3V3 GPIO1-6"),
  ("J5", "Connector_Generic:Conn_01x09", "ZERO TX-IO7", FP_SOCK, {"2": "LED_1", "3": "LED_01", "4": "LED_001", "5": "SEL_A",
-   "6": "SEL_Z", "7": "SEL_Y", "8": "SEL_X", "9": "BTN_ZERO"}, (172.72, 50.8), "C39576", "Barrette femelle 1 × 9 pas 2,54 (côté dos) : ESP32-S3-Zero TX RX(=LED 1) GPIO13-7"),
+   "6": "SEL_Z", "7": "SEL_Y", "8": "SEL_X", "9": "BTN_ZERO"}, (172.72, 50.8), "C39576", "Barrette femelle 1 × 9 pas 2,54 : ESP32-S3-Zero TX RX(=LED 1) GPIO13-7"),
  # --- volant MPG 60 mm 100 PPR (5 V)
  ("J2", "Connector_Generic:Conn_01x04", "VOLANT", FP_XH, {"1": "+5V", "2": "GND", "3": "MPG_A", "4": "MPG_B"}, (20.32, 116.84), "C157925", "JST XH 4 broches coudée : volant +5 V, 0 V, A, B"),
  ("D2", "Device:D_Schottky", "B5819W", SOD123, {"1": "MPG_A", "2": "ENC_A"}, (45.72, 109.22), "C8598", "Schottky : le GPIO ne voit jamais 5 V"),
