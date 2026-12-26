@@ -31,7 +31,8 @@ Les anciens Gerber/BOM/CPL de la rév. A sont remplacés : utiliser seulement ce
 | `moderne/sortie/carte_pendant_revC.step` | **Carte complète en 3D** (sélecteur, poussoirs, prises, ESP32-S3-Zero enfichée) pour Fusion |
 | `moderne/sortie/pieces/` | Pièces seules en STEP : sélecteur, ESP32-S3-Zero, volant, poussoir, capuchon, presse-étoupe |
 | `moderne/cotes_boitier_revC.md` | Cotes de la carte pour dessiner le boîtier |
-| `pendant_volant_fin.ino` | Programme de l'ESP32-S3 (IDE Arduino). **Compile** (26 déc.), pas encore testé sur le matériel |
+| `pendant_volant_fin.ino` | Programme de l'ESP32-S3 (IDE Arduino). **Compile** (26 déc.), pas encore testé sur le matériel. **Mise à jour par Wi-Fi** : PAUSE maintenu au branchement (mode d'emploi en tête du fichier) |
+| `pcb/sources/verif_brochage.py` | Contrôle broche par broche de l'ESP32-S3-Zero (doc Waveshare) contre la carte : tout OK |
 
 ## 1. La carte (78 × 80 mm)
 
@@ -105,7 +106,9 @@ Les boîtiers 37 mm de la rév. A (`boitier/` en bois et `moderne/` « rév. B �
 
 ## 5. Montage et utilisation
 
-1. Charger le programme dans la carte Zero par son USB-C (voir l'en-tête de `pendant_volant_fin.ino`), régler `NB_AXES`.
+1. Charger le programme dans la carte Zero par son USB-C **avant le montage** (voir l'en-tête de `pendant_volant_fin.ino`), régler `NB_AXES`.
+   Ensuite, les mises à jour se font **par Wi-Fi** : maintenir PAUSE en branchant le pendant, se connecter au Wi-Fi
+   « Pendant-CNC » et ouvrir http://192.168.4.1/update (ou choisir le port réseau « pendant-cnc » dans l'IDE Arduino).
 2. Enficher la Zero sur la carte (USB-C du côté du câble, rangée 5V du côté des poussoirs de droite), tester sur la table avec le câble PiBot.
 3. Coller les 3 tiges acryliques, visser le volant, le sélecteur (écrou M10) et la carte, brancher les 2 fiches JST.
 

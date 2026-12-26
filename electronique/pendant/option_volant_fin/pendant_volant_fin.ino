@@ -4,7 +4,7 @@
 // Liaison par la prise RJ12 de la PiBot V5.88 : 5 V, 0 V, TX, RX (UART2 de la PiBot : sections uart2 + uart_channel2
 // du config.yaml, 1 000 000 bauds, voir ../firmware/config_fluidnc_pendant.yaml).
 //
-// IDE Arduino 2 + paquet « esp32 » d'Espressif (compilé le 26 déc. avec la 2.0.9 : 21 % de la flash). Carte : « ESP32S3 Dev Module ».
+// IDE Arduino 2 + paquet « esp32 » d'Espressif (compilé le 26 déc. avec la 2.0.9 : 58 % de la flash, mise à jour Wi-Fi comprise). Carte : « ESP32S3 Dev Module ».
 //   Outils > USB CDC On Boot : Enabled   (les messages de test sortent sur l'USB-C de la carte Zero)
 //   Outils > Flash Size : 4MB            (ESP32-S3-Zero-M : 4 Mo de flash)
 // Brancher l'USB-C de la carte Zero, choisir le port, Téléverser.
@@ -22,12 +22,26 @@
 //   PAS (court)  : 0,01 -> 0,1 -> 1 mm par cran
 //   ZÉRO (long, 1 s) : met l'axe choisi à zéro (G10 L20 P0 X0) ; ne fait rien sur ARRÊT
 //   PAUSE (court) : pause / reprise (! puis ~)
+// MISE À JOUR PAR WI-FI (la carte Zero est sous la face, son USB-C n'est pas accessible une fois monté) :
+//   1. Débrancher le pendant, MAINTENIR PAUSE, le rebrancher : les 3 LED clignotent ensemble = mode mise à jour
+//      (le volant et les boutons ne font plus rien).
+//   2. Avec le PC ou le téléphone, se connecter au Wi-Fi « Pendant-CNC » (mot de passe MDP_MAJ ci-dessous).
+//   3a. Navigateur : http://192.168.4.1/update , choisir le fichier .bin
+//       (IDE Arduino : Croquis > Exporter les binaires compilés, prendre pendant_volant_fin.ino.bin), « Update ».
+//   3b. Ou IDE Arduino : Outils > Port > port réseau « pendant-cnc », puis Téléverser (même mot de passe).
+//   Le pendant redémarre tout seul avec le nouveau programme. Débrancher/rebrancher pour sortir sans mettre à jour.
+//   La toute première fois, charger le programme par l'USB-C AVANT de monter la carte Zero.
+//   Outils > Partition Scheme : « Default 4MB with spiffs » (garde la place pour la mise à jour).
 // Signalisation (sur les 3 LED de pas) :
 //   chenillard lent        : FluidNC ne répond pas (câble, config uart2, vitesse, TX/RX inversés, alimentation)
 //   les 3 clignotent vite  : ALARME (faire $X ou un homing depuis l'interface)
 //   la LED du pas clignote : machine en pause (Hold)
 
 #include <Arduino.h>
+#include <WiFi.h>
+#include <WebServer.h>
+#include <HTTPUpdateServer.h>
+#include <ArduinoOTA.h>
 
 const int PIN_A = 3, PIN_B = 4, PIN_TX = 1, PIN_RX = 2;
 const uint32_t FNC_BAUD = 1000000;   // = baud de uart2 dans le config.yaml de la PiBot (prise RJ12)
@@ -39,6 +53,9 @@ const int NB_AXES = 3;              // mettre 4 si la machine a un axe A
 const float PAS_MM[3] = {0.01f, 0.1f, 1.0f};
 const float AVANCE_MAX = 3000.0f;   // mm/min, rester sous le max_rate de la machine
 const uint32_t PERIODE_MS = 50;
+const char *SSID_MAJ = "Pendant-CNC";
+const char *MDP_MAJ = "pendant-cnc";   // 8 caractères minimum ; à changer si on veut
+
 const int MAX_EN_ATTENTE = 2;
 
 HardwareSerial Fnc(1);
@@ -117,6 +134,29 @@ void stopJog() {
   noInterrupts(); compteur = 0; interrupts();
 }
 
+// Mode mise à jour par Wi-Fi (PAUSE maintenu au démarrage) : point d'accès + page /update + ArduinoOTA. Ne revient pas.
+void modeMiseAJour() {
+  Serial.println("Mode mise a jour Wi-Fi : reseau Pendant-CNC, http://192.168.4.1/update");
+  WiFi.mode(WIFI_AP);
+  WiFi.softAP(SSID_MAJ, MDP_MAJ);
+  static WebServer web(80);
+  static HTTPUpdateServer maj;
+  maj.setup(&web, "/update", "admin", MDP_MAJ);
+  web.on("/", []() { web.send(200, "text/html; charset=utf-8",
+    "<h2>Pendant CNC</h2><p><a href='/update'>Mettre à jour le programme</a> (utilisateur admin)</p>"); });
+  web.begin();
+  ArduinoOTA.setHostname("pendant-cnc");
+  ArduinoOTA.setPassword(MDP_MAJ);
+  ArduinoOTA.begin();
+  for (;;) {
+    web.handleClient();
+    ArduinoOTA.handle();
+    bool on = (millis() / 250) % 2;
+    for (int i = 0; i < 3; i++) digitalWrite(LED_PAS[i], on);
+    delay(2);
+  }
+}
+
 void setup() {
   Serial.begin(115200);
   Fnc.begin(FNC_BAUD, SERIAL_8N1, PIN_RX, PIN_TX);
@@ -127,6 +167,8 @@ void setup() {
   for (int i = 0; i < 3; i++) pinMode(LED_PAS[i], OUTPUT);
   // test des LED au démarrage
   for (int i = 0; i < 3; i++) { digitalWrite(LED_PAS[i], HIGH); delay(120); digitalWrite(LED_PAS[i], LOW); }
+  delay(50);
+  if (digitalRead(PIN_PAUSE) == LOW) modeMiseAJour();     // PAUSE maintenu au démarrage
   attachInterrupt(digitalPinToInterrupt(PIN_A), surA, RISING);
   Serial.println("Pendant volant fin prêt");
 }
