@@ -1,149 +1,120 @@
-# Pendant « volant fin » : vrai volant 60 mm, boîtier bois de 37 mm, carte soudée par JLCPCB (rév. A, 26 déc. 2026)
+# Pendant « volant fin » : volant 60 mm, sélecteur d'axe, carte soudée par JLCPCB (rév. C, 26 déc. 2026)
 
-Version plus fine du pendant sans écran (`../option_sans_ecran/`, 58 mm en bois). On garde le **vrai volant 60 mm**
-(100 crans). Tout le reste passe sur **un seul PCB vissé juste sous la face**, que **JLCPCB livre déjà soudé**.
-À la maison, il n'y a plus qu'à brancher le volant et le câble.
+Version fine du pendant sans écran. Un **vrai volant 60 mm** (100 crans), un **vrai sélecteur d'axe rotatif**,
+3 boutons (PAS, ZÉRO, PAUSE) et 3 LED de pas. Tout est sur **un seul PCB vissé sous la face**, que **JLCPCB livre
+entièrement soudé** (sélecteur compris). On enfiche dessous une petite carte **ESP32-S3-Zero** achetée à part.
+Un seul câble va à la prise **RJ12 de la PiBot** : il porte le 5 V et les données.
 
-![vue](boitier/vue_bois_volant_fin.png)
+![carte 3D](moderne/sortie/vue_carte_revC.png)
 
-| | Bois actuel (`option_sans_ecran`) | **Volant fin (ici)** |
-|---|---|---|
-| Épaisseur | 58 mm (bois), 43 mm (alu 2 pièces) | **37 mm** (bois, 2 pièces) |
-| Commandes | volant + 2 sélecteurs rotatifs + ZÉRO + PAUSE + 1 LED | volant + 4 boutons (AXE, PAS, ZÉRO, PAUSE) + 7 LED (X Y Z A, 0,01 0,1 1) |
-| Électronique | ESP32 DevKit sur barrettes, à souder soi-même | module ESP32-S3 soudé, **carte assemblée par JLCPCB** |
-| Branchements | borniers à vis | prises **JST XH** (fils déjà sertis) |
+**Ce qui a changé par rapport à la rév. A (matin du 26 déc.)** :
+- le module ESP32 soudé est remplacé par une carte **Waveshare ESP32-S3-Zero-M** enfichée : JLCPCB ne soude les modules
+  ESP32-S3 qu'en assemblage « Standard » (≈ 35–40 USD de plus) ;
+- le bouton AXE et ses 4 LED sont remplacés par un **sélecteur rotatif Legion MFR01** (soudé par JLCPCB) ;
+- plus de convertisseur 24 V, de régulateur ni d'USB-C sur la carte : le **5 V vient de la PiBot** (contact 3 du RJ12)
+  et la carte Zero a son propre régulateur 3,3 V et son USB-C ;
+- le boîtier passe de 37 à **≈ 42 mm** (le sélecteur mesure Ø 32 × 14 mm). Il est redessiné dans Fusion.
 
-**Pourquoi 37 mm :** c'est le corps du volant (≈ 28 mm derrière la face (?)) qui fixe l'épaisseur.
-Pile : face 6 + corps du volant 28 + marge 3 + couvercle 4 = 37 mm. Après avoir mesuré le volant reçu, on peut
-descendre à ≈ 35 mm (changer `D` dans `boitier_volant_fin.py`).
+Les anciens Gerber/BOM/CPL de la rév. A sont remplacés : utiliser seulement ceux de `pcb/fabrication/` de cette version.
 
 ## Fichiers
 
 | Fichier | Contenu |
 |---|---|
 | `pcb/fabrication/gerber_jlcpcb.zip` | Gerber + perçages pour JLCPCB |
-| `pcb/fabrication/bom_jlcpcb.csv` | Liste des composants avec références LCSC (pour l'assemblage) |
-| `pcb/fabrication/cpl_jlcpcb.csv` | Position de chaque composant (pour l'assemblage) |
-| `pcb/fabrication/drc.txt` | Contrôle KiCad : 0 erreur, 0 liaison manquante (il reste seulement des avertissements de sérigraphie) |
-| `pcb/kicad/` | Projet KiCad 7 (schéma + PCB), à ouvrir pour relire ou modifier |
+| `pcb/fabrication/bom_jlcpcb.csv` | Composants avec références LCSC (pour l'assemblage) |
+| `pcb/fabrication/cpl_jlcpcb.csv` | Position de chaque composant (dessus, et dessous pour les 2 barrettes J4/J5) |
+| `pcb/fabrication/drc.txt` | Contrôle KiCad : 0 erreur, 0 liaison manquante (seulement des avertissements de sérigraphie) |
+| `pcb/kicad/` | Projet KiCad 7 (schéma + PCB) |
 | `pcb/schema_pcb.pdf/.png`, `pcb/pcb_face_composants.png`, `pcb/pcb_dessous.png` | Schéma et vues du PCB |
-| `pcb/sources/` | Générateurs Python (`parts.py` = liste unique des composants) ; `build.sh` refait tout (`SKIP_ROUTE=1` réutilise le routage enregistré), `fab.sh` refait les fichiers JLCPCB |
-| `boitier/bois_volant_fin_coque.step` | **Coque bois à ouvrir dans Fusion** (face + parois d'un seul bloc, poche par l'arrière) |
-| `boitier/bois_volant_fin_couvercle.step` | Couvercle 4 mm |
-| `boitier/assemblage_bois_volant_fin.step` | Assemblage complet en couleurs (PCB, volant, boutons, prises, presse-étoupe) |
-| `boitier/collisions.txt` | Contrôle de collisions : **aucune collision** (cotes typiques des pièces achetées) |
-| `boitier_volant_fin.py` | Générateur CadQuery du boîtier (cotes en tête de fichier) |
-| `pendant_volant_fin.ino` | Programme de l'ESP32-S3 (IDE Arduino), **non testé et pas encore compilé** |
+| `pcb/sources/` | Générateurs Python (`parts.py` = liste unique des composants) ; `build.sh` refait tout, `fab.sh` les fichiers JLCPCB |
+| `moderne/sortie/carte_pendant_revC.step` | **Carte complète en 3D** (sélecteur, poussoirs, prises, ESP32-S3-Zero enfichée) pour Fusion |
+| `moderne/sortie/pieces/` | Pièces seules en STEP : sélecteur, ESP32-S3-Zero, volant, poussoir, capuchon, presse-étoupe |
+| `moderne/cotes_boitier_revC.md` | Cotes de la carte pour dessiner le boîtier |
+| `pendant_volant_fin.ino` | Programme de l'ESP32-S3 (IDE Arduino). **Compile** (26 déc.), pas encore testé sur le matériel |
 
-## 1. Le PCB (78 × 80 mm, composants sur une seule face)
+## 1. La carte (78 × 80 mm)
 
 ![PCB](pcb/pcb_face_composants.png)
 
-- **Alimentation :** 24 V par la prise RJ12 de la PiBot (contact 2, VMOT) ou par X3 de l'armoire → convertisseur **TPS560430** (accepte 4 à 36 V) → 5 V pour le volant →
-  régulateur 3,3 V pour l'ESP32. Une diode protège si on inverse le + et le −.
-- **ESP32-S3-WROOM-1** (module soudé) + prise **USB-C** pour charger le programme + boutons BOOT et RESET.
-- **Volant :** prise JST J2 (+5 V, 0 V, A, B). Une diode Schottky + une résistance sur chaque voie : l'ESP32 ne voit jamais le 5 V.
-- **Câble vers l'armoire :** prise JST J1 (+24 V, 0 V, TX, RX). TX du pendant → RX de la PiBot, RX du pendant ← TX de la PiBot.
-- **Prise RJ12 de la PiBot V5.88 (schéma officiel rév. 2026-08-26, repère RJ1, lu le 26 déc.)** : 1 = GND, 2 = VMOT
-  (tension d'alimentation de la PiBot, 24 V chez nous), 3 = +5 V, 4 = TX PiBot (GPIO0), 5 = RX PiBot (GPIO35), 6 = GND.
-  TX et RX vont directement à l'ESP32-S3 de la PiBot par 120 Ω : **niveau 3,3 V**, compatible avec le pendant sans adaptation.
-  Un **seul câble** suffit donc : fiche RJ12 6P6C côté PiBot → J1 du pendant :
+- **Câble PiBot :** prise JST XH J1 (1 = +5 V, 2 = 0 V, 3 = TX du pendant, 4 = RX du pendant). Le 5 V passe par une diode
+  Schottky vers la carte Zero (protection si on branche aussi l'USB).
+- **ESP32-S3-Zero-M** enfichée **sous** la carte dans 2 barrettes femelles 1 × 9 (J4, J5), USB-C vers le bas du boîtier.
+- **Volant :** prise JST XH J2 (+5 V, 0 V, A, B). Diode Schottky + résistance de tirage 4,7 kΩ vers 3,3 V sur chaque voie :
+  l'ESP32 ne voit jamais le 5 V.
+- **Sélecteur d'axe** Legion MFR01, 6 positions : 0 ARRÊT, 1 X, 2 Y, 3 Z, 4 A, 5 ARRÊT. Avec 3 axes (`NB_AXES = 3`), la position A vaut ARRÊT.
+- **3 poussoirs 12 × 12 × 12 mm** (PAS, ZÉRO, PAUSE) et **3 LED CMS** (0,01 / 0,1 / 1 mm). La lumière monte dans la face
+  par une **tige acrylique Ø 3 mm**.
 
-  | J1 pendant | fil | RJ12 PiBot |
-  |---|---|---|
-  | 1 VIN (+24 V) | rouge | 2 VMOT |
-  | 2 GND | noir | 1 et/ou 6 GND |
-  | 3 TX_CABLE (sortie du pendant) | jaune | 5 RX PiBot |
-  | 4 RX_CABLE (entrée du pendant) | vert | 4 TX PiBot |
+**Prise RJ12 de la PiBot V5.88** (schéma officiel rév. 2026-08-26, repère RJ1) : 1 = GND, 2 = VMOT (24 V), 3 = +5 V,
+4 = TX PiBot (GPIO0), 5 = RX PiBot (GPIO35), 6 = GND. Niveaux 3,3 V. Câble à faire (fiche RJ12 6P6C côté PiBot) :
 
-  Le contact 3 (+5 V) reste libre. **Avant de brancher :** repérer le contact 1 sur la prise de la carte (le schéma ne dit
-  pas de quel côté il est) et vérifier au multimètre, PiBot sous tension et pendant débranché : 24 V entre 2 et 1, ≈ 3,3 V
-  entre 4 et 1. Ne jamais tirer le contact 4 (GPIO0 = broche de démarrage) à la masse. Config FluidNC : `uart2` +
-  `uart_channel2`, 1 000 000 bauds (`../firmware/config_fluidnc_pendant.yaml`).
-- **4 poussoirs 12 × 12 × 12 mm** et **7 LED CMS**. La lumière des LED monte dans la face par une **tige acrylique Ø 3 mm**
-  collée dans chaque trou (la LED est 14 mm sous la surface).
-- Les 2 coins du bas sont échancrés : les vis du couvercle passent à côté du PCB.
+| J1 pendant | fil | RJ12 PiBot |
+|---|---|---|
+| 1 +5 V | rouge | **3** +5 V |
+| 2 0 V | noir | 1 et/ou 6 GND |
+| 3 TX (sortie du pendant) | jaune | 5 RX PiBot |
+| 4 RX (entrée du pendant) | vert | 4 TX PiBot |
 
-Routage automatique (freerouting) puis contrôle KiCad : 0 erreur. Le routage de l'alimentation n'est pas optimisé
-(courant faible, ≈ 0,1 A), il vaut la peine de le faire relire.
+Le contact 2 (24 V) reste **libre** : surtout ne pas le relier au pendant. **Avant de brancher :** repérer le contact 1 sur
+la prise de la carte et vérifier au multimètre, PiBot sous tension et pendant débranché : ≈ 5 V entre 3 et 1, ≈ 3,3 V
+entre 4 et 1. Config FluidNC : `uart2` + `uart_channel2`, 1 000 000 bauds (`../firmware/config_fluidnc_pendant.yaml`).
 
-## 2. Commander la carte soudée chez JLCPCB (≈ 50–65 CHF livrés pour 2 cartes)
+## 2. Commander la carte soudée chez JLCPCB (≈ 45–50 USD pour 2 cartes, port 15 USD compris)
 
-1. Sur jlcpcb.com, « Order now », charger **`gerber_jlcpcb.zip`**. Garder 2 couches, 1,6 mm, quantité 5.
-2. Activer **« PCB Assembly »** : type **Economic**, **Top side**, quantité **2** (minimum), « Confirm Parts Placement » coché.
-3. Charger **`bom_jlcpcb.csv`** puis **`cpl_jlcpcb.csv`**. Vérifier que chaque ligne trouve sa pièce LCSC et qu'elle est en stock.
-   Si une pièce manque, en choisir une équivalente (même boîtier, même valeur).
-4. Sur l'aperçu 3D, **regarder l'orientation** de la prise USB-C, des 2 régulateurs (U1, U3), du module et des LED.
-   Les rotations sortent de KiCad ; JLCPCB les corrige si besoin lors de la confirmation.
-5. Les 6 pièces traversantes (4 poussoirs, 2 prises JST) sont soudées à la main par JLCPCB (option comprise dans le devis).
+1. Sur jlcpcb.com, « Order now », charger **`gerber_jlcpcb.zip`**. 2 couches, 1,6 mm, quantité 5.
+2. Activer **« PCB Assembly »** : type **Economic**, quantité **2**, « Confirm Parts Placement » coché.
+3. Charger **`bom_jlcpcb.csv`** puis **`cpl_jlcpcb.csv`**. Chaque ligne doit trouver sa pièce LCSC en stock
+   (le sélecteur C312620 avait 90 pièces en stock le 26 déc.).
+4. Dans l'aperçu, **regarder** : les 2 barrettes J4/J5 doivent être **dessous** (côté opposé aux boutons) ; les LED,
+   les prises JST (ouvertures vers les bords) et le sélecteur. JLCPCB corrige les rotations si besoin à la confirmation.
+   Si l'option Economic refuse les barrettes dessous, les retirer de la commande (2 barrettes à souder soi-même, 18 points).
+5. Les pièces traversantes (sélecteur, 3 poussoirs, 2 prises JST, 2 barrettes) sont soudées à la main par JLCPCB.
 
-Estimation (à confirmer par le devis, prix USD de déc. 2026) :
-
-| Poste | ≈ USD |
+| Poste (estimation déc. 2026) | ≈ USD |
 |---|---|
 | 5 PCB nus 78 × 80 | 2–5 |
 | Mise en route assemblage Economic + pochoir | 9,7 |
-| Pièces « étendues » (6 × 3,07 : module, TPS560430, inductance, USB-C, JST, poussoirs) | 18,4 |
-| Soudure manuelle des traversants | ≈ 4,5 |
-| Composants pour 2 cartes (module ≈ 3,5 pièce) | ≈ 11–13 |
-| Port vers la Suisse (Global Standard) | ≈ 10–20 |
-| **Total** | **≈ 55–70 USD ≈ 50–65 CHF** |
+| Pièces « étendues » (4 × 3,07 : sélecteur, poussoirs, JST, barrettes) | 12,3 |
+| Soudure manuelle des traversants | ≈ 5 |
+| Composants pour 2 cartes | ≈ 4 |
+| Port vers la Suisse | 15 |
+| **Total** | **≈ 48–51 USD ≈ 43–46 CHF** |
 
-Sous ≈ 62 CHF de marchandise, la TVA d'importation (moins de 5 CHF) n'est en principe pas perçue.
-
-## 3. À acheter à côté (AliExpress / quincaillerie, ≈ 25–30 CHF)
+## 3. À acheter à côté
 
 | Pièce | Remarque | ≈ CHF |
 |---|---|---|
-| Volant MPG 60 mm 100 PPR 5 V | celui déjà choisi (annonce 1005006353440150), 4 fils utilisés : +5 V, 0 V, A, B | 10–15 |
-| 2 câbles JST XH 4 broches femelle, déjà sertis (« XH2.54 4P ») | un pour le volant, un pour le câble de l'armoire | 2 |
-| Tige acrylique (PMMA) transparente Ø 3 mm, 10 cm | 7 bouts de 13,5 mm, collés | 2–3 |
-| 4 capuchons ronds pour poussoir 12 × 12 (tige carrée) | Ø 11,5–12 mm (?) | 2 |
-| Presse-étoupe M12 × 1,5 (câble 3–6,5 mm) | dans la paroi du bas | 1 |
-| 4 vis à bois 2,5 × 10 (PCB), 4 vis à bois 3 × 16 tête fraisée (couvercle), 3 vis M4 + écrous (volant) | | 2 |
-| Bloc de bois dur 95 × 180 × 37 (chêne, noyer, hêtre) + contreplaqué 4 mm | ou 2 planches collées | 5–10 |
+| **Waveshare ESP32-S3-Zero-M** (version avec broches soudées) | https://www.waveshare.com/esp32-s3-zero.htm ou AliExpress | 6–8 |
+| Volant MPG 60 mm 100 PPR 5 V | annonce AliExpress 1005006353440150, 4 fils : +5 V, 0 V, A, B | 10–15 |
+| 2 câbles JST XH 4 broches femelle déjà sertis | volant + câble PiBot | 2 |
+| Bouton de sélecteur pour axe Ø 6 à méplat | | 2–4 |
+| Tige acrylique Ø 3 mm, 3 capuchons pour poussoir 12 × 12, presse-étoupe M12 | | 5 |
+| Câble 4 fils souple ≈ 0,14–0,25 mm² + fiche RJ12 6P6C (pince RJ11/RJ12) | | 3–5 |
 
-Câble : 4 fils souples blindés ≈ 0,14–0,25 mm² + une fiche RJ12 6P6C sertie côté PiBot (pince RJ11/RJ12) ; le 24 V vient de la prise RJ12.
+**Total du pendant :** ≈ 75–90 CHF (2 cartes soudées comprises), plus le bois ou l'alu du boîtier.
 
-**Total du pendant :** ≈ 75–95 CHF (carte soudée comprise).
+## 4. Le boîtier (≈ 42 mm)
 
-## 4. Le boîtier bois (Fusion)
+Redessiné directement dans Fusion 360 à partir de `moderne/sortie/carte_pendant_revC.step` et des cotes de
+`moderne/cotes_boitier_revC.md`. Points clés : la face est amincie à ≤ 3 mm sur Ø 34 autour du sélecteur (écrou M10 dessus),
+l'ESP32 enfichée descend ≈ 15 mm sous la carte, son USB-C reste accessible en ouvrant le couvercle.
+Les boîtiers 37 mm de la rév. A (`boitier/` en bois et `moderne/` « rév. B ») ne conviennent plus à cette carte.
 
-![poche](boitier/vue_poche_bois_volant_fin.png)
+## 5. Montage et utilisation
 
-- **Coque :** un bloc 95 × 180 × 37. Par l'arrière : feuillure du couvercle (4 mm), poche niveau 1 jusqu'au dessus du
-  PCB, poche niveau 2 jusqu'à la face (il reste 6 mm) en laissant les 4 plots du PCB. Angles intérieurs R 6 :
-  **fraise Ø 10 ou Ø 12 avec ≥ 32 mm de coupe**. Puis retourner : découpe du volant Ø 62, 3 trous Ø 4,3,
-  4 trous Ø 13 (boutons), 7 trous Ø 3,1 (tiges des LED), gravures (fraise en V), chanfrein 1 mm.
-- **Presse-étoupe :** trou Ø 12,2 dans la paroi du bas, à la perceuse à colonne (écrou à l'intérieur).
-- **Couvercle :** contreplaqué 4 mm dans la feuillure, 4 vis à bois 3 × 16 tête fraisée.
-- Le fichier `assemblage_bois_volant_fin.step` montre où tout se place. Contrôle : **aucune collision**.
+1. Charger le programme dans la carte Zero par son USB-C (voir l'en-tête de `pendant_volant_fin.ino`), régler `NB_AXES`.
+2. Enficher la Zero sous la carte (USB-C du côté du câble), tester sur la table avec le câble PiBot.
+3. Coller les 3 tiges acryliques, visser le volant, le sélecteur (écrou M10) et la carte, brancher les 2 fiches JST.
 
-![éclatée](boitier/vue_eclatee_bois_volant_fin.png)
+**SÉLECTEUR** : ARRÊT / X / Y / Z / A. **PAS** : 0,01 → 0,1 → 1 mm. **ZÉRO** (appui 1 s) : zéro de l'axe choisi.
+**PAUSE** : pause / reprise. LED : chenillard lent = FluidNC ne répond pas ; les 3 clignotent vite = alarme ;
+la LED du pas clignote = pause.
 
-## 5. Montage
+## 6. Points ouverts (?)
 
-1. Charger le programme **avant** de visser le PCB (USB-C côté face, voir l'en-tête de `pendant_volant_fin.ino`).
-   Régler `NB_AXES` (3 ou 4). Tester les LED et les boutons sur la table, câble de l'armoire branché.
-2. Coller les 7 tiges acryliques dans la face (elles s'arrêtent à ≈ 0,5 mm des LED).
-3. Visser le volant sur la face (3 vis M4), câbler ses 4 fils sur la fiche JST du volant : **+5 V, 0 V, A, B**.
-4. Visser le PCB sur les 4 plots, poser les capuchons des poussoirs, brancher les 2 fiches JST.
-5. Passer le câble par le presse-étoupe, fermer le couvercle.
-
-Utilisation : **AXE** (court) : ARRÊT → X → Y → Z → (A) ; long : ARRÊT. **PAS** : 0,01 → 0,1 → 1 mm. **ZÉRO** (appui 1 s) :
-zéro de l'axe choisi. **PAUSE** : pause / reprise. Les 3 LED de pas clignotent : FluidNC ne répond pas.
-Les 4 LED d'axe clignotent vite : alarme.
-
-## 6. Version moderne (rév. B) pour Fusion 360
-
-Dossier `moderne/` : même carte, mêmes perçages, même épaisseur 37 mm, style plus moderne, **vrais modèles 3D** des composants.
-Voir `moderne/README.md`. Fichier à ouvrir dans Fusion : `moderne/sortie/assemblage_pendant_moderne.step`.
-
-## 7. Points ouverts (?)
-
-- Cotes réelles du volant (corps, bornier, entraxe des vis) : à mesurer à réception, puis relancer `boitier_volant_fin.py`.
-- Hauteur des capuchons des poussoirs : ils doivent dépasser ≈ 2 mm (sinon cale sous le PCB ou poussoir 12 × 12 × 13).
-- Brochage RJ12 de la PiBot V5.88 : trouvé (schéma officiel, voir § PCB) ; reste à repérer physiquement le contact 1 sur la carte.
-- Programme non compilé ici (l'outil Arduino n'a pas pu télécharger le paquet ESP32 dans ce conteneur) : le compiler
-  une fois sur le PC avant de commander, pour vérifier.
-- Stocks LCSC : vérifiés seulement au moment du devis JLCPCB.
+- Cotes exactes de la carte ESP32-S3-Zero (18 × 23,5, rangées à 15,24 mm d'après une source tierce) : vérifier à réception
+  **avant de commander** si possible, sinon les barrettes laissent un peu de jeu.
+- Cotes réelles du volant (corps, bornier, entraxe des vis) à mesurer à réception.
+- Repérer physiquement le contact 1 de la prise RJ12 de la PiBot.
+- Programme compilé mais pas testé ; stocks LCSC vérifiés seulement au moment du devis.

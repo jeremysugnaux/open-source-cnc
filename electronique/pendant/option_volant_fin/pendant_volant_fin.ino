@@ -1,38 +1,39 @@
-// Pendant FluidNC « volant fin » (rév. A, 26 déc. 2026, NON TESTÉ) :
-// volant MPG 60 mm + 4 boutons (AXE, PAS, ZÉRO, PAUSE) + 7 LED (X Y Z A, 0,01 0,1 1).
-// Carte : pcb/ (ESP32-S3-WROOM-1, assemblée par JLCPCB). Liaison UART vers le port RJ12 de la PiBot V5.88
-// (prise RJ12 = UART2 de la PiBot : sections uart2 + uart_channel2 du config.yaml, 1 000 000 bauds,
-//  voir ../firmware/config_fluidnc_pendant.yaml, mis à jour le 26 déc. d'après le wiki PiBot).
+// Pendant FluidNC « volant fin » (rév. C, 26 déc. 2026, NON TESTÉ sur le matériel) :
+// volant MPG 60 mm + sélecteur d'axe rotatif (ARRÊT X Y Z A ARRÊT) + 3 boutons (PAS, ZÉRO, PAUSE) + 3 LED de pas.
+// Carte : pcb/ (assemblée par JLCPCB) + Waveshare ESP32-S3-Zero-M enfichée dessous.
+// Liaison par la prise RJ12 de la PiBot V5.88 : 5 V, 0 V, TX, RX (UART2 de la PiBot : sections uart2 + uart_channel2
+// du config.yaml, 1 000 000 bauds, voir ../firmware/config_fluidnc_pendant.yaml).
 //
-// IDE Arduino 2 + paquet « esp32 » d'Espressif (3.x). Carte : « ESP32S3 Dev Module ».
-//   Outils > USB CDC On Boot : Enabled   (les messages de test sortent sur l'USB-C)
-//   Outils > Flash Size : 8MB
-// Brancher l'USB-C, choisir le port, Téléverser. Si le port n'apparaît pas : maintenir BOOT, appuyer RESET, lâcher BOOT.
+// IDE Arduino 2 + paquet « esp32 » d'Espressif (compilé le 26 déc. avec la 2.0.9 : 21 % de la flash). Carte : « ESP32S3 Dev Module ».
+//   Outils > USB CDC On Boot : Enabled   (les messages de test sortent sur l'USB-C de la carte Zero)
+//   Outils > Flash Size : 4MB            (ESP32-S3-Zero-M : 4 Mo de flash)
+// Brancher l'USB-C de la carte Zero, choisir le port, Téléverser.
+// Si le port n'apparaît pas : maintenir BOOT de la carte Zero, brancher l'USB, lâcher BOOT.
 //
-// Broches (fixées par le PCB) :
-//   volant A / B   -> GPIO4 / GPIO5 (diode B5819W + pull-up 4k7 vers 3,3 V : le volant est alimenté en 5 V)
-//   UART           -> TX GPIO17 (vers RX PiBot), RX GPIO18 (depuis TX PiBot)
-//   boutons        -> AXE GPIO6, PAS GPIO11, ZÉRO GPIO15, PAUSE GPIO16 (vers 0 V, pull-up interne)
-//   LED (1 = allumée) -> X GPIO8, Y GPIO9, Z GPIO10, A GPIO7, 0,01 GPIO12, 0,1 GPIO13, 1 GPIO14
+// Broches (fixées par le PCB, barrettes J4/J5) :
+//   UART           -> TX GPIO1 (vers RX PiBot), RX GPIO2 (depuis TX PiBot)
+//   volant A / B   -> GPIO3 / GPIO4 (diode B5819W + pull-up 4k7 vers 3,3 V : le volant est alimenté en 5 V)
+//   sélecteur      -> X GPIO8, Y GPIO9, Z GPIO10, A GPIO11 (vers 0 V, pull-up interne ; aucune = ARRÊT)
+//   boutons        -> PAS GPIO6, ZÉRO GPIO7, PAUSE GPIO5 (vers 0 V, pull-up interne)
+//   LED (1 = allumée) -> 0,01 GPIO12, 0,1 GPIO13, 1 GPIO44
 //
 // Utilisation :
-//   AXE (court)  : ARRÊT -> X -> Y -> Z -> (A) -> ARRÊT ...   AXE (long, 1 s) : ARRÊT tout de suite
-//                  ARRÊT = aucune LED d'axe : le volant ne fait rien (sécurité quand on pose le pendant)
+//   SÉLECTEUR    : ARRÊT (le volant ne fait rien, sécurité quand on pose le pendant) / X / Y / Z / A
 //   PAS (court)  : 0,01 -> 0,1 -> 1 mm par cran
-//   ZÉRO (long, 1 s) : met l'axe choisi à zéro (G10 L20 P0 X0)
+//   ZÉRO (long, 1 s) : met l'axe choisi à zéro (G10 L20 P0 X0) ; ne fait rien sur ARRÊT
 //   PAUSE (court) : pause / reprise (! puis ~)
-// Signalisation :
-//   les 3 LED de pas clignotent ensemble : FluidNC ne répond pas (câble, config uart2, vitesse, TX/RX inversés, alimentation)
-//   les 4 LED d'axe clignotent vite      : ALARME (faire $X ou un homing depuis l'interface)
-//   la LED de l'axe choisi clignote lent : machine en pause (Hold)
+// Signalisation (sur les 3 LED de pas) :
+//   chenillard lent        : FluidNC ne répond pas (câble, config uart2, vitesse, TX/RX inversés, alimentation)
+//   les 3 clignotent vite  : ALARME (faire $X ou un homing depuis l'interface)
+//   la LED du pas clignote : machine en pause (Hold)
 
 #include <Arduino.h>
 
-const int PIN_A = 4, PIN_B = 5, PIN_TX = 17, PIN_RX = 18;
+const int PIN_A = 3, PIN_B = 4, PIN_TX = 1, PIN_RX = 2;
 const uint32_t FNC_BAUD = 1000000;   // = baud de uart2 dans le config.yaml de la PiBot (prise RJ12)
-const int PIN_AXE = 6, PIN_PAS = 11, PIN_ZERO = 15, PIN_PAUSE = 16;
-const int LED_AXE[4] = {8, 9, 10, 7};
-const int LED_PAS[3] = {12, 13, 14};
+const int PIN_PAS = 6, PIN_ZERO = 7, PIN_PAUSE = 5;
+const int SEL[4] = {8, 9, 10, 11};       // positions X, Y, Z, A du sélecteur
+const int LED_PAS[3] = {12, 13, 44};
 const char NOM_AXE[4] = {'X', 'Y', 'Z', 'A'};
 const int NB_AXES = 3;              // mettre 4 si la machine a un axe A
 const float PAS_MM[3] = {0.01f, 0.1f, 1.0f};
@@ -65,7 +66,7 @@ struct Bouton {
     return 0;
   }
 };
-Bouton bAxe(PIN_AXE, 1000), bPas(PIN_PAS, 1000), bZero(PIN_ZERO, 1000), bPause(PIN_PAUSE, 1000);
+Bouton bPas(PIN_PAS, 1000), bZero(PIN_ZERO, 1000), bPause(PIN_PAUSE, 1000);
 
 void lireReponses() {
   while (Fnc.available()) {
@@ -86,17 +87,29 @@ void lireReponses() {
   }
 }
 
+int lireSelecteur() {                     // -1 = ARRÊT ; filtré : 3 lectures identiques espacées de 10 ms
+  static int stable = -1, dernier = -1; static uint8_t n = 0; static uint32_t t0 = 0;
+  if (millis() - t0 < 10) return stable;
+  t0 = millis();
+  int lu = -1;
+  for (int i = 0; i < 4; i++) if (digitalRead(SEL[i]) == LOW) lu = i;
+  if (lu >= NB_AXES) lu = -1;               // position A sans axe A : ARRÊT
+  if (lu == dernier) { if (n < 3) n++; } else { dernier = lu; n = 0; }
+  if (n >= 3) stable = lu;
+  return stable;
+}
+
 void leds() {
   uint32_t t = millis();
   bool lent = (t / 500) % 2, vite = (t / 120) % 2;
   bool muet = (t - derniereReponse > 2000);
-  for (int i = 0; i < 4; i++) {
-    bool on = (i == axe);
-    if (etat == 'A' && !muet) on = vite && i < NB_AXES;
-    else if (etat == 'H' && !muet && (i == axe || (axe < 0 && i < NB_AXES))) on = lent;
-    digitalWrite(LED_AXE[i], on);
+  for (int i = 0; i < 3; i++) {
+    bool on = (i == pas);
+    if (muet) on = ((t / 300) % 3) == (uint32_t)i;
+    else if (etat == 'A') on = vite;
+    else if (etat == 'H' && i == pas) on = lent;
+    digitalWrite(LED_PAS[i], on);
   }
-  for (int i = 0; i < 3; i++) digitalWrite(LED_PAS[i], muet ? lent : (i == pas));
 }
 
 void stopJog() {
@@ -108,12 +121,11 @@ void setup() {
   Serial.begin(115200);
   Fnc.begin(FNC_BAUD, SERIAL_8N1, PIN_RX, PIN_TX);
   pinMode(PIN_A, INPUT); pinMode(PIN_B, INPUT);          // pull-up 4k7 sur la carte
-  pinMode(PIN_AXE, INPUT_PULLUP); pinMode(PIN_PAS, INPUT_PULLUP);
+  pinMode(PIN_PAS, INPUT_PULLUP);
+  for (int i = 0; i < 4; i++) pinMode(SEL[i], INPUT_PULLUP);
   pinMode(PIN_ZERO, INPUT_PULLUP); pinMode(PIN_PAUSE, INPUT_PULLUP);
-  for (int i = 0; i < 4; i++) pinMode(LED_AXE[i], OUTPUT);
   for (int i = 0; i < 3; i++) pinMode(LED_PAS[i], OUTPUT);
   // test des LED au démarrage
-  for (int i = 0; i < 4; i++) { digitalWrite(LED_AXE[i], HIGH); delay(120); digitalWrite(LED_AXE[i], LOW); }
   for (int i = 0; i < 3; i++) { digitalWrite(LED_PAS[i], HIGH); delay(120); digitalWrite(LED_PAS[i], LOW); }
   attachInterrupt(digitalPinToInterrupt(PIN_A), surA, RISING);
   Serial.println("Pendant volant fin prêt");
@@ -126,9 +138,8 @@ void loop() {
 
   if (t - dernierEtat > 500) { Fnc.write('?'); dernierEtat = t; }   // demande d'état (temps réel)
 
-  int ba = bAxe.lire();
-  if (ba == 1) { stopJog(); axe = (axe + 1 >= NB_AXES) ? -1 : axe + 1; }
-  if (ba == 2) { stopJog(); axe = -1; }
+  int s = lireSelecteur();
+  if (s != axe) { stopJog(); axe = s; }
   if (bPas.lire() == 1) { stopJog(); pas = (pas + 1) % 3; }
   if (bZero.lire() == 2 && axe >= 0) { Fnc.printf("G10 L20 P0 %c0\n", NOM_AXE[axe]); enAttente++; }
   if (bPause.lire() == 1) Fnc.write(etat == 'H' ? '~' : '!');

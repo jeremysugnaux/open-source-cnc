@@ -101,6 +101,45 @@ def presse_etoupe():
     return {"presse-étoupe": (pe, "#212121"), "écrou": (ecrou, "#303030")}
 
 
+# ---------- sélecteur Legion MFR01 (version PCB), d'après la fiche Legion « MFR01 SERIES » ----------
+# origine = axe, Z = 0 sur le dessus du PCB ; corps Ø 32 × 14 (dont cône 12,5), canon M10 × 5,5, axe Ø 6 dépassant
+# de 14 mm de la face avant du corps (méplat sur les 6,5 derniers mm), 2 ergots Ø 4 × 1,5 à ± 11 mm sur l'axe Y
+def selecteur_mfr01():
+    corps = (cq.Workplane("XY").circle(14.5).workplane(offset=12.5).circle(16.0).loft()
+             .union(cyl(32.0, 1.5, 12.5)))
+    corps = corps.cut(cyl(7.6, 1, 13.6))
+    ergots = cyl(4.0, 1.5, 14.0, 0, 11.0).union(cyl(4.0, 1.5, 14.0, 0, -11.0))
+    canon = cq.Workplane("XY").workplane(offset=14.0).polygon(6, 13.0).extrude(1.5).union(cyl(10.0, 4.0, 15.5))
+    axe = cyl(6.0, 14.0, 14.0).cut(cq.Workplane("XY").box(6, 2, 6.5, centered=(True, False, False)).translate((0, 1.5, 21.5)))
+    broches = None
+    for k in range(6):
+        a = math.radians(36 * k)
+        b = (cq.Workplane("XY").box(2.4, 0.6, 4.5, centered=(True, True, False)).translate((0, 0, -4.5))
+             .rotate((0, 0, 0), (0, 0, 1), -36 * k).translate((14 * math.sin(a), 14 * math.cos(a), 0)))
+        broches = b if broches is None else broches.union(b)
+    broches = broches.union(cq.Workplane("XY").box(0.6, 2.4, 4.5, centered=(True, True, False)).translate((0, 0, -4.5)))
+    return {"corps": (corps, "#1e1e1e"), "ergots": (ergots, "#1e1e1e"), "canon M10": (canon, "#c8c8c8"),
+            "axe": (axe, "#d0d0d0"), "broches": (broches, "#d4af37")}
+
+
+# ---------- Waveshare ESP32-S3-Zero-M (18 × 23,5), vue de dessus, USB vers -Y ----------
+# origine = centre de la carte, Z = 0 sur la face composants ; broches mâles soudées vers +Z... ici retournée :
+# on la décrit telle qu'enfichée SOUS le PCB : Z = 0 au dessous du PCB, tout vers -Z.
+def esp32_s3_zero():
+    zf = -8.5                                   # bas des barrettes femelles (8,5 mm)
+    entretoise = None
+    for x in (-7.62, 7.62):
+        e = cq.Workplane("XY").box(2.5, 22.86, 2.5, centered=(True, True, False)).translate((x, 0, zf - 2.5))
+        entretoise = e if entretoise is None else entretoise.union(e)
+    carte = cq.Workplane("XY").box(18.0, 23.5, 1.0, centered=(True, True, False)).translate((0, 0, zf - 3.5))
+    puce = cq.Workplane("XY").box(7.0, 7.0, 0.9, centered=(True, True, False)).translate((0, 2.0, zf - 4.4))
+    usb = cq.Workplane("XY").box(8.9, 7.3, 3.2, centered=(True, True, False)).edges("|Y").fillet(1.2).translate((0, -23.5 / 2 + 3.0, zf - 6.7))
+    boutons = (cq.Workplane("XY").box(3.0, 2.0, 1.2, centered=(True, True, False)).translate((-5.5, -7.0, zf - 4.7))
+               .union(cq.Workplane("XY").box(3.0, 2.0, 1.2, centered=(True, True, False)).translate((5.5, -7.0, zf - 4.7))))
+    return {"carte Zero": (carte, "#1a237e"), "entretoises": (entretoise, "#111111"), "ESP32-S3": (puce, "#333333"),
+            "USB-C": (usb, "#c0c0c0"), "boutons BOOT RESET": (boutons, "#eeeeee")}
+
+
 def assemblage(parts):
     a = cq.Assembly()
     for nom, (wp, coul) in parts.items():
@@ -115,4 +154,6 @@ if __name__ == "__main__":
     cq.exporters.export(capuchon(), os.path.join(OUT, "capuchon_12mm.step"))
     assemblage(volant()).save(os.path.join(OUT, "volant_MPG_60mm.step"))
     assemblage(presse_etoupe()).save(os.path.join(OUT, "presse_etoupe_M12.step"))
+    assemblage(selecteur_mfr01()).save(os.path.join(OUT, "selecteur_Legion_MFR01.step"))
+    assemblage(esp32_s3_zero()).save(os.path.join(OUT, "ESP32-S3-Zero_enfichee.step"))
     print("ok")

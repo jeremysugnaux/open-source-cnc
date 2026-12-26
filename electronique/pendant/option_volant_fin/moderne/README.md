@@ -1,5 +1,10 @@
 # Pendant « volant fin » – version moderne (rév. B) avec les vrais composants
 
+> **Dépassé (26 déc. soir) :** la carte est passée en rév. C (sélecteur d'axe soudé, ESP32-S3-Zero enfichée, ≈ 42 mm).
+> L'assemblage 37 mm ci-dessous montre encore l'ancienne carte. Pour la rév. C : `sortie/carte_pendant_revC.step`
+> (carte complète, faite par `carte_complete.py` après `export_pcb_step.sh`) et `cotes_boitier_revC.md`.
+> Les modèles de `pieces_reelles.py` (volant, poussoirs, capuchons, sélecteur, ESP32-S3-Zero) restent valables.
+
 26 déc. 2026. Même carte (`../pcb/`), mêmes perçages et même épaisseur (95 × 180 × 37 mm) que la rév. A
 (`../boitier_volant_fin.py`). Seul le **style** change, et la maquette 3D utilise les **vrais modèles** des composants.
 
