@@ -22,13 +22,15 @@ Fusion → **Solide > Modifier > Modifier les paramètres**. Chaque paramètre a
 X se mesure depuis le bord gauche, Y depuis le bas (côté câble), Z depuis le dos.
 Essayé avec `boitier_ep`, `zero_y` et `volant_collerette` : le bois et les gravures suivent sans erreur.
 
-La carte (`03_Carte rev C`) est un STEP importé, elle ne suit pas les paramètres. Si `pcb_z` change, la déplacer d'autant.
+La carte (`03_Carte rev C2`) est un STEP importé, elle ne suit pas les paramètres. Si `pcb_z` change, la déplacer d'autant.
 
 ## Cotes principales
 
 - Boîtier 95 × 180 × 42 mm, face et parois 6 mm, couvercle 4 mm avec 4 vis à bois 3 × 16.
 - Dessus de la carte à 23,8 mm du dos. Carte vissée sous la face, 4 vis à bois 2,5.
-- Sélecteur Legion C312620 : poche Ø 34, bois restant 3 mm, logement de l'embase et des ergots 1,7 mm.
+- Sélecteur Legion C312620 : poche Ø 34, bois restant 3 mm, logements borgnes des 2 ergots 1,7 mm.
+- ESP32 sur le dessus de la carte : deux poches par l'intérieur de la face. Il reste 3,5 mm de bois, et **1,5 mm au-dessus de l'USB-C** (12 × 11 mm).
+- Paroi du bas creusée de 2 mm à l'intérieur sous l'écrou du presse-étoupe.
 - Câble par un presse-étoupe M12 en bas. La fiche RJ12 est au bout du câble, côté PiBot.
 
 ## Contrôle
@@ -38,16 +40,20 @@ Les 27 contacts restants sont internes aux modèles STEP des composants (broches
 
 | Jeu | mm |
 |---|---|
-| USB-C de l'ESP32 / couvercle | 3,0 |
+| ESP32 et USB-C / poches de la face | 0,5 |
 | Bornier du volant / couvercle | 7 (selon la profondeur réelle du volant) |
-| Prise JST du volant / plot de la carte | 0,55 |
-| Écrou du presse-étoupe / carte | 0,5 |
+| Prise JST du volant / plot de la carte | 2,15 |
+| Presse-étoupe / carte | 2 |
 
 ## À vérifier avant d'usiner
 
 1. **Volant** : toutes les cotes sont celles des annonces. Mesurer la pièce reçue et corriger les paramètres `volant_…`.
-2. **Sélecteur** : autour du canon (Ø 15,6) il ne reste que **1,3 mm de bois**, serré par l'écrou. Fragile en bois massif.
-   L'embase à six pans vient du modèle 3D : la mesurer sur la pièce. Si elle n'existe pas, il reste 3 mm.
+2. **USB-C** : inaccessible une fois la carte vissée. Programmer l'ESP32 avant le montage.
 3. **Bouton du sélecteur** : l'orientation du méplat n'est pas connue. Caler le repère sur ARRÊT au montage.
 4. **Rayons intérieurs** : prévus pour une fraise Ø 10 sur 38 mm de profondeur. L'arrondi des plots de vis fait R 3.
-5. L'ESP32 pourrait passer sur le dessus de la carte (à l'étude) : l'épaisseur peut donc encore changer.
+
+## Boîtier plus mince
+
+Essayé dans le modèle avec `pe_z` à 12,8 mm : aucune collision à 38 mm ni à 37 mm.
+Le volant est la limite : il reste 3 mm derrière son bornier à 38 mm, et 2 mm à 37 mm, avec des cotes d'annonce.
+Le modèle reste à 42 mm tant que le volant n'est pas mesuré.
