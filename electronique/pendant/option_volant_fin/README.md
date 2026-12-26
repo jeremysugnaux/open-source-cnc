@@ -23,7 +23,7 @@ Les anciens Gerber/BOM/CPL de la rév. A sont remplacés : utiliser seulement ce
 |---|---|
 | `pcb/fabrication/gerber_jlcpcb.zip` | Gerber + perçages pour JLCPCB |
 | `pcb/fabrication/bom_jlcpcb.csv` | Composants avec références LCSC (pour l'assemblage) |
-| `pcb/fabrication/cpl_jlcpcb.csv` | Position de chaque composant (tous sur le dessus) |
+| `pcb/fabrication/cpl_jlcpcb_v2.csv` | Position de chaque composant (tous sur le dessus ; traversants au centre des pastilles, rotations JLCPCB) |
 | `pcb/fabrication/drc.txt` | Contrôle KiCad : 0 erreur, 0 liaison manquante (seulement des avertissements de sérigraphie) |
 | `pcb/kicad/` | Projet KiCad 7 (schéma + PCB) |
 | `pcb/schema_pcb.pdf/.png`, `pcb/pcb_face_composants.png`, `pcb/pcb_dessous.png` | Schéma et vues du PCB |
@@ -66,7 +66,7 @@ entre 4 et 1. Config FluidNC : `uart2` + `uart_channel2`, 1 000 000 bauds (`../f
 
 1. Sur jlcpcb.com, « Order now », charger **`gerber_jlcpcb.zip`**. 2 couches, 1,6 mm, quantité 5.
 2. Activer **« PCB Assembly »** : type **Economic**, quantité **2**, « Confirm Parts Placement » coché.
-3. Charger **`bom_jlcpcb.csv`** puis **`cpl_jlcpcb.csv`**. Chaque ligne doit trouver sa pièce LCSC en stock
+3. Charger **`bom_jlcpcb.csv`** puis **`cpl_jlcpcb_v2.csv`** (pas l'ancien `cpl_jlcpcb.csv`). Chaque ligne doit trouver sa pièce LCSC en stock
    (le sélecteur C312620 avait 90 pièces en stock le 26 déc.).
 4. Dans l'aperçu, **regarder** les LED, les prises JST (ouvertures vers les bords), les 2 barrettes et le sélecteur.
    JLCPCB corrige les rotations si besoin à la confirmation.
