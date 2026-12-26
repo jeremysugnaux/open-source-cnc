@@ -13,6 +13,7 @@ qualité** et une **interface personnalisée**. La rév. A (CYD 2,8" + FluidDial
 | `firmware/interface_custom.md` | Interface personnalisée : ESP3D-X pour tester, puis firmware LVGL maison (écrans, protocole FluidNC) |
 | `firmware/config_fluidnc_pendant.yaml` | Extrait `config.yaml` FluidNC (uart1 / uart_channel1) |
 | `option_sans_ecran/` | **Option la plus simple (≈ 50–60 CHF)** : volant 60 mm + sélecteurs rotatifs axe / pas + bouton zéro + ESP32 DevKit, boîtier imprimé (STEP/STL), programme `pendant_sans_ecran.ino` ; **PCB sur mesure dans `option_sans_ecran/pcb/`** (Gerber JLCPCB, import EasyEDA, liste d'achat) |
+| `option_volant_fin/` | **Version fine (26 déc.) : 37 mm en bois**, vrai volant 60 mm + 4 boutons + 7 LED, **PCB unique sous la face livré soudé par JLCPCB** (Gerber, BOM, CPL), boîtier bois 2 pièces (STEP Fusion), programme `pendant_volant_fin.ino` ; ≈ 75–95 CHF |
 | `option_mpg_aliexpress/` | Option la moins chère (≈ 45–50 CHF) : volant MPG à main AliExpress (sélecteurs d'axe et de pas) + ESP32 qui envoie le jog à la PiBot ; croquis Arduino `mpg_fluidnc.ino`, sans écran |
 | `sources/` | Générateurs : `schema_pendant.py`, `plans_pendant.py` (SVG), `boitier_pendant.py` (CadQuery, paramètres en tête) |
 
