@@ -10,7 +10,7 @@ FILE_DESCRIPTION(
 
 FILE_NAME(
 /* name */ 'pendant_couvercle.step',
-/* time_stamp */ '2026-12-26T17:11:50+01:00',
+/* time_stamp */ '2026-12-26T17:41:39+01:00',
 /* author */ (''),
 /* organization */ (''),
 /* preprocessor_version */ 'ST-DEVELOPER v20.2',
@@ -637,7 +637,7 @@ SOLID_ANGLE_UNIT()
 #585=PRODUCT_DEFINITION_SHAPE('',$,#588);
 #586=SHAPE_REPRESENTATION('',(#344),#578);
 #587=PRODUCT_DEFINITION_CONTEXT('part definition',#592,'design');
-#588=PRODUCT_DEFINITION('2026-12-26-17-11-50-417','02_Couvercle bois',#589,
+#588=PRODUCT_DEFINITION('2026-12-26-17-41-39-213','02_Couvercle bois',#589,
 #587);
 #589=PRODUCT_DEFINITION_FORMATION('',$,#594);
 #590=PRODUCT_RELATED_PRODUCT_CATEGORY('02_Couvercle bois',
@@ -647,7 +647,7 @@ SOLID_ANGLE_UNIT()
 #592=APPLICATION_CONTEXT(
 'Core Data for Automotive Mechanical Design Process');
 #593=PRODUCT_CONTEXT('part definition',#592,'mechanical');
-#594=PRODUCT('2026-12-26-17-11-50-417','02_Couvercle bois',$,(#593));
+#594=PRODUCT('2026-12-26-17-41-39-213','02_Couvercle bois',$,(#593));
 #595=PRESENTATION_STYLE_ASSIGNMENT((#597));
 #596=PRESENTATION_STYLE_ASSIGNMENT((#598));
 #597=SURFACE_STYLE_USAGE(.BOTH.,#599);
