@@ -11,7 +11,7 @@ qualité** et une **interface personnalisée**. La rév. A (CYD 2,8" + FluidDial
 | `nomenclature.md` | Liste d'achat avec prix CHF (vérifiés / estimés) |
 | `boitier/` | STEP + STL : version imprimée (face + coque) et version alu (face 5, 2 cadres 15, dos 4, insert d'antenne) ; `vues_iso_boitier.png` |
 | `firmware/interface_custom.md` | Interface personnalisée : ESP3D-X pour tester, puis firmware LVGL maison (écrans, protocole FluidNC) |
-| `firmware/config_fluidnc_pendant.yaml` | Extrait `config.yaml` FluidNC (uart1 / uart_channel1) |
+| `firmware/config_fluidnc_pendant.yaml` | Extrait `config.yaml` FluidNC (uart2 / uart_channel2 = prise RJ12, 1 000 000 bauds) |
 | `option_sans_ecran/` | **Option la plus simple (≈ 50–60 CHF)** : volant 60 mm + sélecteurs rotatifs axe / pas + bouton zéro + ESP32 DevKit, boîtier imprimé (STEP/STL), programme `pendant_sans_ecran.ino` ; **PCB sur mesure dans `option_sans_ecran/pcb/`** (Gerber JLCPCB, import EasyEDA, liste d'achat) |
 | `option_volant_fin/` | **Version fine (26 déc.) : 37 mm en bois**, vrai volant 60 mm + 4 boutons + 7 LED, **PCB unique sous la face livré soudé par JLCPCB** (Gerber, BOM, CPL), boîtier bois 2 pièces (STEP Fusion), programme `pendant_volant_fin.ino` ; ≈ 75–95 CHF |
 | `option_mpg_aliexpress/` | Option la moins chère (≈ 45–50 CHF) : volant MPG à main AliExpress (sélecteurs d'axe et de pas) + ESP32 qui envoie le jog à la PiBot ; croquis Arduino `mpg_fluidnc.ino`, sans écran |
@@ -53,13 +53,13 @@ Détails dans `firmware/interface_custom.md`. En bref :
 
 ## 4. Liaison vers la PiBot
 
-- **UART 3,3 V filaire** sur le port RJ12 de la PiBot (`uart1` + `uart_channel1`), **115 200 bauds** (câble 3–5 m).
+- **UART 3,3 V filaire** sur le port RJ12 de la PiBot (`uart2` + `uart_channel2`, TX GPIO0 / RX GPIO35), **1 000 000 bauds** comme le YAML de test PiBot (mis à jour le 26 déc.).
 - **Alimentation** par le **24 V de G2** (bornier X3, avant K1), abaissé à 5 V dans le pendant (Traco TSR 1-2450).
   L'écran 4,3" consomme ≈ 400 mA sous 5 V : trop pour compter sur le 5 V du RJ12.
 - **Câble fixe** PUR highflex 8 × 0,14 (Ø 4,1) avec presse-étoupe aux deux bouts : 1 +24 V · 2 0 V ·
   3 TX pendant → RX PiBot · 4 RX pendant ← TX PiBot · 5 GND · 6–8 réserve.
 - **Wi-Fi** possible plus tard (ESP3D-X le gère ; le firmware maison peut aussi), mais il faudrait une batterie.
-- **À vérifier :** brochage du RJ12 et GPIO de la PiBot V5.88 (non trouvés en ligne) ; brochage des connecteurs
+- **Brochage RJ12 V5.88 (schéma officiel, 26 déc.) :** 1 GND, 2 VMOT (24 V), 3 +5 V, 4 TX PiBot, 5 RX PiBot, 6 GND, niveau 3,3 V (détail : `option_volant_fin/README.md`). **À vérifier :** brochage des connecteurs
   de l'écran (UART P1 et extension IO17/IO18) sur la sérigraphie de la carte reçue.
 
 ## 5. Petite carte PND-B (KiCad → JLCPCB)

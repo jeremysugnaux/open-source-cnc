@@ -1,7 +1,8 @@
 // Pendant FluidNC « volant fin » (rév. A, 26 déc. 2026, NON TESTÉ) :
 // volant MPG 60 mm + 4 boutons (AXE, PAS, ZÉRO, PAUSE) + 7 LED (X Y Z A, 0,01 0,1 1).
 // Carte : pcb/ (ESP32-S3-WROOM-1, assemblée par JLCPCB). Liaison UART vers le port RJ12 de la PiBot V5.88
-// (sections uart1 + uart_channel1 du config.yaml, 115 200 bauds, voir ../firmware/config_fluidnc_pendant.yaml).
+// (prise RJ12 = UART2 de la PiBot : sections uart2 + uart_channel2 du config.yaml, 1 000 000 bauds,
+//  voir ../firmware/config_fluidnc_pendant.yaml, mis à jour le 26 déc. d'après le wiki PiBot).
 //
 // IDE Arduino 2 + paquet « esp32 » d'Espressif (3.x). Carte : « ESP32S3 Dev Module ».
 //   Outils > USB CDC On Boot : Enabled   (les messages de test sortent sur l'USB-C)
@@ -21,13 +22,14 @@
 //   ZÉRO (long, 1 s) : met l'axe choisi à zéro (G10 L20 P0 X0)
 //   PAUSE (court) : pause / reprise (! puis ~)
 // Signalisation :
-//   les 3 LED de pas clignotent ensemble : FluidNC ne répond pas (câble, config uart1, alimentation)
+//   les 3 LED de pas clignotent ensemble : FluidNC ne répond pas (câble, config uart2, vitesse, TX/RX inversés, alimentation)
 //   les 4 LED d'axe clignotent vite      : ALARME (faire $X ou un homing depuis l'interface)
 //   la LED de l'axe choisi clignote lent : machine en pause (Hold)
 
 #include <Arduino.h>
 
 const int PIN_A = 4, PIN_B = 5, PIN_TX = 17, PIN_RX = 18;
+const uint32_t FNC_BAUD = 1000000;   // = baud de uart2 dans le config.yaml de la PiBot (prise RJ12)
 const int PIN_AXE = 6, PIN_PAS = 11, PIN_ZERO = 15, PIN_PAUSE = 16;
 const int LED_AXE[4] = {8, 9, 10, 7};
 const int LED_PAS[3] = {12, 13, 14};
@@ -104,7 +106,7 @@ void stopJog() {
 
 void setup() {
   Serial.begin(115200);
-  Fnc.begin(115200, SERIAL_8N1, PIN_RX, PIN_TX);
+  Fnc.begin(FNC_BAUD, SERIAL_8N1, PIN_RX, PIN_TX);
   pinMode(PIN_A, INPUT); pinMode(PIN_B, INPUT);          // pull-up 4k7 sur la carte
   pinMode(PIN_AXE, INPUT_PULLUP); pinMode(PIN_PAS, INPUT_PULLUP);
   pinMode(PIN_ZERO, INPUT_PULLUP); pinMode(PIN_PAUSE, INPUT_PULLUP);

@@ -39,11 +39,27 @@ descendre à ≈ 35 mm (changer `D` dans `boitier_volant_fin.py`).
 
 ![PCB](pcb/pcb_face_composants.png)
 
-- **Alimentation :** 24 V de l'armoire (X3) → convertisseur **TPS560430** (accepte 4 à 36 V) → 5 V pour le volant →
+- **Alimentation :** 24 V par la prise RJ12 de la PiBot (contact 2, VMOT) ou par X3 de l'armoire → convertisseur **TPS560430** (accepte 4 à 36 V) → 5 V pour le volant →
   régulateur 3,3 V pour l'ESP32. Une diode protège si on inverse le + et le −.
 - **ESP32-S3-WROOM-1** (module soudé) + prise **USB-C** pour charger le programme + boutons BOOT et RESET.
 - **Volant :** prise JST J2 (+5 V, 0 V, A, B). Une diode Schottky + une résistance sur chaque voie : l'ESP32 ne voit jamais le 5 V.
 - **Câble vers l'armoire :** prise JST J1 (+24 V, 0 V, TX, RX). TX du pendant → RX de la PiBot, RX du pendant ← TX de la PiBot.
+- **Prise RJ12 de la PiBot V5.88 (schéma officiel rév. 2026-08-26, repère RJ1, lu le 26 déc.)** : 1 = GND, 2 = VMOT
+  (tension d'alimentation de la PiBot, 24 V chez nous), 3 = +5 V, 4 = TX PiBot (GPIO0), 5 = RX PiBot (GPIO35), 6 = GND.
+  TX et RX vont directement à l'ESP32-S3 de la PiBot par 120 Ω : **niveau 3,3 V**, compatible avec le pendant sans adaptation.
+  Un **seul câble** suffit donc : fiche RJ12 6P6C côté PiBot → J1 du pendant :
+
+  | J1 pendant | fil | RJ12 PiBot |
+  |---|---|---|
+  | 1 VIN (+24 V) | rouge | 2 VMOT |
+  | 2 GND | noir | 1 et/ou 6 GND |
+  | 3 TX_CABLE (sortie du pendant) | jaune | 5 RX PiBot |
+  | 4 RX_CABLE (entrée du pendant) | vert | 4 TX PiBot |
+
+  Le contact 3 (+5 V) reste libre. **Avant de brancher :** repérer le contact 1 sur la prise de la carte (le schéma ne dit
+  pas de quel côté il est) et vérifier au multimètre, PiBot sous tension et pendant débranché : 24 V entre 2 et 1, ≈ 3,3 V
+  entre 4 et 1. Ne jamais tirer le contact 4 (GPIO0 = broche de démarrage) à la masse. Config FluidNC : `uart2` +
+  `uart_channel2`, 1 000 000 bauds (`../firmware/config_fluidnc_pendant.yaml`).
 - **4 poussoirs 12 × 12 × 12 mm** et **7 LED CMS**. La lumière des LED monte dans la face par une **tige acrylique Ø 3 mm**
   collée dans chaque trou (la LED est 14 mm sous la surface).
 - Les 2 coins du bas sont échancrés : les vis du couvercle passent à côté du PCB.
@@ -87,7 +103,7 @@ Sous ≈ 62 CHF de marchandise, la TVA d'importation (moins de 5 CHF) n'est en p
 | 4 vis à bois 2,5 × 10 (PCB), 4 vis à bois 3 × 16 tête fraisée (couvercle), 3 vis M4 + écrous (volant) | | 2 |
 | Bloc de bois dur 95 × 180 × 37 (chêne, noyer, hêtre) + contreplaqué 4 mm | ou 2 planches collées | 5–10 |
 
-Le câble vers l'armoire reste le même que pour les autres versions (4 fils, voir `../README.md` § 4).
+Câble : 4 fils souples blindés ≈ 0,14–0,25 mm² + une fiche RJ12 6P6C sertie côté PiBot (pince RJ11/RJ12) ; le 24 V vient de la prise RJ12.
 
 **Total du pendant :** ≈ 75–95 CHF (carte soudée comprise).
 
@@ -118,11 +134,16 @@ Utilisation : **AXE** (court) : ARRÊT → X → Y → Z → (A) ; long : ARRÊT
 zéro de l'axe choisi. **PAUSE** : pause / reprise. Les 3 LED de pas clignotent : FluidNC ne répond pas.
 Les 4 LED d'axe clignotent vite : alarme.
 
-## 6. Points ouverts (?)
+## 6. Version moderne (rév. B) pour Fusion 360
+
+Dossier `moderne/` : même carte, mêmes perçages, même épaisseur 37 mm, style plus moderne, **vrais modèles 3D** des composants.
+Voir `moderne/README.md`. Fichier à ouvrir dans Fusion : `moderne/sortie/assemblage_pendant_moderne.step`.
+
+## 7. Points ouverts (?)
 
 - Cotes réelles du volant (corps, bornier, entraxe des vis) : à mesurer à réception, puis relancer `boitier_volant_fin.py`.
 - Hauteur des capuchons des poussoirs : ils doivent dépasser ≈ 2 mm (sinon cale sous le PCB ou poussoir 12 × 12 × 13).
-- Brochage RJ12 de la PiBot V5.88 : toujours pas publié (même point que les autres versions).
+- Brochage RJ12 de la PiBot V5.88 : trouvé (schéma officiel, voir § PCB) ; reste à repérer physiquement le contact 1 sur la carte.
 - Programme non compilé ici (l'outil Arduino n'a pas pu télécharger le paquet ESP32 dans ce conteneur) : le compiler
   une fois sur le PC avant de commander, pour vérifier.
 - Stocks LCSC : vérifiés seulement au moment du devis JLCPCB.
