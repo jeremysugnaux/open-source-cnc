@@ -33,7 +33,7 @@ La carte (`03_Carte rev C3`) est un STEP importé, elle ne suit pas les paramèt
 
 ## Cotes principales
 
-- Boîtier 95 × 180 × 30 mm, face et parois 6 mm, couvercle 4 mm avec 4 vis à bois 3 × 16.
+- Boîtier 95 × 160 × 30 mm, face et parois 6 mm, couvercle 4 mm avec 4 vis à bois 3 × 16.
 - 2 pions de collage Ø 4 × 10, un dans chaque long côté, pour aligner les deux planches.
 - Volant (plan du vendeur) : anneau Ø 60, trou Ø 43, 3 trous Ø 3,6 à 120° sur Ø 50,5, dont un en haut. Lamage Ø 61 × 1 mm : il reste 5 mm de bois, et les goujons M3 de 10 mm dépassent de 5 mm pour la rondelle et l'écrou.
 - Dessus de la carte à 12 mm du dos. Carte vissée sous la face, 4 vis à bois 2,5.
@@ -76,8 +76,6 @@ Les 27 contacts restants sont internes aux modèles STEP des composants (broches
 Le volant ne limite plus l'épaisseur. Ce sont le sélecteur (14 mm sous la face), les broches sous la carte et le couvercle.
 À 30 mm, il reste 3,5 mm entre les broches et le couvercle. Le cadre garde 12 mm.
 
-## Proposition : boîtier plus court
+## Longueur
 
-Avec `boitier_h` à 160 mm et `volant_y` à 120 mm, le contrôle ne trouve aucune collision avec le boîtier. Le modèle reste à 180 mm en attendant le choix.
-
-![Face à 160 mm](vue_face_160mm.png)
+160 mm, choisie par jéjé avec les vues comparées (180 mm avant). Le volant est centré à `volant_y` = 120 mm du bas.
