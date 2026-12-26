@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulateur armoire CNC</title>
+<meta name="claude:search" content="Simulateur interactif du circuit électrique d'une armoire de CNC. On appuie sur les boutons du pupitre (marche, arrêt, arrêt d'urgence, pause, play, sélecteur broche) et on voit les fils sous tension et le courant avancer, avec le contacteur 24 V qui ferme et ouvre le 230 V. Schéma animé, leçon pas à pas, pannes à essayer. Interactive relay and contactor circuit simulator.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121418);--ink:light-dark(#111,#f1f1ee);--soft:light-dark(#55585c,#b3b7bd);
+--hv:light-dark(#fff3c4,#2e2810);--lv:light-dark(#eef0f2,#1d2126);--box:light-dark(#fff,#2a2f36);--dead:light-dark(#b4b8bd,#545a62);
+--L:light-dark(#8a4b14,#d08a4a);--N:light-dark(#0a5cff,#5c95ff);--P:light-dark(#e0201b,#ff5c55);--Z:light-dark(#1b1b1b,#e4e4e4);--S:light-dark(#8a22b0,#cf7bf0);
+--dash:light-dark(#fff,#121418);--ok:light-dark(#00803f,#3fce85);--jaune:#ffd400}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding:22px max(16px,calc((100vw - 1180px)/2))}
+header{background:var(--jaune);color:#111}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.05;font-weight:800;margin:0 0 10px;text-wrap:balance}
+h2{font-size:26px;line-height:1.15;font-weight:800;margin:0 0 8px}
+p{margin:0 0 10px;max-width:68ch}
+button{font:600 16px/1.2 Figtree,system-ui,sans-serif;color:inherit;min-height:44px;cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:3px solid var(--N);outline-offset:2px}
+#console{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--ink)}#console .band{padding-block:10px}
+#pup{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+#pup button{background:none;border:0;padding:2px;display:grid;justify-items:center;gap:4px;font-size:14px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#pup i{display:block;width:42px;height:42px;border-radius:50%;border:4px solid light-dark(#9aa0a6,#7c838b);background:var(--c);box-shadow:0 4px 0 light-dark(#6d7278,#000);transition:transform .08s,box-shadow .08s}
+#pup .on i{transform:translateY(4px);box-shadow:none}
+#pup .sel i{background:conic-gradient(#222 0 100%);position:relative;box-shadow:none}
+#pup .sel i::after{content:"";position:absolute;left:14px;top:2px;width:6px;height:30px;border-radius:3px;background:#fff;transform:rotate(-45deg);transition:transform .15s}
+#pup .sel.on i{transform:none}#pup .sel.on i::after{transform:rotate(45deg)}
+#pup .led i{background:#39a0ff;box-shadow:0 0 0 5px #7cc4ff,0 0 18px 6px #39a0ff}
+#etat{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:15px;margin-top:8px}
+#etat b.o{color:var(--ok)}#etat b.n{color:var(--P)}
+#lecon{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--ink);color:var(--bg)}
+#lecon button{background:var(--jaune);color:#111;border:0;border-radius:8px;padding:0 16px}
+#lecon button:disabled{opacity:.35;cursor:default}
+#lecon p{margin:0;max-width:none;min-height:4.5em;display:flex;flex-direction:column;justify-content:center}
+.sch{overflow-x:auto;margin-top:12px}
+svg{display:block;width:100%;min-width:680px;height:auto;font-family:Figtree,system-ui,sans-serif}
+svg text{fill:var(--ink);font-size:16px}svg .t{font-size:18px;font-weight:800}svg .m{fill:var(--soft);font-size:15px}
+svg .zone{font-size:21px;font-weight:800}
+.w{fill:none;stroke-linejoin:round;stroke-linecap:round;stroke:var(--dead);stroke-width:3}
+.live{stroke:var(--k);stroke-width:7}
+.f{fill:none;stroke:var(--dash);stroke-width:3.4;stroke-dasharray:9 11;visibility:hidden}
+.f.go{visibility:visible;animation:av .7s linear infinite}.f.rev{animation-direction:reverse}
+@keyframes av{from{stroke-dashoffset:20}to{stroke-dashoffset:0}}
+.hit{fill:none;stroke:transparent;stroke-width:22;cursor:help;pointer-events:stroke}
+.bl{transition:transform .16s}.dot{fill:var(--dead)}
+.box{fill:var(--box);stroke:var(--ink);stroke-width:2}.act{cursor:pointer}
+.rot{transform-box:fill-box;transform-origin:center}.tourne{animation:r 1.1s linear infinite}@keyframes r{to{transform:rotate(360deg)}}
+#barre,#ress{transition:transform .16s}
+.outils{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.outils button,.outils label{border:2px solid var(--ink);border-radius:8px;background:none;padding:8px 14px;min-height:44px;display:flex;align-items:center;gap:10px;font-weight:600;font-size:16px;cursor:pointer}
+.outils button:disabled{opacity:.4;cursor:default}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--P);margin:0}
+#limites{background:var(--hv)}
+@media(max-width:560px){#pup{grid-template-columns:repeat(4,minmax(0,1fr))}#console{position:static}#lecon{grid-template-columns:1fr 1fr}#lecon p{grid-column:1/-1;grid-row:1}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header class="band"><h1>Comment un bouton 24 V coupe le 230 V</h1>
+<p>Le bouton ne touche jamais le 230 V. Il laisse passer ou coupe un petit courant 24 V dans un aimant, dans le contacteur K1. L'aimant tient fermés deux gros contacts 230 V. Plus de courant dans l'aimant : un ressort ouvre les contacts, et le 230 V est coupé.</p></header>
+
+<div id="console"><section id="lecon" class="band" aria-label="Leçon pas à pas"><button id="prec">Retour</button><p id="pas" aria-live="polite"></p><button id="suiv">Suivant</button></section>
+<section class="band" aria-label="Pupitre"><div id="pup"></div><div id="etat"></div></section></div>
+
+<section class="band"><h2>Le 24 V commande, le 230 V travaille</h2>
+<p>Appuie sur les boutons, en haut ou sur le dessin. Touche un fil ou un appareil pour savoir ce que c'est.</p>
+<div class="sch"><svg id="A" viewBox="0 0 950 880" role="img" aria-label="Schéma de puissance 230 V et de commande 24 V"></svg></div>
+<h2 style="margin-top:26px">Essaie une panne</h2><div class="outils" id="pannes"></div></section>
+
+<section class="band"><h2>Ce que la PiBot voit</h2>
+<p>La PiBot envoie une petite tension dans chaque entrée. Si le contact est fermé, le courant revient par GND IN et elle le sait. Ici les boutons ne coupent rien eux-mêmes : ils préviennent le logiciel.</p>
+<div class="outils"><button id="reset">Écran : Reset + homing</button><button id="lance">Écran : lancer un programme</button></div>
+<div class="sch"><svg id="B" viewBox="0 0 950 480" role="img" aria-label="Entrées de la PiBot"></svg></div></section>
+
+<section class="band"><h2>Le verrou de la broche, S3</h2>
+<p>La PiBot demande, S3 autorise. Il faut les deux contacts fermés pour que la broche tourne.</p>
+<div class="sch"><svg id="C" viewBox="0 0 950 250" role="img" aria-label="Commande de marche du variateur"></svg></div></section>
+
+<section class="band" id="limites"><h2>Ce que le dessin simplifie</h2>
+<p>Schéma rév. N, folios 3, 4, 5, 6, 8, 10 et 12. Le contacteur est ralenti : en vrai, il colle en une fraction de seconde. Le 230 V alternatif va et vient 50 fois par seconde ; les tirets montrent seulement le chemin.</p>
+<p>La terre (vert-jaune) n'est pas dessinée : elle ne passe par aucun interrupteur. Les capteurs, le palpeur, le ventilateur et la consigne 0–10 V n'y sont pas non plus. Le variateur n'est pas encore acheté. Le contact d'alarme des moteurs est supposé fermé au repos, à tester.</p>
+<p><b>K1 ouvert ne veut pas dire armoire sans danger :</b> le 230 V reste présent sur Q0, F1, X1, l'entrée de K1 et G2. Avant d'ouvrir : Q0 sur OFF, fiche débranchée, et 5 minutes d'attente pour le variateur. Le câblage 230 V doit être contrôlé par un électricien.</p></section>
+
+<script>
+{
+const $=i=>document.getElementById(i), NS='http://www.w3.org/2000/svg';
+const init={prise:true,q0:false,f1:true,s0:false,s1:false,s2:false,s3:true,s4:false,s5:false,k1:false,bloc:true,fil:true,fs:'off',avant:'idle',pas:0};
+let e={...init}, info='', guide=true, timer=0;
+
+/* ---------- Circuit : fils, contacts, récepteurs, sources ---------- */
+// fil : [dessin, borne, borne, tracé, couleur, nom, condition?]
+const F=[
+['A','L0','Q0:L','110,72 110,108','L','Phase L, de la prise à Q0'],['A','N0','Q0:N','170,72 170,108','N','Neutre N, de la prise à Q0'],
+['A','Q0:L2','F1:1','110,146 110,182','L','Phase, de Q0 au disjoncteur F1'],['A','Q0:N2','F1:3','170,146 170,182','N','Neutre, de Q0 à F1'],
+['A','F1:2','jL','110,220 110,252','L','Phase protégée par F1'],['A','F1:4','jN','170,220 170,274','N','Neutre après F1'],
+['A','jL','K1:1','110,252 110,484','L','Fil L, borne X1:L1, vers l\'entrée 1 de K1. Il a du 230 V dès que Q0 est sur ON, même si K1 est ouvert'],['A','jN','K1:3','170,274 170,484','N','Fil N, borne X1:N1, vers l\'entrée 3 de K1'],
+['A','jL','G2:L','110,252 345,252 345,312','L','Fil L, borne X1:L2, vers G2. Pris avant K1 : G2 reste allumée'],['A','jN','G2:N','170,274 315,274 315,312','N','Fil N, borne X1:N2, vers G2'],
+['A','K1:2','jL2','110,526 110,632','L','Fil L\' : la phase après K1. Présente seulement quand K1 est collé'],['A','K1:4','jN2','170,526 170,656','N','Fil N\' : le neutre après K1'],
+['A','jL2','G1:L','110,632 110,700','L','Fil L\' vers l\'alimentation des moteurs G1'],['A','jN2','G1:N','170,656 170,700','N','Fil N\' vers G1'],
+['A','jL2','U1:L','110,632 390,632 390,700','L','Fil L\' vers le variateur U1'],['A','jN2','U1:N','170,656 340,656 340,700','N','Fil N\' vers le variateur U1'],
+['A','G1:+','M:+','110,762 110,800','P','+36 V vers les 4 moteurs'],['A','M:-','G1:-','170,800 170,762','Z','0 V du 36 V, retour des moteurs'],
+['A','G2:+','S0:11','460,332 540,332 540,62 680,62 680,102','P','Fil 1 du câble du pupitre : +24 V, de la borne X3:2 à S0:11',()=>e.fil],
+['A','S0:12','S2:11','680,140 680,192','P','Pont dans le pupitre, de S0:12 à S2'],
+['A','S2:12','j2','680,230 680,282','P','Repère 2, sortie du bouton rouge'],
+['A','j2','S1:13','680,282 680,312','P','Repère 2, vers S1:13'],['A','S1:14','j3','680,350 680,400','P','Repère 3, sortie du bouton vert'],
+['A','j2','K1:13','680,282 830,282 830,484','P','Fil 2 du câble : vers la borne 13 du bloc 022.33'],
+['A','K1:14','j3','830,526 830,556 752,556 752,400 680,400','P','Fil 3 : de la borne 14 du bloc vers A1. C\'est lui qui tient K1 collé quand le bouton vert est relâché'],
+['A','j3','A1','680,400 680,478','P','Repère 3, vers A1, l\'entrée de l\'aimant de K1'],
+['A','A2','G2:-','680,532 680,612 565,612 565,358 460,358','Z','0 V : retour de l\'aimant (A2) vers la borne X3:12 et G2'],
+['B','IN8','S0:21','100,112 100,160','S','Fil 4 du câble (AU1) : entrée IN8 de la PiBot vers S0:21'],['B','S0:22','K1:23','100,198 100,262','S','Fil 5 du câble (AU2) : de S0:22 à la borne 23 du bloc 022.33'],['B','K1:24','g1','100,300 100,410','S','De la borne 24 du bloc à GND IN'],
+['B','IN9','S3:23','240,112 240,212','S','Fil 6 du câble : entrée IN9 vers S3-2'],['B','S3:24','g2','240,250 240,410','S','Retour de S3-2 vers GND IN'],
+['B','IN5','S5:13','370,112 370,212','S','Fil 10 du câble : entrée IN5 vers Pause'],['B','S5:14','g3','370,250 370,410','S','Retour de Pause vers GND IN'],
+['B','IN6','S4:13','490,112 490,212','S','Fil 11 du câble : entrée IN6 vers Play'],['B','S4:14','g4','490,250 490,410','S','Retour de Play vers GND IN'],
+['B','IN10','ALM+','610,112 610,212','S','Entrée IN10 vers les alarmes des moteurs, bornier X7'],['B','ALM-','g5','610,250 610,410','S','Retour des alarmes vers GND IN'],
+['B','g1','g2','100,410 240,410','S','GND IN, le retour commun'],['B','g2','g3','240,410 370,410','S','GND IN, le retour commun'],['B','g3','g4','370,410 490,410','S','GND IN, le retour commun'],['B','g4','g5','490,410 610,410','S','GND IN, le retour commun'],['B','g5','GNDIN','610,410 730,410 730,112','S','GND IN, le retour commun vers la PiBot'],
+['B','S0:11','H4:+','860,410 860,262','P','+24 V de la lampe, pris sur S0:11 dans le pupitre'],['B','H4:-','io5','860,218 860,112','S','Fil 12 du câble : de la lampe à la borne io.5-MOS-GND'],
+['C','X4','S3:14','230,80 400,80','S','Fil 9 (FOR) : du variateur X4 à S3-1'],['C','S3:13','RNO','440,80 700,80','S','Fil 8 (FOR1) : de S3-1 au relais de la PiBot'],['C','RCOM','COM','740,80 870,80 870,190 230,190','S','Retour vers COM du variateur']];
+// contact : [dessin, haut, bas(pivot), x1,y1,x2,y2, fermé?, couleur, touche]
+const K1=()=>e.k1, BL=()=>e.k1&&e.bloc;
+const C=[
+['A','Q0:L','Q0:L2',110,108,110,146,()=>e.q0,'L','q0'],['A','Q0:N','Q0:N2',170,108,170,146,()=>e.q0,'N','q0'],
+['A','F1:1','F1:2',110,182,110,220,()=>e.f1,'L','f1'],['A','F1:3','F1:4',170,182,170,220,()=>e.f1,'N','f1'],
+['A','K1:1','K1:2',110,484,110,526,K1,'L','K1'],['A','K1:3','K1:4',170,484,170,526,K1,'N','K1'],
+['A','S0:11','S0:12',680,102,680,140,()=>!e.s0,'P','s0'],['A','S2:11','S2:12',680,192,680,230,()=>!e.s2,'P','s2'],['A','S1:13','S1:14',680,312,680,350,()=>e.s1,'P','s1'],
+['A','K1:13','K1:14',830,484,830,526,BL,'P','bloc'],['A','K1:23','K1:24',900,484,900,526,BL,'S','bloc'],
+['B','S0:21','S0:22',100,160,100,198,()=>!e.s0,'S','s0'],['B','K1:23','K1:24',100,262,100,300,BL,'S','K1'],
+['B','S3:23','S3:24',240,212,240,250,()=>e.s3,'S','s3'],['B','S5:13','S5:14',370,212,370,250,()=>e.s5,'S','s5'],['B','S4:13','S4:14',490,212,490,250,()=>e.s4,'S','s4'],
+['B','ALM+','ALM-',610,212,610,250,()=>on.g1,'S','ALM'],
+['C','X4','S3:13',400,80,440,80,()=>e.s3,'S','s3'],['C','RNO','RCOM',700,80,740,80,()=>['run','hold'].includes(e.fs),'S','relais']];
+C.find(c=>c[0]=='C'&&c[1]=='X4')[1]='S3:14';
+C.push([0,'io5','G2:-',0,0,0,0,()=>e.fs=='hold']);
+// récepteurs : borne, borne, ohms, clé (valeurs d'ordre de grandeur : seul le chemin compte)
+const R=[['G2:L','G2:N',900,'g2'],['G1:L','G1:N',300,'g1'],['U1:L','U1:N',200,'u1'],['A1','A2',300,'bob'],['G2:+','G2:-',100,'pi'],['M:+','M:-',20,'mot'],['H4:+','H4:-',2000,'h4']];
+const IN=['IN5','IN6','IN8','IN9','IN10'];
+// sources : +, -, volts, résistance interne, active ?
+const S=[['L0','N0',230,.01,()=>e.prise],['G2:+','G2:-',24,.01,()=>on.g2],['G1:+','G1:-',36,.01,()=>on.g1],
+...IN.map(n=>[n,'GNDIN',24,2200,()=>on.pi,n]),['X4','COM',24,4700,()=>on.u1,'for']];
+let on={}, V={}, cur=[], live=new Set();
+
+/* ---------- Calcul : loi des nœuds, puis élimination de Gauss ---------- */
+const nodes=[...new Set([...F.flatMap(f=>[f[1],f[2]]),...C.flatMap(c=>[c[1],c[2]]),...R.flatMap(r=>[r[0],r[1]]),...S.flatMap(s=>[s[0],s[1]])])], ix=Object.fromEntries(nodes.map((n,i)=>[n,i])), RF=.01;
+function solve(){
+  const n=nodes.length,M=nodes.map((_,i)=>{const r=new Float64Array(n+1);r[i]=1e-9;return r});
+  const g=(a,b,G)=>{a=ix[a];b=ix[b];M[a][a]+=G;M[b][b]+=G;M[a][b]-=G;M[b][a]-=G};
+  F.forEach(f=>(!f[6]||f[6]())&&g(f[1],f[2],1/RF));C.forEach(c=>c[7]()&&g(c[1],c[2],1/RF));R.forEach(r=>g(r[0],r[1],1/r[2]));
+  S.forEach(s=>{if(s[4]()){g(s[0],s[1],1/s[3]);M[ix[s[0]]][n]+=s[2]/s[3];M[ix[s[1]]][n]-=s[2]/s[3]}});
+  for(let i=0;i<n;i++){let p=i;for(let k=i+1;k<n;k++)if(Math.abs(M[k][i])>Math.abs(M[p][i]))p=k;[M[i],M[p]]=[M[p],M[i]];
+    for(let k=i+1;k<n;k++){const q=M[k][i]/M[i][i];if(q)for(let j=i;j<=n;j++)M[k][j]-=q*M[i][j]}}
+  const x=new Float64Array(n);for(let i=n-1;i>=0;i--){let s=M[i][n];for(let j=i+1;j<n;j++)s-=M[i][j]*x[j];x[i]=s/M[i][i]}
+  nodes.forEach((k,i)=>V[k]=x[i]);
+  const o={};R.forEach(r=>o[r[3]]=Math.abs(V[r[0]]-V[r[1]])/r[2]>.004);
+  S.forEach(s=>{if(s[5])o[s[5]]=s[4]()&&(s[2]-(V[s[0]]-V[s[1]]))/s[3]>.002});
+  const same=JSON.stringify(o)==JSON.stringify(on);on=o;return same}
+function reach(){live=new Set();const q=[];S.forEach(s=>s[4]()&&q.push(s[0],s[1]));
+  while(q.length){const a=q.pop();if(live.has(a))continue;live.add(a);
+    [...F.filter(f=>!f[6]||f[6]()),...C.filter(c=>c[7]())].forEach(c=>{if(c[1]==a)q.push(c[2]);if(c[2]==a)q.push(c[1])})}}
+
+/* ---------- Logiciel de la PiBot, simplifié ---------- */
+function fluid(){const a=e.fs;
+  if(!on.pi)e.fs='off';
+  else if(a=='off'||!on.IN8||!on.IN10)e.fs='alarm';
+  else if(a!='alarm'){
+    if(!on.IN9){if(a!='door'){e.avant=a=='idle'?'idle':'run';e.fs='door'}}
+    else if(a=='door'&&on.IN6)e.fs=e.avant;
+    else if(a=='run'&&on.IN5)e.fs='hold';
+    else if(a=='hold'&&on.IN6&&!on.IN5)e.fs='run'}
+  return a==e.fs}
+function step(){for(let i=0;i<12;i++){const a=solve(),b=fluid();if(a&&b)break}reach();
+  if(on.bob!=e.k1&&!timer)timer=setTimeout(()=>{timer=0;if(on.bob!=e.k1){e.k1=on.bob;step()}},on.bob?800:300);
+  draw()}
+
+/* ---------- Dessin ---------- */
+const esc=s=>s.replace(/</g,'&lt;');
+const T=(x,y,s,c='',a='start')=>`<text x="${x}" y="${y}" class="${c}" text-anchor="${a}">${esc(s)}</text>`;
+const box=(x,y,w,h,k,t,...l)=>`<g class="act" data-i="${k}"><rect class="box" x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/>${T(x+12,y+25,t,'t')}${l.map((s,i)=>T(x+12,y+46+i*19,s,'m')).join('')}</g>`;
+const bouton=(k,x,y,c,r=20)=>`<g class="act" data-k="${k}"><line x1="${x+r}" y1="${y}" x2="668" y2="${y}" stroke="var(--soft)" stroke-width="2" stroke-dasharray="5 4"/><circle cx="${x}" cy="${y}" r="${r+4}" fill="var(--dead)"/><circle id="b${k}" cx="${x}" cy="${y}" r="${r}" fill="${c}"/></g>`;
+const dots=(...p)=>p.map(([x,y,n,c])=>`<circle class="dot" data-n="${n}" style="--k:var(--${c})" cx="${x}" cy="${y}" r="7"/>`).join('');
+const moteur=(id,x,y)=>`<g id="${id}" class="rot"><circle cx="${x}" cy="${y}" r="17" fill="var(--ink)"/><path d="M${x} ${y-13}V${y+13}M${x-13} ${y}H${x+13}" stroke="var(--box)" stroke-width="5"/></g>`;
+const fond={A:
+`<rect x="10" y="10" width="485" height="860" rx="14" fill="var(--hv)"/><rect x="510" y="10" width="430" height="640" rx="14" fill="var(--lv)"/>
+${T(478,42,'230 V','zone','end')}${T(925,42,'24 V','zone','end')}
+<rect x="35" y="430" width="897" height="166" rx="10" fill="var(--box)" stroke="var(--ink)" stroke-width="3"/>
+<g id="gbloc"><rect x="782" y="438" width="144" height="150" rx="8" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 5"/>${T(854,580,'bloc 022.33','m','middle')}</g>
+${T(205,462,'K1, le contacteur','t')}<text x="205" y="552" id="tk" class="m"></text><text x="205" y="573" id="tk2" class="m"></text>
+<path id="ress" d="M37 505l5-9 8 18 8-18 8 18 8-18 5 9" fill="none" stroke="var(--soft)" stroke-width="3" style="transform-origin:37px 505px"/>
+<g id="barre"><rect x="76" y="501" width="560" height="8" fill="var(--ok)"/><rect id="b2" x="636" y="501" width="262" height="8" fill="var(--ok)"/><rect x="622" y="478" width="12" height="54" fill="var(--ink)"/></g>`,
+B:`<rect x="10" y="10" width="930" height="460" rx="14" fill="var(--lv)"/>`,C:`<rect x="10" y="10" width="930" height="230" rx="14" fill="var(--lv)"/>`};
+const devant={A:
+box(60,24,170,48,'prise','Prise 230 V')+
+`<g class="act" data-k="q0"><rect x="30" y="112" width="40" height="30" rx="4" fill="var(--jaune)"/><rect id="bq0" x="47" y="105" width="8" height="44" rx="3" fill="#d3120e"/><path d="M70 127H98" stroke="var(--soft)" stroke-width="2" stroke-dasharray="5 4"/></g>`+
+T(188,125,'Q0 interrupteur général','t')+T(188,145,'sur le flanc de l\'armoire','m')+T(188,199,'F1 disjoncteur','t')+T(188,219,'coupe si trop de courant','m')+
+box(290,312,170,72,'G2','G2','alim 24 V')+T(470,325,'+','t')+T(470,378,'0 V','m')+
+box(60,700,190,62,'G1','G1','alim 36 V')+box(280,700,195,62,'U1','U1 variateur','pas encore acheté')+
+box(60,800,190,58,'mot','4 moteurs')+box(280,800,195,58,'broche','Broche')+moteur('rm',222,829)+moteur('rb',447,829)+
+`<path d="M365 762V800" stroke="var(--dead)" stroke-width="7" id="uvw"/>`+T(376,786,'U V W','m')+
+bouton('s0',600,121,'#e0201b',27)+bouton('s2',604,211,'#e0201b')+bouton('s1',604,331,'#00a05a')+
+T(698,117,'S0 arrêt d\'urgence','t')+`<text x="698" y="137" id="ts0" class="m"></text>`+T(698,207,'S2 Arrêt (rouge)','t')+T(698,227,'fermé au repos','m')+
+T(698,328,'S1 Marche','t')+T(698,348,'ouvert au repos','m')+
+`<g class="act" data-i="bob"><rect x="648" y="478" width="64" height="54" rx="4" class="box" id="bob"/><path d="M656 492h48M656 505h48M656 518h48" stroke="var(--ink)" stroke-width="3"/></g>`+
+T(692,472,'A1','m')+T(692,550,'A2','m')+T(740,512,'aimant','m','end').replace('x="740"','x="640" style="display:none"')+
+T(818,482,'13','m','end')+T(818,545,'14','m','end')+T(890,482,'23','m','end')+T(890,545,'24','m','end')+
+T(94,482,'1','m','end')+T(94,545,'2','m','end')+T(158,482,'3','m','end')+T(158,545,'4','m','end')+
+T(842,302,'fil 2','m')+T(760,422,'fil 3','m')+
+`<path d="M900 484V462M900 526V552" stroke="var(--S)" stroke-width="4"/>`+T(925,404,'vers la','m','end')+T(925,423,'PiBot','m','end')+
+dots([110,252,'jL','L'],[170,274,'jN','N'],[110,632,'jL2','L'],[170,656,'jN2','N'],[680,282,'j2','P'],[680,400,'j3','P'])+
+`<g><path class="w" d="M530 700H600"/>${T(618,706,'Pas de tension')}
+<path class="w live" style="--k:var(--L)" d="M530 740H600"/>${T(618,746,'Sous tension, mais rien ne circule')}
+<path class="w live" style="--k:var(--P)" d="M530 780H600"/><path class="f go" d="M530 780H600"/>${T(618,786,'Le courant circule')}
+${T(530,822,'Brun : phase L. Bleu : neutre N. Rouge : + continu.','m')}${T(530,844,'Noir (blanc la nuit) : 0 V. Violet : signaux PiBot.','m')}</g>`,
+B:`<g class="act" data-i="pibot"><rect class="box" x="40" y="26" width="870" height="86" rx="8"/>${T(56,54,'PiBot','t')}<text x="112" y="54" id="fs" class="t"></text></g>`+
+[['IN8',100],['IN9',240],['IN5',370],['IN6',490],['IN10',610],['GND IN',730],['io.5',860]].map(a=>T(a[1],102,a[0],'m','middle')).join('')+
+T(116,176,'S0','t')+T(116,195,'contact 21-22','m')+T(116,278,'K1','t')+T(116,297,'bloc 23-24','m')+
+T(256,228,'S3-2','t')+T(256,247,'broche','m')+T(386,228,'S5','t')+T(386,247,'Pause','m')+T(506,228,'S4','t')+T(506,247,'Play','m')+T(626,228,'alarmes','m')+T(626,247,'4 moteurs','m')+
+`<g class="act" data-i="h4"><circle id="lamp" cx="860" cy="240" r="22" class="box"/><path d="M845 225l30 30M875 225l-30 30" stroke="var(--ink)" stroke-width="2"/></g>`+T(828,236,'lampe','m','end')+T(828,255,'de S4','m','end')+T(860,438,'+24 V','t','middle')+
+dots([240,410,'g2','S'],[370,410,'g3','S'],[490,410,'g4','S'],[610,410,'g5','S']),
+C:box(40,50,190,170,'U1','U1 variateur')+T(220,86,'X4','m','end')+T(220,196,'COM','m','end')+`<text x="52" y="100" id="tv" class="m"></text>`+moteur('rb2',80,150)+
+T(420,122,'S3-1','t','middle')+T(420,142,'le sélecteur autorise','m','middle')+T(720,122,'relais PiBot','t','middle')+T(720,142,'le programme demande','m','middle')};
+for(const d of 'ABC'){
+  $(d).innerHTML=fond[d]+
+  F.map((f,i)=>f[0]!=d?'':`<path class="w" id="w${i}" style="--k:var(--${f[4]})" d="M${f[3].replace(/ /g,'L')}"/><path class="f" id="f${i}" d="M${f[3].replace(/ /g,'L')}"/>`).join('')+
+  C.map((c,i)=>c[0]!=d?'':`<g class="bl" id="c${i}" style="transform-origin:${c[5]}px ${c[6]}px;--k:var(--${c[8]})"><path class="w" d="M${c[3]} ${c[4]}L${c[5]} ${c[6]}"/><path class="f" d="M${c[3]} ${c[4]}L${c[5]} ${c[6]}"/></g><circle cx="${c[3]}" cy="${c[4]}" r="5" fill="var(--ink)"/><circle cx="${c[5]}" cy="${c[6]}" r="5" fill="var(--ink)"/>`).join('')+
+  devant[d]+
+  F.map((f,i)=>f[0]!=d?'':`<path class="hit" data-w="${i}" d="M${f[3].replace(/ /g,'L')}"/>`).join('')+
+  C.map(c=>c[0]!=d?'':`<rect class="act" ${'q0 f1 s0 s1 s2 s3 s4 s5'.includes(c[9])?'data-k':'data-i'}="${c[9]}" x="${Math.min(c[3],c[5])-24}" y="${c[4]-(d=='C'?22:0)}" width="${Math.abs(c[5]-c[3])+48}" height="44" fill="transparent"/>`).join('')}
+const NOM={off:'éteinte',alarm:'en alarme : moteurs coupés ou homing à faire',idle:'prête',run:'le programme tourne',hold:'en pause',door:'en attente : S3 sur OUTIL, ou Play à presser'};
+function draw(){
+  F.forEach((f,i)=>{const ok=!f[6]||f[6](),I=ok?(V[f[1]]-V[f[2]])/RF:0,go=Math.abs(I)>.002;
+    $('w'+i).setAttribute('class','w'+(ok&&live.has(f[1])?' live':''));$('f'+i).setAttribute('class','f'+(go?' go':'')+(I<0?' rev':''));$('w'+i).style.strokeDasharray=ok?'':'2 12'});
+  C.forEach((c,i)=>{if(!c[0])return;const k=c[7](),g=$('c'+i),I=k?(V[c[1]]-V[c[2]])/RF:0;g.style.transform=k?'':`rotate(${c[0]=='C'?28:-28}deg)`;
+    g.children[0].setAttribute('class','w'+(live.has(c[2])?' live':''));if(!live.has(c[2]))g.children[0].style.stroke='var(--ink)';else g.children[0].style.stroke='';
+    g.children[1].setAttribute('class','f'+(Math.abs(I)>.002?' go':'')+(I<0?' rev':''))});
+  document.querySelectorAll('.dot').forEach(d=>d.style.fill=live.has(d.dataset.n)?'var(--k)':'');
+  $('barre').style.transform=e.k1?'translateX(12px)':'';$('ress').style.transform=e.k1?'scaleX(1.27)':'';
+  $('gbloc').style.opacity=e.bloc?1:.2;$('b2').style.opacity=e.bloc?1:.2;
+  $('bob').style.fill=on.bob?'var(--jaune)':'';
+  $('tk').textContent=on.bob?'L\'aimant tire la barre verte :':'Pas de courant dans l\'aimant :';
+  $('tk2').textContent=e.k1?'les contacts sont fermés.':'le ressort tient les contacts ouverts.';
+  $('ts0').textContent=e.s0?'verrouillé : à déverrouiller':'fermé au repos';
+  $('bs0').setAttribute('r',e.s0?22:27);$('bs1').setAttribute('r',e.s1?15:20);$('bs2').setAttribute('r',e.s2?15:20);
+  $('bq0').setAttribute('transform',e.q0?'':'rotate(90 51 127)');
+  const br=on.u1&&on.for;$('rm').classList.toggle('tourne',on.g1&&e.fs=='run');for(const b of['rb','rb2'])$(b).classList.toggle('tourne',br);
+  $('uvw').style.stroke=br?'var(--L)':'';$('tv').textContent=!on.u1?'coupé':br?'broche en marche':'allumé, broche arrêtée';
+  $('lamp').style.fill=on.h4?'#39a0ff':'';$('fs').textContent=NOM[e.fs];
+  B.forEach(b=>{const x=$('p'+b[0]),d=b[0]=='s3'?e.s3:e[b[0]];x.classList.toggle('on',d);x.classList.toggle('led',b[0]=='s4'&&on.h4);
+    if('q0 s0 s3'.includes(b[0]))x.setAttribute('aria-pressed',d);x.lastChild.textContent=b[3]?b[3]():b[1]});
+  P.forEach(p=>$(p[0]).checked=!e[p[1]]);
+  $('reset').disabled=!(e.fs=='alarm'&&on.IN8&&on.IN10);$('lance').disabled=e.fs!='idle';
+  const oui=(t,b,o,n)=>`<span>${t} : <b class="${b?'o':'n'}">${b?o:n}</b></span>`;
+  $('etat').innerHTML=oui('Aimant de K1',on.bob,'alimenté','sans courant')+oui('230 V vers moteurs et broche',e.k1&&on.g1,'présent','coupé')+`<span>PiBot : <b>${NOM[e.fs]}</b></span>`;
+  $('pas').textContent=info||(guide?LE[e.pas][0]:dire());$('prec').disabled=!e.pas;$('suiv').textContent=e.pas==LE.length-1?'Recommencer':'Suivant'}
+function dire(){
+  if(!e.prise)return'Pas de courant à la prise. G2 est éteinte, donc plus de 24 V : l\'aimant a lâché et K1 s\'est ouvert.';
+  if(!e.q0)return'Q0 est sur OFF : le 230 V s\'arrête à l\'interrupteur général. Il n\'y a pas encore de 24 V.';
+  if(!e.f1)return'Le disjoncteur F1 est coupé : plus rien après lui, ni 230 V ni 24 V.';
+  if(!e.fil)return'Le fil +24 V du pupitre est coupé. L\'aimant ne peut pas être alimenté : la panne arrête la machine, et Marche ne fait rien.';
+  if(e.s0)return'L\'arrêt d\'urgence reste enfoncé. Il coupe le 24 V en premier : même le bouton vert ne peut rien faire tant qu\'il est verrouillé.';
+  if(e.s2)return'Le rouge ouvre le chemin du 24 V. L\'aimant lâche, le ressort ouvre les contacts : le 230 V est coupé.';
+  if(on.bob&&!e.k1)return'Le 24 V passe par le bouton vert et arrive dans l\'aimant. L\'aimant commence à tirer.';
+  if(e.k1&&e.s1)return e.bloc?'K1 est collé : le 230 V passe. Le 24 V a maintenant deux chemins vers l\'aimant : le bouton vert et le contact 13-14.':'K1 est collé, mais seul ton doigt le tient : le bloc 022.33 est retiré.';
+  if(e.fs=='door')return on.IN9?'S3 est revenu sur USINAGE. La broche attend : appuie sur Play pour repartir.':'S3 sur OUTIL : la commande de la broche est coupée, mais les moteurs restent alimentés. Le zéro est gardé.';
+  if(e.fs=='hold')return'Pause : les axes s\'arrêtent, la lampe de Play s\'allume. La broche continue de tourner et le 230 V reste présent. Ce n\'est pas un arrêt d\'urgence.';
+  if(e.fs=='run')return'Le programme tourne : moteurs et broche travaillent. Essaie Pause, S3, le rouge ou l\'arrêt d\'urgence.';
+  if(on.bob)return'Tu peux lâcher le vert : le 24 V passe par le contact 13-14 du bloc. K1 se tient tout seul, c\'est l\'auto-maintien.';
+  return'Le 24 V attend devant le bouton vert et devant le contact 13-14. Les deux sont ouverts : pas de courant dans l\'aimant, donc pas de 230 V après K1.'}
+const INFO={prise:'La prise de la maison, protégée par le FI 30 mA du tableau.',K1:'Le contacteur : un interrupteur 230 V poussé par un aimant au lieu d\'un doigt. Les fils 24 V et 230 V ne se touchent jamais, seule la barre verte en plastique les relie.',
+bob:'La bobine de K1, bornes A1 et A2 : un fil enroulé qui devient un aimant quand le 24 V y passe.',bloc:'Le bloc auxiliaire Finder 022.33, clipsé sur K1. Ses contacts bougent avec ceux de K1. 13-14 tient K1 collé, 23-24 prévient la PiBot (dessin suivant).',
+G2:'G2 transforme le 230 V en 24 V pour les boutons, l\'aimant de K1, la PiBot et les capteurs. Branchée avant K1, elle reste allumée après Arrêt ou l\'arrêt d\'urgence.',G1:'G1 transforme le 230 V en 36 V pour les moteurs. Branchée après K1 : elle s\'éteint quand K1 s\'ouvre.',
+U1:'Le variateur fait tourner la broche. Il est après K1. Ses condensateurs restent chargés environ 5 minutes après la coupure.',mot:'Les 4 moteurs X, Y1, Y2 et Z. Sans 36 V, ils n\'ont plus de couple et la position est perdue : homing à refaire.',broche:'La broche tourne si le variateur est alimenté, si le programme le demande et si S3 est sur USINAGE.',
+pibot:'La carte de commande. Elle est alimentée par G2 en 24 V, donc elle reste allumée quand K1 s\'ouvre.',ALM:'Les contacts d\'alarme des 4 moteurs, en série sur X7. Sans 36 V, ils sont ouverts.',h4:'La lampe du bouton Play, allumée quand la machine est en pause.',relais:'Le relais de la PiBot, fermé par le programme (M3) et ouvert par M5.'};
+
+/* ---------- Boutons ---------- */
+const B=[['q0','Q0',0,()=>'Q0 '+(e.q0?'ON':'OFF'),'var(--jaune)'],['s1','S1 Marche',1,0,'#00a05a'],['s2','S2 Arrêt',1,0,'#e0201b'],['s0','S0 urgence',0,()=>e.s0?'Déverrouiller S0':'S0 urgence','#e0201b'],
+['s3','S3',0,()=>'S3 '+(e.s3?'USINAGE':'OUTIL'),'#222'],['s5','S5 Pause',1,0,'#fff'],['s4','S4 Play',1,0,'#1674d8']];
+$('pup').innerHTML=B.map(b=>`<button id="p${b[0]}" data-k="${b[0]}" class="${'q0 s3'.includes(b[0])?'sel':''}" style="--c:${b[4]}"><i></i><span></span></button>`).join('');
+const P=[['px','prise','Coupure de courant'],['pf','f1','Disjoncteur F1 coupé'],['pw','fil','Fil +24 V du pupitre arraché'],['pb','bloc','Bloc 022.33 retiré']];
+$('pannes').innerHTML=P.map(p=>`<label><input type="checkbox" id="${p[0]}">${p[2]}</label>`).join('');
+P.forEach(p=>$(p[0]).onchange=v=>{info='';guide=false;e[p[1]]=!v.target.checked;step()});
+let tenu='',t0=0,jeton=0;
+const mom=k=>B.some(b=>b[0]==k&&b[2]);
+function presse(k){info='';guide=false;if(mom(k)){tenu=k;jeton++;t0=Date.now();['s1','s2','s4','s5'].forEach(b=>e[b]=b==k)}else{e[k]=!e[k]}step()}
+// un clic court reste enfoncé assez longtemps pour voir le contacteur bouger
+function lache(){if(!tenu)return;const k=tenu,d=Math.max(0,({s1:1500,s2:900}[k]||400)-(Date.now()-t0)),t=jeton;tenu='';setTimeout(()=>{if(t==jeton){e[k]=false;step()}},d)}
+addEventListener('pointerdown',v=>{if(v.button)return;const k=v.target.closest?.('[data-k]')?.dataset.k;if(k){if(mom(k))v.preventDefault();presse(k)}});
+addEventListener('pointerup',lache);addEventListener('pointercancel',lache);addEventListener('blur',lache);
+addEventListener('contextmenu',v=>v.target.closest?.('[data-k]')&&v.preventDefault());
+addEventListener('keydown',v=>{const k=v.target.closest?.('button[data-k]')?.dataset.k;if(k&&(v.key==' '||v.key=='Enter')){v.preventDefault();if(!v.repeat)presse(k)}});
+addEventListener('keyup',v=>(v.key==' '||v.key=='Enter')&&lache());
+addEventListener('click',v=>{const t=v.target;if(t.dataset?.w){const f=F[t.dataset.w],go=$('f'+t.dataset.w).classList.contains('go'),l=$('w'+t.dataset.w).classList.contains('live');
+    info=f[5]+'. '+(go?'Le courant circule.':l?'Sous tension, mais rien ne circule : le chemin est ouvert plus loin.':'Pas de tension en ce moment.');draw()}
+  else{const i=t.closest?.('[data-i]')?.dataset.i;if(i){info=INFO[i];draw()}}});
+$('reset').onclick=()=>{info='';guide=false;e.fs='idle';step()};$('lance').onclick=()=>{info='';guide=false;e.fs='run';step()};
+
+/* ---------- Leçon ---------- */
+const M={q0:true};
+const LE=[['1. Tout est éteint. Le 230 V arrive de la prise et s\'arrête à Q0, l\'interrupteur général.',{}],
+['2. Q0 sur ON. Le 230 V va dans G2, qui fabrique du 24 V. Il va aussi jusqu\'à K1, mais K1 est ouvert : rien pour les moteurs.',M],
+['3. On tient le bouton vert. Le 24 V traverse l\'arrêt d\'urgence, le rouge, le vert, puis l\'aimant. L\'aimant tire la barre et les contacts 230 V se ferment.',{...M,s1:true}],
+['4. On lâche le vert. Le 24 V passe maintenant par le contact 13-14 du bloc 022.33 (fil 3 vers A1). K1 se tient tout seul.',{...M,k1:true}],
+['5. On appuie sur le rouge. Il ouvre le 24 V, l\'aimant lâche, le ressort ouvre K1. Le 230 V des moteurs est coupé, sans passer par ton doigt.',{...M,k1:true,s2:true}],
+['6. On lâche le rouge. Rien ne repart : le contact 13-14 s\'est ouvert avec K1. Il faut rappuyer sur le vert.',M],
+['7. L\'arrêt d\'urgence coupe au même endroit, mais il reste enfoncé. Le vert est tenu ici, et pourtant rien ne se passe.',{...M,s0:true,s1:true}],
+['8. On déverrouille l\'arrêt d\'urgence. Là non plus, rien ne repart tout seul.',M],
+['9. Sans le bloc 022.33 : K1 colle tant qu\'on tient le vert. Lâche avec Suivant pour voir la différence.',{...M,bloc:false,s1:true}],
+['10. Le vert est lâché et K1 retombe aussitôt. Le bloc sert donc à garder K1 collé sans ton doigt.',{...M,bloc:false,k1:true}],
+['11. Le courant revient après une panne. Q0 est resté sur ON, mais K1 est ouvert : la machine ne redémarre jamais seule. À toi de jouer avec les boutons.',M]];
+function aller(i){clearTimeout(timer);timer=0;tenu='';jeton++;guide=true;const fs=e.fs;e={...init,...LE[i][1],fs,pas:i};info='';step()}
+$('suiv').onclick=()=>aller((e.pas+1)%LE.length);$('prec').onclick=()=>aller(e.pas-1);
+
+/* Garde l'état quand la page est mise à jour */
+const h=window.claude?.hot, go=d=>{if(d?.e){guide=d.guide;e={...init,...d.e,s1:false,s2:false,s4:false,s5:false}}if(!LE[e.pas])e.pas=0;step()};
+h?.snapshot?.(()=>({e,guide}));if(!h?.ready)go(h?.data);else{go();h.ready(go)}
+window.simu={get e(){return e},get on(){return on},get live(){return live},presse,lache,step,aller};
+}
+</script></body></html>
