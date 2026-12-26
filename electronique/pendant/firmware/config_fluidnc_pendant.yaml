@@ -1,19 +1,20 @@
-# Extrait à AJOUTER au config.yaml FluidNC de la PiBot V5.88 Ultra (pendant FluidDial filaire).
-# Partir du config.yaml fourni par PiBot : s'il contient déjà une section uart1 / uart_channel1
-# pour le « Pendant V4 » (port RJ12), la garder et changer seulement baud.
-#
-# !! Les GPIO ci-dessous sont des PLACEHOLDERS : reprendre ceux du port RJ12 dans la doc /
-#    le config PiBot (ne pas deviner : une broche d'ESP32-S3 mal choisie peut bloquer le démarrage).
+# Extrait à AJOUTER au config.yaml FluidNC de la PiBot V5.88 Ultra (pendant filaire sur la prise RJ12).
+# Mis à jour le 26 déc. 2026 d'après le wiki PiBot (« V5.88 Ultra pinout reference ») :
+#   - la prise RJ12 de la V5.88 Ultra = UART2 : TX GPIO.0, RX GPIO.35, 1 000 000 bauds 8N1 dans le YAML de test PiBot ;
+#   - l'UART1 est le port RS485 (TX GPIO.12, RX GPIO.11) : NE PAS l'utiliser pour le pendant.
+# Si le config.yaml fourni par PiBot contient déjà uart2 / uart_channel2, le garder tel quel.
+# GPIO.0 est une broche de démarrage de l'ESP32-S3 de la PiBot : le pendant ne doit jamais la tirer à la masse.
+# Ordre des contacts 1-6 de la prise (« RJ1 » du schéma PiBot) : à lire dans le schéma PDF V5.88, pas encore vu.
 
-uart1:
-  txd_pin: gpio.XX      # TX PiBot -> RX pendant (conducteur 4)
-  rxd_pin: gpio.YY      # RX PiBot <- TX pendant (conducteur 3)
+uart2:
+  txd_pin: gpio.0       # TX PiBot -> RX pendant
+  rxd_pin: gpio.35      # RX PiBot <- TX pendant
   rts_pin: NO_PIN
   cts_pin: NO_PIN
-  baud: 115200          # = FNC_BAUD du firmware du pendant (1000000 possible si câble court < 1,5 m)
+  baud: 1000000         # = FNC_BAUD du programme du pendant
   mode: 8N1
 
-uart_channel1:
-  uart_num: 1
+uart_channel2:
+  uart_num: 2
   report_interval_ms: 75  # le pendant reçoit l'état/les positions toutes les 75 ms
   message_level: Info

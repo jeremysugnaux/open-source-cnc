@@ -1,0 +1,13 @@
+Comment,Designator,Footprint,LCSC Part #,Quantité,Description
+S4B-XH-A,"J1,J2",JST_XH_S4B-XH-A_1x04_P2.50mm_Horizontal,C157925,2,"JST XH 4 broches coudée (câble PiBot, volant)"
+22µF,C1,C_0805_2012Metric,C45783,1,Condensateur 22 µF 25 V
+100nF,C2,C_0603_1608Metric,C14663,1,Condensateur 100 nF
+220,"R6,R7",R_0603_1608Metric,C22962,2,Résistance série 220 Ω (UART)
+B5819W,"D5,D2,D3",D_SOD-123,C8598,3,Schottky 1 A 40 V
+10µF,C5,C_0805_2012Metric,C15850,1,Condensateur 10 µF 25 V
+Barrette femelle 1x9 2.54,"J4,J5",PinSocket_1x09_P2.54mm_Vertical,C22438159,2,"Barrette femelle 1 × 9, pas 2,54, ESP32-S3-Zero enfichée dessus"
+4.7k,"R8,R9",R_0603_1608Metric,C23162,2,"Pull-up 4,7 kΩ (volant)"
+MFR01-A1F05L1P-R,SW1,Legion_MFR01_PCB_10pos,C312620,1,Sélecteur rotatif Legion MFR01 6 positions (axe)
+KH-12X12X12H-TJ,"SW2,SW3,SW4",SW_PUSH-12mm,C18186459,3,"Poussoir 12 × 12 × 12 mm traversant (PAS, ZÉRO, PAUSE)"
+470,"R11,R12,R13",R_0603_1608Metric,C23179,3,Résistance 470 Ω (LED)
+LED rouge 0805,"D11,D12,D13",LED_0805_2012Metric,C84256,3,LED rouge 0805 (pas .01 .1 1)
