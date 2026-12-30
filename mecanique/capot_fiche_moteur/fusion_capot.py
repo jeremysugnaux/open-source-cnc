@@ -54,7 +54,7 @@ def run(_context):
     class Esq:
         """Esquisse cotee depuis l'origine. plan 'XY' : (x, y) ; plan 'YZ' : (y, z)."""
         def __init__(s, comp, plan, nom):
-            s.plan = plan
+            s.plan, s.vus = plan, {}
             s.sk = comp.sketches.add(comp.xYConstructionPlane if plan == 'XY' else comp.yZConstructionPlane)
             s.sk.name = nom
             o, u = s.pt(0, 0), s.pt(1, 0)
@@ -74,7 +74,12 @@ def run(_context):
             except RuntimeError as err:             # deja fixe par une coincidence posee par Fusion
                 if 'OVER_CONSTRAINTS' not in str(err):
                     raise
+                r = s.vus.get((e, premiere))        # meme cote qu'un point deja place : aligner sur lui
+                if r and not p.isFullyConstrained:
+                    gc = s.sk.geometricConstraints
+                    (gc.addVerticalPoints if o == H else gc.addHorizontalPoints)(r, p)
                 return
+            s.vus.setdefault((e, premiere), p)
             d.parameter.expression = e if v > 0 else '-(%s)' % e
 
         def rect(s, a0, a1, b0, b1):
