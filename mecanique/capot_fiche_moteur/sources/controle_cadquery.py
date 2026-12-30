@@ -4,7 +4,7 @@ Usage : python capot_cq.py <moteur.stp|brep> <dossier de sortie>"""
 import sys, os
 import cadquery as cq
 
-P = dict(yc=-2.31, x_face=-33.82, x_bout=-84.0, demi_int=20.9, paroi=2.4,
+P = dict(yc=-2.31, x_face=-33.82, x_bout=-84.02, demi_int=20.9, paroi=2.4,
          z_arriere=-1.64, ep_couv=2.4, z_fond_int=15.3, ep_fond=2.4,
          x_bras=-25.0, demi_oreille=28.5, x_vis=-21.32, v_vis=25.87, z_appui=4.8, ep_oreille=2.4,
          x_visc=-30.5, x_col=-35.5, v_cable=8.5, z_cable=8.4, d_passage=8.2, d_cable=6.8,
@@ -38,8 +38,8 @@ def build(p=P):
         # plots du bout
         x2, v2 = g['x_visf'], g['v_visf']
         a, b = sorted((s * (v2 - 3.2), s * (vo - 1)))
-        c = c.union(cyl(x2, s * v2, 3.2, z0, zs + .1)).union(box(x2 - 3.2, x2 + 3.2, *sorted((s * v2, s * (vo - 1))), z0, zs + .1)).union(
-            box(g['x_bout'] + 1.2, x2, a, b, z0, zs + .1).intersect(box(g['x_bout'], 0, -vo, vo, z0, z1).edges('|Z and <X').fillet(5)))
+        c = c.union(box(x2 - 3.2, x2, a, b, z0, zs + .1)).union(box(x2 - 3.2, x2 + 3.2, *sorted((s * v2, s * (vo - 1))), z0, zs + .1)).union(
+            box(g['x_bout'] + 1.9, x2, a, b, z0, zs + .1))
         c = c.cut(cyl(x2, s * v2, g['d_avant_trou'] / 2, z0 - 1, z0 + 11))
         # berceau du cable + tunnel du collier
         vc = s * g['v_cable']; xa = g['x_bride'] - g['l_bride'] / 2; xb = xa + g['l_bride']
@@ -88,4 +88,11 @@ if __name__ == '__main__':
     cq.exporters.export(c, f'{out}/capot_coque.step'); cq.exporters.export(l, f'{out}/capot_couvercle.step')
     c.val().exportStl(f'{out}/c.stl', .03, .15); l.val().exportStl(f'{out}/l.stl', .03, .15)
     fiche.val().exportStl(f'{out}/f.stl')
+    # pieces posees comme sur le plateau d'impression
+    pc = c.rotate((0, 0, 0), (0, 1, 0), 180); pl = l
+    for n, o in (('coque', pc), ('couvercle', pl)):
+        o = o.translate((0, -P['yc'], -o.val().BoundingBox().zmin)); q = o.val().BoundingBox()
+        o = o.translate((-(q.xmin + q.xmax) / 2, 0, 0))
+        o.val().exportStl(f'{out}/capot_{n}.stl', .02, .1)
+        print(n, 'cm3', round(o.val().Volume() / 1000, 3))
     b = c.val().BoundingBox(); print([round(q, 1) for q in (b.xmin, b.xmax, b.ymin, b.ymax, b.zmin, b.zmax)])
