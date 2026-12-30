@@ -38,8 +38,7 @@ def build(p=P):
         # plots du bout
         x2, v2 = g['x_visf'], g['v_visf']
         a, b = sorted((s * (v2 - 3.2), s * (vo - 1)))
-        c = c.union(box(x2 - 3.2, x2, a, b, z0, zs + .1)).union(box(x2 - 3.2, x2 + 3.2, *sorted((s * v2, s * (vo - 1))), z0, zs + .1)).union(
-            box(g['x_bout'] + 1.9, x2, a, b, z0, zs + .1))
+        c = c.union(box(g['x_bout'] + 1.9, x2 + 3.2, a, b, z0, zs + .1), clean=False)
         c = c.cut(cyl(x2, s * v2, g['d_avant_trou'] / 2, z0 - 1, z0 + 11))
         # berceau du cable + tunnel du collier
         vc = s * g['v_cable']; xa = g['x_bride'] - g['l_bride'] / 2; xb = xa + g['l_bride']
