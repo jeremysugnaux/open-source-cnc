@@ -57,8 +57,8 @@ def run(_context):
             s.plan = plan
             s.sk = comp.sketches.add(comp.xYConstructionPlane if plan == 'XY' else comp.yZConstructionPlane)
             s.sk.name = nom
-            d = s.sk.xDirection
-            s.droit = True if plan == 'XY' else abs(d.y) > .5       # 1re coordonnee horizontale ?
+            o, u = s.pt(0, 0), s.pt(1, 0)
+            s.droit = abs(u.x - o.x) > .5                           # 1re coordonnee horizontale ?
 
         def pt(s, a, b):
             return s.sk.modelToSketchSpace(P3(a, b, 0) if s.plan == 'XY' else P3(0, a, b))
