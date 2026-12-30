@@ -69,7 +69,12 @@ def run(_context):
                 return
             o = H if premiere == s.droit else V
             g = p.geometry
-            d = s.sk.sketchDimensions.addDistanceDimension(s.sk.originPoint, p, o, P3(g.x / 2 + .3, g.y / 2 + .3, 0))
+            try:
+                d = s.sk.sketchDimensions.addDistanceDimension(s.sk.originPoint, p, o, P3(g.x / 2 + .3, g.y / 2 + .3, 0))
+            except RuntimeError as err:             # deja fixe par une coincidence posee par Fusion
+                if 'OVER_CONSTRAINTS' not in str(err):
+                    raise
+                return
             d.parameter.expression = e if v > 0 else '-(%s)' % e
 
         def rect(s, a0, a1, b0, b1):
