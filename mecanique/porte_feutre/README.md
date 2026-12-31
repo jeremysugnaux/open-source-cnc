@@ -15,6 +15,7 @@ Pour dessiner avec la CNC avant d'avoir la broche. Le feutre est tenu dans un co
 | `corps.stl`, `coulisseau.stl`, `chapeau.stl` | Les mêmes pièces, une par une, dans le sens d'impression |
 | `porte_feutre_assemblage.step` | Assemblage pour Fusion, avec une plaque MP-014 simplifiée |
 | `fusion_porte_feutre/` | **Script Fusion** : redessine les 3 pièces avec esquisses, historique et paramètres |
+| `gcode/` | G-code prêts pour la MK4 (**stylo de 12 mm seulement**) et profil PrusaSlicer utilisé |
 | `sources/` | Fichiers du modèle paramétrique (langage Partdown) |
 
 Les STL, le 3MF et le STEP correspondent aux **valeurs par défaut** ci-dessous. Pour un autre feutre, changer le réglage dans le modèle en ligne et exporter à nouveau **le corps, le coulisseau et le chapeau** (les trois changent).
@@ -45,6 +46,24 @@ Contrôle : script exécuté sur un simulateur de Fusion (CadQuery), volumes et 
 ## Impression
 
 PETG (ou PLA pour un essai), couche 0,2 mm, 4 parois, 20 % (corps) ou 40 % de remplissage, **sans support**, ≈ 154 g pour le tout. Corps et coulisseau debout, chapeau à l'envers. Imprimer d'abord le **coulisseau** seul pour essayer le feutre dedans.
+
+### G-code prêts (31 déc. 2026)
+
+Tranchés avec PrusaSlicer 2.7.2 en ligne de commande : MK4, buse 0,4, PETG (buse 240 puis 245 °C, plateau 85 puis 90 °C), couche 0,2, 4 parois, sans support. **Pour un stylo de 12 mm uniquement** : pour un autre diamètre, exporter les STL et trancher à nouveau.
+
+| Fichier | Remplissage | Durée | PETG |
+|---|---|---|---|
+| `1_coulisseau_…gcode` (bordure de 4 mm à enlever) | 40 % | ≈ 1 h 32 | ≈ 28 g |
+| `2_corps_chapeau_…gcode` | 20 % | ≈ 5 h 49 | ≈ 127 g |
+
+Commandes :
+
+```
+prusa-slicer -g --load gcode/prusa_mk4_0.4_petg.ini --binary-gcode=0 --perimeters 4 --fill-density 40% --brim-type outer_only --brim-width 4 --center 125,105 coulisseau.stl -o 1.gcode
+prusa-slicer -g --load gcode/prusa_mk4_0.4_petg.ini --binary-gcode=0 --perimeters 4 --fill-density 20% --merge corps.stl chapeau.stl -o 2.gcode
+```
+
+`prusa_mk4_0.4_petg.ini` = profils Prusa 1.11.12 « Original Prusa MK4 Input Shaper 0.4 nozzle », « 0.20mm STRUCTURAL @MK4IS 0.4 » et « Generic PETG @PGIS » mis à plat. Contrôlé par relecture du G-code : pièces dans le plateau, hauteurs et parois conformes. Pas encore imprimé. Les plafonds des petits trous et des têtes de vis sont imprimés en pont : un peu de fil à nettoyer possible.
 
 ## Visserie
 
