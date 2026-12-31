@@ -2,6 +2,8 @@
 
 Pour dessiner avec la CNC avant d'avoir la broche. Le feutre est tenu dans un coulisseau, un ressort de stylo à bille le pousse vers le bas. **Pas encore imprimé ni essayé.**
 
+> **Version simple conseillée pour un premier essai : [`leger/`](leger/README.md)**, une seule pièce, ≈ 48 min et 23 g.
+
 ![vue](vue_ensemble.png)
 ![coupe](coupe_ressort.png)
 

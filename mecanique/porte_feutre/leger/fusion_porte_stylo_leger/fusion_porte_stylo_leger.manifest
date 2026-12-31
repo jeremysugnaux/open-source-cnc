@@ -1,0 +1,10 @@
+{
+ "autodeskProduct": "Fusion360",
+ "type": "script",
+ "author": "CNC Teys Cocset (fork)",
+ "description": {
+  "": "Dessine le porte-stylo l\u00e9ger (une pi\u00e8ce \u00e0 lames) avec esquisses, historique et param\u00e8tres"
+ },
+ "supportedOS": "windows|mac",
+ "editEnabled": true
+}
