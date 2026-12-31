@@ -11,6 +11,7 @@ Ajouts à la CNC Teys Cocset (le dépôt d'origine ne couvre que la mécanique).
 | `circuit_marche_arret_variantes.png` | Explication illustrée du circuit marche / arrêt / AU et des variantes étudiées |
 | `../achats/` | Liste d’achat (v2 : `liste_achat_v2.md` / `.html`), borniers et câbles |
 | `commande_marche_arret.md` | Comment marchent Q0, Marche, Arrêt, AU, K1 et le sélecteur broche S3 ; changement de fraise ; variantes étudiées ; config FluidNC (10 déc.) |
+| `fluidnc/` | **Réglages FluidNC de la machine complète** : `config_machine.yaml`, où va chaque fil sur la PiBot, tests dans l'ordre jusqu'à la première origine (31 déc., contrôlé en simulation, pas encore sur la machine) |
 | `raspberry_pi.md` | Raspberry Pi 4 (CNCjs) : USB vers la PiBot à côté du pendant RJ12, antenne, alim 5 V, place et choix du coffret (10 déc.) |
 | `controle_armoire.md` | (historique) Contrôle du 6 déc. : ce qui manque, incohérences, à décider, mises à jour du schéma |
 | `dimensions_composants.md` | Cotes (toujours utiles), découpes et dégagements de chaque composant, bilan de place pour le coffret 500 × 400 × 250 |
