@@ -56,13 +56,37 @@ Essai sans fraise : [`../gcode_tests/test_bouton_depart.nc`](../gcode_tests/test
 
 ## Installer sur la PiBot (Wi-Fi)
 
-C'est l'usage prévu par FigUI : la PiBot sert la page et lit le G-code sur sa carte SD. L'usinage continue donc si la page se ferme. **Pas encore essayé sur notre carte.** Ce qui suit vient du code source de FluidNC et de la documentation de FigUI.
+C'est l'usage prévu par FigUI : la PiBot sert la page et lit le G-code sur sa carte SD. L'usinage continue donc si la page se ferme. **Pas encore essayé sur notre carte.** Les étapes ont été jouées avec la vraie page d'usine de FluidNC 4.0.3 et une carte imitée d'après son code source.
 
-1. Mettre FluidNC à jour. Version conseillée : v4.1.1, car le « bloc à bloc » de FigUI demande une version 4.1. Garder d'abord une copie du `config.yaml`.
-2. Se connecter au Wi-Fi de la carte. Réglages d'usine de FluidNC : réseau `FluidNC`, mot de passe `12345678`, adresse <http://192.168.0.1>. PiBot a pu les changer. **Changer ce mot de passe.**
-3. Construire la version pour la carte, dans `figui/` : `set VITE_FIGUI_LOCALE=fr` puis `npm run build:esp32`.
-4. Dans l'interface d'origine, envoyer `dist/index.html.gz` dans la mémoire interne, puis recharger la page.
-5. Copier `plugins/armoire/` et `plugins/operations/` sur la carte SD, dans `/plugins/`.
+FluidNC 4.0.3 (version d'usine) suffit. Seul le « bloc à bloc » de FigUI reste grisé : il demande la 4.1.1. Le fichier fait 154 Ko, pour environ 1,9 Mo de mémoire interne (ESP32-S3, 8 Mo). La carte SD n'est pas nécessaire pour commencer.
+
+Construire le fichier, dans `figui/` : `set VITE_FIGUI_LOCALE=fr` puis `npm run build:esp32`. Résultat : `dist/index.html.gz`, à **ne pas décompresser**.
+
+![Où cliquer dans la page d'usine](images/installation_pibot.png)
+
+1. Télécharger le fichier **avant** de passer sur le Wi-Fi de la carte : il n'y a plus Internet ensuite. Couper le 36 V.
+2. Se connecter au Wi-Fi `FluidNC` (mot de passe d'usine `12345678`, à changer plus tard) et ouvrir <http://192.168.0.1>.
+3. Onglet **FluidNC** (1), bouton vert au dossier (2).
+4. Garder une copie de la page d'usine : flèche vers le bas (3) sur la ligne `index.html.gz`. Le PC l'enregistre sous `_index.html.gz`.
+5. **Upload files** (4), choisir le fichier de FigUI, nommé exactement `index.html.gz`. Attendre « Upload done ».
+6. Recharger avec Ctrl + F5.
+
+**Retour à la page d'usine** : renommer la copie `index.html.gz` et l'envoyer par FigUI (Fichiers > Internal). Si la page ne s'ouvre plus, <http://192.168.0.1/?forcefallback=yes> ouvre une page de secours contenue dans FluidNC, qui sait aussi envoyer un fichier.
+
+Plus tard, avec une carte SD : copier `plugins/armoire/` et `plugins/operations/` dans `/plugins/`. Le plugin Armoire n'a de sens qu'avec le vrai `config.yaml` de la machine, pas avec le fichier d'essai des moteurs.
+
+## Mettre FluidNC à jour par Wi-Fi (4.0.3 vers 4.1.1)
+
+Possible d'après le code source et les fichiers officiels, **pas encore essayé sur notre carte**.
+
+- Fichier : `esp32s3/wifi/firmware.bin` de la v4.1.1 dans [fluidnc-releases](https://github.com/bdring/fluidnc-releases/tree/main/releases/v4.1.1). Surtout pas la version `esp32`. La 4.0.4 est retirée par ses auteurs (« BAD - DO NOT USE »).
+- Le découpage de la mémoire est identique dans les deux versions : 2,15 Mo pour une place de 3 Mo. Les fichiers internes et le réglage Wi-Fi ne sont pas touchés.
+- GPIO 36 et 37 (arrêt d'urgence, alarmes) : ce sont aussi des broches de la mémoire PSRAM de notre module N8R8. La 4.1.1 officielle est compilée pour ne pas utiliser ce type de PSRAM, donc les broches restent libres. À revérifier à chaque nouvelle version.
+- Marche à suivre : 36 V coupé, copie de tous les fichiers internes sur le PC, puis FigUI > Paramètres > « Mise à jour du micrologiciel », choisir le `.bin`, « Flasher ». Ne pas couper le 24 V. La carte redémarre seule.
+- Retour en arrière : même chemin avec le fichier de la 4.0.3, tant que la page répond.
+- Si la carte ne répond plus : installateur web officiel (lien dans le [wiki FluidNC](https://github.com/bdring/FluidNC/wiki)) par USB, 24 V coupé et cavalier USB posé, avec **« fresh-install »**. Il efface tout, il faut donc avoir les copies. « firmware-update » ne suffit pas : il écrit le premier emplacement, alors que la mise à jour Wi-Fi démarre sur le second.
+
+## Pendant un usinage
 
 **Pendant un mouvement, FluidNC ne sert aucun fichier** (réglage `HTTP/BlockDuringMotion`, actif d'origine). Il faut donc ouvrir la page et les plugins *avant* de lancer un programme, et ne pas recharger la page pendant l'usinage.
 
