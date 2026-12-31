@@ -84,7 +84,7 @@ Possible d'après le code source et les fichiers officiels, **pas encore essayé
 - GPIO 36 et 37 (arrêt d'urgence, alarmes) : ce sont aussi des broches de la mémoire PSRAM de notre module N8R8. La 4.1.1 officielle est compilée pour ne pas utiliser ce type de PSRAM, donc les broches restent libres. À revérifier à chaque nouvelle version.
 - Marche à suivre : 36 V coupé, copie de tous les fichiers internes sur le PC, puis FigUI > Paramètres > « Mise à jour du micrologiciel », choisir le `.bin`, « Flasher ». Ne pas couper le 24 V. La carte redémarre seule.
 - Retour en arrière : même chemin avec le fichier de la 4.0.3, tant que la page répond.
-- Si la carte ne répond plus : [installateur web](https://installer.fluidnc.com) par USB, 24 V coupé et cavalier USB posé, avec **« fresh-install »**. Il efface tout, il faut donc avoir les copies. « firmware-update » ne suffit pas : il écrit le premier emplacement, alors que la mise à jour Wi-Fi démarre sur le second.
+- Si la carte ne répond plus : installateur web officiel (lien dans le [wiki FluidNC](https://github.com/bdring/FluidNC/wiki)) par USB, 24 V coupé et cavalier USB posé, avec **« fresh-install »**. Il efface tout, il faut donc avoir les copies. « firmware-update » ne suffit pas : il écrit le premier emplacement, alors que la mise à jour Wi-Fi démarre sur le second.
 
 ## Pendant un usinage
 
