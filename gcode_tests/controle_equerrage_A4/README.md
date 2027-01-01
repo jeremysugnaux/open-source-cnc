@@ -1,12 +1,12 @@
 # Contrôle d'équerrage au stylo, feuille A4 (1er janvier 2027)
 
-Vérifie que le portique est d'équerre (X perpendiculaire à Y) et que les cotes sont justes. **Pas encore essayé sur la machine.**
+Vérifie que le portique est d'équerre (X perpendiculaire à Y) et que les cotes sont justes. Premier tracé fait le 1er janvier 2027, voir « Résultats ».
 
 ![Aperçu](apercu.png)
 
 Bleu : tracé par la machine. Les cotes et les diagonales en tirets sont seulement des repères de mesure, elles ne sont pas tracées.
 
-Mêmes conventions que `stylo_bonne_annee_tania` (PR #70) : A4 en paysage, zéro XY au coin avant gauche, Z0 pointe au contact, tracé Z −2, levée Z +5, fin Z +20.  Avant = la face du portique qui porte la broche.
+Mêmes conventions que `stylo_bonne_annee_tania` (PR #70) : A4 en paysage, zéro XY au coin avant gauche, Z0 pointe au contact, tracé Z −2, levée Z +5, fin Z +20. Avant = la face du portique qui porte la broche.
 
 **Deux fichiers, même dessin :**
 
@@ -45,6 +45,12 @@ Chiffres 2, 3 et 4 en miroir : un axe est à l'envers. Corriger cela avant de me
 - Décalage entre les deux vis Y ≈ **3,3 × l'écart des diagonales** (vis distantes de 793 mm dans le modèle 3D). Écart de 1 mm : environ 3,3 mm.
 
 Refaire d'abord un second tracé : un écart qui change vient du stylo ou de la feuille. S'il se répète, 36 V coupé, reprendre l'équerrage du guide de montage (§ 12.4) : accouplements Y desserrés côté moteur, portique au contact des deux plaques arrière, resserrer. **Ne pas forcer une seule vis Y.** Si l'écart reste, il vient du serrage du portique sur ses chariots (§ 2.8 du guide).
+
+## Résultats
+
+| Date | Écart des diagonales | Conclusion |
+|---|---|---|
+| 1er janv. 2027, 1er tracé (feuille scotchée aux 4 coins) | 0,6 mm, mesuré par jéjé ; quelle diagonale est la plus longue : pas encore dit | ≈ 0,14°, soit ≈ 2 mm entre les deux vis Y si l'écart est réel. Proche de la précision de la mesure : **ne rien corriger**, retracer sur une nouvelle feuille et voir si la même diagonale reste la plus longue |
 
 ## Limites
 
