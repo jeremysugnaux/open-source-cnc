@@ -55,4 +55,11 @@ Brochage lu sur la sérigraphie du dos et comparé à la carte `pibot_5_88_ultra
 
 Contrôlé dans FluidNC v4.0.3 simulé : 3200 impulsions par moteur pour un aller-retour de 5 mm, démarrage sans 36 V puis déverrouillage, coupure pendant un mouvement (arrêt, ALARM:13). Chargé sans erreur sur la vraie carte le 1er janv. 2027.
 
-Résultat (1er janv. 2027, dit par jéjé) : X+ va à droite et Z+ monte, c'est bon. **Y+ vient vers l'avant, donc à l'envers.** `essai_xyz_y_inverse.yaml` est le même fichier avec `i2so.4:low` et `i2so.12:low`, et se reconnaît à `Machine ESSAI 4 MOTEURS Y INVERSE`. Les mêmes `:low` vont dans `config_machine.yaml`. Reste à vérifier sur la machine que Y+ part bien vers l'arrière avec ce fichier.
+Résultat (1er janv. 2027, dit par jéjé) : Z+ monte, c'est bon. De sa place, X+ va à droite et Y+ vient vers lui : **un des deux axes est à l'envers**, et lequel dépend du côté d'où il regarde. L'avant est la face du portique qui porte la broche.
+
+| jéjé est | À inverser | Fichier | Nom lu avec `$SS` |
+|---|---|---|---|
+| devant | Y, sur les deux moteurs | `essai_xyz_y_inverse.yaml` | `ESSAI 4 MOTEURS Y INVERSE` |
+| derrière | X | `essai_xyz_x_inverse.yaml` | `ESSAI 4 MOTEURS X INVERSE` |
+
+**Réponse attendue : ne charger aucun des deux avant**, et ne rien reporter dans `config_machine.yaml`.
