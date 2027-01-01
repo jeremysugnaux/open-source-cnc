@@ -16,12 +16,13 @@ import sys
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
-from shapely.affinity import rotate, translate
+from shapely.affinity import rotate, scale, translate
 from shapely.geometry import LineString, Point, Polygon
 from shapely.ops import linemerge, unary_union
 
 FEUILLE = (297.0, 210.0)
-RAYON = 85.0                    # mm, rayon du mandala
+DIAMETRE = 188.0                # mm, diametre de la fleur (190 au plus)
+RAYON = 85.0                    # rayon du dessin avant mise a l'echelle
 COINS = True                    # eventails de petales dans les 4 coins
 NERVURES = 1.0                  # 0 = petales vides, 0.5 = moitie moins de traits
 Z_TRACE, Z_LEVE = -2.5, 3.0
@@ -30,7 +31,8 @@ STYLO = 0.4                     # mm, pour l'apercu
 JONCTION = 0.01                 # junction_deviation_mm par defaut de FluidNC
 BLOCS = 16                      # planner_blocks par defaut de FluidNC
 TOLERANCE = 0.02                # mm, ecart admis entre courbe et segments
-MARGE_X, MARGE_Y = 15.0, 20.0   # mm, zone sans trait au bord de la feuille
+MARGE = 10.0                    # mm, zone sans trait au bord de la feuille
+MARGE_COIN = 15.0               # mm, carre laisse libre pour le scotch des coins
 
 
 # ---------------------------------------------------------------- dessin
@@ -167,11 +169,12 @@ def coin():
 
 def composer():
     cx, cy = FEUILLE[0] / 2, FEUILLE[1] / 2
-    sortie = [[translate(t, cx, cy) for t in g] for g in mandala()]
+    k = DIAMETRE / 2 / (RAYON - .6)
+    sortie = [[translate(scale(t, k, k, origin=(0, 0)), cx, cy) for t in g] for g in mandala()]
     if COINS:
         c = coin()
         for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
-            ox, oy = cx + sx * (cx - MARGE_X - 1), cy + sy * (cy - MARGE_Y - 1)
+            ox, oy = cx + sx * (cx - MARGE_COIN - 1), cy + sy * (cy - MARGE_COIN - 1)
             sortie.append([LineString([(ox - sx * x, oy - sy * y) for x, y in t.coords])
                            for t in c])
     traits, pos = [], (0, 0)
@@ -293,8 +296,8 @@ def controler(mvts):
     if min(m[2] for m in mvts) < Z_TRACE:
         err.append("Z trop bas")
     for (x, y, _, _) in mvts:
-        if x is not None and not (MARGE_X <= x <= FEUILLE[0] - MARGE_X
-                                  and MARGE_Y <= y <= FEUILLE[1] - MARGE_Y):
+        if x is not None and not (MARGE <= x <= FEUILLE[0] - MARGE
+                                  and MARGE <= y <= FEUILLE[1] - MARGE):
             err.append(f"trop pres du bord : {x} {y}")
             break
     for a, b in zip(mvts, mvts[1:]):
