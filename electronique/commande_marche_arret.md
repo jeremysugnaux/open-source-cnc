@@ -1,6 +1,6 @@
 # Commande de l'armoire : Marche, Arrêt, AU et sélecteur broche (rév. F, 10 déc. 2026)
 
-Schéma de référence : `qet/armoire_CNC.qet` (rév. N, folios 5, 6, 8 et 10). `schema_armoire_CNC.svg/.png` est resté en rév. F.
+Schéma de référence : `qet/armoire_CNC.qet` (rév. P, folios 5, 6, 8 et 10). `schema_armoire_CNC.svg/.png` est resté en rév. F.
 Comparaison des variantes étudiées : `circuit_marche_arret_variantes.png`.
 
 ## Ce que fait chaque organe
@@ -11,7 +11,7 @@ Comparaison des variantes étudiées : `circuit_marche_arret_variantes.png`.
 | **S1** Marche (vert) | pupitre | Fait coller K1 → alim 36 V des moteurs (G1) et variateur (U1) sous tension. |
 | **K1** contacteur Finder 22.32 + bloc **022.33** | rail 1 | Pôles de puissance : L/N vers G1 et U1. Contact 13-14 : auto-maintien (K1 reste collé quand on lâche le vert). Contact 23-24 : dit à la PiBot si la puissance est là. |
 | **S2** Arrêt (rouge) | pupitre | **Fin de séance.** Fait retomber K1 : moteurs sans couple, variateur coupé. La PiBot le voit (K1 23-24 ouvert = entrée AU ouverte) et arrête le programme. |
-| **S0** arrêt d'urgence | pupitre | Comme le rouge, mais pour l'urgence : 1er NF dans la bobine de K1 (en dur), 2e NF vers la PiBot. |
+| **S0** arrêt d'urgence | boîtier jaune à part (câble W7, [branchement et tests](arret_urgence_separe/README.md)) | Comme le rouge, mais pour l'urgence : 1er NF dans la bobine de K1 (en dur), 2e NF vers la PiBot. |
 | **S3** sélecteur « Broche » | pupitre | **Changement de fraise.** OUTIL : le fil FOR du variateur est coupé en dur (la broche ne peut pas démarrer) et FluidNC passe en pause « porte ». USINAGE : tout est autorisé. |
 | **S5** Pause (blanc) | pupitre | Met FluidNC en pause (`feed_hold_pin`, IN5) : les axes ralentissent et s'arrêtent, la position est gardée. Rappuyer ne relance rien. **Ce n'est pas un arrêt d'urgence.** |
 | **S4** Play (bleu) + LED **H4** | pupitre | Reprend après une pause, un M0, ou S3 revenu sur USINAGE (`cycle_start_pin`, IN6). La LED est allumée en pause. Ne lance pas un nouveau fichier : ça se fait à l'écran. |
