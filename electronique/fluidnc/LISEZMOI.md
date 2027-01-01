@@ -2,6 +2,10 @@
 
 `config_machine.yaml` : PiBot V5.88 Ultra, FluidNC 4.0.3 ou 4.1.1, schéma rév. N. **Pas encore essayé sur la vraie machine.** Faire les étapes dans l'ordre et s'arrêter dès qu'un résultat ne correspond pas.
 
+> **Ne pas charger `config_machine.yaml` pour l'instant** : le sens de X et de Y est à confirmer (1er janvier 2027). Un sens faux enverrait l'axe à l'opposé de son capteur pendant l'origine. La place des capteurs Y est aussi à confirmer.
+>
+> Déjà vérifié sur la machine : Z+ monte, le rouge et l'arrêt d'urgence coupent K1, les alarmes sont fermées au repos sous 36 V.
+
 ## 1. Où va chaque fil
 
 ![Prises d'entrée](prises_entrees_pibot.png)
@@ -39,7 +43,7 @@ Chaque entrée est tirée à 3,3 V. Quand le contact se ferme vers GND, l'optoco
 | Palpeur, Pause, Play | se ferme quand il agit | ouvert | `:low` |
 | Arrêt d'urgence + K1 | s'ouvre quand il agit | fermé | rien |
 | S3 | ouvert sur OUTIL | fermé sur USINAGE | rien |
-| Alarmes en série | s'ouvre en défaut (**probable, à tester**) | fermé, 36 V présent | rien |
+| Alarmes en série | s'ouvre en défaut (vérifié au repos le 1er janvier 2027) | fermé, 36 V présent | rien |
 
 Pour les trois derniers, un fil coupé arrête aussi la machine. **Pour les capteurs, non** : un fil coupé passe inaperçu, d'où le test de la section 5 à refaire après toute intervention.
 
