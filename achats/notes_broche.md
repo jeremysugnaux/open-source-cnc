@@ -1,5 +1,7 @@
 # Broche 2,2 kW + variateur : comparatif des offres (6 déc 2026)
 
+> **Mise à jour du 1er janv. 2027 :** contrôle complet de l'offre A avant commande dans [verification_broche_2027-01-01.md](verification_broche_2027-01-01.md).
+
 But : trouver un kit **broche carrée 2,2 kW refroidie par air, ER20 + variateur (VFD) 230 V monophasé**, pilotable en 0–10 V ou RS485 par la PiBot, livrable en Suisse, qui se monte sur la plaque **MP-014**.
 
 ## Ce qu'attend la plaque MP-014 (vérifié)
