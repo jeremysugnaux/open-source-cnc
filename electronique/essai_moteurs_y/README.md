@@ -43,3 +43,14 @@ Les deux arbres doivent faire **un tour complet dans le même sens**, vus de l'a
 ## Contrôles faits
 
 Brochage lu sur la sérigraphie du dos et comparé à la carte `pibot_5_88_ultra_map.h` de grblHAL. Fichier chargé sans erreur dans le code de FluidNC v4.0.3 compilé sur PC, avec une sortie I2S simulée : aller-retour de 5 mm = 3200 impulsions sur chaque moteur. `va_et_vient_y.nc` simulé de même : 160 000 impulsions sur chaque moteur, inversions de sens simultanées, fin normale du programme. Sur la vraie carte (31 déc. 2026), les deux moteurs Y tournent dans le même sens et ensemble.
+
+# Essai des quatre moteurs (1er janv. 2027)
+
+`essai_xyz.yaml` : X (i2so.2 / 1), Y1 et Y2 comme ci-dessus, Z (i2so.10 / 9). Alarmes des moteurs actives (`fault_pin: gpio.37`). L'arrêt d'urgence, S3 et les capteurs ne sont pas lus par la carte, et il n'y a **aucune limite de course** : ne jamais usiner avec. L'arrêt d'urgence et le bouton rouge coupent le 36 V par K1 (testé 3 fois, dit par jéjé).
+
+1. X et Y au milieu de leur course, cale sous le Z (il peut descendre seul sans courant), plaque du Z vissée au bloc de sa vis.
+2. Rouge, envoyer le fichier à côté des autres, `$Config/Filename=essai_xyz.yaml`, `$Bye`, puis `$SS` : `Machine ESSAI 4 MOTEURS`. L'état Alarme est normal sans le 36 V.
+3. Vert, LED d'alarme allumée, Déverrouiller.
+4. Mode Pas, 1 mm puis 10 mm. Attendu, vu de l'avant : X+ à droite, Y+ vers l'arrière, Z+ vers le haut. Sens faux : `:low` sur le `direction_pin` (pour Y, sur les deux moteurs), à reporter dans `config_machine.yaml`.
+
+Contrôlé dans FluidNC v4.0.3 simulé : 3200 impulsions par moteur pour un aller-retour de 5 mm, démarrage sans 36 V puis déverrouillage, coupure pendant un mouvement (arrêt, ALARM:13). Pas encore essayé sur la vraie carte.
