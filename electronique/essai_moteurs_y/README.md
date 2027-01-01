@@ -53,4 +53,6 @@ Brochage lu sur la sérigraphie du dos et comparé à la carte `pibot_5_88_ultra
 3. Vert, LED d'alarme allumée, Déverrouiller.
 4. Mode Pas, 1 mm puis 10 mm. Attendu, vu de l'avant : X+ à droite, Y+ vers l'arrière, Z+ vers le haut. Sens faux : `:low` sur le `direction_pin` (pour Y, sur les deux moteurs), à reporter dans `config_machine.yaml`.
 
-Contrôlé dans FluidNC v4.0.3 simulé : 3200 impulsions par moteur pour un aller-retour de 5 mm, démarrage sans 36 V puis déverrouillage, coupure pendant un mouvement (arrêt, ALARM:13). Pas encore essayé sur la vraie carte.
+Contrôlé dans FluidNC v4.0.3 simulé : 3200 impulsions par moteur pour un aller-retour de 5 mm, démarrage sans 36 V puis déverrouillage, coupure pendant un mouvement (arrêt, ALARM:13). Chargé sans erreur sur la vraie carte le 1er janv. 2027.
+
+Premier résultat (1er janv. 2027) : **Y+ amène le portique vers l'avant, donc à l'envers**, à condition que jéjé regarde bien la machine depuis l'avant (confirmation attendue). `essai_xyz_y_inverse.yaml` est le même fichier avec `i2so.4:low` et `i2so.12:low`, et se reconnaît à `Machine ESSAI 4 MOTEURS Y INVERSE`. X et Z pas encore connus. Une fois les trois sens confirmés, reporter les mêmes `:low` dans `config_machine.yaml`.
