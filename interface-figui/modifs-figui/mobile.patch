@@ -1,0 +1,177 @@
+diff --git a/src/App.tsx b/src/App.tsx
+index 76d7e48..5b8eaba 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -22,6 +22,7 @@ import { GCodeViewer } from './components/GCodeViewer'
+ import { FileManager, prefetchInternalFiles } from './components/FileManager'
+ import { Terminal } from './components/Terminal'
+ import { Macros } from './components/Macros'
++import { MacrosRapides } from './components/MacrosRapides'
+ import { SettingsPanel } from './components/SettingsPanel'
+ import { AboutModal } from './components/AboutModal'
+ import { JobControl } from './components/JobControl'
+@@ -877,6 +878,7 @@ function AppContent() {
+             ) : (
+               <TabletJogPad />
+             )}
++            <MacrosRapides />
+             <ProbeOrProgramPanel />
+           </div>
+         )}
+diff --git a/src/components/JogPad.tsx b/src/components/JogPad.tsx
+index 954a155..ce60b77 100644
+--- a/src/components/JogPad.tsx
++++ b/src/components/JogPad.tsx
+@@ -63,6 +63,9 @@ function alwaysCapturePointer(e: React.PointerEvent) {
+   e.currentTarget.setPointerCapture(e.pointerId)
+ }
+ 
++/** How far past the edge of a held jog button a finger may drift before the jog stops. */
++const SLIDE_OFF_PX = 12
++
+ function tabletJogPointerHandlers(start: () => void, stop: () => void, continuous: boolean) {
+   // A step jog fires on click. The browser drops the click when the touch
+   // turns into a scroll or only stops a fling, so scrolling never jogs.
+@@ -72,6 +75,18 @@ function tabletJogPointerHandlers(start: () => void, stop: () => void, continuou
+       alwaysCapturePointer(e)
+       start()
+     },
++    // The captured pointer keeps the jog alive wherever the finger goes. Let go
++    // of it once the finger has clearly left the button: that stops the jog.
++    onPointerMove: (e: React.PointerEvent) => {
++      const el = e.currentTarget
++      if (!el.hasPointerCapture(e.pointerId)) return
++      const r = el.getBoundingClientRect()
++      if (e.clientX < r.left - SLIDE_OFF_PX || e.clientX > r.right + SLIDE_OFF_PX ||
++          e.clientY < r.top - SLIDE_OFF_PX || e.clientY > r.bottom + SLIDE_OFF_PX) {
++        el.releasePointerCapture(e.pointerId)
++        stop()
++      }
++    },
+     onPointerUp: stop,
+     onPointerCancel: stop,
+     onLostPointerCapture: stop,
+diff --git a/src/components/Macros.tsx b/src/components/Macros.tsx
+index c3dd0aa..22bd0ea 100644
+--- a/src/components/Macros.tsx
++++ b/src/components/Macros.tsx
+@@ -7,6 +7,7 @@ import { listFiles, fetchFileContent, saveMacroCfg, createDir, saveFileContent }
+ import { runMacro as runMacroCmd } from '../lib/macros'
+ import { CodeEditor } from './CodeEditor'
+ import { isGCodeFileName } from '../lib/gcodeFiles'
++import { BoutonMacrosDeBase } from './MacrosRapides'
+ 
+ const COLORS = ['default', 'accent', 'ok', 'warn', 'danger', 'info', 'purple', 'teal'] as const
+ 
+@@ -873,6 +874,7 @@ export function Macros({ isTablet }: { isTablet?: boolean }) {
+                   >
+                     <Plus size={14} className="shrink-0" /> <span className="min-w-0 break-words [overflow-wrap:anywhere]">{__uiText("components.Macros.create_new.2", "Create New")}</span>
+                   </button>
++                  <BoutonMacrosDeBase />
+                 </div>
+               </div>
+             ) : editing ? (
+diff --git a/src/components/MacrosRapides.tsx b/src/components/MacrosRapides.tsx
+new file mode 100644
+index 0000000..0f2eb6a
+--- /dev/null
++++ b/src/components/MacrosRapides.tsx
+@@ -0,0 +1,59 @@
++import { useState } from 'react'
++import { Plus } from 'lucide-react'
++import { useMachineStore } from '../store'
++import { MACRO_BTN_CLASS, runMacro } from '../lib/macros'
++import { installerMacrosDeBase } from '../lib/macrosDeBase'
++import type { Macro } from '../types'
++
++// Temps laissé à l'état de la machine pour passer de « Idle » à « Run ».
++const ATTENTE_APRES_ENVOI_MS = 600
++
++/** Les macros en gros boutons sous les déplacements, sans changer d'onglet. */
++export function MacrosRapides() {
++  const macros = useMachineStore(s => s.macros)
++  const pret = useMachineStore(s => s.connected && s.status.state === 'Idle')
++  const [occupe, setOccupe] = useState(false)
++
++  async function lancer(m: Macro) {
++    setOccupe(true)
++    try { await runMacro(m) } finally { setTimeout(() => setOccupe(false), ATTENTE_APRES_ENVOI_MS) }
++  }
++
++  return (
++    <div className="panel flex flex-col">
++      <div className="panel-header">Macros</div>
++      <div className="grid grid-cols-3 gap-2 p-3">
++        {macros.map(m => (
++          <button key={m.id} className={`btn ${MACRO_BTN_CLASS[m.color]} min-h-[64px] justify-center text-base`}
++            disabled={!pret || occupe} onClick={() => lancer(m)}>
++            <span className="text-center leading-tight whitespace-normal break-words">{m.label || m.filename}</span>
++          </button>
++        ))}
++        {macros.length === 0 && <div className="col-span-3 flex flex-col"><BoutonMacrosDeBase /></div>}
++      </div>
++    </div>
++  )
++}
++
++export function BoutonMacrosDeBase() {
++  const connected = useMachineStore(s => s.connected)
++  const setMacros = useMachineStore(s => s.setMacros)
++  const [etat, setEtat] = useState<'' | 'encours' | 'echec'>('')
++
++  async function ajouter() {
++    setEtat('encours')
++    try {
++      setMacros(await installerMacrosDeBase())
++      setEtat('')
++    } catch { setEtat('echec') }
++  }
++
++  return (
++    <>
++      <button className="btn btn-ghost text-base px-3 py-3 gap-1.5 justify-center" disabled={!connected || etat === 'encours'} onClick={ajouter}>
++        <Plus size={14} className="shrink-0" /> Ajouter les macros de base
++      </button>
++      {etat === 'echec' && <p className="text-sm text-danger text-center">La carte n'a pas enregistré les macros. Attends que la machine soit à l'arrêt, puis réessaie.</p>}
++    </>
++  )
++}
+diff --git a/src/lib/macrosDeBase.ts b/src/lib/macrosDeBase.ts
+new file mode 100644
+index 0000000..8225629
+--- /dev/null
++++ b/src/lib/macrosDeBase.ts
+@@ -0,0 +1,33 @@
++import type { Macro } from '../types'
++import { createDir, fetchFileContent, listFiles, loadMacroCfg, saveFileContent, saveMacroCfg } from './http'
++
++// Aucune macro « changement d'outil » ou « sortir la pièce » ici : elles demandent
++// des coordonnées machine, donc une prise d'origine, que la machine n'a pas encore.
++const MACROS: Array<Pick<Macro, 'label' | 'color' | 'glyph' | 'command'> & { fichier: string }> = [
++  { label: 'Aller au zéro', color: 'accent', glyph: 'target', fichier: 'aller_au_zero.g', command: 'G21 G90 G0 Z20\nG0 X0 Y0\n' },
++  { label: 'Zéro X/Y', color: 'warn', glyph: 'crosshair', fichier: 'zero_xy.g', command: 'G10 L20 P0 X0 Y0\n' },
++  { label: 'Zéro Z', color: 'warn', glyph: 'down', fichier: 'zero_z.g', command: 'G10 L20 P0 Z0\n' },
++]
++
++/** Ajoute les macros de base à celles de la carte, sans toucher à celles qui existent. */
++export async function installerMacrosDeBase(): Promise<Macro[]> {
++  // loadMacroCfg rend une liste vide aussi quand la lecture échoue : si le fichier
++  // est là, le lire vraiment, sinon l'enregistrement effacerait les macros de la
++  // carte. On passe par la liste des fichiers car, en point d'accès Wi-Fi,
++  // FluidNC répond 200 avec une page HTML pour un fichier qui n'existe pas.
++  const existantes = await loadMacroCfg()
++  if (existantes.length === 0 && (await listFiles('/', 'local')).files.some(f => f.name === 'macrocfg.json')) {
++    const brut: unknown = JSON.parse(await fetchFileContent('/macrocfg.json', 'local'))
++    if (!Array.isArray(brut) || brut.some(m => m?.name || m?.filename)) throw new Error('macrocfg.json')
++  }
++  const absentes = MACROS.filter(m => !existantes.some(x => x.label.trim().toLowerCase() === m.label.toLowerCase()))
++  try { await createDir('/', '.macros', 'local') } catch { /* existe déjà */ }
++  const ajoutees: Macro[] = []
++  for (const { fichier, ...m } of absentes) {
++    await saveFileContent('/.macros', fichier, m.command, 'local')
++    ajoutees.push({ ...m, id: `base-${fichier}`, filename: `/.macros/${fichier}`, target: 'ESP' })
++  }
++  const toutes = [...existantes, ...ajoutees]
++  await saveMacroCfg(toutes)
++  return toutes
++}

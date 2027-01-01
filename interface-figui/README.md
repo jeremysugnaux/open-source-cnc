@@ -11,6 +11,8 @@
 | `essai-en-ligne/` | Construit une page d'essai unique, avec simulateur | MIT (la page construite : GPL-3.0) |
 | `plugins-src/` | Sources des plugins à construire, dont la machine 3D mise de côté | MIT |
 | `serveur/` | Passerelle pour le PC : relie FigUI au simulateur ou à la PiBot en USB | MIT |
+| `app-android/` | [App Android](app-android/README.md) : FigUI sans les gestes du navigateur, macros à portée de doigt | GPL-3.0 |
+| `modifs-figui/` | Nos changements à FigUI, utilisés par l'app, et leur essai tactile | GPL-3.0 |
 | `figui/` | FigUI, téléchargé par `demarrer.bat`, absent de ce dépôt | GPL-3.0 |
 
 ## Essayer sans rien installer
