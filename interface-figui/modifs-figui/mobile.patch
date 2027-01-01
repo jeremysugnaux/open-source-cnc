@@ -1,5 +1,5 @@
 diff --git a/src/App.tsx b/src/App.tsx
-index 76d7e48..5b8eaba 100644
+index 76d7e48..f5f6889 100644
 --- a/src/App.tsx
 +++ b/src/App.tsx
 @@ -22,6 +22,7 @@ import { GCodeViewer } from './components/GCodeViewer'
@@ -10,7 +10,19 @@ index 76d7e48..5b8eaba 100644
  import { SettingsPanel } from './components/SettingsPanel'
  import { AboutModal } from './components/AboutModal'
  import { JobControl } from './components/JobControl'
-@@ -877,6 +878,7 @@ function AppContent() {
+@@ -710,6 +711,11 @@ function AppContent() {
+     setPhase(ok ? 'ready' : 'error')
+   }
+ 
++  // L'app Android montre son bouton Wi-Fi tant que la machine ne répond pas
++  useEffect(() => {
++    (window as unknown as { CNC?: { connexion?: (ok: boolean) => void } }).CNC?.connexion?.(connected)
++  }, [connected])
++
+   useEffect(() => {
+     if (!connected) {
+       stopWatchdog()
+@@ -877,6 +883,7 @@ function AppContent() {
              ) : (
                <TabletJogPad />
              )}
@@ -19,10 +31,18 @@ index 76d7e48..5b8eaba 100644
            </div>
          )}
 diff --git a/src/components/JogPad.tsx b/src/components/JogPad.tsx
-index 954a155..ce60b77 100644
+index 954a155..01ecf46 100644
 --- a/src/components/JogPad.tsx
 +++ b/src/components/JogPad.tsx
-@@ -63,6 +63,9 @@ function alwaysCapturePointer(e: React.PointerEvent) {
+@@ -9,6 +9,7 @@ import { parseDecimalInput } from '../lib/numberInput'
+ import { setLocalJogActive } from '../lib/jogWatchdog'
+ import { startContinuousJog, stopContinuousJogs } from '../lib/continuousJog'
+ import { useControllerJobStarting } from '../lib/jobState'
++import { JoystickXY } from './JoystickXY'
+ import type { Units } from '../types'
+ import {
+   axisStepToCommand,
+@@ -63,6 +64,9 @@ function alwaysCapturePointer(e: React.PointerEvent) {
    e.currentTarget.setPointerCapture(e.pointerId)
  }
  
@@ -32,7 +52,7 @@ index 954a155..ce60b77 100644
  function tabletJogPointerHandlers(start: () => void, stop: () => void, continuous: boolean) {
    // A step jog fires on click. The browser drops the click when the touch
    // turns into a scroll or only stops a fling, so scrolling never jogs.
-@@ -72,6 +75,18 @@ function tabletJogPointerHandlers(start: () => void, stop: () => void, continuou
+@@ -72,6 +76,18 @@ function tabletJogPointerHandlers(start: () => void, stop: () => void, continuou
        alwaysCapturePointer(e)
        start()
      },
@@ -51,6 +71,139 @@ index 954a155..ce60b77 100644
      onPointerUp: stop,
      onPointerCancel: stop,
      onLostPointerCapture: stop,
+@@ -1445,6 +1461,10 @@ export function TabletJogPad({
+   const [stepIdx, setStepIdx] = useState(() => tabletStepIdx)
+   const fineJog = useMachineStore(s => s.fineJog)
+   const setFineJog = useMachineStore(s => s.setFineJog)
++  const [joystick, setJoystick] = useState(() => localStorage.getItem('jog.joystick') === '1')
++  useEffect(() => { localStorage.setItem('jog.joystick', joystick ? '1' : '0') }, [joystick])
++  // Sans réglage lu sur la carte, 100 mm/s² : trop prudent vaut mieux que trop vif
++  const xyAccel = Math.min(controllerSettings.accelX || 100, controllerSettings.accelY || 100)
+   const [feedModal, setFeedModal] = useState<'xy' | 'z' | 'abc' | null>(null)
+   const [customFeedValue, setCustomFeedValue] = useState('')
+   const prevUnitsRef = useRef(units)
+@@ -1544,6 +1564,12 @@ export function TabletJogPad({
+       <div className="panel-header flex flex-col items-stretch !gap-0 shrink-0 !p-0 border-b border-border">
+         <div className={`flex items-center justify-between gap-2 px-2 py-1 border-b border-border font-bold tracking-wider break-words [overflow-wrap:anywhere] ${topBand ? 'text-sm' : 'text-xs sm:text-base'}`}>
+           {__uiText("components.JogPad.coverage.1", "JOG")}
++          <div className="ml-auto flex rounded border border-border overflow-hidden text-sm font-medium tracking-normal">
++            {([['Boutons', false], ['Joystick', true]] as const).map(([nom, valeur]) => (
++              <button key={nom} aria-pressed={joystick === valeur} onClick={() => setJoystick(valeur)}
++                className={`px-3 py-1.5 ${joystick === valeur ? 'bg-accent text-white' : 'text-text-muted'}`}>{nom}</button>
++            ))}
++          </div>
+           {onSwitchStyle && (
+             <button
+               onClick={onSwitchStyle}
+@@ -1608,21 +1634,25 @@ export function TabletJogPad({
+             </button>
+           )}
+           <div className={jogClusterClass}>
++            {joystick ? <JoystickXY avanceMax={xyFeed} acceleration={xyAccel} disabled={jogDisabled} /> : <>
+             {!continuous && units === 'mm'
+               ? <FineJogButton fine={fineJog} onToggle={toggleFineJog} className="jog-cluster-btn jog-cluster-btn--fine" />
+               : <div aria-hidden="true" />}
+             <button {...tabletJogPointerHandlers(startYp, stopYp, continuous)} className="jog-cluster-btn text-ok">Y+</button>
+             <div aria-hidden="true" />
++            </>}
+             <button {...tabletJogPointerHandlers(startZp, stopZp, continuous)} className="jog-cluster-btn text-info">Z+</button>
+-            <button {...tabletJogPointerHandlers(startXm, stopXm, continuous)} className="jog-cluster-btn text-danger">X-</button>
++            {!joystick && <button {...tabletJogPointerHandlers(startXm, stopXm, continuous)} className="jog-cluster-btn text-danger">X-</button>}
+             <button onClick={() => { stopContinuousJogs(); sendRealtime(0x85) }} className="jog-cluster-stop" aria-label={__uiText("components.JogPad.stop_jog.1", "Stop jog")}>
+               <Square className="jog-cluster-stop-icon" />
+             </button>
++            {!joystick && <>
+             <button {...tabletJogPointerHandlers(startXp, stopXp, continuous)} className="jog-cluster-btn text-danger">X+</button>
+             <div aria-hidden="true" />
+             <div aria-hidden="true" />
+             <button {...tabletJogPointerHandlers(startYm, stopYm, continuous)} className="jog-cluster-btn text-ok">Y-</button>
+             <div aria-hidden="true" />
++            </>}
+             <button {...tabletJogPointerHandlers(startZm, stopZm, continuous)} className="jog-cluster-btn text-info">Z-</button>
+           </div>
+         </div>
+diff --git a/src/components/JoystickXY.tsx b/src/components/JoystickXY.tsx
+new file mode 100644
+index 0000000..5ddc58e
+--- /dev/null
++++ b/src/components/JoystickXY.tsx
+@@ -0,0 +1,76 @@
++import { useEffect, useRef, useState } from 'react'
++import { sendRealtime } from '../lib/ws'
++import { demarrerJoystick, type Joystick } from '../lib/joystickJog'
++
++/** Part du rayon que parcourt le pouce : le reste est la taille du bouton. */
++const COURSE = 0.62
++
++export function JoystickXY({ avanceMax, acceleration, disabled }: {
++  avanceMax: number; acceleration: number; disabled: boolean
++}) {
++  const zone = useRef<HTMLDivElement>(null)
++  const actif = useRef<{ id: number; joystick: Joystick } | null>(null)
++  const [pouce, setPouce] = useState({ x: 0, y: 0 })
++
++  function arreter() {
++    const a = actif.current
++    if (!a) return
++    actif.current = null
++    a.joystick.arreter()
++    setPouce({ x: 0, y: 0 })
++    sendRealtime(0x85)
++  }
++
++  useEffect(() => { if (disabled) arreter() }, [disabled])
++  useEffect(() => {
++    window.addEventListener('blur', arreter)
++    document.addEventListener('visibilitychange', arreter)
++    return () => {
++      window.removeEventListener('blur', arreter)
++      document.removeEventListener('visibilitychange', arreter)
++      arreter()
++    }
++  }, [])
++
++  function suivre(e: React.PointerEvent) {
++    const a = actif.current
++    if (!a || a.id !== e.pointerId) return
++    const r = zone.current!.getBoundingClientRect()
++    const rayon = (Math.min(r.width, r.height) / 2) * COURSE
++    let x = (e.clientX - r.left - r.width / 2) / rayon
++    let y = -(e.clientY - r.top - r.height / 2) / rayon
++    const n = Math.hypot(x, y)
++    if (n > 1) { x /= n; y /= n }
++    setPouce({ x, y })
++    a.joystick.viser(x, y)
++  }
++
++  function lacher(e: React.PointerEvent) {
++    if (actif.current?.id === e.pointerId) arreter()
++  }
++
++  return (
++    <div className="joystick-case">
++      <div ref={zone} className="joystick" role="application" aria-label="Joystick X/Y"
++        onPointerDown={e => {
++          if (disabled || actif.current) return
++          e.currentTarget.setPointerCapture(e.pointerId)
++          // Arrêt venu d'ailleurs (bouton stop, Z, liaison perdue) : il faut relâcher et reprendre
++          const joystick = demarrerJoystick(avanceMax, acceleration, () => {
++            if (actif.current?.joystick === joystick) arreter()
++          })
++          actif.current = { id: e.pointerId, joystick }
++          suivre(e)
++        }}
++        onPointerMove={suivre} onPointerUp={lacher} onPointerCancel={lacher} onLostPointerCapture={lacher}>
++        <span className="joystick-axe text-ok" style={{ top: '3%' }}>Y+</span>
++        <span className="joystick-axe text-ok" style={{ bottom: '3%' }}>Y-</span>
++        <span className="joystick-axe text-danger" style={{ left: '4%' }}>X-</span>
++        <span className="joystick-axe text-danger" style={{ right: '4%' }}>X+</span>
++        <div className="joystick-pouce" style={{
++          left: `${50 + pouce.x * 50 * COURSE}%`, top: `${50 - pouce.y * 50 * COURSE}%`,
++        }} />
++      </div>
++    </div>
++  )
++}
 diff --git a/src/components/Macros.tsx b/src/components/Macros.tsx
 index c3dd0aa..22bd0ea 100644
 --- a/src/components/Macros.tsx
@@ -135,6 +288,169 @@ index 0000000..0f2eb6a
 +      {etat === 'echec' && <p className="text-sm text-danger text-center">La carte n'a pas enregistré les macros. Attends que la machine soit à l'arrêt, puis réessaie.</p>}
 +    </>
 +  )
++}
+diff --git a/src/index.css b/src/index.css
+index 6ebd3a7..bc98688 100644
+--- a/src/index.css
++++ b/src/index.css
+@@ -898,6 +898,49 @@ textarea {
+     font-size: clamp(0.6875rem, 6cqmin, 1rem);
+   }
+ 
++  /* Joystick X/Y : prend la place des neuf premières cases, Z et stop restent à droite. */
++  .joystick-case {
++    grid-column: 1 / 4;
++    grid-row: 1 / 4;
++    min-width: 0;
++    min-height: 0;
++    display: flex;
++    align-items: center;
++    justify-content: center;
++  }
++
++  .joystick {
++    position: relative;
++    display: flex;
++    align-items: center;
++    justify-content: center;
++    height: 100%;
++    max-width: 100%;
++    aspect-ratio: 1;
++    border-radius: 50%;
++    background: var(--elevated);
++    border: 1px solid var(--border);
++    touch-action: none;
++    user-select: none;
++    -webkit-user-select: none;
++  }
++
++  .joystick-axe {
++    position: absolute;
++    font-weight: 700;
++    pointer-events: none;
++  }
++
++  .joystick-pouce {
++    position: absolute;
++    width: 34%;
++    height: 34%;
++    border-radius: 50%;
++    background: var(--accent);
++    transform: translate(-50%, -50%);
++    pointer-events: none;
++  }
++
+   .jog-cluster-stop {
+     display: flex;
+     align-items: center;
+diff --git a/src/lib/continuousJog.ts b/src/lib/continuousJog.ts
+index 9af6bb4..1ab1e2a 100644
+--- a/src/lib/continuousJog.ts
++++ b/src/lib/continuousJog.ts
+@@ -58,6 +58,13 @@ export function startContinuousJog(dirs: string[], feed: number): () => void {
+   return stop
+ }
+ 
++/** Lets another kind of segment stream take its place as the only active one. Returns its removal. */
++export function enregistrerFlux(stop: () => void): () => void {
++  stopContinuousJogs()
++  activeStreams.add(stop)
++  return () => { activeStreams.delete(stop) }
++}
++
+ /** Stop every segment stream, so a jog stop button holds even while a jog control is still pressed. */
+ export function stopContinuousJogs() {
+   for (const stop of [...activeStreams]) stop()
+diff --git a/src/lib/joystickJog.ts b/src/lib/joystickJog.ts
+new file mode 100644
+index 0000000..5631e0a
+--- /dev/null
++++ b/src/lib/joystickJog.ts
+@@ -0,0 +1,85 @@
++import { getConnectionHealth, isSocketOpen, sendRaw } from './ws'
++import { getWatchdogState, setLocalJogActive } from './jogWatchdog'
++import { CONTINUOUS_LEAD_MS, CONTINUOUS_SILENCE_MS, enregistrerFlux } from './continuousJog'
++
++/** Un petit déplacement toutes les 60 ms. */
++const PERIODE_MS = 60
++/** Zone morte au centre, en fraction du rayon. */
++const ZONE_MORTE = 0.12
++/** Plus lent que cela, on ne bouge pas. */
++const AVANCE_MIN = 10
++
++/** Position du pouce (-1 à 1 par axe) → vitesse voulue, en fraction du maximum. */
++export function courbe(x: number, y: number): { x: number; y: number } {
++  const r = Math.hypot(x, y)
++  if (r <= ZONE_MORTE) return { x: 0, y: 0 }
++  const t = Math.min(1, (r - ZONE_MORTE) / (1 - ZONE_MORTE))
++  // Au carré : beaucoup de finesse près du centre
++  return { x: (x / r) * t * t, y: (y / r) * t * t }
++}
++
++export interface Joystick {
++  viser: (x: number, y: number) => void
++  arreter: () => void
++}
++
++/**
++ * Envoie de courts $J à la suite, comme le mode continu, mais en changeant de vitesse et
++ * de direction à chaque fois. La vitesse demandée n'évolue jamais plus vite que
++ * l'accélération de la machine : sinon elle prendrait du retard sur la file à chaque
++ * changement, et continuerait de plus en plus longtemps après le geste.
++ * `avanceMax` en mm/min, `acceleration` en mm/s². L'appelant envoie l'annulation (0x85).
++ */
++export function demarrerJoystick(avanceMax: number, acceleration: number, surArret: () => void): Joystick {
++  let voulu = { x: 0, y: 0 }
++  let vx = 0, vy = 0 // mm/min
++  let resteX = 0, resteY = 0 // mm pas encore envoyés (arrondi au millième)
++  let dernier = Date.now()
++  let fileJusqua = 0
++  let fini = false
++
++  const lienOk = () => isSocketOpen() && Date.now() - getConnectionHealth().lastResponseTime <= CONTINUOUS_SILENCE_MS
++
++  function pas() {
++    if (!lienOk() || getWatchdogState().escalationStartTime > 0) { arreter(); return }
++    const t = Date.now()
++    // Page ralentie : ne pas rattraper le temps perdu
++    const dt = Math.min(t - dernier, 2 * PERIODE_MS)
++    dernier = t
++
++    const dvx = voulu.x * avanceMax - vx, dvy = voulu.y * avanceMax - vy
++    const dv = Math.hypot(dvx, dvy)
++    const dvMax = acceleration * 60 * 0.8 * (dt / 1000)
++    const k = dv > dvMax ? dvMax / dv : 1
++    vx += dvx * k
++    vy += dvy * k
++
++    const v = Math.hypot(vx, vy)
++    if (v < AVANCE_MIN) { resteX = resteY = 0; return }
++
++    // Durée à ajouter pour garder la même avance sur la machine
++    const ms = Math.min(CONTINUOUS_LEAD_MS, t + CONTINUOUS_LEAD_MS - Math.max(t, fileJusqua))
++    if (ms < PERIODE_MS / 3) return
++    fileJusqua = Math.max(t, fileJusqua) + ms
++    resteX += (vx / 60000) * ms
++    resteY += (vy / 60000) * ms
++    const x = resteX.toFixed(3), y = resteY.toFixed(3)
++    const mots = (Number(x) ? ` X${x}` : '') + (Number(y) ? ` Y${y}` : '')
++    if (!mots) return
++    resteX -= Number(x)
++    resteY -= Number(y)
++    setLocalJogActive(true)
++    sendRaw(`$J=G91 G21 F${Math.round(v)}${mots}`)
++  }
++
++  const arreter = () => {
++    if (fini) return
++    fini = true
++    clearInterval(minuterie)
++    oublier()
++    surArret()
++  }
++  const oublier = enregistrerFlux(arreter)
++  const minuterie = setInterval(pas, PERIODE_MS)
++  return { viser: (x, y) => { voulu = courbe(x, y) }, arreter }
 +}
 diff --git a/src/lib/macrosDeBase.ts b/src/lib/macrosDeBase.ts
 new file mode 100644
