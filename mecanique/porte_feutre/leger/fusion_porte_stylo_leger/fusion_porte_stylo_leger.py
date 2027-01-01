@@ -27,6 +27,11 @@ PARAMETRES = [
     ("x_vis", "-47.5 mm", "colonne de trous M6 de MP-014"),
     ("z_vis", "9 mm", "premier trou M6 au-dessus du bas de MP-014"),
     ("pas_vis", "35 mm", "écart des trous M6"),
+    ("tete_d", "9 mm", "RÉGLAGE : diamètre libre autour des têtes M3 de MP-014 (rondelle M3 = 7)"),
+    ("tete_prof", "4.5 mm", "RÉGLAGE : place pour les têtes M3 (tête 3 + rondelle 0,5 + 1 de marge)"),
+    ("x_m3", "-53.6 mm", "colonne de vis M3 de MP-014 sous la platine"),
+    ("z_m3", "15 mm", "première vis M3 au-dessus du bas de MP-014"),
+    ("pas_m3", "20 mm", "écart des deux vis M3"),
     ("x_gauche", "x_vis - 9.5 mm", "bord gauche de la platine"),
     ("x_lame", "x_vis + 9 mm", "départ des lames"),
     ("x_chariot", "x_lame + lame_long", "bord gauche du chariot"),
@@ -204,6 +209,10 @@ def dessiner(a, avertir):
     a.extruder("Logements des têtes M6", COUPE, "-1 mm", "prof_platine - 11 mm")
     a.esquisse("xz", "Trous M6", cercles=[(x, z, "6.6 mm") for x, z in trous])
     a.extruder("Trous M6", COUPE, "prof_platine - 10.7 mm", "prof_platine + 1 mm")
+
+    # Les vis M3 des patins Z ont des têtes cylindriques qui dépassent devant MP-014.
+    a.esquisse("xz", "Dégagements des têtes M3", cercles=[("x_m3", "z_m3", "tete_d"), ("x_m3", "z_m3 + pas_m3", "tete_d")])
+    a.extruder("Dégagements des têtes M3", COUPE, "prof_platine - tete_prof", "prof_platine + 1 mm")
 
 
 def run(context):
