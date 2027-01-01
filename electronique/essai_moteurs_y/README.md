@@ -63,3 +63,11 @@ Résultat (1er janv. 2027, dit par jéjé) : Z+ monte, c'est bon. De sa place, X
 | derrière | X | `essai_xyz_x_inverse.yaml` | `ESSAI 4 MOTEURS X INVERSE` |
 
 **Réponse attendue : ne charger aucun des deux avant**, et ne rien reporter dans `config_machine.yaml`.
+
+## Version rapide (1er janv. 2027)
+
+`essai_rapide_y_inverse.yaml` (`$SS` : `ESSAI RAPIDE Y INVERSE`) et `essai_rapide_x_inverse.yaml` (`ESSAI RAPIDE X INVERSE`, au cas où) : mêmes fichiers, mais X et Y à 5000 mm/min au plus (accélération 200) et Z à 1500 (accélération 100). Ce sont des plafonds choisis par calcul, **pas des vitesses essayées sur la machine**. Toujours aucune limite de course.
+
+- D'abord 1 mm : X+ à droite et Y+ vers le fond, plaque de la broche face à soi. Sinon, ne pas aller plus loin.
+- Monter par paliers : 1000, 2000, 3000, puis 5000. Bruit, à-coup ou position perdue : redescendre.
+- Changer le plafond jusqu'au prochain redémarrage, sur X **et** Y : `$/axes/x/max_rate_mm_per_min=3000`, `$/axes/y/max_rate_mm_per_min=3000`, puis recharger la page de FigUI. Pour toujours : modifier `max_rate_mm_per_min` dans le fichier.

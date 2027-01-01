@@ -1,0 +1,79 @@
+# ESSAI DES 4 MOTEURS, SANS OUTIL, VITESSE RAPIDE (1er janv. 2027)
+# PiBot V5.88 Ultra (ESP32-S3), FluidNC v4.0.3
+# INTERDIT POUR USINER : pas de capteurs, pas d'origine, AUCUNE LIMITE DE COURSE,
+# arret d'urgence et selecteur broche non lus par la carte, broche absente.
+# Seules les alarmes des moteurs sont actives.
+# Attendu, vu de l'avant : X+ a droite, Y+ vers l'arriere, Z+ vers le haut.
+board: PiBot V5.88 Ultra
+name: ESSAI RAPIDE Y INVERSE
+
+stepping:
+  engine: I2S_STATIC
+  idle_ms: 255
+  pulse_us: 10
+  dir_delay_us: 10
+  disable_delay_us: 0
+
+i2so:
+  bck_pin: gpio.16
+  data_pin: gpio.17
+  ws_pin: gpio.18
+
+axes:
+  # 1600 impulsions par tour / vis au pas de 5 mm = 320
+  x:
+    steps_per_mm: 320.000
+    # Meme vitesse sur X et Y : FigUI prend la plus petite des deux
+    max_rate_mm_per_min: 5000.000
+    acceleration_mm_per_sec2: 200.000
+    max_travel_mm: 520.000
+    soft_limits: false
+    motor0:
+      # Prise blanche X. Pour inverser le sens : i2so.1:low
+      hard_limits: false
+      standard_stepper:
+        step_pin: i2so.2
+        direction_pin: i2so.1
+        disable_pin: NO_PIN
+
+  y:
+    steps_per_mm: 320.000
+    max_rate_mm_per_min: 5000.000
+    acceleration_mm_per_sec2: 200.000
+    max_travel_mm: 700.000
+    soft_limits: false
+    motor0:
+      # Y1, prise blanche Y. Sens inverse par rapport a essai_xyz.yaml, sur LES DEUX moteurs
+      hard_limits: false
+      standard_stepper:
+        step_pin: i2so.5
+        direction_pin: i2so.4:low
+        disable_pin: NO_PIN
+    motor1:
+      # Y2, prise blanche A
+      hard_limits: false
+      standard_stepper:
+        step_pin: i2so.13
+        direction_pin: i2so.12:low
+        disable_pin: NO_PIN
+
+  z:
+    steps_per_mm: 320.000
+    max_rate_mm_per_min: 1500.000
+    acceleration_mm_per_sec2: 100.000
+    max_travel_mm: 120.000
+    soft_limits: false
+    motor0:
+      # Prise blanche Z. Pour inverser le sens : i2so.9:low
+      hard_limits: false
+      standard_stepper:
+        step_pin: i2so.10
+        direction_pin: i2so.9
+        disable_pin: NO_PIN
+
+control:
+  # Alarmes des 4 moteurs en serie. Ouvert = defaut, fil coupe ou 36 V coupe.
+  fault_pin: gpio.37
+
+start:
+  must_home: false
