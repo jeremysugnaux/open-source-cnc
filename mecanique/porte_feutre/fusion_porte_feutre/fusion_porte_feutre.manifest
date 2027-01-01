@@ -1,0 +1,10 @@
+{
+ "autodeskProduct": "Fusion360",
+ "type": "script",
+ "author": "CNC Teys Cocset (fork)",
+ "description": {
+  "": "Dessine le porte-feutre \u00e0 ressort avec esquisses, historique et param\u00e8tres"
+ },
+ "supportedOS": "windows|mac",
+ "editEnabled": true
+}

@@ -1,0 +1,14 @@
+partdown 2
+part "Plaque de broche MP-014" {
+  material "6061-T6"
+  color "#b9bec4"
+  bought
+  // Cotes relevées sur le STEP de la plaque : repère au bas de la face avant.
+  sketch plan on xz(-8) { outline = rect(164.4, 140, center: [0, 70], corner: 10) }
+  plaque = extrude(plan, 8)
+  sketch bandes_plan on xz { bandes = rect(26.25, 140, center: [22.875, 70]) + rect(26.25, 140, center: [-22.875, 70]) }
+  bandes = extrude(bandes_plan, 0.8)
+  sketch trous_plan on xz { trous = repeat(circle(d: 5.04), at: grid(center: [0, 61.5], count: [2, 4], step: [95, 35])) }
+  trous_m6 = cut(trous_plan)
+  frame bas = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

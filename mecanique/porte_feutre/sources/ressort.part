@@ -1,0 +1,10 @@
+partdown 2
+part "Ressort de stylo" {
+  material "304 stainless"
+  color "#9aa3ab"
+  bought
+  param d: length = 4.5 in 3..8 "Diamètre extérieur"
+  param l: length = 21 in 10..40 "Longueur montée"
+  spire = tube(along: helix(d: d - 0.4, pitch: (l - 0.4) / 10, turns: 10), d: 0.4)
+  frame bas = place(origin: [0, 0, -0.2], z: [0, 0, 1], x: [1, 0, 0])
+}
