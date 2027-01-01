@@ -21,6 +21,7 @@ import android.os.Bundle;
 import android.os.Environment;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.SystemClock;
 import android.provider.MediaStore;
 import android.provider.Settings;
 import android.text.InputType;
@@ -60,9 +61,11 @@ public class Pilotage extends Activity {
     private static final int CHOIX_FICHIER = 1;
     /** Réglages d'usine de FluidNC, publics. Ceux de la machine se changent dans l'app. */
     private static final String WIFI_USINE = "FluidNC";
+    private static final String EXPLICATION_WIFI = "Réseau créé par la carte de la machine.";
     private static final String MOT_DE_PASSE_USINE = "12345678";
     /** Une coupure plus courte se répare toute seule : pas la peine de montrer le bandeau. */
     private static final int ATTENTE_BANDEAU_MS = 2500;
+    private static final int ATTENTE_PROPOSITION_MS = 5000;
 
     /** Les téléchargements de FigUI sont des liens « blob: », que WebView ne sait pas enregistrer. */
     private static final String TELECHARGEMENTS =
@@ -89,6 +92,8 @@ public class Pilotage extends Activity {
     private volatile Network autreWifi;
     private ValueCallback<Uri[]> fichierAttendu;
     private boolean oublierHistorique;
+    private long derniereReponse;
+    private boolean dejaPropose;
 
     @Override
     protected void onCreate(Bundle etat) {
@@ -139,10 +144,47 @@ public class Pilotage extends Activity {
 
     // ------------------------------------------------------------ bandeau « pas connecté »
 
-    private final Runnable montrerBandeau = new Runnable() {
+    /**
+     * L'app demande elle-même à la page, chaque seconde, si la machine répond. Une page
+     * bloquée, absente ou muette compte donc comme « pas connecté ».
+     */
+    private final Runnable surveiller = new Runnable() {
         @Override
-        public void run() { bandeau.setVisibility(View.VISIBLE); }
+        public void run() {
+            constater();
+            page.evaluateJavascript("window.__cncConnecte===true", new ValueCallback<String>() {
+                @Override
+                public void onReceiveValue(String reponse) {
+                    if (!"true".equals(reponse)) return;
+                    derniereReponse = SystemClock.elapsedRealtime();
+                    bandeau.setVisibility(View.GONE);
+                }
+            });
+            principal.postDelayed(this, 1000);
+        }
     };
+
+    private void constater() {
+        long silence = SystemClock.elapsedRealtime() - derniereReponse;
+        if (silence < ATTENTE_BANDEAU_MS) return;
+        bandeau.setVisibility(View.VISIBLE);
+        // Une seule fois par ouverture : sans la machine, la fenêtre d'Android serait pénible
+        if (dejaPropose || silence < ATTENTE_PROPOSITION_MS || !hasWindowFocus()) return;
+        dejaPropose = true;
+        if (Build.VERSION.SDK_INT >= 29 && demandeMachine == null && wifiAllume()) rejoindreMachine(true);
+    }
+
+    private boolean wifiAllume() {
+        return ((WifiManager) getApplicationContext().getSystemService(Context.WIFI_SERVICE)).isWifiEnabled();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        derniereReponse = SystemClock.elapsedRealtime();
+        principal.removeCallbacks(surveiller);
+        principal.post(surveiller);
+    }
 
     private void creerBandeau() {
         int marge = Math.round(12 * getResources().getDisplayMetrics().density);
@@ -156,7 +198,7 @@ public class Pilotage extends Activity {
         boutonWifi.setAllCaps(false);
         boutonWifi.setOnClickListener(new View.OnClickListener() {
             @Override
-            public void onClick(View v) { rejoindreMachine(); }
+            public void onClick(View v) { rejoindreMachine(false); }
         });
         bandeau.addView(texteBandeau, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         bandeau.addView(boutonWifi);
@@ -204,6 +246,7 @@ public class Pilotage extends Activity {
 
     @Override
     protected void onPause() {
+        principal.removeCallbacks(surveiller);
         arreterDeplacement();
         super.onPause();
     }
@@ -261,14 +304,13 @@ public class Pilotage extends Activity {
      * cette app seulement : le reste du téléphone garde Internet. Aucune autorisation de
      * localisation n'est demandée. La connexion se ferme avec l'app.
      */
-    private void rejoindreMachine() {
+    private void rejoindreMachine(final boolean automatique) {
         if (Build.VERSION.SDK_INT < 29) {
             Toast.makeText(this, "Choisis le réseau « " + nomWifi() + " », puis reviens dans l'app", Toast.LENGTH_LONG).show();
             ouvrir(new Intent(Settings.ACTION_WIFI_SETTINGS));
             return;
         }
-        WifiManager wifi = (WifiManager) getApplicationContext().getSystemService(Context.WIFI_SERVICE);
-        if (!wifi.isWifiEnabled()) {
+        if (!wifiAllume()) {
             Toast.makeText(this, "Allume le Wi-Fi, puis reviens appuyer sur « Se connecter »", Toast.LENGTH_LONG).show();
             ouvrir(new Intent(Settings.Panel.ACTION_WIFI));
             return;
@@ -317,7 +359,7 @@ public class Pilotage extends Activity {
                         if (demandeMachine != moi || isFinishing()) return;
                         demandeMachine = null; // Android l'a déjà oubliée
                         bandeauEnAttente(false);
-                        demanderWifi("Connexion annulée ou impossible. Vérifie que la machine est allumée, puis le nom et le mot de passe.");
+                        if (!automatique) demanderWifi("Connexion annulée ou impossible. Vérifie que la machine est allumée, puis le nom et le mot de passe.");
                     }
                 });
             }
@@ -372,7 +414,7 @@ public class Pilotage extends Activity {
                         .putString("wifi_nom", nom.getText().toString().trim())
                         .putString("wifi_mot_de_passe", motDePasse.getText().toString())
                         .apply();
-                    rejoindreMachine();
+                    rejoindreMachine(false);
                 }
             })
             .setNeutralButton("Réglages Wi-Fi", new DialogInterface.OnClickListener() {
@@ -409,7 +451,7 @@ public class Pilotage extends Activity {
                 @Override
                 public void onClick(DialogInterface d, int i) {
                     if (i == 0) charger();
-                    else if (i == 1) demanderWifi("Réseau créé par la carte de la machine.");
+                    else if (i == 1) demanderWifi(EXPLICATION_WIFI);
                     else if (i == 2) demanderAdresse();
                     else finish();
                 }
@@ -535,17 +577,13 @@ public class Pilotage extends Activity {
         fichierAttendu = null;
     }
 
-    /** Seules portes ouvertes à la page : dire si la machine répond, et écrire dans Téléchargements. */
+    /** Seules portes ouvertes à la page : ouvrir la fenêtre Wi-Fi, et écrire dans Téléchargements. */
     private class Passerelle {
         @JavascriptInterface
-        public void connexion(final boolean ok) {
+        public void wifi() {
             principal.post(new Runnable() {
                 @Override
-                public void run() {
-                    principal.removeCallbacks(montrerBandeau);
-                    if (ok) bandeau.setVisibility(View.GONE);
-                    else principal.postDelayed(montrerBandeau, ATTENTE_BANDEAU_MS);
-                }
+                public void run() { if (!isFinishing()) demanderWifi(EXPLICATION_WIFI); }
             });
         }
 
@@ -580,7 +618,7 @@ public class Pilotage extends Activity {
 
     @Override
     protected void onDestroy() {
-        principal.removeCallbacks(montrerBandeau);
+        principal.removeCallbacks(surveiller);
         oublierDemande();
         if (suiviWifi != null) reseaux.unregisterNetworkCallback(suiviWifi);
         reseaux.bindProcessToNetwork(null);

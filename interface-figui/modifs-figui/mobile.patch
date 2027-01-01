@@ -1,28 +1,37 @@
 diff --git a/src/App.tsx b/src/App.tsx
-index 76d7e48..f5f6889 100644
+index 76d7e48..c110554 100644
 --- a/src/App.tsx
 +++ b/src/App.tsx
-@@ -22,6 +22,7 @@ import { GCodeViewer } from './components/GCodeViewer'
+@@ -22,6 +22,8 @@ import { GCodeViewer } from './components/GCodeViewer'
  import { FileManager, prefetchInternalFiles } from './components/FileManager'
  import { Terminal } from './components/Terminal'
  import { Macros } from './components/Macros'
++import { annoncerConnexion, dansApp, ouvrirWifi } from './lib/appAndroid'
 +import { MacrosRapides } from './components/MacrosRapides'
  import { SettingsPanel } from './components/SettingsPanel'
  import { AboutModal } from './components/AboutModal'
  import { JobControl } from './components/JobControl'
-@@ -710,6 +711,11 @@ function AppContent() {
+@@ -710,6 +712,11 @@ function AppContent() {
      setPhase(ok ? 'ready' : 'error')
    }
  
 +  // L'app Android montre son bouton Wi-Fi tant que la machine ne répond pas
 +  useEffect(() => {
-+    (window as unknown as { CNC?: { connexion?: (ok: boolean) => void } }).CNC?.connexion?.(connected)
++    annoncerConnexion(connected)
 +  }, [connected])
 +
    useEffect(() => {
      if (!connected) {
        stopWatchdog()
-@@ -877,6 +883,7 @@ function AppContent() {
+@@ -778,6 +785,7 @@ function AppContent() {
+         <button className="btn-primary mt-2" onClick={retryFromError}>
+           {__uiText("App.retry.1", "Retry")}
+         </button>
++        {dansApp() && <button className="btn btn-ghost px-5 py-3 text-lg" onClick={ouvrirWifi}>Wi-Fi de la machine</button>}
+       </div>
+     )
+   }
+@@ -877,6 +885,7 @@ function AppContent() {
              ) : (
                <TabletJogPad />
              )}
@@ -30,6 +39,31 @@ index 76d7e48..f5f6889 100644
              <ProbeOrProgramPanel />
            </div>
          )}
+diff --git a/src/components/Header.tsx b/src/components/Header.tsx
+index d8ac6b9..89b77e6 100644
+--- a/src/components/Header.tsx
++++ b/src/components/Header.tsx
+@@ -9,6 +9,7 @@ import { useControllerJobStarting } from '../lib/jobState'
+ import { sendRealtime } from '../lib/ws'
+ import { alarmClearActionTitle, clearMachineAlarm } from '../lib/alarm'
+ import { runMacro, MACRO_BTN_CLASS } from '../lib/macros'
++import { dansApp, ouvrirWifi } from '../lib/appAndroid'
+ import { useState, useEffect, useMemo } from 'react'
+ 
+ const HEADER_ICON_MAP: Record<string, LucideIcon> = {
+@@ -136,7 +137,11 @@ export function Header({ onSettingsClick, onAboutClick, isTablet, sticky }: Prop
+       )}
+ 
+       <div className="ml-auto flex items-center gap-1">
+-        {connected ? (
++        {dansApp() ? (
++          <button className={`btn-ghost p-2 ${connected ? 'text-ok' : 'text-danger'}`} onClick={ouvrirWifi} aria-label="Wi-Fi de la machine">
++            {connected ? <Wifi size={18} /> : <WifiOff size={18} />}
++          </button>
++        ) : connected ? (
+           <div className="mr-2 text-ok" role="img" aria-label={__uiText("components.Header.connected.1", "Connected")}>
+             <Wifi size={isTablet ? 18 : 14} aria-hidden="true" />
+           </div>
 diff --git a/src/components/JogPad.tsx b/src/components/JogPad.tsx
 index 954a155..01ecf46 100644
 --- a/src/components/JogPad.tsx
@@ -343,6 +377,26 @@ index 6ebd3a7..bc98688 100644
    .jog-cluster-stop {
      display: flex;
      align-items: center;
+diff --git a/src/lib/appAndroid.ts b/src/lib/appAndroid.ts
+new file mode 100644
+index 0000000..8fb67b6
+--- /dev/null
++++ b/src/lib/appAndroid.ts
+@@ -0,0 +1,14 @@
++interface AppAndroid { wifi?: () => void }
++
++const app = () => (window as unknown as { CNC?: AppAndroid }).CNC
++
++/** Vrai dans l'app Android, faux dans un navigateur. */
++export const dansApp = () => typeof app()?.wifi === 'function'
++
++/** Ouvre la fenêtre « Wi-Fi de la machine » de l'app. */
++export const ouvrirWifi = () => app()?.wifi?.()
++
++/** L'app lit cette valeur pour savoir si la machine répond. */
++export function annoncerConnexion(ok: boolean) {
++  (window as unknown as { __cncConnecte?: boolean }).__cncConnecte = ok
++}
 diff --git a/src/lib/continuousJog.ts b/src/lib/continuousJog.ts
 index 9af6bb4..1ab1e2a 100644
 --- a/src/lib/continuousJog.ts

@@ -1,6 +1,6 @@
 # App Android de pilotage
 
-FigUI dans une app, pour téléphone ou tablette (Android 8 ou plus récent). Version 1.0 essayée par jéjé sur son téléphone avec la vraie machine. **Version 1.1 (joystick, bouton Wi-Fi) pas encore essayée sur un vrai appareil** ; le joystick est essayé au doigt simulé, sur le simulateur.
+FigUI dans une app, pour téléphone ou tablette (Android 8 ou plus récent). Versions 1.0 et 1.1 essayées par jéjé sur son téléphone : commande de la machine et connexion au Wi-Fi par le menu Retour. **Pas encore essayé sur un vrai appareil** : la proposition de connexion à l'ouverture et l'icône Wi-Fi (1.2).
 
 ![Déplacements et macros sur le même écran](../images/app_android.png)
 
@@ -23,7 +23,7 @@ L'app envoie un petit déplacement toutes les 60 ms environ, avec 0,3 s d'avance
 
 ## Rejoindre le Wi-Fi de la machine
 
-Un bandeau « Pas connecté à la machine » apparaît avec un bouton « Se connecter ». Android demande confirmation, puis relie **seulement cette app** au Wi-Fi de la carte : aucune autorisation de localisation, et la connexion se ferme avec l'app. Nom et mot de passe se changent dans le menu Retour (`FluidNC` / `12345678` d'usine) ; ils restent sur l'appareil. Avant Android 10, le bouton ouvre les réglages Wi-Fi.
+Si la machine ne répond pas, l'app propose la connexion après 5 secondes, une fois par ouverture. Un bandeau « Pas connecté à la machine » reste affiché avec un bouton « Se connecter », et l'icône Wi-Fi en haut ouvre la même fenêtre à tout moment. Android demande confirmation, puis relie **seulement cette app** au Wi-Fi de la carte : aucune autorisation de localisation, et la connexion se ferme avec l'app. Nom et mot de passe se changent dans le menu Retour (`FluidNC` / `12345678` d'usine) ; ils restent sur l'appareil. Avant Android 10, le bouton ouvre les réglages Wi-Fi.
 
 Bouton ou geste Retour : recharger, Wi-Fi de la machine, adresse de la machine, quitter.
 

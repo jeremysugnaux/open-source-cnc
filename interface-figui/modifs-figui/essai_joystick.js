@@ -3,7 +3,6 @@
 const {chromium,devices}=require('playwright');const assert=require('assert');
 (async()=>{const b=await chromium.launch();
  const c=await b.newContext({...devices['Pixel 7']});const p=await c.newPage();
- await p.addInitScript(()=>{window.CNC={etats:[],connexion(ok){this.etats.push(ok)}}});
  await p.goto('http://localhost:8010');await p.waitForTimeout(3000);
  const cdp=await c.newCDPSession(p);await cdp.send('Network.enable');const env=[];
  cdp.on('Network.webSocketFrameSent',e=>env.push({t:Date.now(),d:e.response.opcode==2?Buffer.from(e.response.payloadData,'base64').toString('hex'):e.response.payloadData.trim()}));
@@ -39,5 +38,4 @@ const {chromium,devices}=require('playwright');const assert=require('assert');
  env.length=0;await touch('touchStart',cx,cy);await touch('touchMove',cx+R,cy);await p.waitForTimeout(900);await touch('touchMove',cx-R,cy);await p.waitForTimeout(900);await lever();await p.waitForTimeout(600);
  const j=jogs();let saut=0;for(let i=1;i<j.length;i++){const s=e=>Math.sign(e.X)*e.F;saut=Math.max(saut,Math.abs(s(j[i])-s(j[i-1])));}
  console.log('aller-retour | plus grand saut de vitesse',saut,'mm/min');
- console.log('annonces de connexion',await p.evaluate(()=>window.CNC.etats));
  await b.close()})().catch(e=>{console.error(e);process.exit(1)});
