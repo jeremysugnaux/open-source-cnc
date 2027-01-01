@@ -1,0 +1,48 @@
+# ESSAI A VIDE DES DEUX MOTEURS Y, RIEN D'AUTRE (31 dec. 2026)
+# PiBot V5.88 Ultra (ESP32-S3), FluidNC v4.0.3
+# INTERDIT POUR USINER : pas d'alarmes moteurs, pas de capteurs, pas de homing,
+# pas de limites de course, broche absente. Accouplements Y desserres.
+# Y1 = sortie blanche "Y" (XWIVP2), Y2 = sortie blanche "A" (XWIVP4)
+board: PiBot V5.88 Ultra
+name: ESSAI MOTEURS Y A VIDE
+
+stepping:
+  engine: I2S_STATIC
+  idle_ms: 255
+  pulse_us: 10
+  dir_delay_us: 10
+  disable_delay_us: 0
+
+i2so:
+  bck_pin: gpio.16
+  data_pin: gpio.17
+  ws_pin: gpio.18
+
+axes:
+  y:
+    # 1600 impulsions par tour / vis au pas de 5 mm = 320
+    steps_per_mm: 320.000
+    max_rate_mm_per_min: 300.000
+    acceleration_mm_per_sec2: 20.000
+    max_travel_mm: 700.000
+    soft_limits: false
+    motor0:
+      # Y1. Pour inverser son sens : i2so.4:low
+      hard_limits: false
+      standard_stepper:
+        step_pin: i2so.5
+        direction_pin: i2so.4
+        disable_pin: NO_PIN
+    motor1:
+      # Y2. Pour inverser son sens : i2so.12:low
+      hard_limits: false
+      standard_stepper:
+        step_pin: i2so.13
+        direction_pin: i2so.12
+        disable_pin: NO_PIN
+
+# fault_pin (alarmes moteurs, gpio.37) volontairement absent pour cet essai.
+# A REMETTRE avant tout usinage.
+
+start:
+  must_home: false
