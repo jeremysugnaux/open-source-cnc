@@ -1,20 +1,23 @@
 diff --git a/src/App.tsx b/src/App.tsx
-index 76d7e48..c110554 100644
+index 76d7e48..0d53524 100644
 --- a/src/App.tsx
 +++ b/src/App.tsx
-@@ -22,6 +22,8 @@ import { GCodeViewer } from './components/GCodeViewer'
+@@ -22,6 +22,9 @@ import { GCodeViewer } from './components/GCodeViewer'
  import { FileManager, prefetchInternalFiles } from './components/FileManager'
  import { Terminal } from './components/Terminal'
  import { Macros } from './components/Macros'
 +import { annoncerConnexion, dansApp, ouvrirWifi } from './lib/appAndroid'
 +import { MacrosRapides } from './components/MacrosRapides'
++import { surveillerZeros } from './lib/zerosPrecedents'
  import { SettingsPanel } from './components/SettingsPanel'
  import { AboutModal } from './components/AboutModal'
  import { JobControl } from './components/JobControl'
-@@ -710,6 +712,11 @@ function AppContent() {
+@@ -710,6 +713,13 @@ function AppContent() {
      setPhase(ok ? 'ready' : 'error')
    }
  
++  useEffect(() => surveillerZeros(), [])
++
 +  // L'app Android montre son bouton Wi-Fi tant que la machine ne répond pas
 +  useEffect(() => {
 +    annoncerConnexion(connected)
@@ -23,7 +26,7 @@ index 76d7e48..c110554 100644
    useEffect(() => {
      if (!connected) {
        stopWatchdog()
-@@ -778,6 +785,7 @@ function AppContent() {
+@@ -778,6 +788,7 @@ function AppContent() {
          <button className="btn-primary mt-2" onClick={retryFromError}>
            {__uiText("App.retry.1", "Retry")}
          </button>
@@ -31,7 +34,7 @@ index 76d7e48..c110554 100644
        </div>
      )
    }
-@@ -877,6 +885,7 @@ function AppContent() {
+@@ -877,6 +888,7 @@ function AppContent() {
              ) : (
                <TabletJogPad />
              )}
@@ -39,6 +42,131 @@ index 76d7e48..c110554 100644
              <ProbeOrProgramPanel />
            </div>
          )}
+diff --git a/src/components/GCodeViewer.tsx b/src/components/GCodeViewer.tsx
+index 2a983b7..31c6bb5 100644
+--- a/src/components/GCodeViewer.tsx
++++ b/src/components/GCodeViewer.tsx
+@@ -18,6 +18,9 @@ import { useSingleBlockStore } from '../store/singleBlock'
+ import { SingleBlockNotice, SingleBlockToggle } from './SingleBlockControl'
+ import { GCODE_ACCEPT_ATTRIBUTE, isGCodeFileName } from '../lib/gcodeFiles'
+ import { controllerRunCommand, isRunningFile } from '../lib/controllerFiles'
++import { useZeros } from '../lib/zerosPrecedents'
++import { zoneMachine } from '../lib/zoneMachine'
++import { sortiesDeZone, VerificationProgramme } from './VerificationProgramme'
+ import { buildFramingGCode, getFramingRequiredTravelZ, programMovesZ, type FramingMode } from '../lib/gcodeOutline'
+ import { parseDecimalInput } from '../lib/numberInput'
+ 
+@@ -268,6 +271,8 @@ function getAxisEnvelopeFromMachineRange(machineMin: number | undefined, machine
+ function getBedEnvelope(settings: ControllerSettings, status: MachineStatus): BedEnvelope | null {
+   const { maxTravelX, maxTravelY, homingDirInvert = 0 } = settings
+   if (maxTravelX == null || maxTravelY == null) return null
++  // Sans prise d'origine, ce contour serait dessiné au mauvais endroit
++  if (!useZeros.getState().origineFaite) return null
+ 
+   const xEnvelope = getAxisEnvelopeFromMachineRange(settings.machineMinX, settings.machineMaxX, status.wco.x)
+   const yEnvelope = getAxisEnvelopeFromMachineRange(settings.machineMinY, settings.machineMaxY, status.wco.y)
+@@ -2507,6 +2512,9 @@ export function GCodeViewer({ className, isTablet, showOverrides, fitToViewSigna
+   const connected = useMachineStore(s => s.connected)
+   const controllerResetPending = useMachineStore(s => s.controllerResetPending)
+   const controllerSettings = useMachineStore(s => s.controllerSettings)
++  const origineFaite = useZeros(s => s.origineFaite)
++  const [vueMachine, setVueMachine] = useState(false)
++  useEffect(() => setVueMachine(false), [model])
+   const units = useMachineStore(s => s.units)
+   const senderPhase = useGCodeSenderStore(s => s.phase)
+   const senderJobId = useGCodeSenderStore(s => s.jobId)
+@@ -2727,8 +2735,7 @@ export function GCodeViewer({ className, isTablet, showOverrides, fitToViewSigna
+   function fitToView(m?: GCodeModel | null) {
+     const mdl = m === undefined ? model : m
+     const machineStore = useMachineStore.getState()
+-    const { maxTravelX: bedW, maxTravelY: bedH } = machineStore.controllerSettings
+-    if (!mdl && (bedW == null || bedH == null)) return
++    if (!mdl && !getBedEnvelope(machineStore.controllerSettings, machineStore.status)) return
+ 
+     if (is3D) {
+       cancelSnapAnimation()
+@@ -3017,8 +3024,7 @@ export function GCodeViewer({ className, isTablet, showOverrides, fitToViewSigna
+ 
+       const mdl = modelRef.current
+       const store = useMachineStore.getState()
+-      const { maxTravelX: btx, maxTravelY: bty } = store.controllerSettings
+-      const bedReady3d = btx != null && bty != null
++      const bedReady3d = getBedEnvelope(store.controllerSettings, store.status) !== null
+ 
+       if (needsFitRef.current && w > 1 && h > 1 && (mdl || bedReady3d)) {
+         needsFitRef.current = false
+@@ -3107,7 +3113,7 @@ export function GCodeViewer({ className, isTablet, showOverrides, fitToViewSigna
+ 
+       if (needsFitRef.current && w > 1 && h > 1) {
+         const machineStore = useMachineStore.getState()
+-        const bedReady = machineStore.controllerSettings.maxTravelX != null && machineStore.controllerSettings.maxTravelY != null
++        const bedReady = getBedEnvelope(machineStore.controllerSettings, machineStore.status) !== null
+         if (modelRef.current || bedReady) {
+           needsFitRef.current = false
+           fitToView(modelRef.current)
+@@ -3244,7 +3250,7 @@ export function GCodeViewer({ className, isTablet, showOverrides, fitToViewSigna
+   }
+ 
+   useEffect(() => {
+-    if (!model && controllerSettings.maxTravelX != null && controllerSettings.maxTravelY != null) {
++    if (!model && origineFaite && controllerSettings.maxTravelX != null && controllerSettings.maxTravelY != null) {
+       needsFitRef.current = true
+       scheduleRender()
+     }
+@@ -3258,6 +3264,7 @@ export function GCodeViewer({ className, isTablet, showOverrides, fitToViewSigna
+     controllerSettings.machineMaxY,
+     model,
+     is3D,
++    origineFaite,
+   ])
+ 
+   useEffect(() => {
+@@ -3376,6 +3383,7 @@ export function GCodeViewer({ className, isTablet, showOverrides, fitToViewSigna
+     controllerSettings.machineMaxX,
+     controllerSettings.machineMinY,
+     controllerSettings.machineMaxY,
++    origineFaite,
+     units,
+     is3D,
+     viewerPanelMode,
+@@ -3900,11 +3908,17 @@ export function GCodeViewer({ className, isTablet, showOverrides, fitToViewSigna
+             <button
+               type="button"
+               className={toolbarButtonClass}
+-              onClick={() => fitToView()}
++              onClick={() => {
++                // Avec l'origine faite, le bouton alterne entre la machine entière et le dessin
++                const versMachine = origineFaite && !!model && !vueMachine
++                setVueMachine(versMachine)
++                if (versMachine) fitToView(null)
++                else fitToView()
++              }}
+               title={__uiText("components.GCodeViewer.fit_entire_path_to_view.1", "Fit entire path to view")}
+             >
+               <Maximize2 size={15} className="shrink-0" />
+-              <span>{__uiText("components.GCodeViewer.fit.1", "Fit")}</span>
++              <span>{origineFaite && model ? (vueMachine ? 'Dessin' : 'Machine') : __uiText("components.GCodeViewer.fit.1", "Fit")}</span>
+             </button>
+             <div className="h-5 w-px bg-border" aria-hidden="true" />
+             <button
+@@ -4392,6 +4406,8 @@ export function GCodeViewer({ className, isTablet, showOverrides, fitToViewSigna
+ 
+       {/* Permanent bottom strip */}
+       <div className="shrink-0 border-t border-border bg-surface px-4 pt-2.5 pb-3 flex flex-col gap-2">
++        {model && !isJobRunning && !isJobHeld && !simulationActive && !senderActive && !otherProgram && <VerificationProgramme model={model} origineFaite={origineFaite} />}
++
+         {/* Progress bar — only while a job is active */}
+         {(isJobRunning || isJobHeld || simulationActive) && (
+           <div className="flex flex-col gap-1.5">
+@@ -4626,6 +4642,8 @@ export function GCodeViewer({ className, isTablet, showOverrides, fitToViewSigna
+             <button
+               className={`btn btn-ok-solid gap-2 justify-center font-bold job-action ${isTablet ? 'text-base' : 'text-sm'} flex-1`}
+               onClick={() => {
++                const sorties = model ? sortiesDeZone(model, zoneMachine(controllerSettings, status.wco, origineFaite)) : []
++                if (sorties.length > 0 && !window.confirm(`Ce programme sort de la zone de la machine :\n${sorties.join('\n')}\n\nLancer quand même ?`)) return
+                 if (isLocalFile) startLocalSenderWithWarning()
+                 else if (loadedPath && sendRaw(controllerRunCommand(loadedPath))) {
+                   setControllerStartError(null)
 diff --git a/src/components/Header.tsx b/src/components/Header.tsx
 index d8ac6b9..89b77e6 100644
 --- a/src/components/Header.tsx
@@ -239,18 +367,27 @@ index 0000000..5ddc58e
 +  )
 +}
 diff --git a/src/components/Macros.tsx b/src/components/Macros.tsx
-index c3dd0aa..22bd0ea 100644
+index c3dd0aa..6ecfba1 100644
 --- a/src/components/Macros.tsx
 +++ b/src/components/Macros.tsx
-@@ -7,6 +7,7 @@ import { listFiles, fetchFileContent, saveMacroCfg, createDir, saveFileContent }
+@@ -7,6 +7,8 @@ import { listFiles, fetchFileContent, saveMacroCfg, createDir, saveFileContent }
  import { runMacro as runMacroCmd } from '../lib/macros'
  import { CodeEditor } from './CodeEditor'
  import { isGCodeFileName } from '../lib/gcodeFiles'
 +import { BoutonMacrosDeBase } from './MacrosRapides'
++import { BoutonZerosPrecedents } from './ZerosPrecedents'
  
  const COLORS = ['default', 'accent', 'ok', 'warn', 'danger', 'info', 'purple', 'teal'] as const
  
-@@ -873,6 +874,7 @@ export function Macros({ isTablet }: { isTablet?: boolean }) {
+@@ -852,6 +854,7 @@ export function Macros({ isTablet }: { isTablet?: boolean }) {
+           )}
+ 
+ 
++          <div className="px-3 pt-3"><BoutonZerosPrecedents /></div>
+           <div className="flex-1 overflow-y-auto min-h-0 p-3">
+             {macros.length === 0 ? (
+               /* Empty state */
+@@ -873,6 +876,7 @@ export function Macros({ isTablet }: { isTablet?: boolean }) {
                    >
                      <Plus size={14} className="shrink-0" /> <span className="min-w-0 break-words [overflow-wrap:anywhere]">{__uiText("components.Macros.create_new.2", "Create New")}</span>
                    </button>
@@ -260,16 +397,17 @@ index c3dd0aa..22bd0ea 100644
              ) : editing ? (
 diff --git a/src/components/MacrosRapides.tsx b/src/components/MacrosRapides.tsx
 new file mode 100644
-index 0000000..0f2eb6a
+index 0000000..4b82e56
 --- /dev/null
 +++ b/src/components/MacrosRapides.tsx
-@@ -0,0 +1,59 @@
+@@ -0,0 +1,61 @@
 +import { useState } from 'react'
 +import { Plus } from 'lucide-react'
 +import { useMachineStore } from '../store'
 +import { MACRO_BTN_CLASS, runMacro } from '../lib/macros'
 +import { installerMacrosDeBase } from '../lib/macrosDeBase'
 +import type { Macro } from '../types'
++import { BoutonZerosPrecedents } from './ZerosPrecedents'
 +
 +// Temps laissé à l'état de la machine pour passer de « Idle » à « Run ».
 +const ATTENTE_APRES_ENVOI_MS = 600
@@ -297,6 +435,7 @@ index 0000000..0f2eb6a
 +        ))}
 +        {macros.length === 0 && <div className="col-span-3 flex flex-col"><BoutonMacrosDeBase /></div>}
 +      </div>
++      <div className="px-3 pb-3"><BoutonZerosPrecedents /></div>
 +    </div>
 +  )
 +}
@@ -323,6 +462,226 @@ index 0000000..0f2eb6a
 +    </>
 +  )
 +}
+diff --git a/src/components/VerificationProgramme.tsx b/src/components/VerificationProgramme.tsx
+new file mode 100644
+index 0000000..141efa7
+--- /dev/null
++++ b/src/components/VerificationProgramme.tsx
+@@ -0,0 +1,89 @@
++import { useMemo } from 'react'
++import { useMachineStore } from '../store'
++import { MOVE_RAPID, type GCodeModel } from '../lib/gcode'
++import { buildJobTimingEstimate, formatRuntime } from '../lib/jobRuntime'
++import { MM_PER_INCH } from '../lib/units'
++import { AXES, type Axe } from '../lib/zerosPrecedents'
++import { zoneMachine, type Zone } from '../lib/zoneMachine'
++
++const TOLERANCE_MM = 0.01
++const TOUR = Math.PI * 2
++
++interface Etendue { min: Record<Axe, number>; max: Record<Axe, number> }
++
++/** Étendue du tracé (sans les trajets à vide) et de tous les déplacements. */
++function mesurer({ segments: s }: GCodeModel): { trace: Etendue; tout: Etendue } {
++  const vide = (): Etendue => ({ min: { x: Infinity, y: Infinity, z: Infinity }, max: { x: -Infinity, y: -Infinity, z: -Infinity } })
++  const trace = vide(), tout = vide()
++  const ajouter = (e: Etendue, x: number, y: number, z: number) => {
++    e.min.x = Math.min(e.min.x, x); e.max.x = Math.max(e.max.x, x)
++    e.min.y = Math.min(e.min.y, y); e.max.y = Math.max(e.max.y, y)
++    e.min.z = Math.min(e.min.z, z); e.max.z = Math.max(e.max.z, z)
++  }
++  for (let i = 0; i < s.length; i++) {
++    const arc = s.isArc(i) ? s.get(i) : null
++    const travail = s.moveCode(i) !== MOVE_RAPID && (!!arc || s.px[i] !== s.px[i + 1] || s.py[i] !== s.py[i + 1])
++    // Le départ du premier déplacement n'est pas connu, seule son arrivée compte
++    ajouter(tout, s.px[i + 1], s.py[i + 1], s.pz[i + 1])
++    if (travail) {
++      ajouter(trace, s.px[i], s.py[i], s.pz[i])
++      ajouter(trace, s.px[i + 1], s.py[i + 1], s.pz[i + 1])
++    }
++    if (!arc || arc.arcPlane) continue
++    // Un arc va plus loin que ses extrémités : ajouter ses points haut, bas, gauche, droite
++    const cx = arc.x0 + arc.i!, cy = arc.y0 + arc.j!, r = Math.hypot(arc.i!, arc.j!)
++    const debut = Math.atan2(arc.y0 - cy, arc.x0 - cx), fin = Math.atan2(arc.y1 - cy, arc.x1 - cx)
++    const ecart = (a: number, b: number) => (((arc.cw ? a - b : b - a) % TOUR) + TOUR) % TOUR
++    const balayage = ecart(debut, fin) || TOUR
++    for (let n = 0; n < 4; n++) {
++      const angle = n * Math.PI / 2
++      if (ecart(debut, angle) > balayage) continue
++      for (const e of [trace, tout]) ajouter(e, cx + Math.cos(angle) * r, cy + Math.sin(angle) * r, arc.z1)
++    }
++  }
++  return { trace, tout }
++}
++
++const mesures = new WeakMap<GCodeModel, ReturnType<typeof mesurer>>()
++function mesure(model: GCodeModel) {
++  let m = mesures.get(model)
++  if (!m) mesures.set(model, m = mesurer(model))
++  return m
++}
++
++/** Ce que le programme dépasse de la zone, en phrases courtes. */
++export function sortiesDeZone(model: GCodeModel, zone: Zone | null): string[] {
++  if (!zone) return []
++  const { min, max } = mesure(model).tout
++  const sorties: string[] = []
++  for (const a of AXES) {
++    const z = zone[a]
++    if (!z) continue
++    if (min[a] < z.min - TOLERANCE_MM) sorties.push(`${a.toUpperCase()} dépasse de ${(z.min - min[a]).toFixed(1)} mm côté −`)
++    if (max[a] > z.max + TOLERANCE_MM) sorties.push(`${a.toUpperCase()} dépasse de ${(max[a] - z.max).toFixed(1)} mm côté +`)
++  }
++  return sorties
++}
++
++export function VerificationProgramme({ model, origineFaite }: { model: GCodeModel; origineFaite: boolean }) {
++  const units = useMachineStore(s => s.units)
++  const reglages = useMachineStore(s => s.controllerSettings)
++  const wco = useMachineStore(s => s.status.wco)
++  const { trace, tout } = mesure(model)
++  const duree = useMemo(() => buildJobTimingEstimate(model, reglages)?.totalSeconds, [model, reglages])
++  const sorties = sortiesDeZone(model, zoneMachine(reglages, wco, origineFaite))
++  const mm = (v: number, decimales: number) => (units === 'in' ? v / MM_PER_INCH : v).toFixed(units === 'in' ? 3 : decimales)
++  const ligne = (nom: string, valeur: string) => <div><dt className="text-xs text-text-muted">{nom}</dt><dd className="font-mono text-base tabular-nums">{valeur}</dd></div>
++
++  return (
++    <section aria-label="Vérification du programme" className="rounded border border-border bg-elevated px-3 py-2">
++      <dl className="flex flex-wrap justify-between gap-x-3 gap-y-1">
++        {ligne(`Taille (${units})`, trace.max.x >= trace.min.x ? `${mm(trace.max.x - trace.min.x, 1)} × ${mm(trace.max.y - trace.min.y, 1)}` : 'aucun tracé')}
++        {ligne(`Z le plus bas`, Number.isFinite(tout.min.z) ? mm(tout.min.z, 2) : 'aucun')}
++        {ligne('Durée', duree ? formatRuntime(duree) : 'inconnue')}
++      </dl>
++      {sorties.length > 0 && <p role="alert" className="mt-1 text-sm text-danger">Sort de la zone de la machine : {sorties.join(', ')}.</p>}
++      {!origineFaite && <p className="mt-1 text-xs text-text-muted">Limites de la machine pas vérifiées : il faut d'abord la prise d'origine, donc les capteurs.</p>}
++    </section>
++  )
++}
+diff --git a/src/components/ZerosPrecedents.tsx b/src/components/ZerosPrecedents.tsx
+new file mode 100644
+index 0000000..e651c97
+--- /dev/null
++++ b/src/components/ZerosPrecedents.tsx
+@@ -0,0 +1,107 @@
++import { useEffect, useRef, useState } from 'react'
++import { History, X } from 'lucide-react'
++import { useMachineStore } from '../store'
++import { formatAxisCoord } from '../lib/units'
++import { AXES, estPerime, relireZeros, reprendreZero, useZeros, type Axe, type ZeroPrecedent } from '../lib/zerosPrecedents'
++
++const CHOIX: Array<{ nom: string; axes: readonly Axe[] }> = [
++  { nom: 'X/Y', axes: ['x', 'y'] },
++  { nom: 'Z', axes: ['z'] },
++  { nom: 'Tout', axes: AXES },
++]
++
++function dateCourte(quand: number) {
++  const d = new Date(quand)
++  const heure = d.toLocaleTimeString('fr-CH', { hour: '2-digit', minute: '2-digit' })
++  return d.toDateString() === new Date().toDateString()
++    ? `Remplacé aujourd'hui à ${heure}`
++    : `Remplacé le ${d.toLocaleDateString('fr-CH', { day: 'numeric', month: 'long' })} à ${heure}`
++}
++
++export function BoutonZerosPrecedents() {
++  const [ouvert, setOuvert] = useState(false)
++  return <>
++    <button className="btn btn-ghost min-h-[48px] gap-2 justify-center text-base w-full" onClick={() => setOuvert(true)}>
++      <History size={18} className="shrink-0" /> Zéros précédents
++    </button>
++    {ouvert && <Fenetre fermer={() => setOuvert(false)} />}
++  </>
++}
++
++function Fenetre({ fermer }: { fermer: () => void }) {
++  const dialogue = useRef<HTMLDialogElement>(null)
++  const zeros = useZeros()
++  const pret = useMachineStore(s => s.connected && s.status.state === 'Idle')
++  const units = useMachineStore(s => s.units)
++  const [occupe, setOccupe] = useState(false)
++  const [message, setMessage] = useState<{ texte: string; ok: boolean } | null>(null)
++
++  useEffect(() => {
++    const d = dialogue.current!
++    d.showModal()
++    void relireZeros()
++    return () => d.close()
++  }, [])
++
++  async function reprendre(z: ZeroPrecedent, nom: string, axes: readonly Axe[]) {
++    const quoi = nom === 'Tout' ? 'X, Y et Z' : nom
++    const fraise = axes.includes('z') ? '\n- la fraise (ou le stylo) n\'a pas été changée.' : ''
++    if (!window.confirm(`Reprendre ${quoi} de ce zéro ?\n\nLa machine ne bouge pas.\n\nC'est juste seulement si, depuis ce zéro :\n- rien n'a été poussé à la main, moteurs coupés ;${fraise}`.replace(/ ;$/, '.'))) return
++    setOccupe(true)
++    setMessage(null)
++    const erreur = await reprendreZero(z, axes)
++    setMessage(erreur ? { texte: erreur, ok: false } : { texte: `C'est fait : ${quoi} repris.`, ok: true })
++    setOccupe(false)
++  }
++
++  const actuel = zeros.connus.G54
++  const actuelPerime = zeros.session !== null && !!actuel && AXES.some(a => actuel.sessions[a] !== null && estPerime(actuel, [a], zeros))
++
++  return (
++    <dialog ref={dialogue} aria-labelledby="titre-zeros"
++      onCancel={e => { e.preventDefault(); fermer() }}
++      onClick={e => { if (e.target === e.currentTarget) fermer() }}
++      className="m-auto w-[calc(100%-2rem)] max-w-md max-h-[calc(100svh-2rem)] overflow-y-auto rounded-xl border border-border bg-surface p-4 text-text-primary shadow-2xl backdrop:bg-black/60">
++      <div className="flex items-center justify-between gap-2 mb-2">
++        <h2 id="titre-zeros" className="text-lg font-semibold">Zéros précédents</h2>
++        <button className="btn btn-ghost h-11 w-11 p-0" onClick={fermer} aria-label="Fermer les zéros précédents"><X size={20} /></button>
++      </div>
++      {message && <p role="status" className={`mb-3 text-sm ${message.ok ? 'text-ok' : 'text-danger'}`}>{message.texte}</p>}
++      {actuelPerime && <p className="mb-3 text-sm text-warn">La carte a redémarré ou perdu sa position. Le zéro actuel est aussi à refaire, si ce n'est pas déjà fait.</p>}
++      {!pret && <p className="mb-3 text-sm text-warn">La machine doit être connectée et à l'arrêt.</p>}
++      {zeros.entrees.length === 0 && <p className="text-sm text-text-muted">Aucun pour l'instant. L'ancien zéro s'ajoute ici à chaque changement.</p>}
++      <ul className="flex flex-col gap-2">
++        {zeros.entrees.map(z => {
++          const present = zeros.connus[z.wcs]
++          const perimes = AXES.filter(a => estPerime(z, [a], zeros))
++          const perime = perimes.length === 3
++          const inconnu = zeros.session === null || zeros.aRenouveler
++          return (
++            <li key={`${z.wcs}-${z.quand}`} className={`rounded border border-border bg-elevated p-3 ${perime ? 'opacity-60' : ''}`}>
++              <div className="flex justify-between gap-2 text-base">
++                <span>{dateCourte(z.quand)}{z.wcs !== 'G54' && ` (${z.wcs})`}</span>
++                {perime && <span className="text-warn">{inconnu ? 'À vérifier' : 'Périmé'}</span>}
++              </div>
++              {!perime && present && <>
++                <p className="mt-1 text-sm text-text-muted">Par rapport au zéro actuel ({units}) :</p>
++                <p className="font-mono text-sm tabular-nums">
++                  {AXES.map(a => `${a.toUpperCase()} ${formatAxisCoord(z[a] - present[a], a.toUpperCase(), units).trim()}`).join('   ')}
++                </p>
++                {perimes.length > 0 && <p className="text-sm text-warn">{perimes.map(a => a.toUpperCase()).join(' et ')} périmé{perimes.length > 1 && 's'}</p>}
++                <div className="mt-2 grid grid-cols-3 gap-2">
++                  {CHOIX.map(({ nom, axes }) => (
++                    <button key={nom} className="btn btn-ghost min-h-[48px] justify-center text-base"
++                      disabled={!pret || occupe || estPerime(z, axes, zeros) || axes.every(a => Math.abs(z[a] - present[a]) < 0.0006)}
++                      onClick={() => reprendre(z, nom, axes)}>{nom}</button>
++                  ))}
++                </div>
++              </>}
++            </li>
++          )
++        })}
++      </ul>
++      {zeros.entrees.some(z => estPerime(z, AXES, zeros)) && !zeros.aRenouveler && zeros.session !== null &&
++        <p className="mt-3 text-sm text-text-muted">Périmé : la carte a redémarré ou perdu sa position depuis.</p>}
++    </dialog>
++  )
++}
+diff --git a/src/icons.tsx b/src/icons.tsx
+index de803a3..80ba37c 100644
+--- a/src/icons.tsx
++++ b/src/icons.tsx
+@@ -89,6 +89,7 @@ export const HardDrive = /*#__PURE__*/createIcon('hard-drive', [["line",{"x1":"2
+ export const Hash = /*#__PURE__*/createIcon('hash', [["line",{"x1":"4","x2":"20","y1":"9","y2":"9"}],["line",{"x1":"4","x2":"20","y1":"15","y2":"15"}],["line",{"x1":"10","x2":"8","y1":"3","y2":"21"}],["line",{"x1":"16","x2":"14","y1":"3","y2":"21"}]])
+ export const Heart = /*#__PURE__*/createIcon('heart', [["path",{"d":"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"}]])
+ export const HelpCircle = /*#__PURE__*/createIcon('help-circle', [["circle",{"cx":"12","cy":"12","r":"10"}],["path",{"d":"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"}],["path",{"d":"M12 17h.01"}]])
++export const History = /*#__PURE__*/createIcon('history', [["path",{"d":"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"}],["path",{"d":"M3 3v5h5"}],["path",{"d":"M12 7v5l4 2"}]])
+ export const Home = /*#__PURE__*/createIcon('home', [["path",{"d":"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"}],["path",{"d":"M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"}]])
+ export const Info = /*#__PURE__*/createIcon('info', [["circle",{"cx":"12","cy":"12","r":"10"}],["path",{"d":"M12 16v-4"}],["path",{"d":"M12 8h.01"}]])
+ export const LayoutDashboard = /*#__PURE__*/createIcon('layout-dashboard', [["rect",{"width":"7","height":"9","x":"3","y":"3","rx":"1"}],["rect",{"width":"7","height":"5","x":"14","y":"3","rx":"1"}],["rect",{"width":"7","height":"9","x":"14","y":"12","rx":"1"}],["rect",{"width":"7","height":"5","x":"3","y":"16","rx":"1"}]])
 diff --git a/src/index.css b/src/index.css
 index 6ebd3a7..bc98688 100644
 --- a/src/index.css
@@ -544,4 +903,309 @@ index 0000000..8225629
 +  const toutes = [...existantes, ...ajoutees]
 +  await saveMacroCfg(toutes)
 +  return toutes
++}
+diff --git a/src/lib/zerosPrecedents.ts b/src/lib/zerosPrecedents.ts
+new file mode 100644
+index 0000000..56176e5
+--- /dev/null
++++ b/src/lib/zerosPrecedents.ts
+@@ -0,0 +1,274 @@
++import { create } from 'zustand'
++import { useMachineStore } from '../store'
++import { useGCodeSenderStore } from '../store/gcodeSender'
++import { MM_PER_INCH } from './units'
++import { onLine, sendRaw, sendSilentRaw } from './ws'
++
++// Un zéro n'est qu'un décalage par rapport à la position comptée par la carte. Il ne
++// veut plus rien dire dès que ce compte repart de zéro. On pose donc sur la carte un
++// numéro qui vit en mémoire vive : il disparaît au redémarrage, même app fermée, et on
++// en change quand la position a pu être perdue. Autre numéro = ancien zéro périmé.
++const PARAM_SESSION = '_CNC_SESSION'
++const PARAM_ORIGINE = '_CNC_ORIGINE'
++const CLE = 'cnc_zeros_v1'
++const GARDES = 5
++/** Zéro X/Y puis Zéro Z juste après : un seul changement pour l'utilisateur. */
++const MEME_CHANGEMENT_MS = 5 * 60_000
++const REPONSE_MS = 3000
++const ATTENTE_MS = 300
++const ESSAI_SUIVANT_MS = 5000
++/** Alarmes après lesquelles la carte connaît encore sa position (limite logicielle, palpeur, broche, G-code). */
++const ALARMES_SANS_PERTE = new Set([2, 4, 5, 10, 17])
++
++export const AXES = ['x', 'y', 'z'] as const
++export type Axe = typeof AXES[number]
++type Point = Record<Axe, number>
++/** Numéro de la carte quand chaque axe a été mis à zéro ; null si on ne le sait pas. */
++interface Connu extends Point { sessions: Record<Axe, number | null> }
++export interface ZeroPrecedent extends Connu { wcs: string; quand: number }
++
++interface Memoire {
++  connus: Record<string, Connu>
++  entrees: ZeroPrecedent[]
++  /** La position a pu être perdue : changer de numéro dès que la carte accepte une ligne. */
++  aRenouveler: boolean
++  origineVue: boolean
++}
++
++interface EtatZeros extends Memoire {
++  /** Numéro lu sur la carte depuis la dernière connexion, sinon null. */
++  session: number | null
++  /** La prise d'origine a été faite depuis : les coordonnées machine sont vraies. */
++  origineFaite: boolean
++}
++
++function lireMemoire(): Memoire {
++  const vide: Memoire = { connus: {}, entrees: [], aRenouveler: false, origineVue: false }
++  try {
++    const lu = JSON.parse(localStorage.getItem(CLE) ?? '{}') as Partial<Memoire>
++    return { ...vide, ...lu }
++  } catch { return vide }
++}
++
++export const useZeros = create<EtatZeros>(() => ({ ...lireMemoire(), session: null, origineFaite: false }))
++
++function noter(changement: Partial<EtatZeros>) {
++  useZeros.setState(changement)
++  const { connus, entrees, aRenouveler, origineVue } = useZeros.getState()
++  try { localStorage.setItem(CLE, JSON.stringify({ connus, entrees, aRenouveler, origineVue })) } catch { /* mémoire pleine */ }
++}
++
++const pareil = (a: number, b: number) => Math.abs(a - b) < 0.0006
++const memePoint = (a: Point, b: Point) => AXES.every(x => pareil(a[x], b[x]))
++
++/** Ajoute l'ancien zéro à la liste. Exporté pour les essais. */
++export function ajouterPrecedent(entrees: ZeroPrecedent[], ancien: ZeroPrecedent, nouveau: Point): ZeroPrecedent[] {
++  const dernier = entrees.find(e => e.wcs === ancien.wcs)
++  const memeAxe = (e: ZeroPrecedent, a: Axe) => pareil(ancien[a], e[a]) && ancien.sessions[a] === e.sessions[a]
++  // Rien de perdu : chaque valeur remplacée est déjà dans la liste, ou encore en service
++  if (dernier && ancien.quand - dernier.quand < MEME_CHANGEMENT_MS
++    && AXES.every(a => memeAxe(dernier, a) || pareil(ancien[a], nouveau[a]))) return entrees
++  return [ancien, ...entrees.filter(e => e.wcs !== ancien.wcs || !AXES.every(a => memeAxe(e, a)))].slice(0, GARDES)
++}
++
++const auRepos = () => {
++  const { connected, status } = useMachineStore.getState()
++  return connected && status.state === 'Idle' && !['streaming', 'paused', 'draining'].includes(useGCodeSenderStore.getState().phase)
++}
++
++/** Envoie une question et rend ses lignes de réponse, ou null sans réponse complète. */
++function interroger(commande: string, debut: RegExp): Promise<string[] | null> {
++  return new Promise(resolve => {
++    const lignes: string[] = []
++    const fin = (r: string[] | null) => { clearTimeout(delai); resolve(r) }
++    const erreur = (l: string) => l === 'error' || l.startsWith('error:')
++    const delai = setTimeout(() => fin(null), REPONSE_MS)
++    const envoye = sendSilentRaw(commande, {
++      starts: l => debut.test(l) || erreur(l),
++      consume: l => { if (!l.startsWith('[') && !debut.test(l)) return false; lignes.push(l); return true },
++      done: l => {
++        if (l === 'ok') fin(lignes)
++        else if (erreur(l)) fin(null)
++        else return false
++        return true
++      },
++    })
++    if (!envoye) fin(null)
++  })
++}
++
++/** Prise d'origine configurée en X ou Y ; null tant que les réglages ne sont pas lus. */
++function origineConfiguree(): boolean | null {
++  const reglages = useMachineStore.getState().controllerConfigSettings
++  return reglages && reglages.some(r => /^\/?axes\/[xyz]\/homing\/mpos_mm$/i.test(r.P))
++}
++
++async function lireParametres() {
++  const lignes = await interroger('$Parameters/List', /^(Named Parameters|\[MSG:INFO: No named parameters)/i)
++  if (!lignes) return null
++  const valeur = (nom: string) => {
++    for (const l of lignes) {
++      const m = l.match(/^\[MSG:INFO:\s*(\w+) = (\d+)\]$/)
++      if (m?.[1] === nom) return Number(m[2])
++    }
++    return null
++  }
++  return { session: valeur(PARAM_SESSION), origine: valeur(PARAM_ORIGINE) }
++}
++
++/** Lit le numéro de la carte, et en pose un nouveau s'il manque ou ne vaut plus rien. */
++async function lireSession(): Promise<number | null> {
++  let p = await lireParametres()
++  if (!p) return null
++  const { aRenouveler, origineVue, session } = useZeros.getState()
++  let douteux = aRenouveler
++  if (session === null && p.session !== null && p.origine !== p.session) {
++    // Une première origine faite sans nous aurait déplacé la position sans changer le numéro
++    const configuree = origineConfiguree()
++    if (configuree === null) return null
++    douteux ||= configuree
++  }
++  if (p.session === null || douteux) {
++    // Six chiffres au plus : la carte garde ses paramètres en virgule flottante simple
++    const n = 100_000 + Math.floor(Math.random() * 900_000)
++    if (!sendRaw(`#<${PARAM_SESSION}>=${n}`)) return null
++    if (origineVue && !sendRaw(`#<${PARAM_ORIGINE}>=${n}`)) return null
++    p = await lireParametres()
++    if (p?.session !== n) return null
++    noter({ aRenouveler: false, origineVue: false })
++  }
++  const origineFaite = p.origine === p.session
++  if (useZeros.getState().session !== p.session || useZeros.getState().origineFaite !== origineFaite) {
++    useZeros.setState({ session: p.session, origineFaite })
++  }
++  return p.session
++}
++
++async function lireZeros(): Promise<Record<string, Point> | null> {
++  const lignes = await interroger('$#', /^\[G54:/)
++  if (!lignes) return null
++  const echelle = useMachineStore.getState().controllerSettings.reportInches ? MM_PER_INCH : 1
++  const zeros: Record<string, Point> = {}
++  for (const l of lignes) {
++    const m = l.match(/^\[(G5[4-9]):(-?[\d.]+),(-?[\d.]+),(-?[\d.]+)/)
++    if (m) zeros[m[1]] = { x: Number(m[2]) * echelle, y: Number(m[3]) * echelle, z: Number(m[4]) * echelle }
++  }
++  return zeros.G54 ? zeros : null
++}
++
++async function comparer(): Promise<boolean> {
++  const session = await lireSession()
++  if (session === null) return false
++  const zeros = await lireZeros()
++  if (!zeros) return false
++  const { connus } = useZeros.getState()
++  let { entrees } = useZeros.getState()
++  const suite = { ...connus }
++  for (const [wcs, z] of Object.entries(zeros)) {
++    const avant = connus[wcs]
++    if (avant && memePoint(avant, z)) continue
++    if (avant) entrees = ajouterPrecedent(entrees, { ...avant, wcs, quand: Date.now() }, z)
++    // Première lecture : ce zéro a peut-être été fait avant un redémarrage
++    const pour = (a: Axe) => !avant ? null : pareil(avant[a], z[a]) ? avant.sessions[a] : session
++    suite[wcs] = { ...z, sessions: { x: pour('x'), y: pour('y'), z: pour('z') } }
++  }
++  noter({ connus: suite, entrees })
++  return true
++}
++
++// Une seule lecture à la fois : les réponses de la carte arrivent dans l'ordre des questions
++let enCours: Promise<unknown> = Promise.resolve()
++function aLaSuite<T>(f: () => Promise<T>): Promise<T> {
++  const r = enCours.then(f)
++  enCours = r.catch(() => undefined)
++  return r
++}
++
++export const relireZeros = () => aLaSuite(async () => auRepos() && comparer())
++
++/** Vrai si un des axes demandés ne vaut plus rien, ou si on n'en est pas sûr. */
++export const estPerime = (z: Connu, axes: readonly Axe[], e: Pick<EtatZeros, 'session' | 'aRenouveler'>) =>
++  e.session === null || e.aRenouveler || axes.some(a => z.sessions[a] !== e.session)
++
++/** Remet les axes demandés d'un ancien zéro. Rend un message d'erreur, ou null si c'est fait. */
++export const reprendreZero = (z: ZeroPrecedent, axes: readonly Axe[]) => aLaSuite(async (): Promise<string | null> => {
++  const refus = 'La machine doit être connectée et à l\'arrêt.'
++  if (!auRepos()) return refus
++  // Relit tout juste avant : la carte a pu redémarrer, ou le zéro changer depuis le PC
++  if (!await comparer()) return 'La carte n\'a pas répondu. Rien n\'a été changé.'
++  if (estPerime(z, axes, useZeros.getState())) return 'La carte a redémarré ou perdu sa position : ce zéro n\'est plus valable.'
++  if (!auRepos()) return refus
++  const { gcodeModes } = useMachineStore.getState().status
++  if (gcodeModes?.units !== 'G20' && gcodeModes?.units !== 'G21') return 'Unités de la carte inconnues. Réessaie dans un instant.'
++  const pouces = gcodeModes.units === 'G20'
++  const mots = axes.map(a => `${a.toUpperCase()}${pouces ? (z[a] / MM_PER_INCH).toFixed(5) : z[a].toFixed(3)}`)
++  if (!sendRaw(`G10 L2 P${Number(z.wcs.slice(1)) - 53} ${mots.join(' ')}`)) return 'La commande n\'est pas partie. Rien n\'a été changé.'
++  const verifie = await comparer()
++  const obtenu = useZeros.getState().connus[z.wcs]
++  return verifie && axes.every(a => Math.abs(obtenu[a] - z[a]) < 0.003) ? null : 'La carte n\'a pas confirmé. Vérifie le zéro avant de lancer.'
++})
++
++/** À brancher une fois : surveille les zéros et tout ce qui peut fausser la position. */
++export function surveillerZeros(): () => void {
++  let aLire = false
++  let alarmeAClasser = false
++  let minuterie: ReturnType<typeof setTimeout> | null = null
++  const positionPerdue = (origineVue: boolean) => {
++    noter({ aRenouveler: true, origineVue, origineFaite: false })
++    aLire = true
++  }
++  const programmer = (delai = ATTENTE_MS) => {
++    if (minuterie || !aLire) return
++    minuterie = setTimeout(async () => {
++      minuterie = null
++      if (!aLire || !auRepos()) return
++      aLire = false
++      if (await relireZeros()) { programmer(); return }
++      aLire = true
++      programmer(ESSAI_SUIVANT_MS)
++    }, delai)
++  }
++  const classerAlarme = (code: number | undefined, finie: boolean) => {
++    if (!alarmeAClasser || (code == null && !finie)) return
++    alarmeAClasser = false
++    if (code == null || !ALARMES_SANS_PERTE.has(code)) positionPerdue(false)
++  }
++
++  const avant = useMachineStore.getState()
++  if (avant.connected) aLire = true
++  if (avant.status.state === 'Alarm') { alarmeAClasser = true; classerAlarme(avant.status.alarmCode, false) }
++  programmer()
++
++  const finMachine = useMachineStore.subscribe((s, p) => {
++    if (s.connected !== p.connected) {
++      // Plus de nouvelles de la carte : elle a pu redémarrer, on redemande le numéro
++      useZeros.setState({ session: null, origineFaite: false })
++      aLire = s.connected
++    }
++    const etat = s.status.state
++    if (etat !== p.status.state) {
++      if (etat === 'Alarm') alarmeAClasser = true
++      else if (p.status.state === 'Alarm') classerAlarme(p.status.alarmCode, true)
++      // La première origine change la position comptée ; les suivantes la retrouvent
++      if (!useZeros.getState().origineFaite) {
++        if (etat === 'Home') positionPerdue(false)
++        if (p.status.state === 'Home' && etat === 'Idle') positionPerdue(true)
++      }
++    }
++    if (etat === 'Alarm') classerAlarme(s.status.alarmCode, false)
++    const w = s.status.wco, v = p.status.wco
++    if (w !== v && !AXES.every(a => pareil(w[a], v[a]))) aLire = true
++    if (aLire && auRepos()) programmer()
++  })
++  const finLignes = onLine(l => {
++    if (!l.startsWith('Grbl ')) return
++    useZeros.setState({ session: null, origineFaite: false })
++    aLire = true
++    programmer()
++  })
++  return () => {
++    finMachine()
++    finLignes()
++    if (minuterie) clearTimeout(minuterie)
++  }
++}
+diff --git a/src/lib/zoneMachine.ts b/src/lib/zoneMachine.ts
+new file mode 100644
+index 0000000..1f0087f
+--- /dev/null
++++ b/src/lib/zoneMachine.ts
+@@ -0,0 +1,19 @@
++import type { ControllerSettings, Position } from '../types'
++
++export interface Zone { x?: Plage; y?: Plage; z?: Plage }
++interface Plage { min: number; max: number }
++
++/**
++ * Zone de travail dans les coordonnées de la pièce, d'après les courses de la carte.
++ * Sans prise d'origine, la carte ne sait pas où se trouve la machine : pas de zone.
++ */
++export function zoneMachine(r: ControllerSettings, wco: Position, origineFaite: boolean): Zone | null {
++  if (!origineFaite) return null
++  const plage = (min: number | undefined, max: number | undefined, decalage: number) =>
++    min == null || max == null ? undefined : { min: min - decalage, max: max - decalage }
++  return {
++    x: plage(r.machineMinX, r.machineMaxX, wco.x),
++    y: plage(r.machineMinY, r.machineMaxY, wco.y),
++    z: plage(r.machineMinZ, r.machineMaxZ, wco.z),
++  }
 +}

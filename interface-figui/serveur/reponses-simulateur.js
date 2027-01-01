@@ -20,9 +20,11 @@ function esp400() {
     reglage(`/axes/${a}/max_rate_mm_per_min`, RAPIDE[a]),
     reglage(`/axes/${a}/acceleration_mm_per_sec2`, ACCELERATION[a]),
     reglage(`/axes/${a}/max_travel_mm`, course(a)),
-    ouiNon(`/axes/${a}/soft_limits`, true),
-    ouiNon(`/axes/${a}/homing/positive_direction`, true),
-    reglage(`/axes/${a}/homing/mpos_mm`, COURSE[a][1]),
+    ouiNon(`/axes/${a}/soft_limits`, !process.env.SIM_SANS_ORIGINE),
+    ...(process.env.SIM_SANS_ORIGINE ? [] : [
+      ouiNon(`/axes/${a}/homing/positive_direction`, true),
+      reglage(`/axes/${a}/homing/mpos_mm`, COURSE[a][1]),
+    ]),
   ]);
   return JSON.stringify({ EEPROM: liste });
 }
