@@ -1,6 +1,6 @@
 """Fusion : dessine le porte-stylo léger, une seule pièce imprimée à plat, sans ressort.
 
-Deux lames fines relient la platine (vissée sur MP-014) au chariot (qui porte le stylo).
+Deux lames fines relient le montant (vissé sur MP-014) au chariot (qui porte le stylo).
 Elles plient et laissent le stylo monter de quelques mm : ce sont elles, le ressort.
 
 Utilitaires > Compléments > Scripts et compléments (Maj+S) > « + » > Script existant :
@@ -8,36 +8,35 @@ choisir le dossier fusion_porte_stylo_leger, puis Exécuter. Le script ouvre un 
 Ensuite : Modifier > Modifier les paramètres.
 
 Repère : Z en haut, z = 0 au bas de MP-014, x = 0 au milieu de MP-014,
-y = 0 à l'avant (côté posé sur le plateau de l'imprimante), MP-014 en y = prof_platine.
+y = 0 à l'avant (côté du V), MP-014 en y = prof (côté posé sur le plateau de l'imprimante).
 """
 import adsk.core, adsk.fusion, traceback
 
 # (nom, expression, commentaire)
 PARAMETRES = [
-    ("lame_ep", "1.2 mm", "RÉGLAGE : épaisseur des lames (plus fin = plus souple)"),
-    ("lame_long", "50 mm", "RÉGLAGE : longueur des lames (plus long = plus souple)"),
-    ("descente", "62 mm", "RÉGLAGE : bas du chariot sous le bas de MP-014"),
+    ("lame_ep", "0.9 mm", "RÉGLAGE : épaisseur des lames (plus fin = plus souple)"),
+    ("lame_long", "45 mm", "RÉGLAGE : longueur des lames (plus long = plus souple)"),
+    ("descente", "58 mm", "RÉGLAGE : bas du chariot sous le bas de MP-014"),
     ("collier", "5.5 mm", "RÉGLAGE : largeur du passage des colliers de serrage"),
-    ("prof_platine", "16 mm", "épaisseur de la platine"),
-    ("prof", "13 mm", "épaisseur des lames et du chariot (3 mm libres derrière)"),
-    ("lame_ecart", "40 mm", "distance entre les deux lames"),
-    ("chariot_h", "51 mm", "hauteur du chariot"),
-    ("chariot_l", "22 mm", "largeur du chariot"),
-    ("v_prof", "7 mm", "profondeur du V à 90° (stylos de 7 à 18 mm)"),
+    ("tete_d", "9 mm", "RÉGLAGE : diamètre libre autour des têtes M3 de MP-014 (rondelle M3 = 7)"),
+    ("prof", "11 mm", "épaisseur de toute la pièce (fixée par les vis M6×20 : ne pas réduire)"),
+    ("lame_ecart", "34 mm", "distance entre les deux lames"),
+    ("chariot_h", "44 mm", "hauteur du chariot"),
+    ("chariot_l", "16 mm", "largeur du chariot"),
+    ("v_prof", "5.5 mm", "profondeur du V à 90° (stylos de 5 à 15 mm)"),
     ("x_vis", "-47.5 mm", "colonne de trous M6 de MP-014"),
     ("z_vis", "9 mm", "premier trou M6 au-dessus du bas de MP-014"),
     ("pas_vis", "35 mm", "écart des trous M6"),
-    ("tete_d", "9 mm", "RÉGLAGE : diamètre libre autour des têtes M3 de MP-014 (rondelle M3 = 7)"),
-    ("tete_prof", "4.5 mm", "RÉGLAGE : place pour les têtes M3 (tête 3 + rondelle 0,5 + 1 de marge)"),
-    ("x_m3", "-53.6 mm", "colonne de vis M3 de MP-014 sous la platine"),
+    ("patte_d", "14 mm", "diamètre des pattes autour des trous M6"),
+    ("x_m3", "-53.6 mm", "colonne de vis M3 de MP-014 à éviter"),
     ("z_m3", "15 mm", "première vis M3 au-dessus du bas de MP-014"),
     ("pas_m3", "20 mm", "écart des deux vis M3"),
-    ("x_gauche", "x_vis - 9.5 mm", "bord gauche de la platine"),
-    ("x_lame", "x_vis + 9 mm", "départ des lames"),
+    ("x_gauche", "x_m3 + tete_d / 2 + 0.1 mm", "bord gauche du montant, à droite des têtes M3"),
+    ("x_lame", "x_gauche + 12 mm", "bord droit du montant, départ des lames"),
     ("x_chariot", "x_lame + lame_long", "bord gauche du chariot"),
     ("x_stylo", "x_chariot + chariot_l / 2", "axe du stylo"),
     ("z_bas", "-descente", "bas de la pièce"),
-    ("z_haut", "z_vis + pas_vis + 9 mm", "haut de la platine"),
+    ("z_haut", "z_vis + pas_vis + patte_d / 2", "haut du montant"),
     ("z_milieu", "z_bas + chariot_h / 2", "milieu du chariot"),
 ]
 
@@ -179,8 +178,11 @@ def rect(u0, u1, v0, v1):
 
 
 def dessiner(a, avertir):
-    a.esquisse("xz", "Platine", [rect("x_gauche", "x_lame", "z_bas", "z_haut")])
-    a.extruder("Platine", NOUVEAU, "0", "prof_platine")
+    a.esquisse("xz", "Montant", [rect("x_gauche", "x_lame", "z_bas", "z_haut")])
+    a.extruder("Montant", NOUVEAU, "0", "prof")
+    trous = [("x_vis", "z_vis"), ("x_vis", "z_vis + pas_vis")]
+    a.esquisse("xz", "Pattes des vis M6", cercles=[(x, z, "patte_d") for x, z in trous])
+    a.extruder("Pattes des vis M6", JOINT, "0", "prof")
 
     coins = []
     for nom, signe in (("Lame du bas", "-"), ("Lame du haut", "+")):
@@ -199,20 +201,18 @@ def dessiner(a, avertir):
 
     a.esquisse("xy", "V du stylo", [[("x_stylo - v_prof - 1 mm", "-1 mm"), ("x_stylo + v_prof + 1 mm", "-1 mm"), ("x_stylo", "v_prof")]])
     a.extruder("V du stylo", COUPE, "z_bas - 1 mm", "z_bas + chariot_h + 1 mm")
-    for nom, z in (("Passage du collier du bas", "z_milieu - 11 mm"), ("Passage du collier du haut", "z_milieu + 11 mm")):
-        a.esquisse("xz", nom, [rect("x_chariot - 1 mm", "x_chariot + chariot_l + 1 mm", z + " - collier / 2", z + " + collier / 2")])
-        a.extruder(nom, COUPE, "prof - 1.6 mm", "prof + 1 mm")
+    for nom, z in (("Passage du collier du bas", "z_milieu - 9 mm"), ("Passage du collier du haut", "z_milieu + 9 mm")):
+        # fond en toit à 45° : aucun plafond plat, donc aucun support à l'impression
+        bas, haut = z + " - collier / 2", z + " + collier / 2"
+        a.esquisse("yz", nom, [[("prof + 1 mm", bas), ("prof + 1 mm", haut), ("prof - 1.4 mm", haut),
+                   ("prof - 1.4 mm - collier / 2", z), ("prof - 1.4 mm", bas)]])
+        a.extruder(nom, COUPE, "x_chariot - 1 mm", "x_chariot + chariot_l + 1 mm")
 
-    # Une peau de 0,3 mm reste entre les deux perçages : elle s'imprime en pont, la vis la perce.
-    trous = [("x_vis", "z_vis"), ("x_vis", "z_vis + pas_vis")]
-    a.esquisse("xz", "Logements des têtes M6", cercles=[(x, z, "13.5 mm") for x, z in trous])
-    a.extruder("Logements des têtes M6", COUPE, "-1 mm", "prof_platine - 11 mm")
     a.esquisse("xz", "Trous M6", cercles=[(x, z, "6.6 mm") for x, z in trous])
-    a.extruder("Trous M6", COUPE, "prof_platine - 10.7 mm", "prof_platine + 1 mm")
-
+    a.extruder("Trous M6", COUPE, "-1 mm", "prof + 1 mm")
     # Les vis M3 des patins Z ont des têtes cylindriques qui dépassent devant MP-014.
     a.esquisse("xz", "Dégagements des têtes M3", cercles=[("x_m3", "z_m3", "tete_d"), ("x_m3", "z_m3 + pas_m3", "tete_d")])
-    a.extruder("Dégagements des têtes M3", COUPE, "prof_platine - tete_prof", "prof_platine + 1 mm")
+    a.extruder("Dégagements des têtes M3", COUPE, "-1 mm", "prof + 1 mm")
 
 
 def run(context):
