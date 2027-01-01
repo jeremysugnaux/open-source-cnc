@@ -6,7 +6,7 @@ Vérifie que le portique est d'équerre (X perpendiculaire à Y) et que les cote
 
 Bleu : tracé par la machine. Les cotes et les diagonales en tirets sont seulement des repères de mesure, elles ne sont pas tracées.
 
-Mêmes conventions que `stylo_bonne_annee_tania` (PR #70) : A4 en paysage, zéro XY au coin avant gauche, Z0 pointe au contact, tracé Z −2, levée Z +5, fin Z +20, 800 mm/min. Durée : environ 5 min. Avant = la face du portique qui porte la broche.
+Mêmes conventions que `stylo_bonne_annee_tania` (PR #70) : A4 en paysage, zéro XY au coin avant gauche, Z0 pointe au contact, tracé Z −2, levée Z +5, fin Z +20. **Toutes les vitesses sont dans le fichier** (aucun `G0`) : tracé 800 mm/min, déplacements stylo levé 1500, montées et descentes 300. Durée : environ 5 min. Avant = la face du portique qui porte la broche.
 
 ## Avant de lancer
 
@@ -35,7 +35,7 @@ Chiffres 2, 3 et 4 en miroir : un axe est à l'envers. Corriger cela avant de me
 - **2-4 plus longue** : côté gauche trop au fond.
 - Décalage entre les deux vis Y ≈ **3,3 × l'écart des diagonales** (vis distantes de 793 mm dans le modèle 3D). Écart de 1 mm : environ 3,3 mm.
 
-Refaire d'abord un second tracé : un écart qui change vient du stylo ou de la feuille. S'il se répète, 36 V coupé, reprendre l'équerrage du guide de montage (§ 12.4) : accouplements Y desserrés côté moteur, portique au contact des deux plaques arrière, resserrer. **Ne pas forcer une seule vis Y.** Si l'écart reste, il vient du serrage du portique sur ses chariots (§ 2.5 du guide).
+Refaire d'abord un second tracé : un écart qui change vient du stylo ou de la feuille. S'il se répète, 36 V coupé, reprendre l'équerrage du guide de montage (§ 12.4) : accouplements Y desserrés côté moteur, portique au contact des deux plaques arrière, resserrer. **Ne pas forcer une seule vis Y.** Si l'écart reste, il vient du serrage du portique sur ses chariots (§ 2.8 du guide).
 
 ## Limites
 
@@ -45,4 +45,4 @@ Refaire d'abord un second tracé : un écart qui change vient du stylo ou de la 
 
 ## Contrôles faits
 
-`sources/verifier_et_apercu.py` relit le fichier : tracé entre X 35 et 265, Y 15 et 195, aucun X ou Y négatif, aucun déplacement rapide stylo posé, arcs fermés. L'aperçu vient du G-code. Pas passé dans FluidNC simulé.
+`sources/verifier_et_apercu.py` relit le fichier : tracé entre X 35 et 265, Y 15 et 195, aucun X ou Y négatif, vitesses 800 / 1500 / 300 partout, arcs fermés. L'aperçu vient du G-code. Pas passé dans FluidNC simulé.

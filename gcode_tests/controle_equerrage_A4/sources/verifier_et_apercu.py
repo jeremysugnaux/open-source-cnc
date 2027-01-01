@@ -11,12 +11,14 @@ for n, l in enumerate((R/"controle_equerrage_A4.nc").read_text("ascii").splitlin
     assert not fin and len(l) < 80, n
     if re.fullmatch(r"\([^()]*\)", l) or l in ("G21 G17 G90 G94", "G54"): continue
     if l == "M30": fin = True; continue
-    m = re.fullmatch(r"G([013])((?: [XYZIJF]-?\d+(?:\.\d+)?)+)", l); assert m, (n, l)
+    m = re.fullmatch(r"G([13])((?: [XYZIJF]-?\d+(?:\.\d+)?)+)", l); assert m, (n, l)
     w = {a[0]: float(a[1:]) for a in m[2].split()}; c = m[1]; f = w.get("F", f)
     new = [w.get(a, p) for a, p in zip("XYZ", pos)]
     xy = new[:2] != pos[:2]; z = new[2] != pos[2]
     assert not (xy and z) and new[0] >= 0 and new[1] >= 0, (n, l)
-    if xy: assert zok and ((c == "0") == (pos[2] >= 5)) and (c == "0" or pos[2] == -2), (n, l)
+    leve = pos[2] >= 5
+    if xy: assert zok and (leve or pos[2] == -2) and f == (1500 if leve else 800), (n, l)
+    if z: assert f == 300, (n, l)
     zok = zok or z
     pts = [pos[:2], new[:2]]
     if c == "3":
@@ -26,11 +28,11 @@ for n, l in enumerate((R/"controle_equerrage_A4.nc").read_text("ascii").splitlin
         if a1 <= a0: a1 += 2*math.pi
         pts = [(cx+r*math.cos(a0+(a1-a0)*i/90), cy+r*math.sin(a0+(a1-a0)*i/90)) for i in range(91)]
     L = sum(math.dist(a, b) for a, b in zip(pts, pts[1:])) + abs(new[2]-pos[2])
-    v = min(f, 300) if z and c != "0" else 300 if z else 1000 if c == "0" else f
+    v = f
     t += L/v*60 + v/60/(50 if z else 100)
     if xy:
-        if c != "0": xs += [p[0] for p in pts]; ys += [p[1] for p in pts]
-        d.line([P(*p) for p in pts], fill=(20, 40, 130) if c != "0" else (240, 205, 175), width=4 if c != "0" else 1)
+        if not leve: xs += [p[0] for p in pts]; ys += [p[1] for p in pts]
+        d.line([P(*p) for p in pts], fill=(20, 40, 130) if not leve else (240, 205, 175), width=4 if not leve else 1)
     pos = new
 assert fin and pos == [0, 0, 20] and min(xs) > 10 and max(xs) < 287 and min(ys) > 10 and max(ys) < 200
 ft = ImageFont.load_default(34); rouge = (200, 30, 30); vert = (0, 120, 60)
