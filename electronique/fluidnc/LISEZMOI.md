@@ -120,6 +120,7 @@ Le bloc `10V:` est en commentaire : sans lui, `M3` ne commande rien, même si l'
 ## À savoir
 
 - `reset_pin` seul n'empêche pas de lancer l'origine arrêt d'urgence enfoncé. C'est l'alarme moteurs (36 V absent) qui la bloque : ne pas enlever `fault_pin`.
+- **`$X` ne protège pas d'un 36 V coupé** (vu en simulation, 4.0.3 et 4.1.1). Au démarrage ou après un Reset, il déverrouille même avec `F` affiché : la position à l'écran change alors que rien ne bouge. Seul `$H` reste bloqué. Toujours vérifier que `F` a disparu avant `$X`. Si l'alarme arrive machine déverrouillée, `$X` ne fait rien tant qu'on n'a pas fait Reset.
 - Après une coupure du 36 V, la position est perdue : Marche, Reset, puis `$H`.
 - Pas de carte SD : simple message au démarrage, rien n'est bloqué.
 
