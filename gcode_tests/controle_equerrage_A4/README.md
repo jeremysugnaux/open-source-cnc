@@ -6,7 +6,16 @@ Vérifie que le portique est d'équerre (X perpendiculaire à Y) et que les cote
 
 Bleu : tracé par la machine. Les cotes et les diagonales en tirets sont seulement des repères de mesure, elles ne sont pas tracées.
 
-Mêmes conventions que `stylo_bonne_annee_tania` (PR #70) : A4 en paysage, zéro XY au coin avant gauche, Z0 pointe au contact, tracé Z −2, levée Z +5, fin Z +20. **Toutes les vitesses sont dans le fichier** (aucun `G0`) : tracé 800 mm/min, déplacements stylo levé 1500, montées et descentes 300. Durée : environ 5 min. Avant = la face du portique qui porte la broche.
+Mêmes conventions que `stylo_bonne_annee_tania` (PR #70) : A4 en paysage, zéro XY au coin avant gauche, Z0 pointe au contact, tracé Z −2, levée Z +5, fin Z +20.  Avant = la face du portique qui porte la broche.
+
+**Deux fichiers, même dessin :**
+
+| Fichier | Stylo levé | Durée |
+|---|---|---|
+| `controle_equerrage_A4.nc` | `G1` à 1500 (300 en hauteur), tout est dans le fichier | ≈ 4,5 min |
+| `controle_equerrage_A4_G0.nc` | `G0`, à la vitesse maxi du yaml | ≈ 3,5 min avec 3500 en X/Y et 1500 en Z |
+
+Dans les deux, la descente reste à 300 et le tracé à 800.
 
 ## Avant de lancer
 
@@ -45,4 +54,4 @@ Refaire d'abord un second tracé : un écart qui change vient du stylo ou de la 
 
 ## Contrôles faits
 
-`sources/verifier_et_apercu.py` relit le fichier : tracé entre X 35 et 265, Y 15 et 195, aucun X ou Y négatif, vitesses 800 / 1500 / 300 partout, arcs fermés. L'aperçu vient du G-code. Pas passé dans FluidNC simulé.
+`sources/verifier_et_apercu.py` relit le fichier : tracé entre X 35 et 265, Y 15 et 195, aucun X ou Y négatif, vitesses annoncées respectées, aucun `G0` stylo posé, arcs fermés. L'aperçu vient du G-code. Pas passé dans FluidNC simulé.

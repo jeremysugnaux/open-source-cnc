@@ -1,24 +1,25 @@
 #!/usr/bin/env python3
 """Relit le .nc sans le generateur : mots permis, feuille, hauteurs, arcs, duree, puis dessine apercu.png."""
-import math, re
+import math, re, sys
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
+NOM = sys.argv[1] if len(sys.argv) > 1 else "controle_equerrage_A4.nc"
 R = Path(__file__).parent.parent; E = 6
 im = Image.new("RGB", (297*E, 210*E), "white"); d = ImageDraw.Draw(im)
 P = lambda x, y: (x*E, (210-y)*E)
 pos = [0., 0., 0.]; f = None; t = 0; fin = False; zok = False; xs = []; ys = []
-for n, l in enumerate((R/"controle_equerrage_A4.nc").read_text("ascii").splitlines(), 1):
+for n, l in enumerate((R/NOM).read_text("ascii").splitlines(), 1):
     assert not fin and len(l) < 80, n
     if re.fullmatch(r"\([^()]*\)", l) or l in ("G21 G17 G90 G94", "G54"): continue
     if l == "M30": fin = True; continue
-    m = re.fullmatch(r"G([13])((?: [XYZIJF]-?\d+(?:\.\d+)?)+)", l); assert m, (n, l)
+    m = re.fullmatch(r"G([013])((?: [XYZIJF]-?\d+(?:\.\d+)?)+)", l); assert m, (n, l)
     w = {a[0]: float(a[1:]) for a in m[2].split()}; c = m[1]; f = w.get("F", f)
     new = [w.get(a, p) for a, p in zip("XYZ", pos)]
     xy = new[:2] != pos[:2]; z = new[2] != pos[2]
     assert not (xy and z) and new[0] >= 0 and new[1] >= 0, (n, l)
     leve = pos[2] >= 5
-    if xy: assert zok and (leve or pos[2] == -2) and f == (1500 if leve else 800), (n, l)
-    if z: assert f == 300, (n, l)
+    if xy: assert zok and (leve or pos[2] == -2) and (leve if c == "0" else f == (1500 if leve else 800)), (n, l)
+    if z: assert new[2] > pos[2] if c == "0" else f == 300, (n, l)
     zok = zok or z
     pts = [pos[:2], new[:2]]
     if c == "3":
@@ -28,7 +29,7 @@ for n, l in enumerate((R/"controle_equerrage_A4.nc").read_text("ascii").splitlin
         if a1 <= a0: a1 += 2*math.pi
         pts = [(cx+r*math.cos(a0+(a1-a0)*i/90), cy+r*math.sin(a0+(a1-a0)*i/90)) for i in range(91)]
     L = sum(math.dist(a, b) for a, b in zip(pts, pts[1:])) + abs(new[2]-pos[2])
-    v = f
+    v = f if c != "0" else 1500 if z else 3500   # G0 : maxi du yaml de jeje
     t += L/v*60 + v/60/(50 if z else 100)
     if xy:
         if not leve: xs += [p[0] for p in pts]; ys += [p[1] for p in pts]

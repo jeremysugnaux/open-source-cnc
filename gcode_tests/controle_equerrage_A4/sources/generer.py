@@ -48,3 +48,12 @@ g.append("(6. Retour sur le coin 1 : doit retomber sur le meme trait)")
 trait([(X0-D, Y0), (X0+15, Y0)]); trait([(X0, Y0-D), (X0, Y0+15)])
 g += [f"G1 Z{FIN} F{FZ}", f"G1 X0 Y0 F{FD}", "M30"]
 (Path(__file__).parent.parent / "controle_equerrage_A4.nc").write_text("\n".join(g) + "\n", "ascii")
+
+# Variante G0 : stylo leve a la vitesse maxi du yaml ; descente et trace restent en G1
+import re
+g0 = []
+for l in g:
+    if l.startswith("G1") and (l.endswith(f"F{FD}") or l in (f"G1 Z{LEVE} F{FZ}", f"G1 Z{FIN} F{FZ}")):
+        l = re.sub(r" F\d+$", "", "G0" + l[2:])
+    g0.append(l.replace("deplacement F1500, hauteur F300. Aucun G0", "descente F300, stylo leve en G0"))
+(Path(__file__).parent.parent / "controle_equerrage_A4_G0.nc").write_text("\n".join(g0) + "\n", "ascii")
