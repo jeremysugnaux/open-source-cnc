@@ -13,6 +13,7 @@ Ce fork ajoute tout ce qui a servi à préparer ma machine (le reste du README e
 | [`interface/`](interface/) | **Interface web de contrôle maison** (JavaScript + Node.js) avec simulateur FluidNC intégré et palpage guidé : lancer `interface/demarrer.bat` sur Windows |
 | [`outillage/`](outillage/) | Fraises, forets, pinces ER20 : analyse de cncfraises.fr, liste d'achat de départ, paramètres de coupe (paramCoupe), conversion des bibliothèques Fusion 360 vers l'interface |
 | [`gcode_tests/`](gcode_tests/) | G-codes de test pour gSender / CNCjs : essai à vide et usinage léger |
+| [`gcode_tests/stylo_bonne_annee_tania/`](gcode_tests/stylo_bonne_annee_tania/) | « Bonne année Tania » au stylo sur une feuille A4 |
 
 ---
 
