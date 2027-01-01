@@ -4,7 +4,10 @@ L'arrêt d'urgence S0 quitte le boîtier de commande et retourne dans son boîti
 
 ![Étape 1](branchement_etape_1.png)
 
+- [Boîtier de commande seul, pour le téléphone](boitier_commande_etape_1.png)
 - [Schéma simplifié](schema_au_separe.png) · [branchement complet, objets réels](branchement_complet.png) · [plus tard, avec un 2e AU](schema_au_separe_avec_2e_AU.png)
+
+Sur les dessins : étiquette blanche arrondie « fil N » = numéro imprimé sur le fil ; rectangle bleu « borne N » = vis du bouton ou de K1. Les deux numéros ne correspondent pas : **fil 2 sur borne 3, fil 3 sur borne 4**.
 
 ## Câble de l'AU
 
@@ -48,6 +51,7 @@ Ce qui change par rapport à la rév. N : le +24 V n'entre plus dans le boîtier
 | X3:2 et K1:13 | rien | bip |
 | X3:2 et K1:13 | AU enfoncé | silence |
 | X3:2 et K1:13 | AU relâché, rouge appuyé | silence |
+| K1:13 et K1:14 | rien | silence (un bip : fil 3 sur la mauvaise borne, K1 collerait seul) |
 | K1:13 et K1:14 | vert appuyé | bip |
 | gris (prise GPIO 36 débranchée) et K1:23 | rien, puis AU enfoncé | bip, puis silence |
 
@@ -81,4 +85,4 @@ Prendre un modèle dont les contacts se fixent **derrière le bouton**, comme le
 
 ## Sources
 
-[Boîtiers Pizzato ES](https://cdn.i-pulse.nl/isotron/production/products/636/datasheet-pizzato-es.pdf) · [bloc E2](https://wolfautomation.com/content/pizzato-e2c-single-contactblck-techdata.pdf) · K1 : photo de l'armoire et [fiche Finder 22.32](https://uk.rs-online.com/web/p/contactors/7892708). Images : `python3 sources/schema_au_separe.py .` et `python3 sources/dessin_physique.py .` (SVG), puis export PNG.
+[Boîtiers Pizzato ES](https://cdn.i-pulse.nl/isotron/production/products/636/datasheet-pizzato-es.pdf) · [bloc E2](https://wolfautomation.com/content/pizzato-e2c-single-contactblck-techdata.pdf) · K1 : photo de l'armoire et [fiche Finder 22.32](https://uk.rs-online.com/web/p/contactors/7892708). Images : `python3 sources/schema_au_separe.py .`, `python3 sources/dessin_physique.py .` et `python3 sources/boitier_commande.py .` (SVG), puis export PNG.

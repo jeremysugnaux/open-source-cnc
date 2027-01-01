@@ -20,10 +20,14 @@ def make(only1):
         if only1 and step and step > 1: o.append('<g opacity="0.16">')
         line(p, "#222" if c != NOIR else "#000", 11); line(p, c, 7)
         if tag:
-            x, y = at; w = max(34, len(tag)*12.5+16)
-            R(x-w/2, y-17, w, 34, "#fff", "#222", 8, 2); T(x, y+7, tag, 20, 1, "#111", "middle")
+            x, y = at; tag = "fil " + tag; w = len(tag)*14.5+18
+            R(x-w/2, y-20, w, 40, "#fff", "#222", 20, 3); T(x, y+8, tag, 24, 1, "#111", "middle")
         if only1 and step and step > 1: o.append('</g>')
     def gaine(p, c): line(p, "#333", 40); line(p, c, 34)
+    def borne(x, y, n, a="start"):
+        """étiquette de borne : carré bleu, jamais confondu avec un fil (étiquette blanche arrondie)"""
+        w = 84 + 15*len(n); x0 = x if a == "start" else x-w/2
+        R(x0, y-17, w, 34, "#1565c0", "#0d3c78", 0, 2); T(x0+w/2, y+8, f"borne {n}", 21, 1, "#fff", "middle")
     def vis(x, y, n, dx=0, dy=0, a="middle", z=22, c="#111"):
         C(x, y, 13, "#dfe3e6"); line([(x-7, y-7), (x+7, y+7)], "#555", 3)
         if n: T(x+dx, y+dy, n, z, 1, c, a)
@@ -59,7 +63,7 @@ def make(only1):
     gaine([(1475, 980), (1318, 980)], "#9e9e9e"); R(1450, 950, 44, 60, "#37474f", "#111", 8); R(1358, 950, 44, 60, "#37474f", "#111", 8)
     T(60, 1050, "Câble GRIS 5 × 0,34", 24, 1); T(60, 1080, "fils de couleur, environ 3,5 m", 20)
     T(60, 1110, "tresse : coupée et isolée ici,", 20); T(60, 1136, "à la terre (PE) dans l'armoire", 20)
-    T(1470, 1362, "Câble 18G0,5", 24, 1); T(1470, 1392, "fils noirs numérotés", 20)
+    T(1470, 1362, "Câble 18G0,5", 24, 1); T(1470, 1394, "fils noirs numérotés", 20)
 
     # X3
     T(640, 232, "Bornier X3", 24, 1)
@@ -70,7 +74,7 @@ def make(only1):
     # K1
     R(840, 560, 140, 380, "#e9ebec", "#455a64", 8, 4); R(985, 560, 84, 380, "#e9ebec", "#455a64", 8, 4)
     T(862, 690, "K1", 34, 1); T(862, 718, "Finder", 19); T(862, 742, "22.32", 19); T(1027, 745, "022.33", 19, 0, a="middle")
-    vis(866, 620, "A1", 0, -22); vis(866, 888, "A2", 34, 8)
+    vis(866, 620, ""); borne(846, 586, "A1"); vis(866, 888, ""); borne(846, 850, "A2")
 
     # PiBot (carte SD à gauche, comme montée dans l'armoire)
     R(600, 1180, 700, 270, "#22262b", "#000", 12, 4); R(622, 1262, 100, 80, "#c9ccd0", "#888", 6, 2); T(672, 1309, "carte SD", 19, 1, a="middle")
@@ -85,30 +89,32 @@ def make(only1):
 
     # boîtier jaune : blocs
     for x, a, b, k in ((90, "11", "12", 1), (240, "21", "22", 2)):
-        f = fade(k); R(x, 340, 120, 190, "#eceff1", "#455a64", 8, 4)
-        T(x+60, 430, "contact", 20, 1, a="middle"); T(x+60, 456, str(k), 24, 1, a="middle")
-        vis(x+60, 370, a, 34, 8); vis(x+60, 500, b, 34, 8); end(f)
+        f = fade(k); R(x, 306, 120, 226, "#eceff1", "#455a64", 8, 4)
+        T(x+60, 422, f"contact {k}", 19, 1, a="middle")
+        vis(x+60, 370, ""); vis(x+60, 500, ""); borne(x+60, 333, a, "middle"); borne(x+60, 462, b, "middle"); end(f)
     T(225, 290, "blocs fixés au fond", 19, 0, "#444", "middle")
 
     # boîtier de commande : 6 trous
     def bloc(x, y, a, b, name, col, step=1, dx=0):
         f = fade(step); R(x-52, y-66, 104, 132, "#37474f", "#111", 8, 4); R(x-34, y-16, 68, 32, col, "#111", 5, 2)
-        vis(x, y-44, a, 30, 8, c="#fff", z=20); vis(x, y+44, b, 30, 8, c="#fff", z=20); end(f)
+        vis(x, y-44, ""); vis(x, y+44, "")
+        if step > 1: borne(x+16, y-44, a); borne(x+16, y+44, b)
+        end(f)
     C(1700, 306, 40, "#fff", "#607d8b", 4); T(1760, 300, "trou libre : place", 19, 1, "#7a5900"); T(1760, 325, "du 2e AU plus tard", 19, 1, "#7a5900")
-    bloc(1700, 470, "3", "4", "VERT", "#2e7d32"); T(1862, 470, "VERT", 23, 1, "#2e7d32"); 
-    bloc(1700, 680, "1", "2", "ROUGE", ROUGE); T(1862, 688, "ROUGE", 23, 1, ROUGE)
+    bloc(1700, 470, "3", "4", "VERT", "#2e7d32"); T(1880, 478, "VERT", 28, 1, "#2e7d32"); 
+    bloc(1700, 680, "1", "2", "ROUGE", ROUGE); T(1880, 690, "ROUGE", 28, 1, ROUGE)
     f = fade(3); end(f)
-    bloc(1680, 900, "3", "4", "S3", "#90a4ae", 3); bloc(1800, 900, "3", "4", "S3", "#90a4ae", 3)
-    f = fade(3); T(1740, 822, "SÉLECTEUR BROCHE S3", 20, 1, a="middle"); T(1680, 988, "PiBot", 18, 0, a="middle"); T(1800, 988, "variateur", 18, 0, a="middle"); T(1800, 1010, "plus tard", 18, 0, a="middle"); end(f)
+    bloc(1690, 900, "3", "4", "S3", "#90a4ae", 3); bloc(1874, 900, "3", "4", "S3", "#90a4ae", 3)
+    f = fade(3); T(1780, 822, "SÉLECTEUR BROCHE S3", 20, 1, a="middle"); T(1690, 992, "PiBot", 18, 0, a="middle"); T(1874, 992, "variateur", 18, 0, a="middle"); T(1874, 1014, "plus tard", 18, 0, a="middle"); end(f)
     f = fade(3)
     for y, s in ((1110, "Pause, plus tard"), (1225, "Play, plus tard")): C(1700, y, 38, "#fff", "#607d8b", 4); T(1756, y+7, s, 19, 0, "#444")
     end(f)
 
     # ================= fils, étape 2 et 3 d'abord
     fil([(300, 500), (300, 600), (255, 640), (255, 735)], JAUNE, 2); fil([(300, 370), (226, 370), (226, 560), (240, 640), (240, 735)], GRIS, 2)
-    fil([(590, 980), (662, 980), (662, 520), (1027, 520), (1027, 588)], JAUNE, 2, "jaune", (760, 520))
+    fil([(590, 980), (662, 980), (662, 520), (1027, 520), (1027, 582)], JAUNE, 2, "jaune", (760, 520))
     fil([(590, 992), (700, 1000), (880, 1000), (880, 1048)], GRIS, 2, "gris", (770, 1000))
-    fil([(1027, 912), (1027, 985), (962, 1000), (962, 1048)], NOIR, 2)
+    fil([(1027, 922), (1027, 985), (962, 1000), (962, 1048)], NOIR, 2)
     fil([(1315, 972), (1180, 960), (1060, 1000), (1060, 1048)], NOIR, 3, "6", (1180, 960)); fil([(1315, 988), (1240, 1005), (1142, 1020), (1142, 1048)], NOIR, 3, "7", (1228, 1008))
     f = fade(2)
     for x in (880, 962): wago(x, 1080)
@@ -117,38 +123,41 @@ def make(only1):
     end(f)
     fil([(880, 1108), (882, 1303)], ROUGE, 2); fil([(962, 1108), (962, 1180), (910, 1230), (910, 1303)], NOIR, 2)
     fil([(1060, 1108), (1060, 1180), (986, 1240), (986, 1303)], ROUGE, 3); fil([(1142, 1108), (1142, 1190), (1014, 1260), (1014, 1303)], NOIR, 3)
-    fil([(1500, 975), (1560, 960), (1610, 856), (1680, 856)], NOIR, 3, "6", (1612, 856)); fil([(1500, 985), (1600, 985), (1620, 944), (1680, 944)], NOIR, 3, "7", (1612, 960))
+    fil([(1500, 975), (1560, 960), (1610, 856), (1690, 856)], NOIR, 3, "6", (1618, 872)); fil([(1500, 985), (1600, 985), (1620, 944), (1690, 944)], NOIR, 3, "7", (1566, 985))
     # étape 1
     fil([(150, 370), (78, 370), (78, 640), (208, 690), (208, 735)], BRUN, 1); fil([(150, 500), (150, 620), (224, 670), (224, 735)], BLANC, 1)
     fil([(590, 965), (600, 965), (600, 420), (779, 420), (779, 334)], BRUN, 1, "brun", (690, 420))
     fil([(590, 972), (632, 972), (632, 470), (1110, 470)], BLANC, 1, "blanc", (800, 470))
-    fil([(1315, 960), (1330, 940), (1330, 470), (1190, 470)], NOIR, 1, "1", (1330, 700)); wago(1150, 470, True)
+    fil([(1315, 960), (1330, 940), (1330, 470), (1190, 470)], NOIR, 1, "1", (1266, 470)); wago(1150, 470, True)
     T(1150, 430, "WAGO", 20, 1, a="middle")
-    fil([(1315, 964), (1290, 940), (1290, 620), (1027, 620)], NOIR, 1, "2", (1290, 760))
-    fil([(1315, 968), (1250, 940), (1250, 884), (1027, 884)], NOIR, 1, "3", (1180, 884))
-    fil([(1500, 960), (1524, 940), (1524, 636), (1700, 636)], NOIR, 1, "1", (1590, 636))
-    fil([(1500, 955), (1508, 920), (1508, 426), (1700, 426)], NOIR, 1, "2", (1590, 426))
-    fil([(1500, 965), (1546, 940), (1546, 514), (1700, 514)], NOIR, 1, "3", (1590, 514))
-    fil([(1700, 724), (1835, 724), (1835, 426), (1700, 426)], ORANGE, 1); T(1852, 560, "pont rouge", 19, 1, "#bf360c"); T(1852, 584, "→ vert :", 19, 1, "#bf360c"); T(1852, 608, "déjà là", 19, 1, "#bf360c")
+    fil([(1315, 964), (1290, 940), (1290, 620), (1027, 620)], NOIR, 1, "2", (1222, 620))
+    fil([(1315, 968), (1262, 940), (1262, 884), (1027, 884)], NOIR, 1, "3", (1209, 884))
+    fil([(1500, 960), (1524, 940), (1524, 636), (1700, 636)], NOIR, 1, "1", (1606, 636))
+    fil([(1500, 955), (1508, 920), (1508, 426), (1700, 426)], NOIR, 1, "2", (1606, 426))
+    fil([(1500, 965), (1546, 940), (1546, 514), (1700, 514)], NOIR, 1, "3", (1606, 514))
+    fil([(1700, 724), (1850, 724), (1850, 426), (1700, 426)], ORANGE, 1); T(1870, 568, "pont", 22, 1, "#bf360c"); T(1870, 596, "déjà posé", 22, 1, "#bf360c")
     # pont K1 et A2 (déjà faits)
-    fil([(866, 620), (952, 620), (952, 850), (1012, 875)], ROUGE, 0); fil([(866, 888), (866, 965)], NOIR, 0)
+    fil([(866, 620), (968, 620), (968, 850), (1012, 875)], ROUGE, 0); fil([(866, 888), (866, 965)], NOIR, 0)
     T(806, 655, "pont A1–14", 18, 0, "#444", "end"); T(806, 678, "déjà fait", 18, 0, "#444", "end")
     T(806, 900, "A2 : 0 V,", 18, 0, "#444", "end"); T(806, 923, "déjà fait", 18, 0, "#444", "end")
     # bornes 022.33 et boutons redessinées au-dessus des fils
-    for y, n in ((588, "23"), (620, "13"), (884, "14"), (912, "24")):
-        C(1027, y, 11, "#dfe3e6"); R(1044, y-15, 36, 29, "#fff", "#455a64", 4, 2); T(1062, y+7, n, 20, 1, a="middle")
+    for y, n in ((582, "23"), (620, "13"), (884, "14"), (922, "24")):
+        C(1027, y, 11, "#dfe3e6"); borne(1044, y, n)
     for x, y in ((150, 370), (150, 500), (1700, 426), (1700, 514), (1700, 636), (1700, 724)): C(x, y, 11, "#dfe3e6")
-    for y, n in ((426, "3"), (514, "4"), (636, "1"), (724, "2")): R(1716, y-15, 30, 29, "#fff", "#111", 4, 2); T(1731, y+7, n, 20, 1, a="middle")
-    for x, y, k in ((300, 370, 2), (300, 500, 2), (1680, 856, 3), (1680, 944, 3)):
+    for y, n in ((426, "3"), (514, "4"), (636, "1"), (724, "2")): borne(1716, y, n)
+    for x, y, k in ((300, 370, 2), (300, 500, 2), (1690, 856, 3), (1690, 944, 3)):
         f = fade(k); C(x, y, 11, "#dfe3e6"); end(f)
 
     # ================= notes
+    R(1470, 1425, 560, 105, "#fff", "#333", 10, 2)
+    R(1490, 1440, 92, 38, "#fff", "#222", 19, 3); T(1536, 1467, "fil 1", 23, 1, a="middle"); T(1600, 1467, "= numéro imprimé sur le fil", 22)
+    borne(1490, 1504, "1"); T(1600, 1512, "= vis du bouton ou de K1", 22)
     R(40, 1180, 440, 350, "#fffde7", "#bfa300", 12, 2)
     N = ["À savoir", "Le fil vert du câble gris ne sert pas :", "isole ses deux bouts. Pareil pour les", "fils du 18G0,5 pas utilisés.", "", "K1 et PiBot : placés comme sur tes", "photos. Blocs du boîtier jaune et", "bornes des boutons : place supposée.", "Fie-toi aux numéros gravés : fini par", "1-2 = fermé, par 3-4 = ouvert."]
     for k, s in enumerate(N): T(60, 1216+32*k, s, 22 if k == 0 else 20, k == 0)
     if only1:
-        T(40, 1590, "Prise 230 V débranchée. Test au bip, couvercle jaune vissé, entre X3:2 et K1:13 :", 25, 1)
-        T(40, 1630, "rien d'appuyé = bip  ·  AU enfoncé = silence  ·  rouge appuyé = silence. Un résultat différent : ne pas remettre le courant.", 23)
+        T(40, 1590, "Prise 230 V débranchée, couvercle jaune vissé, test au bip. Un résultat différent : ne pas remettre le courant.", 25, 1)
+        T(40, 1630, "1. X3:2 et K1 borne 13 : bip, puis silence avec l'AU, puis silence avec le rouge.    2. K1 bornes 13 et 14 : silence, puis bip avec le vert.", 23)
     else:
         T(40, 1590, "Petits câbles fournis avec la PiBot, étapes 2 et 3 : rouge = signal, noir = GND. Le rouge doit tomber côté carte SD,", 23, 1)
         T(40, 1624, "sinon il est sur le 24 V : regarde avant d'enficher. Le 3e fil est retiré, comme sur la fiche des alarmes.", 23)
