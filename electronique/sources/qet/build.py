@@ -100,8 +100,8 @@ MOS = custom("A1_PiBot_sortie_MOSFET", "PiBot V5.88 Ultra : sortie 24 V io.5", 2
 LAMP = std(A + "380_signaling_operating/11_optical_signaling/lampe2.elmt")
 
 P = Project("Armoire électrique CNC Teys Cocset")
-INFO = dict(author="J.Sugnaux", date="20261224", filename="armoire_CNC.qet",
-            plant="CNC Teys Cocset", locmach="Armoire électrique", indexrev="N")
+INFO = dict(author="J.Sugnaux", date="20270101", filename="armoire_CNC.qet",
+            plant="CNC Teys Cocset", locmach="Armoire électrique", indexrev="P")
 
 f1 = P.folio("Page de garde, sommaire, points à vérifier")
 f0 = P.folio("Synthèse : vue d'ensemble de l'armoire", cols=26, rows=11)
@@ -260,11 +260,11 @@ for k, s in enumerate([
 
 # =============================================================== F4 COMMANDE 24 V
 s0 = f4.add(AU, 200, 190, "S0", lpos=(-60, -10),
-            texts=[(18, -12, "Arrêt d'urgence Pizzato ES AC31003"), (18, -1, "contact NF 11-12 (bloc livré)"), (18, 10, "pupitre (câble W5, folio 12)")])
+            texts=[(18, -12, "Arrêt d'urgence Pizzato ES AC31003"), (18, -1, "contact NF 11-12 (bloc livré)"), (18, 10, "boîtier jaune à part (câble W7, folio 12)")])
 f4.wire(c24a.t(0), s0.t(0), "+24", RD)
 s2 = f4.add(BP_NF, 200, 300, "S2", lpos=(-60, -10),
             texts=[(18, -6, "Arrêt : Schneider XB5AA42, rouge, NF"), (18, 5, "pupitre : fin de séance (coupe moteurs + VFD)")])
-f4.wire(s0.t(1), s2.t(0), "1", RD)
+f4.wire(s0.t(1), s2.t(0), "1", RD, "W7 blanc + W5 fil 1")
 s1 = f4.add(BP_NO, 200, 420, "S1", lpos=(-60, -10),
             texts=[(-165, 6, "Marche : XB5AA31 vert, NO 13-14")])
 ka1c = f4.add(KAUX, 340, 420, "", lpos=(15, -8), texts=[(15, 10, "bloc aux. Finder 022.33"), (15, 21, "NO 13-14 : auto-maintien")])
@@ -297,7 +297,8 @@ for k, s in enumerate([
         "• L'AU coupe toujours la bobine de K1 en direct (câblé), jamais seulement par logiciel.",
         "• La PiBot reste alimentée (G2 avant K1) : refaire un homing après Arrêt/AU.",
         "• Changement de fraise : sélecteur S3 (folio 8), pas S2 : moteurs tenus, zéro gardé.",
-        "• S0 à S5 sont dans le pupitre : fil par fil au folio 12. Tester l'AU au début de chaque séance."]):
+        "• S0 est dans son boîtier jaune (W7), S1 à S5 dans le pupitre (W5) : folio 12. Tester l'AU au début de chaque séance.",
+        "• Plus tard, un 2e AU dans le pupitre : NF 11-12 entre le fil 1 et S2, NF 21-22 entre S0:22 et K1:23 (fils 4 et 5)."]):
     f4.text(430, 616 + 14 * k, s, 8)
 
 # =============================================================== F5 PIBOT ENTREES
@@ -434,7 +435,7 @@ rows8 = [
     ("X2", "6", "0V36", "G1 −V", "pont X2:7…10", "3→6"),
     ("X2", "7…10", "0V36", "pont", "M2…M5 GND", "6"),
     ("X3", "1", "+24", "G2 +V", "A1 +24 V (via X3:3), ponts", "3"),
-    ("X3", "2", "+24", "pont", "S0 (circuit de commande)", "3→4"),
+    ("X3", "2", "+24", "pont", "S0:11 (AU à part, W7 brun)", "3→4"),
     ("X3", "3", "+24", "X3:1", "A1 +24 V, pont X3:4…7", "5"),
     ("X3", "4…7", "+24", "pont", "B1…B4 brun", "5"),
     ("X3", "8, 9", "+24", "—", "libres (réserve)", ""),
@@ -481,10 +482,10 @@ gG, cG = report(fpi, 240, 480, f5, 660 + PX(9) + 100, 370, "S4, S5 → A1 GND IN
 fpi.wire(s5.t(1), gG.t(0), "0V", VI)
 fpi.wire(s4.t(1), gG.t(0), "0V", VI, "W5 fil 7")
 f5.wire(cG.t(0), a1.t("GND IN"), "0V", VI)
-gH, cH = report(f4, 420, 140, fpi, 560, 150, "+24 LED H4 (S0:11)")
-f4.wire(c24a.t(0), gH.t(0), "+24", RD)
+gH, cH = report(f4, 480, 250, fpi, 560, 150, "+24 après AU, LED H4")
+f4.wire(s0.t(1), gH.t(0), "1", RD)
 h4 = fpi.add(LAMP, 560, 300, "H4", lpos=(16, -14), texts=[(16, 2, "LED 24 V de S4 (X1-X2)"), (16, 14, "allumée = en pause")])
-fpi.wire(cH.t(0), h4.t(0), "+24", RD, "pont S0:11")
+fpi.wire(cH.t(0), h4.t(0), "1", RD, "W5 fil 1")
 mos = fpi.add(MOS, 620, 540, "A1", lpos=(-105, -62))
 fpi.wire(h4.t(1), mos.t("io.5-MOS-GND"), "LED", VI, "W5 fil 12")
 fpi.text(745, 110, "Comment ça marche", 10, True)
@@ -555,13 +556,14 @@ rows9 = [
     ("W3", "4", "Câbles alimentation moteurs (un par axe)", "ÖLFLEX FD 810 2×1", "Conrad", "6"),
     ("W4", "4", "Câbles signaux moteurs + alarme", "UNITRONIC FD CY 5×0,34 blindé (27443/1)", "Conrad 609288", "6, 11"),
     ("W5", "1", "Câble du pupitre", "ÖLFLEX CLASSIC 110 18G0,5", "Conrad 600185", "11"),
+    ("W7", "1", "Câble de l'arrêt d'urgence à part, ≈ 3,5 m", "UNITRONIC FD CY 5×0,34 blindé (reste de W4)", "Conrad 609288", "4, 11"),
     ("W6", "1", "Antenne Wi-Fi de la PiBot, au toit du coffret", "câble IPEX → SMA + antenne", "AliExpress, PiBot", "9"),
     ("X7", "4", "Bornier alarmes moteurs", "PT2.5", "AliExpress", "11"),
 ]
 cols9 = [40, 100, 150, 450, 790, 960]
 for r, row in enumerate(rows9):
     for c, s in enumerate(row):
-        f9.text(cols9[c], 50 + 17 * r, shift(s) if (c == 5 and r) else s, 9, bold=(r == 0))
+        f9.text(cols9[c], 50 + 16.6 * r, shift(s) if (c == 5 and r) else s, 9, bold=(r == 0))
 f9.text(40, 700, "Retirés en rév. N : Raspberry Pi A2, G3, K2, R1, X4. Coffret : Schneider Spacial S3D NSYS3D7525P 700×500×250 avec plaque 450×650. Références et prix : achats/liste_achat_v2.md.", 8)
 
 # =============================================================== F12 PUPITRE + ALARMES
@@ -569,11 +571,11 @@ fpu.text(40, 50, "Câble W5 du pupitre : ÖLFLEX CLASSIC 110 18G0,5 (fils numér
 fpu.text(40, 66, "Dessin des contacts : folios 5, 6, 8 et 10. Ici, seulement où va chaque fil du câble.", 8)
 rows12 = [
     ("Fil", "Repère", "Dans le pupitre", "Dans l'armoire", "Folio"),
-    ("1", "+24", "S0 : 11 + H4 (+)", "X3:2", "4, 9"),
+    ("1", "1", "S2 entrée + H4 (+)", "raccord : W7 blanc", "4, 9"),
     ("2", "2", "S2 sortie + S1 : 13", "K1 aux. : 13", "4"),
     ("3", "3", "S1 : 14", "K1 aux. : 14, pont vers A1", "4"),
-    ("4", "AU1", "S0 : 21", "PiBot IN8", "4, 5"),
-    ("5", "AU2", "S0 : 22", "K1 aux. : 23", "4"),
+    ("4", "—", "réserve 2e AU", "isoler le bout", ""),
+    ("5", "—", "réserve 2e AU", "isoler le bout", ""),
     ("6", "IN9", "S3-2 : 23", "PiBot IN9", "5"),
     ("7", "0V", "S3-2 : 24 + S4 : 14 + S5 : 14", "PiBot GND IN", "5, 9"),
     ("8", "FOR1", "S3-1 : 13", "PiBot RELAIS NO", "7"),
@@ -588,14 +590,23 @@ cols12 = [40, 115, 180, 370, 570]
 for r, row in enumerate(rows12):
     for c, t in enumerate(row):
         fpu.text(cols12[c], 100 + 20 * r, shift(t) if (c == 4 and r) else t, 9, bold=(r == 0))
-fpu.text(40, 425, "Ponts à faire dans le pupitre", 9, True)
-for k, t in enumerate(["• S0 : 12 → S2 entrée (fil 1 du folio 5). S0 : 11 → H4 (+), borne X1 de S4.",
+fpu.text(40, 405, "Câble W7 de l'arrêt d'urgence S0, boîtier jaune à part : 5×0,34 blindé (609288)", 9, True)
+rows_w7 = [("brun", "+24", "S0 : 11", "X3:2"), ("blanc", "1", "S0 : 12", "raccord : W5 fil 1"),
+           ("gris", "AU1", "S0 : 21", "PiBot IN8 (GPIO 36)"), ("jaune", "AU2", "S0 : 22", "K1 aux. : 23"),
+           ("vert", "—", "libre", "libre. Tresse : PE côté armoire seulement")]
+for r, row in enumerate(rows_w7):
+    for c, t in enumerate(row):
+        fpu.text(cols12[c], 423 + 15 * r, t, 8)
+fpu.text(40, 510, "Ponts à faire dans le pupitre", 9, True)
+for k, t in enumerate(["• Fil 1 : S2 entrée → H4 (+), borne X1 de S4. La LED est donc alimentée après l'AU.",
                        "• S2 sortie → S1 : 13 (repère 2) et S3-2 : 24 → S4 : 14 → S5 : 14 (repère 0V).",
                        "Les numéros gravés sur les contacts priment : S0 et S2 = NF, S1, S3, S4 et S5 = NO.",
-                       "Un presse-étoupe M20 à chaque bout. Pas de 230 V dans ce câble ni dans le pupitre.",
-                       "Câble abîmé : +24 et 3 pourraient se toucher et l'AU ne couperait plus K1.",
-                       "Le protéger, et tester l'AU au début de chaque séance."]):
-    fpu.text(40, 442 + 15 * k, t, 8)
+                       "S0 : contacts fixés au FOND du boîtier jaune. Tester couvercle vissé.",
+                       "2e AU plus tard, dans le pupitre : 11-12 entre fil 1 et S2 ; 21-22 entre fils 4 et 5.",
+                       "Alors W7 jaune va sur le fil 4, et le fil 5 sur K1:23. Pas de 230 V dans ces câbles.",
+                       "Câble W7 abîmé : brun et blanc pourraient se toucher, l'AU ne couperait plus K1.",
+                       "Câble W5 abîmé : 1 et 3 pareil pour le rouge. Protéger, tester l'AU à chaque séance."]):
+    fpu.text(40, 527 + 15 * k, t, 8)
 fpu.text(660, 50, "Alarmes des 4 moteurs iCL57 → PiBot IN10, en série sur X7", 11, True)
 fpu.text(660, 66, "Un moteur en défaut se met en roue libre : FluidNC doit tout arrêter. Un seul chemin traverse les 4 moteurs.", 8)
 # Borne X7:k : ALM+ du moteur k en haut, IN10 ou ALM- du moteur précédent en bas (contact fermé au repos)
@@ -636,7 +647,7 @@ for k, t in enumerate(["• Respecter + et - : ce sont des sorties à transistor
 
 # =============================================================== F1 PAGE DE GARDE
 f1.text(60, 80, "Armoire électrique — CNC Teys Cocset (fork jeremysugnaux/open-source-cnc)", 16, True)
-f1.text(60, 110, "Schéma QElectroTech du 24 décembre 2026 (rév. N : sans Raspberry Pi, boutons Pause et Play sur la PiBot ; rév. J, prises : option non retenue).", 9)
+f1.text(60, 110, "Schéma QElectroTech du 1er janvier 2027 (rév. P : arrêt d'urgence S0 dans son propre boîtier, câble W7 ; rév. J, prises : option non retenue).", 9)
 f1.text(60, 126, "Repères identiques au plan d'implantation. Schéma de principe, non certifié.", 9)
 f1.text(60, 152, "Sommaire", 11, True)
 for k, s in enumerate([
@@ -644,7 +655,7 @@ for k, s in enumerate([
         "4  Alimentations G2 (24 V), G1 (36 V), ventilateur E1 + thermostat B8, bornier X3", "5  Commande 24 V : S0 (AU), S2 (Arrêt), S1 (Marche), K1 + bloc 022.33",
         "6  PiBot A1 : alimentation, entrées, capteurs B1…B4, palpeur B7, sortie broche", "7  Moteurs pas à pas M2…M5 (iCL57-23), bornier X2",
         "8  Broche M1, variateur U1, commande W1, sélecteur broche S3", "9  Borniers X1, X2, X3",
-        "10  Bouton Pause S5, bouton Play S4 et sa LED H4, extrait de config.yaml", "11  Nomenclature", "12  Pupitre de boutons (câble W5) et alarmes moteurs (X7)"]):
+        "10  Bouton Pause S5, bouton Play S4 et sa LED H4, extrait de config.yaml", "11  Nomenclature", "12  Pupitre (câble W5), arrêt d'urgence à part (W7), alarmes moteurs (X7)"]):
     f1.text(70, 170 + 15 * k, s, 9)
 f1.text(60, 360, "Points incertains à vérifier avant de câbler", 11, True)
 for k, s in enumerate([

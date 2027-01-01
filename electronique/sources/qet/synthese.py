@@ -55,7 +55,7 @@ bX3 = S.add(blk("X3", "Bornier 24 V", ["+24 : X3:1…10", "0 V : X3:11…20"], 1
                 [("n", 0, "in"), ("e", 0, "commande"), ("s", 0, "A1"), ("s", -55, "capteurs"), ("w", -20, "E1")]), 720, 520, "X3", lpos=(-75, -50))
 S.wire(bG2.t("+24 0V"), bX3.t("in"), "+24 0V · 0,75 mm²", RD)
 bCMD = S.add(blk("CMD", "Commande Marche / Arrêt / AU", ["S0 AU Pizzato (11-12, NF)", "S2 Arrêt XB5AA42 (NF)", "S1 Marche XB5AA31 (NO)",
-                                                        "K1 aux. 022.33 : auto-maintien", "S3 sélecteur broche → FOR", "S5 Pause, S4 Play + LED → PiBot", "dans le pupitre, câble W5"], 190, 104,
+                                                        "K1 aux. 022.33 : auto-maintien", "S3 sélecteur broche → FOR", "S5 Pause, S4 Play + LED → PiBot", "pupitre W5, AU à part W7"], 190, 104,
                  [("w", 0, "+24 0V"), ("n", -70, "bobine K1"), ("s", 0, "S0 21-22")]), 940, 540, "S0 S1 S2 S3 S4 S5", lpos=(-95, -72))
 S.wire(bX3.t("commande"), bCMD.t("+24 0V"), "", RD)
 S.wire(bCMD.t("bobine K1"), bK1.t("bobine"), "K1 A1-A2", RD, dash=True)
