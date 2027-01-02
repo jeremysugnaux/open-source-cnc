@@ -1,7 +1,7 @@
 # Commande AliExpress du 2 janvier 2027
 
 Panier préparé dans le compte de jéjé, **pas encore payé** à la rédaction.
-40 articles cochés, total estimé par AliExpress : **256.24 CHF**, port de 21.29 CHF compris.
+42 articles cochés, total estimé par AliExpress : **248.57 CHF** avant code promo, port de 18.02 CHF compris.
 Les prix sont ceux affichés le 2 janvier, par ligne du panier (un lot = 1).
 
 ## Au panier
@@ -34,9 +34,9 @@ Deux écarts avec le plan du martyr :
 | Bornes PT2.5 grises, lot de 10 | 2 | 3.45 | [lien](https://de.aliexpress.com/item/1005009111968715.html) |
 | Bornes PT2.5 bleues, lot de 10 / flasques | 1 / 1 | 3.92 / 2.41 | même annonce |
 | Ponts 10P / 5P / 2P | 1 / 1 / 1 | 7.65 / 4.07 / 2.35 | [lien](https://de.aliexpress.com/item/1005009275898732.html) |
-| Plaque alu 300 × 200 × 5 (support variateur, à recouper en 120 × 246) | 1 | 17.93 + 3.27 port | [lien](https://de.aliexpress.com/item/1005007810062741.html) |
-
-L'annonce de la plaque dit 6061 dans le titre mais cite aussi du 1060 : nuance non garantie, sans importance pour ce support.
+| Fiches XH 5P, 22AWG, 30 cm, un bout, lot de 10 (variateur) | 1 | 5.10 | même annonce que les 4P |
+| Bouchons M16 × 1,5 noirs avec écrou, lot de 10 (armoire) | 1 | 2.90 | [lien](https://de.aliexpress.com/item/1005011999998040.html) |
+| Bouchons noirs pour trou Ø 22, lot de 10 (boîtier de commande) | 1 | 5.53 | [lien](https://de.aliexpress.com/item/10000136277135.html) |
 
 ### Broche et fraises
 
@@ -74,4 +74,5 @@ L'annonce de la plaque dit 6061 dans le titre mais cite aussi du 1060 : nuance n
 | MDF 18 mm 2800 × 2070 | Hornbach 5962314 | 112 | 2 pièces 1200 × 1350 (plateau) + 1 pièce 615 × 895 (base martyr). |
 | MDF 12 mm | Hornbach 5962312 | 85 le panneau | 1 pièce 600 × 545 par martyr, demander une chute. |
 | Colle D3 ≈ 1 kg, vernis 2 couches sur toutes les faces | Magasin | | |
+| Plaque alu 300 × 200 × 5 (support variateur, à recouper en 120 × 246) | À choisir | | Retirée du panier par jéjé. Vue à 17.93 + 3.27 de port sur [AliExpress](https://de.aliexpress.com/item/1005007810062741.html). |
 | Broche | eBay | | Voir `notes_broche.md`. |
