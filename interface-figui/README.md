@@ -10,6 +10,7 @@
 | `plugins/operations/` | Plugin FigUI : programmes simples sans FAO (surfaçage, poches, rainure, contour, perçages, filetage, chanfrein, texte) | MIT |
 | `essai-en-ligne/` | Construit une page d'essai unique, avec simulateur | MIT (la page construite : GPL-3.0) |
 | `plugins-src/` | Sources des plugins à construire, dont la machine 3D mise de côté | MIT |
+| `corrections-figui/` | Nos corrections des textes français de FigUI, remises à chaque mise à jour | MIT |
 | `serveur/` | Passerelle pour le PC : relie FigUI au simulateur ou à la PiBot en USB | MIT |
 | `figui/` | FigUI, téléchargé par `demarrer.bat`, absent de ce dépôt | GPL-3.0 |
 
@@ -60,7 +61,7 @@ C'est l'usage prévu par FigUI : la PiBot sert la page et lit le G-code sur sa c
 
 FluidNC 4.0.3 (version d'usine) suffit. Seul le « bloc à bloc » de FigUI reste grisé : il demande la 4.1.1. Le fichier fait 154 Ko, pour environ 1,9 Mo de mémoire interne (ESP32-S3, 8 Mo). La carte SD n'est pas nécessaire pour commencer.
 
-Construire le fichier, dans `figui/` : `set VITE_FIGUI_LOCALE=fr` puis `npm run build:esp32`. Résultat : `dist/index.html.gz`, à **ne pas décompresser**.
+Construire le fichier : `node corrections-figui/appliquer.mjs`, puis dans `figui/` : `set VITE_FIGUI_LOCALE=fr` et `npm run build:esp32`. Résultat : `dist/index.html.gz`, à **ne pas décompresser**.
 
 ![Où cliquer dans la page d'usine](images/installation_pibot.png)
 
@@ -98,6 +99,7 @@ Version essayée : `96861b1`. Quand notre fork existera, mettre son adresse dans
 
 ## Personnaliser
 
+- **Textes français** : ajouter la ligne dans `corrections-figui/fr.json` (texte d'origine et le nôtre). Exemple : sous l'aperçu, « Vitesse » réglait la rotation de la broche, il s'appelle maintenant « Broche ».
 - **Couleurs** : variables CSS dans `figui/src/index.css` (quatre thèmes fournis).
 - **Nouveau panneau** : un dossier dans `plugins/` avec `plugin.json`, une page et ses scripts. Modèle : `plugins/armoire/`. Guide : `plugins/PLUGIN_GUIDE.md` dans FigUI.
 - **Boutons** : l'onglet Macros, sans code.
