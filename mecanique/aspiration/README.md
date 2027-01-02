@@ -43,6 +43,11 @@ Le sabot est fixé à la broche : il descend avec elle. Les poils doivent plier,
 - **Hauteur réglable sans outil** : molette à la place de la vis du collier, et repères tous les 5 mm. La course dépend de la longueur de corps libre sous la semelle, à mesurer.
 - Coupe plus profonde, palpage ou dessin au stylo : remonter le sabot ou l'enlever.
 
+### Finition du sabot définitif
+
+- Les coins des pieds du collier dépassent l'arrondi de la jupe d'environ 3 mm : les arrondir comme elle.
+- Les ouvertures sur les côtés des pieds reçoivent les écrous M4. À garder seulement si la chambre reste vissée au collier.
+
 ### Porte-brosse aimanté (demandé par jéjé le 2 janvier, à dessiner)
 
 - Jupe en deux parties : la chambre reste sur la broche, le cadre qui porte la brosse s'enlève vers le bas.
