@@ -1,0 +1,44 @@
+# Aspiration : support de tuyau et sabot à brosse
+
+![En place](images/en_place.png)
+
+*Broche, tuyau Ø 36 et sabot dessinés d'après les annonces. Orange : support. Vert : sabot.*
+
+## 1. Support de tuyau : prêt à imprimer
+
+`support_tuyau.stl`, une pièce. Le V accepte un tuyau de **30 à 50 mm** de diamètre extérieur, sans rien changer.
+
+- **Impression** (MK3S, PLA) : debout, tel que le fichier s'ouvre, sans support, 0,30 mm DRAFT, 3 périmètres, 15 %. ≈ 1 h 15, 25 g (PrusaSlicer 2.7.2).
+- **Place** : sur le chariot X, flanc gauche (vu de l'avant), dans la rainure **arrière** du profilé 20×40, tout en haut contre la plaque MP-017. Il suit l'axe X mais pas le Z.
+- **Visserie** : 2 × **M5×10** cylindriques + rondelles + 2 écrous en T M5 « roll-in » (TPAA-N-6-M5), qui entrent par le dessus de la rainure. Pas plus long que M5×10 : la vis entre de 5 mm dans une rainure de 6,1. Serrer sans écraser le plastique.
+- **Colliers** : 2, largeur maximum 4,8 mm, 250 mm de long ou plus. Les passer dans les fentes **avant** de poser le tuyau.
+- **Longueur libre** : laisser environ 40 cm de tuyau entre le support et la broche, pour la course Z. Après le support, suspendre le tuyau au-dessus de la machine.
+
+## 2. Sabot à brosse : provisoire, ne pas imprimer
+
+Dans `sabot_provisoire/`. La broche n'est pas encore là. À mesurer, puis à reporter en haut de `sources/sabot_brosse.py` :
+
+| Cote | Valeur supposée |
+|---|---|
+| Corps de la broche | 80 × 75 (annonce) |
+| Corps libre sous la semelle, pour le collier | au moins 22 mm |
+| Passage du nez et de l'écrou ER20 | trou Ø 60 |
+| Bas du corps → bas de l'écrou ER20 | ≈ 50 mm |
+| Bout du tuyau | Ø 36 |
+
+- Un collier se serre sur le bas du corps (M5×25 + écrou freiné). Pour changer de fraise : le desserrer et descendre le sabot.
+- La jupe se visse dessous (4 × M4×20 + écrous freinés M4). 22 mm restent ouverts entre les deux pour l'air du ventilateur de la broche.
+- La brosse (ou une bande de caoutchouc) s'attache autour de la jupe avec des colliers, entre les deux bourrelets.
+- Le tuyau entre dans le manchon, avec un collier juste au-dessus et un juste au-dessous.
+- Impression sans support : ≈ 2 h 45 + 3 h 35, 142 g.
+
+![Sens d'impression](images/impression.png)
+
+## Contrôles
+
+- Collisions calculées sur le modèle 3D de la machine (PR #47), à 4 hauteurs Z et 4 positions X : aucun contact du support, du sabot ou du tuyau Ø 36 avec le portique et les chariots. La broche n'est pas comprise dans ce calcul.
+- Rayon de courbure du tuyau Ø 36 : ≈ 71 mm au plus serré, Z tout en haut. Un tuyau raide peut demander plus de longueur.
+- Sabot très bas et chariot tout à gauche : il touche le profilé du bâti, environ 1 cm de course X perdu, plus l'épaisseur de la brosse.
+- Rien n'est encore imprimé ni essayé.
+
+Régénérer : `python3 sources/support_tuyau.py .` et `python3 sources/sabot_brosse.py sabot_provisoire` (CadQuery).
