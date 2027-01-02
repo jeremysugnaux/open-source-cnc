@@ -32,6 +32,17 @@ Dans `sabot_provisoire/`. La broche n'est pas encore là. À mesurer, puis à re
 - Le tuyau entre dans le manchon, avec un collier juste au-dessus et un juste au-dessous.
 - Impression sans support : ≈ 2 h 45 + 3 h 35, 142 g.
 
+### Pour que les poils ne forcent pas (à faire sur le sabot définitif)
+
+Le sabot est fixé à la broche : il descend avec elle. Les poils doivent plier, et la partie rigide ne doit jamais toucher la pièce.
+
+- **Poils souples de 30 à 40 mm**, pas une brosse dure.
+- **Réglage** : fraise posée sur le dessus de la pièce, les poils touchent à peine (0 à 5 mm de pli). Ils plient ensuite de la profondeur de coupe.
+- **Règle** : bas de la jupe plus haut que la pointe de la fraise, d'au moins la profondeur totale de coupe + 5 mm. Exemple : coupe de 15 mm, donc 20 mm au moins.
+- **Défaut de la version provisoire** : avec une fraise sortie de 30 mm sous l'écrou, la jupe n'est qu'à ≈ 15 mm au-dessus de la pointe (cotes supposées). La raccourcir (`JUPE_H` de 40 à environ 25) : ≈ 30 mm, soit 25 mm de coupe.
+- **Hauteur réglable sans outil** : molette à la place de la vis du collier, et repères tous les 5 mm. La course dépend de la longueur de corps libre sous la semelle, à mesurer.
+- Coupe plus profonde, palpage ou dessin au stylo : remonter le sabot ou l'enlever.
+
 ![Sens d'impression](images/impression.png)
 
 ## Contrôles
