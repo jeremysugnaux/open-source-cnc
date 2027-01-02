@@ -44,3 +44,7 @@ python3 sources/verifier_et_apercu.py test_gsender_usinage.nc apercu_usinage.svg
 ```
 
 `generer_gcode_test.py` contient en tête les paramètres (avances, vitesse, hauteur de sécurité). Le vérificateur contrôle les commentaires, les arcs (rayon cohérent) et l'encombrement.
+
+## Limites de la machine à vide
+
+[`limites_a_vide/`](limites_a_vide/README.md) : paliers de vitesse et d'accélération, endurance et Z, sans broche, avec une croix au stylo comme témoin.
