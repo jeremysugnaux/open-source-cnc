@@ -1,7 +1,7 @@
 # Commande AliExpress du 2 janvier 2027
 
 Panier préparé dans le compte de jéjé, **pas encore payé** à la rédaction.
-42 articles cochés, total estimé par AliExpress : **222.41 CHF**, port de 18.02 CHF compris et coupon de 29 CHF déduit.
+43 articles cochés, total estimé par AliExpress : **225.37 CHF**, port de 18.02 CHF compris et coupon de 29 CHF déduit.
 Les prix sont ceux affichés le 2 janvier, par ligne du panier (un lot = 1).
 
 ## Au panier
@@ -35,9 +35,12 @@ Deux écarts avec le plan du martyr :
 | Bornes PT2.5 bleues, lot de 10 / flasques | 1 / 1 | 3.92 / 2.41 | même annonce |
 | Ponts 5P / 2P | 1 / 1 | 4.07 / 2.35 | [lien](https://de.aliexpress.com/item/1005009275898732.html) |
 | Fiches XH 5P, 22AWG, 30 cm, un bout, lot de 10 (variateur) | 1 | 5.10 | même annonce que les 4P |
-| Colliers noirs 2,5 × 100 mm, lot de 100 | 1 | 2.44 | [lien](https://de.aliexpress.com/item/1005013809649821.html) |
+| Barrette de terre laiton 12 trous Ø 5,2, rail DIN, WESTLEC T005-0609-12way (tresses de blindage) | 1 | 2.69 | [lien](https://de.aliexpress.com/item/1005013460559069.html) |
+| Colliers noirs 2,5 × 100 mm, lot de 100 | 1 | 2.71 | [lien](https://de.aliexpress.com/item/1005013809649821.html) |
 | Bouchons M16 × 1,5 noirs avec écrou, lot de 10 (armoire) | 1 | 2.90 | [lien](https://de.aliexpress.com/item/1005011999998040.html) |
 | Bouchons noirs pour trou Ø 22, lot de 10 (boîtier de commande) | 1 | 5.53 | [lien](https://de.aliexpress.com/item/10000136277135.html) |
+
+Barrette de terre : toutes les tresses de blindage y arrivent, côté armoire seulement. Son socle en nylon l'isole du rail : la relier à une borne PE par un fil vert-jaune. Elle se monte en travers du rail (87,5 mm).
 
 ### Broche et fraises
 
