@@ -22,6 +22,7 @@ if not exist figui\node_modules (
 )
 if not exist figui\dist\index.html (
   echo Construction de FigUI en francais...
+  node corrections-figui\appliquer.mjs || goto echec
   pushd figui
   call npm run build || (popd & goto echec)
   popd

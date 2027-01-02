@@ -1,0 +1,5 @@
+{
+  "components.GCodeViewer.prop_label.2": { "avant": "Vitesse", "apres": "Broche" },
+  "components.JogPad.prop_label.3": { "avant": "Correcteur de vitesse", "apres": "Correcteur broche" },
+  "components.JogPad.prop_label.4": { "avant": "Correcteur de vitesse", "apres": "Correcteur broche" }
+}
