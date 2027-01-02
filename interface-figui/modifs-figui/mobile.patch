@@ -1,0 +1,1211 @@
+diff --git a/src/App.tsx b/src/App.tsx
+index 76d7e48..0d53524 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -22,6 +22,9 @@ import { GCodeViewer } from './components/GCodeViewer'
+ import { FileManager, prefetchInternalFiles } from './components/FileManager'
+ import { Terminal } from './components/Terminal'
+ import { Macros } from './components/Macros'
++import { annoncerConnexion, dansApp, ouvrirWifi } from './lib/appAndroid'
++import { MacrosRapides } from './components/MacrosRapides'
++import { surveillerZeros } from './lib/zerosPrecedents'
+ import { SettingsPanel } from './components/SettingsPanel'
+ import { AboutModal } from './components/AboutModal'
+ import { JobControl } from './components/JobControl'
+@@ -710,6 +713,13 @@ function AppContent() {
+     setPhase(ok ? 'ready' : 'error')
+   }
+ 
++  useEffect(() => surveillerZeros(), [])
++
++  // L'app Android montre son bouton Wi-Fi tant que la machine ne répond pas
++  useEffect(() => {
++    annoncerConnexion(connected)
++  }, [connected])
++
+   useEffect(() => {
+     if (!connected) {
+       stopWatchdog()
+@@ -778,6 +788,7 @@ function AppContent() {
+         <button className="btn-primary mt-2" onClick={retryFromError}>
+           {__uiText("App.retry.1", "Retry")}
+         </button>
++        {dansApp() && <button className="btn btn-ghost px-5 py-3 text-lg" onClick={ouvrirWifi}>Wi-Fi de la machine</button>}
+       </div>
+     )
+   }
+@@ -877,6 +888,7 @@ function AppContent() {
+             ) : (
+               <TabletJogPad />
+             )}
++            <MacrosRapides />
+             <ProbeOrProgramPanel />
+           </div>
+         )}
+diff --git a/src/components/GCodeViewer.tsx b/src/components/GCodeViewer.tsx
+index 2a983b7..31c6bb5 100644
+--- a/src/components/GCodeViewer.tsx
++++ b/src/components/GCodeViewer.tsx
+@@ -18,6 +18,9 @@ import { useSingleBlockStore } from '../store/singleBlock'
+ import { SingleBlockNotice, SingleBlockToggle } from './SingleBlockControl'
+ import { GCODE_ACCEPT_ATTRIBUTE, isGCodeFileName } from '../lib/gcodeFiles'
+ import { controllerRunCommand, isRunningFile } from '../lib/controllerFiles'
++import { useZeros } from '../lib/zerosPrecedents'
++import { zoneMachine } from '../lib/zoneMachine'
++import { sortiesDeZone, VerificationProgramme } from './VerificationProgramme'
+ import { buildFramingGCode, getFramingRequiredTravelZ, programMovesZ, type FramingMode } from '../lib/gcodeOutline'
+ import { parseDecimalInput } from '../lib/numberInput'
+ 
+@@ -268,6 +271,8 @@ function getAxisEnvelopeFromMachineRange(machineMin: number | undefined, machine
+ function getBedEnvelope(settings: ControllerSettings, status: MachineStatus): BedEnvelope | null {
+   const { maxTravelX, maxTravelY, homingDirInvert = 0 } = settings
+   if (maxTravelX == null || maxTravelY == null) return null
++  // Sans prise d'origine, ce contour serait dessiné au mauvais endroit
++  if (!useZeros.getState().origineFaite) return null
+ 
+   const xEnvelope = getAxisEnvelopeFromMachineRange(settings.machineMinX, settings.machineMaxX, status.wco.x)
+   const yEnvelope = getAxisEnvelopeFromMachineRange(settings.machineMinY, settings.machineMaxY, status.wco.y)
+@@ -2507,6 +2512,9 @@ export function GCodeViewer({ className, isTablet, showOverrides, fitToViewSigna
+   const connected = useMachineStore(s => s.connected)
+   const controllerResetPending = useMachineStore(s => s.controllerResetPending)
+   const controllerSettings = useMachineStore(s => s.controllerSettings)
++  const origineFaite = useZeros(s => s.origineFaite)
++  const [vueMachine, setVueMachine] = useState(false)
++  useEffect(() => setVueMachine(false), [model])
+   const units = useMachineStore(s => s.units)
+   const senderPhase = useGCodeSenderStore(s => s.phase)
+   const senderJobId = useGCodeSenderStore(s => s.jobId)
+@@ -2727,8 +2735,7 @@ export function GCodeViewer({ className, isTablet, showOverrides, fitToViewSigna
+   function fitToView(m?: GCodeModel | null) {
+     const mdl = m === undefined ? model : m
+     const machineStore = useMachineStore.getState()
+-    const { maxTravelX: bedW, maxTravelY: bedH } = machineStore.controllerSettings
+-    if (!mdl && (bedW == null || bedH == null)) return
++    if (!mdl && !getBedEnvelope(machineStore.controllerSettings, machineStore.status)) return
+ 
+     if (is3D) {
+       cancelSnapAnimation()
+@@ -3017,8 +3024,7 @@ export function GCodeViewer({ className, isTablet, showOverrides, fitToViewSigna
+ 
+       const mdl = modelRef.current
+       const store = useMachineStore.getState()
+-      const { maxTravelX: btx, maxTravelY: bty } = store.controllerSettings
+-      const bedReady3d = btx != null && bty != null
++      const bedReady3d = getBedEnvelope(store.controllerSettings, store.status) !== null
+ 
+       if (needsFitRef.current && w > 1 && h > 1 && (mdl || bedReady3d)) {
+         needsFitRef.current = false
+@@ -3107,7 +3113,7 @@ export function GCodeViewer({ className, isTablet, showOverrides, fitToViewSigna
+ 
+       if (needsFitRef.current && w > 1 && h > 1) {
+         const machineStore = useMachineStore.getState()
+-        const bedReady = machineStore.controllerSettings.maxTravelX != null && machineStore.controllerSettings.maxTravelY != null
++        const bedReady = getBedEnvelope(machineStore.controllerSettings, machineStore.status) !== null
+         if (modelRef.current || bedReady) {
+           needsFitRef.current = false
+           fitToView(modelRef.current)
+@@ -3244,7 +3250,7 @@ export function GCodeViewer({ className, isTablet, showOverrides, fitToViewSigna
+   }
+ 
+   useEffect(() => {
+-    if (!model && controllerSettings.maxTravelX != null && controllerSettings.maxTravelY != null) {
++    if (!model && origineFaite && controllerSettings.maxTravelX != null && controllerSettings.maxTravelY != null) {
+       needsFitRef.current = true
+       scheduleRender()
+     }
+@@ -3258,6 +3264,7 @@ export function GCodeViewer({ className, isTablet, showOverrides, fitToViewSigna
+     controllerSettings.machineMaxY,
+     model,
+     is3D,
++    origineFaite,
+   ])
+ 
+   useEffect(() => {
+@@ -3376,6 +3383,7 @@ export function GCodeViewer({ className, isTablet, showOverrides, fitToViewSigna
+     controllerSettings.machineMaxX,
+     controllerSettings.machineMinY,
+     controllerSettings.machineMaxY,
++    origineFaite,
+     units,
+     is3D,
+     viewerPanelMode,
+@@ -3900,11 +3908,17 @@ export function GCodeViewer({ className, isTablet, showOverrides, fitToViewSigna
+             <button
+               type="button"
+               className={toolbarButtonClass}
+-              onClick={() => fitToView()}
++              onClick={() => {
++                // Avec l'origine faite, le bouton alterne entre la machine entière et le dessin
++                const versMachine = origineFaite && !!model && !vueMachine
++                setVueMachine(versMachine)
++                if (versMachine) fitToView(null)
++                else fitToView()
++              }}
+               title={__uiText("components.GCodeViewer.fit_entire_path_to_view.1", "Fit entire path to view")}
+             >
+               <Maximize2 size={15} className="shrink-0" />
+-              <span>{__uiText("components.GCodeViewer.fit.1", "Fit")}</span>
++              <span>{origineFaite && model ? (vueMachine ? 'Dessin' : 'Machine') : __uiText("components.GCodeViewer.fit.1", "Fit")}</span>
+             </button>
+             <div className="h-5 w-px bg-border" aria-hidden="true" />
+             <button
+@@ -4392,6 +4406,8 @@ export function GCodeViewer({ className, isTablet, showOverrides, fitToViewSigna
+ 
+       {/* Permanent bottom strip */}
+       <div className="shrink-0 border-t border-border bg-surface px-4 pt-2.5 pb-3 flex flex-col gap-2">
++        {model && !isJobRunning && !isJobHeld && !simulationActive && !senderActive && !otherProgram && <VerificationProgramme model={model} origineFaite={origineFaite} />}
++
+         {/* Progress bar — only while a job is active */}
+         {(isJobRunning || isJobHeld || simulationActive) && (
+           <div className="flex flex-col gap-1.5">
+@@ -4626,6 +4642,8 @@ export function GCodeViewer({ className, isTablet, showOverrides, fitToViewSigna
+             <button
+               className={`btn btn-ok-solid gap-2 justify-center font-bold job-action ${isTablet ? 'text-base' : 'text-sm'} flex-1`}
+               onClick={() => {
++                const sorties = model ? sortiesDeZone(model, zoneMachine(controllerSettings, status.wco, origineFaite)) : []
++                if (sorties.length > 0 && !window.confirm(`Ce programme sort de la zone de la machine :\n${sorties.join('\n')}\n\nLancer quand même ?`)) return
+                 if (isLocalFile) startLocalSenderWithWarning()
+                 else if (loadedPath && sendRaw(controllerRunCommand(loadedPath))) {
+                   setControllerStartError(null)
+diff --git a/src/components/Header.tsx b/src/components/Header.tsx
+index d8ac6b9..89b77e6 100644
+--- a/src/components/Header.tsx
++++ b/src/components/Header.tsx
+@@ -9,6 +9,7 @@ import { useControllerJobStarting } from '../lib/jobState'
+ import { sendRealtime } from '../lib/ws'
+ import { alarmClearActionTitle, clearMachineAlarm } from '../lib/alarm'
+ import { runMacro, MACRO_BTN_CLASS } from '../lib/macros'
++import { dansApp, ouvrirWifi } from '../lib/appAndroid'
+ import { useState, useEffect, useMemo } from 'react'
+ 
+ const HEADER_ICON_MAP: Record<string, LucideIcon> = {
+@@ -136,7 +137,11 @@ export function Header({ onSettingsClick, onAboutClick, isTablet, sticky }: Prop
+       )}
+ 
+       <div className="ml-auto flex items-center gap-1">
+-        {connected ? (
++        {dansApp() ? (
++          <button className={`btn-ghost p-2 ${connected ? 'text-ok' : 'text-danger'}`} onClick={ouvrirWifi} aria-label="Wi-Fi de la machine">
++            {connected ? <Wifi size={18} /> : <WifiOff size={18} />}
++          </button>
++        ) : connected ? (
+           <div className="mr-2 text-ok" role="img" aria-label={__uiText("components.Header.connected.1", "Connected")}>
+             <Wifi size={isTablet ? 18 : 14} aria-hidden="true" />
+           </div>
+diff --git a/src/components/JogPad.tsx b/src/components/JogPad.tsx
+index 954a155..01ecf46 100644
+--- a/src/components/JogPad.tsx
++++ b/src/components/JogPad.tsx
+@@ -9,6 +9,7 @@ import { parseDecimalInput } from '../lib/numberInput'
+ import { setLocalJogActive } from '../lib/jogWatchdog'
+ import { startContinuousJog, stopContinuousJogs } from '../lib/continuousJog'
+ import { useControllerJobStarting } from '../lib/jobState'
++import { JoystickXY } from './JoystickXY'
+ import type { Units } from '../types'
+ import {
+   axisStepToCommand,
+@@ -63,6 +64,9 @@ function alwaysCapturePointer(e: React.PointerEvent) {
+   e.currentTarget.setPointerCapture(e.pointerId)
+ }
+ 
++/** How far past the edge of a held jog button a finger may drift before the jog stops. */
++const SLIDE_OFF_PX = 12
++
+ function tabletJogPointerHandlers(start: () => void, stop: () => void, continuous: boolean) {
+   // A step jog fires on click. The browser drops the click when the touch
+   // turns into a scroll or only stops a fling, so scrolling never jogs.
+@@ -72,6 +76,18 @@ function tabletJogPointerHandlers(start: () => void, stop: () => void, continuou
+       alwaysCapturePointer(e)
+       start()
+     },
++    // The captured pointer keeps the jog alive wherever the finger goes. Let go
++    // of it once the finger has clearly left the button: that stops the jog.
++    onPointerMove: (e: React.PointerEvent) => {
++      const el = e.currentTarget
++      if (!el.hasPointerCapture(e.pointerId)) return
++      const r = el.getBoundingClientRect()
++      if (e.clientX < r.left - SLIDE_OFF_PX || e.clientX > r.right + SLIDE_OFF_PX ||
++          e.clientY < r.top - SLIDE_OFF_PX || e.clientY > r.bottom + SLIDE_OFF_PX) {
++        el.releasePointerCapture(e.pointerId)
++        stop()
++      }
++    },
+     onPointerUp: stop,
+     onPointerCancel: stop,
+     onLostPointerCapture: stop,
+@@ -1445,6 +1461,10 @@ export function TabletJogPad({
+   const [stepIdx, setStepIdx] = useState(() => tabletStepIdx)
+   const fineJog = useMachineStore(s => s.fineJog)
+   const setFineJog = useMachineStore(s => s.setFineJog)
++  const [joystick, setJoystick] = useState(() => localStorage.getItem('jog.joystick') === '1')
++  useEffect(() => { localStorage.setItem('jog.joystick', joystick ? '1' : '0') }, [joystick])
++  // Sans réglage lu sur la carte, 100 mm/s² : trop prudent vaut mieux que trop vif
++  const xyAccel = Math.min(controllerSettings.accelX || 100, controllerSettings.accelY || 100)
+   const [feedModal, setFeedModal] = useState<'xy' | 'z' | 'abc' | null>(null)
+   const [customFeedValue, setCustomFeedValue] = useState('')
+   const prevUnitsRef = useRef(units)
+@@ -1544,6 +1564,12 @@ export function TabletJogPad({
+       <div className="panel-header flex flex-col items-stretch !gap-0 shrink-0 !p-0 border-b border-border">
+         <div className={`flex items-center justify-between gap-2 px-2 py-1 border-b border-border font-bold tracking-wider break-words [overflow-wrap:anywhere] ${topBand ? 'text-sm' : 'text-xs sm:text-base'}`}>
+           {__uiText("components.JogPad.coverage.1", "JOG")}
++          <div className="ml-auto flex rounded border border-border overflow-hidden text-sm font-medium tracking-normal">
++            {([['Boutons', false], ['Joystick', true]] as const).map(([nom, valeur]) => (
++              <button key={nom} aria-pressed={joystick === valeur} onClick={() => setJoystick(valeur)}
++                className={`px-3 py-1.5 ${joystick === valeur ? 'bg-accent text-white' : 'text-text-muted'}`}>{nom}</button>
++            ))}
++          </div>
+           {onSwitchStyle && (
+             <button
+               onClick={onSwitchStyle}
+@@ -1608,21 +1634,25 @@ export function TabletJogPad({
+             </button>
+           )}
+           <div className={jogClusterClass}>
++            {joystick ? <JoystickXY avanceMax={xyFeed} acceleration={xyAccel} disabled={jogDisabled} /> : <>
+             {!continuous && units === 'mm'
+               ? <FineJogButton fine={fineJog} onToggle={toggleFineJog} className="jog-cluster-btn jog-cluster-btn--fine" />
+               : <div aria-hidden="true" />}
+             <button {...tabletJogPointerHandlers(startYp, stopYp, continuous)} className="jog-cluster-btn text-ok">Y+</button>
+             <div aria-hidden="true" />
++            </>}
+             <button {...tabletJogPointerHandlers(startZp, stopZp, continuous)} className="jog-cluster-btn text-info">Z+</button>
+-            <button {...tabletJogPointerHandlers(startXm, stopXm, continuous)} className="jog-cluster-btn text-danger">X-</button>
++            {!joystick && <button {...tabletJogPointerHandlers(startXm, stopXm, continuous)} className="jog-cluster-btn text-danger">X-</button>}
+             <button onClick={() => { stopContinuousJogs(); sendRealtime(0x85) }} className="jog-cluster-stop" aria-label={__uiText("components.JogPad.stop_jog.1", "Stop jog")}>
+               <Square className="jog-cluster-stop-icon" />
+             </button>
++            {!joystick && <>
+             <button {...tabletJogPointerHandlers(startXp, stopXp, continuous)} className="jog-cluster-btn text-danger">X+</button>
+             <div aria-hidden="true" />
+             <div aria-hidden="true" />
+             <button {...tabletJogPointerHandlers(startYm, stopYm, continuous)} className="jog-cluster-btn text-ok">Y-</button>
+             <div aria-hidden="true" />
++            </>}
+             <button {...tabletJogPointerHandlers(startZm, stopZm, continuous)} className="jog-cluster-btn text-info">Z-</button>
+           </div>
+         </div>
+diff --git a/src/components/JoystickXY.tsx b/src/components/JoystickXY.tsx
+new file mode 100644
+index 0000000..5ddc58e
+--- /dev/null
++++ b/src/components/JoystickXY.tsx
+@@ -0,0 +1,76 @@
++import { useEffect, useRef, useState } from 'react'
++import { sendRealtime } from '../lib/ws'
++import { demarrerJoystick, type Joystick } from '../lib/joystickJog'
++
++/** Part du rayon que parcourt le pouce : le reste est la taille du bouton. */
++const COURSE = 0.62
++
++export function JoystickXY({ avanceMax, acceleration, disabled }: {
++  avanceMax: number; acceleration: number; disabled: boolean
++}) {
++  const zone = useRef<HTMLDivElement>(null)
++  const actif = useRef<{ id: number; joystick: Joystick } | null>(null)
++  const [pouce, setPouce] = useState({ x: 0, y: 0 })
++
++  function arreter() {
++    const a = actif.current
++    if (!a) return
++    actif.current = null
++    a.joystick.arreter()
++    setPouce({ x: 0, y: 0 })
++    sendRealtime(0x85)
++  }
++
++  useEffect(() => { if (disabled) arreter() }, [disabled])
++  useEffect(() => {
++    window.addEventListener('blur', arreter)
++    document.addEventListener('visibilitychange', arreter)
++    return () => {
++      window.removeEventListener('blur', arreter)
++      document.removeEventListener('visibilitychange', arreter)
++      arreter()
++    }
++  }, [])
++
++  function suivre(e: React.PointerEvent) {
++    const a = actif.current
++    if (!a || a.id !== e.pointerId) return
++    const r = zone.current!.getBoundingClientRect()
++    const rayon = (Math.min(r.width, r.height) / 2) * COURSE
++    let x = (e.clientX - r.left - r.width / 2) / rayon
++    let y = -(e.clientY - r.top - r.height / 2) / rayon
++    const n = Math.hypot(x, y)
++    if (n > 1) { x /= n; y /= n }
++    setPouce({ x, y })
++    a.joystick.viser(x, y)
++  }
++
++  function lacher(e: React.PointerEvent) {
++    if (actif.current?.id === e.pointerId) arreter()
++  }
++
++  return (
++    <div className="joystick-case">
++      <div ref={zone} className="joystick" role="application" aria-label="Joystick X/Y"
++        onPointerDown={e => {
++          if (disabled || actif.current) return
++          e.currentTarget.setPointerCapture(e.pointerId)
++          // Arrêt venu d'ailleurs (bouton stop, Z, liaison perdue) : il faut relâcher et reprendre
++          const joystick = demarrerJoystick(avanceMax, acceleration, () => {
++            if (actif.current?.joystick === joystick) arreter()
++          })
++          actif.current = { id: e.pointerId, joystick }
++          suivre(e)
++        }}
++        onPointerMove={suivre} onPointerUp={lacher} onPointerCancel={lacher} onLostPointerCapture={lacher}>
++        <span className="joystick-axe text-ok" style={{ top: '3%' }}>Y+</span>
++        <span className="joystick-axe text-ok" style={{ bottom: '3%' }}>Y-</span>
++        <span className="joystick-axe text-danger" style={{ left: '4%' }}>X-</span>
++        <span className="joystick-axe text-danger" style={{ right: '4%' }}>X+</span>
++        <div className="joystick-pouce" style={{
++          left: `${50 + pouce.x * 50 * COURSE}%`, top: `${50 - pouce.y * 50 * COURSE}%`,
++        }} />
++      </div>
++    </div>
++  )
++}
+diff --git a/src/components/Macros.tsx b/src/components/Macros.tsx
+index c3dd0aa..6ecfba1 100644
+--- a/src/components/Macros.tsx
++++ b/src/components/Macros.tsx
+@@ -7,6 +7,8 @@ import { listFiles, fetchFileContent, saveMacroCfg, createDir, saveFileContent }
+ import { runMacro as runMacroCmd } from '../lib/macros'
+ import { CodeEditor } from './CodeEditor'
+ import { isGCodeFileName } from '../lib/gcodeFiles'
++import { BoutonMacrosDeBase } from './MacrosRapides'
++import { BoutonZerosPrecedents } from './ZerosPrecedents'
+ 
+ const COLORS = ['default', 'accent', 'ok', 'warn', 'danger', 'info', 'purple', 'teal'] as const
+ 
+@@ -852,6 +854,7 @@ export function Macros({ isTablet }: { isTablet?: boolean }) {
+           )}
+ 
+ 
++          <div className="px-3 pt-3"><BoutonZerosPrecedents /></div>
+           <div className="flex-1 overflow-y-auto min-h-0 p-3">
+             {macros.length === 0 ? (
+               /* Empty state */
+@@ -873,6 +876,7 @@ export function Macros({ isTablet }: { isTablet?: boolean }) {
+                   >
+                     <Plus size={14} className="shrink-0" /> <span className="min-w-0 break-words [overflow-wrap:anywhere]">{__uiText("components.Macros.create_new.2", "Create New")}</span>
+                   </button>
++                  <BoutonMacrosDeBase />
+                 </div>
+               </div>
+             ) : editing ? (
+diff --git a/src/components/MacrosRapides.tsx b/src/components/MacrosRapides.tsx
+new file mode 100644
+index 0000000..4b82e56
+--- /dev/null
++++ b/src/components/MacrosRapides.tsx
+@@ -0,0 +1,61 @@
++import { useState } from 'react'
++import { Plus } from 'lucide-react'
++import { useMachineStore } from '../store'
++import { MACRO_BTN_CLASS, runMacro } from '../lib/macros'
++import { installerMacrosDeBase } from '../lib/macrosDeBase'
++import type { Macro } from '../types'
++import { BoutonZerosPrecedents } from './ZerosPrecedents'
++
++// Temps laissé à l'état de la machine pour passer de « Idle » à « Run ».
++const ATTENTE_APRES_ENVOI_MS = 600
++
++/** Les macros en gros boutons sous les déplacements, sans changer d'onglet. */
++export function MacrosRapides() {
++  const macros = useMachineStore(s => s.macros)
++  const pret = useMachineStore(s => s.connected && s.status.state === 'Idle')
++  const [occupe, setOccupe] = useState(false)
++
++  async function lancer(m: Macro) {
++    setOccupe(true)
++    try { await runMacro(m) } finally { setTimeout(() => setOccupe(false), ATTENTE_APRES_ENVOI_MS) }
++  }
++
++  return (
++    <div className="panel flex flex-col">
++      <div className="panel-header">Macros</div>
++      <div className="grid grid-cols-3 gap-2 p-3">
++        {macros.map(m => (
++          <button key={m.id} className={`btn ${MACRO_BTN_CLASS[m.color]} min-h-[64px] justify-center text-base`}
++            disabled={!pret || occupe} onClick={() => lancer(m)}>
++            <span className="text-center leading-tight whitespace-normal break-words">{m.label || m.filename}</span>
++          </button>
++        ))}
++        {macros.length === 0 && <div className="col-span-3 flex flex-col"><BoutonMacrosDeBase /></div>}
++      </div>
++      <div className="px-3 pb-3"><BoutonZerosPrecedents /></div>
++    </div>
++  )
++}
++
++export function BoutonMacrosDeBase() {
++  const connected = useMachineStore(s => s.connected)
++  const setMacros = useMachineStore(s => s.setMacros)
++  const [etat, setEtat] = useState<'' | 'encours' | 'echec'>('')
++
++  async function ajouter() {
++    setEtat('encours')
++    try {
++      setMacros(await installerMacrosDeBase())
++      setEtat('')
++    } catch { setEtat('echec') }
++  }
++
++  return (
++    <>
++      <button className="btn btn-ghost text-base px-3 py-3 gap-1.5 justify-center" disabled={!connected || etat === 'encours'} onClick={ajouter}>
++        <Plus size={14} className="shrink-0" /> Ajouter les macros de base
++      </button>
++      {etat === 'echec' && <p className="text-sm text-danger text-center">La carte n'a pas enregistré les macros. Attends que la machine soit à l'arrêt, puis réessaie.</p>}
++    </>
++  )
++}
+diff --git a/src/components/VerificationProgramme.tsx b/src/components/VerificationProgramme.tsx
+new file mode 100644
+index 0000000..141efa7
+--- /dev/null
++++ b/src/components/VerificationProgramme.tsx
+@@ -0,0 +1,89 @@
++import { useMemo } from 'react'
++import { useMachineStore } from '../store'
++import { MOVE_RAPID, type GCodeModel } from '../lib/gcode'
++import { buildJobTimingEstimate, formatRuntime } from '../lib/jobRuntime'
++import { MM_PER_INCH } from '../lib/units'
++import { AXES, type Axe } from '../lib/zerosPrecedents'
++import { zoneMachine, type Zone } from '../lib/zoneMachine'
++
++const TOLERANCE_MM = 0.01
++const TOUR = Math.PI * 2
++
++interface Etendue { min: Record<Axe, number>; max: Record<Axe, number> }
++
++/** Étendue du tracé (sans les trajets à vide) et de tous les déplacements. */
++function mesurer({ segments: s }: GCodeModel): { trace: Etendue; tout: Etendue } {
++  const vide = (): Etendue => ({ min: { x: Infinity, y: Infinity, z: Infinity }, max: { x: -Infinity, y: -Infinity, z: -Infinity } })
++  const trace = vide(), tout = vide()
++  const ajouter = (e: Etendue, x: number, y: number, z: number) => {
++    e.min.x = Math.min(e.min.x, x); e.max.x = Math.max(e.max.x, x)
++    e.min.y = Math.min(e.min.y, y); e.max.y = Math.max(e.max.y, y)
++    e.min.z = Math.min(e.min.z, z); e.max.z = Math.max(e.max.z, z)
++  }
++  for (let i = 0; i < s.length; i++) {
++    const arc = s.isArc(i) ? s.get(i) : null
++    const travail = s.moveCode(i) !== MOVE_RAPID && (!!arc || s.px[i] !== s.px[i + 1] || s.py[i] !== s.py[i + 1])
++    // Le départ du premier déplacement n'est pas connu, seule son arrivée compte
++    ajouter(tout, s.px[i + 1], s.py[i + 1], s.pz[i + 1])
++    if (travail) {
++      ajouter(trace, s.px[i], s.py[i], s.pz[i])
++      ajouter(trace, s.px[i + 1], s.py[i + 1], s.pz[i + 1])
++    }
++    if (!arc || arc.arcPlane) continue
++    // Un arc va plus loin que ses extrémités : ajouter ses points haut, bas, gauche, droite
++    const cx = arc.x0 + arc.i!, cy = arc.y0 + arc.j!, r = Math.hypot(arc.i!, arc.j!)
++    const debut = Math.atan2(arc.y0 - cy, arc.x0 - cx), fin = Math.atan2(arc.y1 - cy, arc.x1 - cx)
++    const ecart = (a: number, b: number) => (((arc.cw ? a - b : b - a) % TOUR) + TOUR) % TOUR
++    const balayage = ecart(debut, fin) || TOUR
++    for (let n = 0; n < 4; n++) {
++      const angle = n * Math.PI / 2
++      if (ecart(debut, angle) > balayage) continue
++      for (const e of [trace, tout]) ajouter(e, cx + Math.cos(angle) * r, cy + Math.sin(angle) * r, arc.z1)
++    }
++  }
++  return { trace, tout }
++}
++
++const mesures = new WeakMap<GCodeModel, ReturnType<typeof mesurer>>()
++function mesure(model: GCodeModel) {
++  let m = mesures.get(model)
++  if (!m) mesures.set(model, m = mesurer(model))
++  return m
++}
++
++/** Ce que le programme dépasse de la zone, en phrases courtes. */
++export function sortiesDeZone(model: GCodeModel, zone: Zone | null): string[] {
++  if (!zone) return []
++  const { min, max } = mesure(model).tout
++  const sorties: string[] = []
++  for (const a of AXES) {
++    const z = zone[a]
++    if (!z) continue
++    if (min[a] < z.min - TOLERANCE_MM) sorties.push(`${a.toUpperCase()} dépasse de ${(z.min - min[a]).toFixed(1)} mm côté −`)
++    if (max[a] > z.max + TOLERANCE_MM) sorties.push(`${a.toUpperCase()} dépasse de ${(max[a] - z.max).toFixed(1)} mm côté +`)
++  }
++  return sorties
++}
++
++export function VerificationProgramme({ model, origineFaite }: { model: GCodeModel; origineFaite: boolean }) {
++  const units = useMachineStore(s => s.units)
++  const reglages = useMachineStore(s => s.controllerSettings)
++  const wco = useMachineStore(s => s.status.wco)
++  const { trace, tout } = mesure(model)
++  const duree = useMemo(() => buildJobTimingEstimate(model, reglages)?.totalSeconds, [model, reglages])
++  const sorties = sortiesDeZone(model, zoneMachine(reglages, wco, origineFaite))
++  const mm = (v: number, decimales: number) => (units === 'in' ? v / MM_PER_INCH : v).toFixed(units === 'in' ? 3 : decimales)
++  const ligne = (nom: string, valeur: string) => <div><dt className="text-xs text-text-muted">{nom}</dt><dd className="font-mono text-base tabular-nums">{valeur}</dd></div>
++
++  return (
++    <section aria-label="Vérification du programme" className="rounded border border-border bg-elevated px-3 py-2">
++      <dl className="flex flex-wrap justify-between gap-x-3 gap-y-1">
++        {ligne(`Taille (${units})`, trace.max.x >= trace.min.x ? `${mm(trace.max.x - trace.min.x, 1)} × ${mm(trace.max.y - trace.min.y, 1)}` : 'aucun tracé')}
++        {ligne(`Z le plus bas`, Number.isFinite(tout.min.z) ? mm(tout.min.z, 2) : 'aucun')}
++        {ligne('Durée', duree ? formatRuntime(duree) : 'inconnue')}
++      </dl>
++      {sorties.length > 0 && <p role="alert" className="mt-1 text-sm text-danger">Sort de la zone de la machine : {sorties.join(', ')}.</p>}
++      {!origineFaite && <p className="mt-1 text-xs text-text-muted">Limites de la machine pas vérifiées : il faut d'abord la prise d'origine, donc les capteurs.</p>}
++    </section>
++  )
++}
+diff --git a/src/components/ZerosPrecedents.tsx b/src/components/ZerosPrecedents.tsx
+new file mode 100644
+index 0000000..e651c97
+--- /dev/null
++++ b/src/components/ZerosPrecedents.tsx
+@@ -0,0 +1,107 @@
++import { useEffect, useRef, useState } from 'react'
++import { History, X } from 'lucide-react'
++import { useMachineStore } from '../store'
++import { formatAxisCoord } from '../lib/units'
++import { AXES, estPerime, relireZeros, reprendreZero, useZeros, type Axe, type ZeroPrecedent } from '../lib/zerosPrecedents'
++
++const CHOIX: Array<{ nom: string; axes: readonly Axe[] }> = [
++  { nom: 'X/Y', axes: ['x', 'y'] },
++  { nom: 'Z', axes: ['z'] },
++  { nom: 'Tout', axes: AXES },
++]
++
++function dateCourte(quand: number) {
++  const d = new Date(quand)
++  const heure = d.toLocaleTimeString('fr-CH', { hour: '2-digit', minute: '2-digit' })
++  return d.toDateString() === new Date().toDateString()
++    ? `Remplacé aujourd'hui à ${heure}`
++    : `Remplacé le ${d.toLocaleDateString('fr-CH', { day: 'numeric', month: 'long' })} à ${heure}`
++}
++
++export function BoutonZerosPrecedents() {
++  const [ouvert, setOuvert] = useState(false)
++  return <>
++    <button className="btn btn-ghost min-h-[48px] gap-2 justify-center text-base w-full" onClick={() => setOuvert(true)}>
++      <History size={18} className="shrink-0" /> Zéros précédents
++    </button>
++    {ouvert && <Fenetre fermer={() => setOuvert(false)} />}
++  </>
++}
++
++function Fenetre({ fermer }: { fermer: () => void }) {
++  const dialogue = useRef<HTMLDialogElement>(null)
++  const zeros = useZeros()
++  const pret = useMachineStore(s => s.connected && s.status.state === 'Idle')
++  const units = useMachineStore(s => s.units)
++  const [occupe, setOccupe] = useState(false)
++  const [message, setMessage] = useState<{ texte: string; ok: boolean } | null>(null)
++
++  useEffect(() => {
++    const d = dialogue.current!
++    d.showModal()
++    void relireZeros()
++    return () => d.close()
++  }, [])
++
++  async function reprendre(z: ZeroPrecedent, nom: string, axes: readonly Axe[]) {
++    const quoi = nom === 'Tout' ? 'X, Y et Z' : nom
++    const fraise = axes.includes('z') ? '\n- la fraise (ou le stylo) n\'a pas été changée.' : ''
++    if (!window.confirm(`Reprendre ${quoi} de ce zéro ?\n\nLa machine ne bouge pas.\n\nC'est juste seulement si, depuis ce zéro :\n- rien n'a été poussé à la main, moteurs coupés ;${fraise}`.replace(/ ;$/, '.'))) return
++    setOccupe(true)
++    setMessage(null)
++    const erreur = await reprendreZero(z, axes)
++    setMessage(erreur ? { texte: erreur, ok: false } : { texte: `C'est fait : ${quoi} repris.`, ok: true })
++    setOccupe(false)
++  }
++
++  const actuel = zeros.connus.G54
++  const actuelPerime = zeros.session !== null && !!actuel && AXES.some(a => actuel.sessions[a] !== null && estPerime(actuel, [a], zeros))
++
++  return (
++    <dialog ref={dialogue} aria-labelledby="titre-zeros"
++      onCancel={e => { e.preventDefault(); fermer() }}
++      onClick={e => { if (e.target === e.currentTarget) fermer() }}
++      className="m-auto w-[calc(100%-2rem)] max-w-md max-h-[calc(100svh-2rem)] overflow-y-auto rounded-xl border border-border bg-surface p-4 text-text-primary shadow-2xl backdrop:bg-black/60">
++      <div className="flex items-center justify-between gap-2 mb-2">
++        <h2 id="titre-zeros" className="text-lg font-semibold">Zéros précédents</h2>
++        <button className="btn btn-ghost h-11 w-11 p-0" onClick={fermer} aria-label="Fermer les zéros précédents"><X size={20} /></button>
++      </div>
++      {message && <p role="status" className={`mb-3 text-sm ${message.ok ? 'text-ok' : 'text-danger'}`}>{message.texte}</p>}
++      {actuelPerime && <p className="mb-3 text-sm text-warn">La carte a redémarré ou perdu sa position. Le zéro actuel est aussi à refaire, si ce n'est pas déjà fait.</p>}
++      {!pret && <p className="mb-3 text-sm text-warn">La machine doit être connectée et à l'arrêt.</p>}
++      {zeros.entrees.length === 0 && <p className="text-sm text-text-muted">Aucun pour l'instant. L'ancien zéro s'ajoute ici à chaque changement.</p>}
++      <ul className="flex flex-col gap-2">
++        {zeros.entrees.map(z => {
++          const present = zeros.connus[z.wcs]
++          const perimes = AXES.filter(a => estPerime(z, [a], zeros))
++          const perime = perimes.length === 3
++          const inconnu = zeros.session === null || zeros.aRenouveler
++          return (
++            <li key={`${z.wcs}-${z.quand}`} className={`rounded border border-border bg-elevated p-3 ${perime ? 'opacity-60' : ''}`}>
++              <div className="flex justify-between gap-2 text-base">
++                <span>{dateCourte(z.quand)}{z.wcs !== 'G54' && ` (${z.wcs})`}</span>
++                {perime && <span className="text-warn">{inconnu ? 'À vérifier' : 'Périmé'}</span>}
++              </div>
++              {!perime && present && <>
++                <p className="mt-1 text-sm text-text-muted">Par rapport au zéro actuel ({units}) :</p>
++                <p className="font-mono text-sm tabular-nums">
++                  {AXES.map(a => `${a.toUpperCase()} ${formatAxisCoord(z[a] - present[a], a.toUpperCase(), units).trim()}`).join('   ')}
++                </p>
++                {perimes.length > 0 && <p className="text-sm text-warn">{perimes.map(a => a.toUpperCase()).join(' et ')} périmé{perimes.length > 1 && 's'}</p>}
++                <div className="mt-2 grid grid-cols-3 gap-2">
++                  {CHOIX.map(({ nom, axes }) => (
++                    <button key={nom} className="btn btn-ghost min-h-[48px] justify-center text-base"
++                      disabled={!pret || occupe || estPerime(z, axes, zeros) || axes.every(a => Math.abs(z[a] - present[a]) < 0.0006)}
++                      onClick={() => reprendre(z, nom, axes)}>{nom}</button>
++                  ))}
++                </div>
++              </>}
++            </li>
++          )
++        })}
++      </ul>
++      {zeros.entrees.some(z => estPerime(z, AXES, zeros)) && !zeros.aRenouveler && zeros.session !== null &&
++        <p className="mt-3 text-sm text-text-muted">Périmé : la carte a redémarré ou perdu sa position depuis.</p>}
++    </dialog>
++  )
++}
+diff --git a/src/icons.tsx b/src/icons.tsx
+index de803a3..80ba37c 100644
+--- a/src/icons.tsx
++++ b/src/icons.tsx
+@@ -89,6 +89,7 @@ export const HardDrive = /*#__PURE__*/createIcon('hard-drive', [["line",{"x1":"2
+ export const Hash = /*#__PURE__*/createIcon('hash', [["line",{"x1":"4","x2":"20","y1":"9","y2":"9"}],["line",{"x1":"4","x2":"20","y1":"15","y2":"15"}],["line",{"x1":"10","x2":"8","y1":"3","y2":"21"}],["line",{"x1":"16","x2":"14","y1":"3","y2":"21"}]])
+ export const Heart = /*#__PURE__*/createIcon('heart', [["path",{"d":"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"}]])
+ export const HelpCircle = /*#__PURE__*/createIcon('help-circle', [["circle",{"cx":"12","cy":"12","r":"10"}],["path",{"d":"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"}],["path",{"d":"M12 17h.01"}]])
++export const History = /*#__PURE__*/createIcon('history', [["path",{"d":"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"}],["path",{"d":"M3 3v5h5"}],["path",{"d":"M12 7v5l4 2"}]])
+ export const Home = /*#__PURE__*/createIcon('home', [["path",{"d":"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"}],["path",{"d":"M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"}]])
+ export const Info = /*#__PURE__*/createIcon('info', [["circle",{"cx":"12","cy":"12","r":"10"}],["path",{"d":"M12 16v-4"}],["path",{"d":"M12 8h.01"}]])
+ export const LayoutDashboard = /*#__PURE__*/createIcon('layout-dashboard', [["rect",{"width":"7","height":"9","x":"3","y":"3","rx":"1"}],["rect",{"width":"7","height":"5","x":"14","y":"3","rx":"1"}],["rect",{"width":"7","height":"9","x":"14","y":"12","rx":"1"}],["rect",{"width":"7","height":"5","x":"3","y":"16","rx":"1"}]])
+diff --git a/src/index.css b/src/index.css
+index 6ebd3a7..bc98688 100644
+--- a/src/index.css
++++ b/src/index.css
+@@ -898,6 +898,49 @@ textarea {
+     font-size: clamp(0.6875rem, 6cqmin, 1rem);
+   }
+ 
++  /* Joystick X/Y : prend la place des neuf premières cases, Z et stop restent à droite. */
++  .joystick-case {
++    grid-column: 1 / 4;
++    grid-row: 1 / 4;
++    min-width: 0;
++    min-height: 0;
++    display: flex;
++    align-items: center;
++    justify-content: center;
++  }
++
++  .joystick {
++    position: relative;
++    display: flex;
++    align-items: center;
++    justify-content: center;
++    height: 100%;
++    max-width: 100%;
++    aspect-ratio: 1;
++    border-radius: 50%;
++    background: var(--elevated);
++    border: 1px solid var(--border);
++    touch-action: none;
++    user-select: none;
++    -webkit-user-select: none;
++  }
++
++  .joystick-axe {
++    position: absolute;
++    font-weight: 700;
++    pointer-events: none;
++  }
++
++  .joystick-pouce {
++    position: absolute;
++    width: 34%;
++    height: 34%;
++    border-radius: 50%;
++    background: var(--accent);
++    transform: translate(-50%, -50%);
++    pointer-events: none;
++  }
++
+   .jog-cluster-stop {
+     display: flex;
+     align-items: center;
+diff --git a/src/lib/appAndroid.ts b/src/lib/appAndroid.ts
+new file mode 100644
+index 0000000..8fb67b6
+--- /dev/null
++++ b/src/lib/appAndroid.ts
+@@ -0,0 +1,14 @@
++interface AppAndroid { wifi?: () => void }
++
++const app = () => (window as unknown as { CNC?: AppAndroid }).CNC
++
++/** Vrai dans l'app Android, faux dans un navigateur. */
++export const dansApp = () => typeof app()?.wifi === 'function'
++
++/** Ouvre la fenêtre « Wi-Fi de la machine » de l'app. */
++export const ouvrirWifi = () => app()?.wifi?.()
++
++/** L'app lit cette valeur pour savoir si la machine répond. */
++export function annoncerConnexion(ok: boolean) {
++  (window as unknown as { __cncConnecte?: boolean }).__cncConnecte = ok
++}
+diff --git a/src/lib/continuousJog.ts b/src/lib/continuousJog.ts
+index 9af6bb4..1ab1e2a 100644
+--- a/src/lib/continuousJog.ts
++++ b/src/lib/continuousJog.ts
+@@ -58,6 +58,13 @@ export function startContinuousJog(dirs: string[], feed: number): () => void {
+   return stop
+ }
+ 
++/** Lets another kind of segment stream take its place as the only active one. Returns its removal. */
++export function enregistrerFlux(stop: () => void): () => void {
++  stopContinuousJogs()
++  activeStreams.add(stop)
++  return () => { activeStreams.delete(stop) }
++}
++
+ /** Stop every segment stream, so a jog stop button holds even while a jog control is still pressed. */
+ export function stopContinuousJogs() {
+   for (const stop of [...activeStreams]) stop()
+diff --git a/src/lib/joystickJog.ts b/src/lib/joystickJog.ts
+new file mode 100644
+index 0000000..5631e0a
+--- /dev/null
++++ b/src/lib/joystickJog.ts
+@@ -0,0 +1,85 @@
++import { getConnectionHealth, isSocketOpen, sendRaw } from './ws'
++import { getWatchdogState, setLocalJogActive } from './jogWatchdog'
++import { CONTINUOUS_LEAD_MS, CONTINUOUS_SILENCE_MS, enregistrerFlux } from './continuousJog'
++
++/** Un petit déplacement toutes les 60 ms. */
++const PERIODE_MS = 60
++/** Zone morte au centre, en fraction du rayon. */
++const ZONE_MORTE = 0.12
++/** Plus lent que cela, on ne bouge pas. */
++const AVANCE_MIN = 10
++
++/** Position du pouce (-1 à 1 par axe) → vitesse voulue, en fraction du maximum. */
++export function courbe(x: number, y: number): { x: number; y: number } {
++  const r = Math.hypot(x, y)
++  if (r <= ZONE_MORTE) return { x: 0, y: 0 }
++  const t = Math.min(1, (r - ZONE_MORTE) / (1 - ZONE_MORTE))
++  // Au carré : beaucoup de finesse près du centre
++  return { x: (x / r) * t * t, y: (y / r) * t * t }
++}
++
++export interface Joystick {
++  viser: (x: number, y: number) => void
++  arreter: () => void
++}
++
++/**
++ * Envoie de courts $J à la suite, comme le mode continu, mais en changeant de vitesse et
++ * de direction à chaque fois. La vitesse demandée n'évolue jamais plus vite que
++ * l'accélération de la machine : sinon elle prendrait du retard sur la file à chaque
++ * changement, et continuerait de plus en plus longtemps après le geste.
++ * `avanceMax` en mm/min, `acceleration` en mm/s². L'appelant envoie l'annulation (0x85).
++ */
++export function demarrerJoystick(avanceMax: number, acceleration: number, surArret: () => void): Joystick {
++  let voulu = { x: 0, y: 0 }
++  let vx = 0, vy = 0 // mm/min
++  let resteX = 0, resteY = 0 // mm pas encore envoyés (arrondi au millième)
++  let dernier = Date.now()
++  let fileJusqua = 0
++  let fini = false
++
++  const lienOk = () => isSocketOpen() && Date.now() - getConnectionHealth().lastResponseTime <= CONTINUOUS_SILENCE_MS
++
++  function pas() {
++    if (!lienOk() || getWatchdogState().escalationStartTime > 0) { arreter(); return }
++    const t = Date.now()
++    // Page ralentie : ne pas rattraper le temps perdu
++    const dt = Math.min(t - dernier, 2 * PERIODE_MS)
++    dernier = t
++
++    const dvx = voulu.x * avanceMax - vx, dvy = voulu.y * avanceMax - vy
++    const dv = Math.hypot(dvx, dvy)
++    const dvMax = acceleration * 60 * 0.8 * (dt / 1000)
++    const k = dv > dvMax ? dvMax / dv : 1
++    vx += dvx * k
++    vy += dvy * k
++
++    const v = Math.hypot(vx, vy)
++    if (v < AVANCE_MIN) { resteX = resteY = 0; return }
++
++    // Durée à ajouter pour garder la même avance sur la machine
++    const ms = Math.min(CONTINUOUS_LEAD_MS, t + CONTINUOUS_LEAD_MS - Math.max(t, fileJusqua))
++    if (ms < PERIODE_MS / 3) return
++    fileJusqua = Math.max(t, fileJusqua) + ms
++    resteX += (vx / 60000) * ms
++    resteY += (vy / 60000) * ms
++    const x = resteX.toFixed(3), y = resteY.toFixed(3)
++    const mots = (Number(x) ? ` X${x}` : '') + (Number(y) ? ` Y${y}` : '')
++    if (!mots) return
++    resteX -= Number(x)
++    resteY -= Number(y)
++    setLocalJogActive(true)
++    sendRaw(`$J=G91 G21 F${Math.round(v)}${mots}`)
++  }
++
++  const arreter = () => {
++    if (fini) return
++    fini = true
++    clearInterval(minuterie)
++    oublier()
++    surArret()
++  }
++  const oublier = enregistrerFlux(arreter)
++  const minuterie = setInterval(pas, PERIODE_MS)
++  return { viser: (x, y) => { voulu = courbe(x, y) }, arreter }
++}
+diff --git a/src/lib/macrosDeBase.ts b/src/lib/macrosDeBase.ts
+new file mode 100644
+index 0000000..8225629
+--- /dev/null
++++ b/src/lib/macrosDeBase.ts
+@@ -0,0 +1,33 @@
++import type { Macro } from '../types'
++import { createDir, fetchFileContent, listFiles, loadMacroCfg, saveFileContent, saveMacroCfg } from './http'
++
++// Aucune macro « changement d'outil » ou « sortir la pièce » ici : elles demandent
++// des coordonnées machine, donc une prise d'origine, que la machine n'a pas encore.
++const MACROS: Array<Pick<Macro, 'label' | 'color' | 'glyph' | 'command'> & { fichier: string }> = [
++  { label: 'Aller au zéro', color: 'accent', glyph: 'target', fichier: 'aller_au_zero.g', command: 'G21 G90 G0 Z20\nG0 X0 Y0\n' },
++  { label: 'Zéro X/Y', color: 'warn', glyph: 'crosshair', fichier: 'zero_xy.g', command: 'G10 L20 P0 X0 Y0\n' },
++  { label: 'Zéro Z', color: 'warn', glyph: 'down', fichier: 'zero_z.g', command: 'G10 L20 P0 Z0\n' },
++]
++
++/** Ajoute les macros de base à celles de la carte, sans toucher à celles qui existent. */
++export async function installerMacrosDeBase(): Promise<Macro[]> {
++  // loadMacroCfg rend une liste vide aussi quand la lecture échoue : si le fichier
++  // est là, le lire vraiment, sinon l'enregistrement effacerait les macros de la
++  // carte. On passe par la liste des fichiers car, en point d'accès Wi-Fi,
++  // FluidNC répond 200 avec une page HTML pour un fichier qui n'existe pas.
++  const existantes = await loadMacroCfg()
++  if (existantes.length === 0 && (await listFiles('/', 'local')).files.some(f => f.name === 'macrocfg.json')) {
++    const brut: unknown = JSON.parse(await fetchFileContent('/macrocfg.json', 'local'))
++    if (!Array.isArray(brut) || brut.some(m => m?.name || m?.filename)) throw new Error('macrocfg.json')
++  }
++  const absentes = MACROS.filter(m => !existantes.some(x => x.label.trim().toLowerCase() === m.label.toLowerCase()))
++  try { await createDir('/', '.macros', 'local') } catch { /* existe déjà */ }
++  const ajoutees: Macro[] = []
++  for (const { fichier, ...m } of absentes) {
++    await saveFileContent('/.macros', fichier, m.command, 'local')
++    ajoutees.push({ ...m, id: `base-${fichier}`, filename: `/.macros/${fichier}`, target: 'ESP' })
++  }
++  const toutes = [...existantes, ...ajoutees]
++  await saveMacroCfg(toutes)
++  return toutes
++}
+diff --git a/src/lib/zerosPrecedents.ts b/src/lib/zerosPrecedents.ts
+new file mode 100644
+index 0000000..56176e5
+--- /dev/null
++++ b/src/lib/zerosPrecedents.ts
+@@ -0,0 +1,274 @@
++import { create } from 'zustand'
++import { useMachineStore } from '../store'
++import { useGCodeSenderStore } from '../store/gcodeSender'
++import { MM_PER_INCH } from './units'
++import { onLine, sendRaw, sendSilentRaw } from './ws'
++
++// Un zéro n'est qu'un décalage par rapport à la position comptée par la carte. Il ne
++// veut plus rien dire dès que ce compte repart de zéro. On pose donc sur la carte un
++// numéro qui vit en mémoire vive : il disparaît au redémarrage, même app fermée, et on
++// en change quand la position a pu être perdue. Autre numéro = ancien zéro périmé.
++const PARAM_SESSION = '_CNC_SESSION'
++const PARAM_ORIGINE = '_CNC_ORIGINE'
++const CLE = 'cnc_zeros_v1'
++const GARDES = 5
++/** Zéro X/Y puis Zéro Z juste après : un seul changement pour l'utilisateur. */
++const MEME_CHANGEMENT_MS = 5 * 60_000
++const REPONSE_MS = 3000
++const ATTENTE_MS = 300
++const ESSAI_SUIVANT_MS = 5000
++/** Alarmes après lesquelles la carte connaît encore sa position (limite logicielle, palpeur, broche, G-code). */
++const ALARMES_SANS_PERTE = new Set([2, 4, 5, 10, 17])
++
++export const AXES = ['x', 'y', 'z'] as const
++export type Axe = typeof AXES[number]
++type Point = Record<Axe, number>
++/** Numéro de la carte quand chaque axe a été mis à zéro ; null si on ne le sait pas. */
++interface Connu extends Point { sessions: Record<Axe, number | null> }
++export interface ZeroPrecedent extends Connu { wcs: string; quand: number }
++
++interface Memoire {
++  connus: Record<string, Connu>
++  entrees: ZeroPrecedent[]
++  /** La position a pu être perdue : changer de numéro dès que la carte accepte une ligne. */
++  aRenouveler: boolean
++  origineVue: boolean
++}
++
++interface EtatZeros extends Memoire {
++  /** Numéro lu sur la carte depuis la dernière connexion, sinon null. */
++  session: number | null
++  /** La prise d'origine a été faite depuis : les coordonnées machine sont vraies. */
++  origineFaite: boolean
++}
++
++function lireMemoire(): Memoire {
++  const vide: Memoire = { connus: {}, entrees: [], aRenouveler: false, origineVue: false }
++  try {
++    const lu = JSON.parse(localStorage.getItem(CLE) ?? '{}') as Partial<Memoire>
++    return { ...vide, ...lu }
++  } catch { return vide }
++}
++
++export const useZeros = create<EtatZeros>(() => ({ ...lireMemoire(), session: null, origineFaite: false }))
++
++function noter(changement: Partial<EtatZeros>) {
++  useZeros.setState(changement)
++  const { connus, entrees, aRenouveler, origineVue } = useZeros.getState()
++  try { localStorage.setItem(CLE, JSON.stringify({ connus, entrees, aRenouveler, origineVue })) } catch { /* mémoire pleine */ }
++}
++
++const pareil = (a: number, b: number) => Math.abs(a - b) < 0.0006
++const memePoint = (a: Point, b: Point) => AXES.every(x => pareil(a[x], b[x]))
++
++/** Ajoute l'ancien zéro à la liste. Exporté pour les essais. */
++export function ajouterPrecedent(entrees: ZeroPrecedent[], ancien: ZeroPrecedent, nouveau: Point): ZeroPrecedent[] {
++  const dernier = entrees.find(e => e.wcs === ancien.wcs)
++  const memeAxe = (e: ZeroPrecedent, a: Axe) => pareil(ancien[a], e[a]) && ancien.sessions[a] === e.sessions[a]
++  // Rien de perdu : chaque valeur remplacée est déjà dans la liste, ou encore en service
++  if (dernier && ancien.quand - dernier.quand < MEME_CHANGEMENT_MS
++    && AXES.every(a => memeAxe(dernier, a) || pareil(ancien[a], nouveau[a]))) return entrees
++  return [ancien, ...entrees.filter(e => e.wcs !== ancien.wcs || !AXES.every(a => memeAxe(e, a)))].slice(0, GARDES)
++}
++
++const auRepos = () => {
++  const { connected, status } = useMachineStore.getState()
++  return connected && status.state === 'Idle' && !['streaming', 'paused', 'draining'].includes(useGCodeSenderStore.getState().phase)
++}
++
++/** Envoie une question et rend ses lignes de réponse, ou null sans réponse complète. */
++function interroger(commande: string, debut: RegExp): Promise<string[] | null> {
++  return new Promise(resolve => {
++    const lignes: string[] = []
++    const fin = (r: string[] | null) => { clearTimeout(delai); resolve(r) }
++    const erreur = (l: string) => l === 'error' || l.startsWith('error:')
++    const delai = setTimeout(() => fin(null), REPONSE_MS)
++    const envoye = sendSilentRaw(commande, {
++      starts: l => debut.test(l) || erreur(l),
++      consume: l => { if (!l.startsWith('[') && !debut.test(l)) return false; lignes.push(l); return true },
++      done: l => {
++        if (l === 'ok') fin(lignes)
++        else if (erreur(l)) fin(null)
++        else return false
++        return true
++      },
++    })
++    if (!envoye) fin(null)
++  })
++}
++
++/** Prise d'origine configurée en X ou Y ; null tant que les réglages ne sont pas lus. */
++function origineConfiguree(): boolean | null {
++  const reglages = useMachineStore.getState().controllerConfigSettings
++  return reglages && reglages.some(r => /^\/?axes\/[xyz]\/homing\/mpos_mm$/i.test(r.P))
++}
++
++async function lireParametres() {
++  const lignes = await interroger('$Parameters/List', /^(Named Parameters|\[MSG:INFO: No named parameters)/i)
++  if (!lignes) return null
++  const valeur = (nom: string) => {
++    for (const l of lignes) {
++      const m = l.match(/^\[MSG:INFO:\s*(\w+) = (\d+)\]$/)
++      if (m?.[1] === nom) return Number(m[2])
++    }
++    return null
++  }
++  return { session: valeur(PARAM_SESSION), origine: valeur(PARAM_ORIGINE) }
++}
++
++/** Lit le numéro de la carte, et en pose un nouveau s'il manque ou ne vaut plus rien. */
++async function lireSession(): Promise<number | null> {
++  let p = await lireParametres()
++  if (!p) return null
++  const { aRenouveler, origineVue, session } = useZeros.getState()
++  let douteux = aRenouveler
++  if (session === null && p.session !== null && p.origine !== p.session) {
++    // Une première origine faite sans nous aurait déplacé la position sans changer le numéro
++    const configuree = origineConfiguree()
++    if (configuree === null) return null
++    douteux ||= configuree
++  }
++  if (p.session === null || douteux) {
++    // Six chiffres au plus : la carte garde ses paramètres en virgule flottante simple
++    const n = 100_000 + Math.floor(Math.random() * 900_000)
++    if (!sendRaw(`#<${PARAM_SESSION}>=${n}`)) return null
++    if (origineVue && !sendRaw(`#<${PARAM_ORIGINE}>=${n}`)) return null
++    p = await lireParametres()
++    if (p?.session !== n) return null
++    noter({ aRenouveler: false, origineVue: false })
++  }
++  const origineFaite = p.origine === p.session
++  if (useZeros.getState().session !== p.session || useZeros.getState().origineFaite !== origineFaite) {
++    useZeros.setState({ session: p.session, origineFaite })
++  }
++  return p.session
++}
++
++async function lireZeros(): Promise<Record<string, Point> | null> {
++  const lignes = await interroger('$#', /^\[G54:/)
++  if (!lignes) return null
++  const echelle = useMachineStore.getState().controllerSettings.reportInches ? MM_PER_INCH : 1
++  const zeros: Record<string, Point> = {}
++  for (const l of lignes) {
++    const m = l.match(/^\[(G5[4-9]):(-?[\d.]+),(-?[\d.]+),(-?[\d.]+)/)
++    if (m) zeros[m[1]] = { x: Number(m[2]) * echelle, y: Number(m[3]) * echelle, z: Number(m[4]) * echelle }
++  }
++  return zeros.G54 ? zeros : null
++}
++
++async function comparer(): Promise<boolean> {
++  const session = await lireSession()
++  if (session === null) return false
++  const zeros = await lireZeros()
++  if (!zeros) return false
++  const { connus } = useZeros.getState()
++  let { entrees } = useZeros.getState()
++  const suite = { ...connus }
++  for (const [wcs, z] of Object.entries(zeros)) {
++    const avant = connus[wcs]
++    if (avant && memePoint(avant, z)) continue
++    if (avant) entrees = ajouterPrecedent(entrees, { ...avant, wcs, quand: Date.now() }, z)
++    // Première lecture : ce zéro a peut-être été fait avant un redémarrage
++    const pour = (a: Axe) => !avant ? null : pareil(avant[a], z[a]) ? avant.sessions[a] : session
++    suite[wcs] = { ...z, sessions: { x: pour('x'), y: pour('y'), z: pour('z') } }
++  }
++  noter({ connus: suite, entrees })
++  return true
++}
++
++// Une seule lecture à la fois : les réponses de la carte arrivent dans l'ordre des questions
++let enCours: Promise<unknown> = Promise.resolve()
++function aLaSuite<T>(f: () => Promise<T>): Promise<T> {
++  const r = enCours.then(f)
++  enCours = r.catch(() => undefined)
++  return r
++}
++
++export const relireZeros = () => aLaSuite(async () => auRepos() && comparer())
++
++/** Vrai si un des axes demandés ne vaut plus rien, ou si on n'en est pas sûr. */
++export const estPerime = (z: Connu, axes: readonly Axe[], e: Pick<EtatZeros, 'session' | 'aRenouveler'>) =>
++  e.session === null || e.aRenouveler || axes.some(a => z.sessions[a] !== e.session)
++
++/** Remet les axes demandés d'un ancien zéro. Rend un message d'erreur, ou null si c'est fait. */
++export const reprendreZero = (z: ZeroPrecedent, axes: readonly Axe[]) => aLaSuite(async (): Promise<string | null> => {
++  const refus = 'La machine doit être connectée et à l\'arrêt.'
++  if (!auRepos()) return refus
++  // Relit tout juste avant : la carte a pu redémarrer, ou le zéro changer depuis le PC
++  if (!await comparer()) return 'La carte n\'a pas répondu. Rien n\'a été changé.'
++  if (estPerime(z, axes, useZeros.getState())) return 'La carte a redémarré ou perdu sa position : ce zéro n\'est plus valable.'
++  if (!auRepos()) return refus
++  const { gcodeModes } = useMachineStore.getState().status
++  if (gcodeModes?.units !== 'G20' && gcodeModes?.units !== 'G21') return 'Unités de la carte inconnues. Réessaie dans un instant.'
++  const pouces = gcodeModes.units === 'G20'
++  const mots = axes.map(a => `${a.toUpperCase()}${pouces ? (z[a] / MM_PER_INCH).toFixed(5) : z[a].toFixed(3)}`)
++  if (!sendRaw(`G10 L2 P${Number(z.wcs.slice(1)) - 53} ${mots.join(' ')}`)) return 'La commande n\'est pas partie. Rien n\'a été changé.'
++  const verifie = await comparer()
++  const obtenu = useZeros.getState().connus[z.wcs]
++  return verifie && axes.every(a => Math.abs(obtenu[a] - z[a]) < 0.003) ? null : 'La carte n\'a pas confirmé. Vérifie le zéro avant de lancer.'
++})
++
++/** À brancher une fois : surveille les zéros et tout ce qui peut fausser la position. */
++export function surveillerZeros(): () => void {
++  let aLire = false
++  let alarmeAClasser = false
++  let minuterie: ReturnType<typeof setTimeout> | null = null
++  const positionPerdue = (origineVue: boolean) => {
++    noter({ aRenouveler: true, origineVue, origineFaite: false })
++    aLire = true
++  }
++  const programmer = (delai = ATTENTE_MS) => {
++    if (minuterie || !aLire) return
++    minuterie = setTimeout(async () => {
++      minuterie = null
++      if (!aLire || !auRepos()) return
++      aLire = false
++      if (await relireZeros()) { programmer(); return }
++      aLire = true
++      programmer(ESSAI_SUIVANT_MS)
++    }, delai)
++  }
++  const classerAlarme = (code: number | undefined, finie: boolean) => {
++    if (!alarmeAClasser || (code == null && !finie)) return
++    alarmeAClasser = false
++    if (code == null || !ALARMES_SANS_PERTE.has(code)) positionPerdue(false)
++  }
++
++  const avant = useMachineStore.getState()
++  if (avant.connected) aLire = true
++  if (avant.status.state === 'Alarm') { alarmeAClasser = true; classerAlarme(avant.status.alarmCode, false) }
++  programmer()
++
++  const finMachine = useMachineStore.subscribe((s, p) => {
++    if (s.connected !== p.connected) {
++      // Plus de nouvelles de la carte : elle a pu redémarrer, on redemande le numéro
++      useZeros.setState({ session: null, origineFaite: false })
++      aLire = s.connected
++    }
++    const etat = s.status.state
++    if (etat !== p.status.state) {
++      if (etat === 'Alarm') alarmeAClasser = true
++      else if (p.status.state === 'Alarm') classerAlarme(p.status.alarmCode, true)
++      // La première origine change la position comptée ; les suivantes la retrouvent
++      if (!useZeros.getState().origineFaite) {
++        if (etat === 'Home') positionPerdue(false)
++        if (p.status.state === 'Home' && etat === 'Idle') positionPerdue(true)
++      }
++    }
++    if (etat === 'Alarm') classerAlarme(s.status.alarmCode, false)
++    const w = s.status.wco, v = p.status.wco
++    if (w !== v && !AXES.every(a => pareil(w[a], v[a]))) aLire = true
++    if (aLire && auRepos()) programmer()
++  })
++  const finLignes = onLine(l => {
++    if (!l.startsWith('Grbl ')) return
++    useZeros.setState({ session: null, origineFaite: false })
++    aLire = true
++    programmer()
++  })
++  return () => {
++    finMachine()
++    finLignes()
++    if (minuterie) clearTimeout(minuterie)
++  }
++}
+diff --git a/src/lib/zoneMachine.ts b/src/lib/zoneMachine.ts
+new file mode 100644
+index 0000000..1f0087f
+--- /dev/null
++++ b/src/lib/zoneMachine.ts
+@@ -0,0 +1,19 @@
++import type { ControllerSettings, Position } from '../types'
++
++export interface Zone { x?: Plage; y?: Plage; z?: Plage }
++interface Plage { min: number; max: number }
++
++/**
++ * Zone de travail dans les coordonnées de la pièce, d'après les courses de la carte.
++ * Sans prise d'origine, la carte ne sait pas où se trouve la machine : pas de zone.
++ */
++export function zoneMachine(r: ControllerSettings, wco: Position, origineFaite: boolean): Zone | null {
++  if (!origineFaite) return null
++  const plage = (min: number | undefined, max: number | undefined, decalage: number) =>
++    min == null || max == null ? undefined : { min: min - decalage, max: max - decalage }
++  return {
++    x: plage(r.machineMinX, r.machineMaxX, wco.x),
++    y: plage(r.machineMinY, r.machineMaxY, wco.y),
++    z: plage(r.machineMinZ, r.machineMaxZ, wco.z),
++  }
++}

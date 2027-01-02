@@ -108,7 +108,9 @@ export class Simulateur extends EventEmitter {
     this.avance = 500;                   // F courant, mm/min
     this.modeMvt = 0;                    // 0 = G0, 1 = G1, 2 = G2, 3 = G3
     this.broche = { s: 0, on: false, sens: 'M3' };
-    this.etat = 'Alarm';
+    // SIM_SANS_ORIGINE=1 : machine sans capteurs, prête dès l'allumage (pas de prise d'origine)
+    this.etat = process.env.SIM_SANS_ORIGINE ? 'Idle' : 'Alarm';
+    this.params = new Map();             // paramètres nommés #<_nom>, en mémoire vive comme dans FluidNC
     this.enPause = false;
     this.file = [];                      // mouvements en attente
     this.mvt = null;                     // mouvement en cours
@@ -291,6 +293,8 @@ export class Simulateur extends EventEmitter {
 
     if (ligne.startsWith('$')) return this.#commandeDollar(ligne);
     if (this.etat === 'Alarm') return 'error:9'; // G-code bloqué en alarme
+    const param = ligne.match(/^#<(_\w+)>=([-+]?\d*\.?\d+)$/);
+    if (param) { this.params.set(param[1], parseFloat(param[2])); return 'ok'; }
     // M0 : finit les mouvements, puis pause jusqu'à la reprise (~, ou bouton câblé sur cycle_start_pin).
     // Comme dans FluidNC, le « ok » n'arrive qu'après la reprise.
     if (/M0*(?![\d.])/.test(ligne)) {
@@ -317,6 +321,7 @@ export class Simulateur extends EventEmitter {
     if (l === '$H') {
       // Prise d'origine : on va en 0,0,0 machine (instantané dans le simulateur)
       this.file = []; this.mvt = null;
+      this.etat = 'Home'; this.#rapport();
       this.mpos = { x: 0, y: 0, z: 0 };
       this.etat = 'Idle';
       this.door = this.porte;
@@ -333,6 +338,28 @@ export class Simulateur extends EventEmitter {
     if (outil) {
       this.decalageOutil = parseFloat(outil[1]) - SCENE.longueurReference;
       this.#dire(`[MSG:INFO: Simulateur : outil de ${parseFloat(outil[1])} mm monté]`);
+      return 'ok';
+    }
+    // Commande propre au simulateur : couper puis rallumer la carte (les zéros restent, pas la position)
+    if (l === '$SIM/REDEMARRER') {
+      this.#reset();
+      this.params.clear();
+      this.mpos = { x: 0, y: 0, z: 0 };
+      this.g92 = { x: 0, y: 0, z: 0 };
+      this.etat = process.env.SIM_SANS_ORIGINE ? 'Idle' : 'Alarm';
+      return 'ok';
+    }
+    if (l === '$#') {
+      const v = (o) => ['x', 'y', 'z'].map((a) => o[a].toFixed(3)).join(',');
+      this.#dire(`[G54:${v(this.wco)}]`);
+      for (const n of ['G55', 'G56', 'G57', 'G58', 'G59', 'G28', 'G30']) this.#dire(`[${n}:0.000,0.000,0.000]`);
+      this.#dire(`[G92:${v(this.g92)}]`);
+      return 'ok';
+    }
+    if (l === '$PARAMETERS/LIST' || l === '$PL') {
+      this.#dire(this.params.size ? 'Named Parameters' : '[MSG:INFO: No named parameters defined]');
+      for (const [nom, n] of this.params) this.#dire(`[MSG:INFO: ${nom} = ${Number(n.toPrecision(6))}]`);
+      this.#dire('[MSG:INFO: No active jobs - no local parameters]');
       return 'ok';
     }
     if (l === '$I') { this.#dire('[VER:3.9 FluidNC simulateur:]'); return 'ok'; }

@@ -12,6 +12,8 @@
 | `plugins-src/` | Sources des plugins à construire, dont la machine 3D mise de côté | MIT |
 | `corrections-figui/` | Nos corrections des textes français de FigUI, remises à chaque mise à jour | MIT |
 | `serveur/` | Passerelle pour le PC : relie FigUI au simulateur ou à la PiBot en USB | MIT |
+| `app-android/` | [App Android](app-android/README.md) : FigUI sans les gestes du navigateur, macros à portée de doigt | GPL-3.0 |
+| `modifs-figui/` | Nos changements à FigUI, utilisés par l'app, et leurs essais | GPL-3.0 |
 | `figui/` | FigUI, téléchargé par `demarrer.bat`, absent de ce dépôt | GPL-3.0 |
 
 ## Essayer sans rien installer
