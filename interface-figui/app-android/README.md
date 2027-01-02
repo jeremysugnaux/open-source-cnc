@@ -57,7 +57,7 @@ Copier `CNC.apk` sur l'appareil, l'ouvrir, accepter l'installation depuis cette 
 
 ## Construire
 
-1. FigUI au commit `96861b1` : `git apply ../modifs-figui/mobile.patch`, `npm ci`, puis `VITE_FIGUI_LOCALE=fr npm run build:esp32`.
+1. FigUI au commit `96861b1` : `git apply …/modifs-figui/mobile.patch`, `node …/corrections-figui/appliquer.mjs <dossier FigUI>` (textes français corrigés, 1.4), `npm ci`, puis `VITE_FIGUI_LOCALE=fr npm run build:esp32`.
 2. `./construire.sh …/dist/index.html.gz CNC.apk` (outils et variables en tête du script). Augmenter `versionCode` dans `AndroidManifest.xml` à chaque version.
 
 La page modifiée peut aussi remplacer `index.html.gz` sur la carte : mêmes macros et même arrêt dans le navigateur (158 Ko).
