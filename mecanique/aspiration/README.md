@@ -43,6 +43,13 @@ Le sabot est fixé à la broche : il descend avec elle. Les poils doivent plier,
 - **Hauteur réglable sans outil** : molette à la place de la vis du collier, et repères tous les 5 mm. La course dépend de la longueur de corps libre sous la semelle, à mesurer.
 - Coupe plus profonde, palpage ou dessin au stylo : remonter le sabot ou l'enlever.
 
+### Porte-brosse aimanté (demandé par jéjé le 2 janvier, à dessiner)
+
+- Jupe en deux parties : la chambre reste sur la broche, le cadre qui porte la brosse s'enlève vers le bas.
+- **12 aimants néodyme ronds Ø 10 × 3 mm, sans trou** : 6 paires, collées dans des logements, un aimant de chaque côté du joint. En prendre 20 pour la réserve.
+- Un rebord emboîté de ≈ 3 mm reprend les efforts de côté ; les aimants ne font que tenir le cadre. Quand le Z descend, les poils poussent le cadre contre la chambre.
+- Marquer la polarité avant de coller. Force de maintien à vérifier sur un essai imprimé.
+
 ![Sens d'impression](images/impression.png)
 
 ## Contrôles
