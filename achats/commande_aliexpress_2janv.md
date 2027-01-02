@@ -1,7 +1,7 @@
 # Commande AliExpress du 2 janvier 2027
 
 Panier préparé dans le compte de jéjé, **pas encore payé** à la rédaction.
-42 articles cochés, total estimé par AliExpress : **248.57 CHF** avant code promo, port de 18.02 CHF compris.
+42 articles cochés, total estimé par AliExpress : **222.41 CHF**, port de 18.02 CHF compris et coupon de 29 CHF déduit.
 Les prix sont ceux affichés le 2 janvier, par ligne du panier (un lot = 1).
 
 ## Au panier
@@ -33,8 +33,9 @@ Deux écarts avec le plan du martyr :
 | Fiches XH 3P, 22AWG, 30 cm, un bout, lot de 10 | 1 | 3.69 | même annonce |
 | Bornes PT2.5 grises, lot de 10 | 2 | 3.45 | [lien](https://de.aliexpress.com/item/1005009111968715.html) |
 | Bornes PT2.5 bleues, lot de 10 / flasques | 1 / 1 | 3.92 / 2.41 | même annonce |
-| Ponts 10P / 5P / 2P | 1 / 1 / 1 | 7.65 / 4.07 / 2.35 | [lien](https://de.aliexpress.com/item/1005009275898732.html) |
+| Ponts 5P / 2P | 1 / 1 | 4.07 / 2.35 | [lien](https://de.aliexpress.com/item/1005009275898732.html) |
 | Fiches XH 5P, 22AWG, 30 cm, un bout, lot de 10 (variateur) | 1 | 5.10 | même annonce que les 4P |
+| Colliers noirs 2,5 × 100 mm, lot de 100 | 1 | 2.44 | [lien](https://de.aliexpress.com/item/1005013809649821.html) |
 | Bouchons M16 × 1,5 noirs avec écrou, lot de 10 (armoire) | 1 | 2.90 | [lien](https://de.aliexpress.com/item/1005011999998040.html) |
 | Bouchons noirs pour trou Ø 22, lot de 10 (boîtier de commande) | 1 | 5.53 | [lien](https://de.aliexpress.com/item/10000136277135.html) |
 
@@ -45,7 +46,7 @@ Deux écarts avec le plan du martyr :
 | Vis fraisées M3 × 12 DIN 7991, 10.9, lot de 50 (MP-014, 16 nécessaires) | 1 | 1.81 | [lien](https://de.aliexpress.com/item/32800975883.html) |
 | Fraise à chanfreiner 90° Ø 6, carbure | 1 | 5.81 + port | [lien](https://de.aliexpress.com/item/1005005923555222.html) |
 | Pinces ER20 3,175 / 4 / 6 / 8 | 1 chacune | 0.61 + 4.00 port | [lien](https://de.aliexpress.com/item/1005001552263416.html) |
-| Alu 1 dent : D2, D3.1, D4, D6 | 2 chacune | 3.68, 3.68, 6.28, 12.45 | [lien](https://de.aliexpress.com/item/1005001910635126.html) |
+| Alu 1 dent : D2, D3.1, D4, D6 | 2, 2, 3, 2 | 3.68, 3.68, 6.28, 12.45 | [lien](https://de.aliexpress.com/item/1005001910635126.html) |
 | Bois 2 dents : D3.1-L12, D6-L22 | 2 chacune | 2.57, 10.56 | [lien](https://de.aliexpress.com/item/1005001576376227.html) |
 | Surfaçage 6 × 32 | 1 | 9.77 | [lien](https://de.aliexpress.com/item/32878108319.html) |
 | Gravure V 60° | 1 | 3.93 | [lien](https://de.aliexpress.com/item/1005008483252028.html) |
