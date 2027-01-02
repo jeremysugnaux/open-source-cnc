@@ -7,11 +7,13 @@ out = sys.argv[1] if len(sys.argv) > 1 else "."
 GX = [-225 + 90 * i for i in range(6)]
 GY = [-395 + 100 * k for k in range(7)]
 NY = [(x, y) for y in GY[::2] for x in (GX[0], GX[-1])]
+PX, PY = (-180, -90, 0, 90, 180), (-345, -245, -45, 55)
+ST = {"A": (-180, -345), "B": (0, -345), "C": (-180, -45), "D": (0, -45)}
 M5 = [(x, y) for y in (-420, -150, 150, 420) for x in (-200, 0, 200)] + [(x, y) for y in (-300, 0, 300) for x in (-280, 280)]
 ALU, ALU2, BASE, MART = "#9aa4b0", "#c9cdd6", "#c79a66", "#ecd3a0"
 BLEU, ROUGE, VERT = "#2f6fb0", "#d83a34", "#1f7a4d"
 fig, (a, b) = plt.subplots(1, 2, figsize=(19, 12.5), gridspec_kw={"width_ratios": [1.15, 1]})
-fig.suptitle("CNC Teys Cocset : plateau martyr double couche, rév. B (2 janvier 2027)", fontsize=17, weight="bold")
+fig.suptitle("CNC Teys Cocset : plateau martyr double couche, rév. C (2 janvier 2027)", fontsize=17, weight="bold")
 for s in (-1, 1):
     a.add_patch(R((min(s * 310, s * 350), -450), 40, 900, fc=ALU, ec="#555"))
 a.add_patch(R((-307.5, -447.5), 615, 895, fc=BASE, ec="#7a5a30", lw=1.5))
@@ -22,6 +24,12 @@ for y0 in (-450, -160, 120, 410):
 for x in GX:
     for y in GY:
         a.add_patch(C((x, y), 8, fc=ROUGE if (x, y) in NY else BLEU, ec="k", lw=.6))
+for x in PX:
+    for y in PY:
+        a.add_patch(C((x, y), 6, fc="#ffd23f", ec="k", lw=.8))
+for n, (x, y) in ST.items():
+    a.text(x - 13, y - 17, n, fontsize=14, weight="bold", color="#7a1fa2", ha="center", va="center")
+a.add_patch(R((-176, -341), 150, 110, fc="none", ec="#7a1fa2", ls=":", lw=1.8)); a.text(-101, -268, "pièce calée en A", color="#7a1fa2", ha="center", fontsize=9)
 a.plot(*zip(*M5), "X", color=VERT, ms=10, mec="k", mew=.6)
 def dim(ax, p, q, t, off=(0, 0), rot=0):
     ax.annotate("", p, q, arrowprops=dict(arrowstyle="<->", lw=1.2))
@@ -29,14 +37,15 @@ def dim(ax, p, q, t, off=(0, 0), rot=0):
 dim(a, (-307.5, 475), (307.5, 475), "base 615"); dim(a, (-275, 250), (275, 250), "martyr 550")
 dim(a, (375, -447.5), (375, 447.5), "base 895", rot=90); dim(a, (295, -420), (295, 230), "650", rot=90)
 dim(a, (-45, 32), (45, 32), "90", (0, 14)); dim(a, (20, 5), (20, 105), "100", (16, 0), 90)
-dim(a, (110, 0), (110, -395), "395", rot=90)
+dim(a, (200, 0), (200, -395), "395", rot=90)
+dim(a, (0, -322), (90, -322), "90", (0, 0)); dim(a, (30, -345), (30, -245), "100", rot=90); dim(a, (68, -245), (68, -45), "200", rot=90); dim(a, (30, -45), (30, 0), "45", rot=90)
 dim(a, (-225, -350), (-275, -350), "50", (0, 14))
 a.annotate("", (-375, 220), (-375, -480), arrowprops=dict(arrowstyle="<->", color="#a02020", lw=1.6))
 a.text(-392, -130, "course Y prévue de la fraise : 700 (de -480 à +220)", rotation=90, va="center", ha="center", color="#a02020", fontsize=11)
 a.text(0, 340, "arrière : hors de portée de la fraise", ha="center", fontsize=11, style="italic")
 a.set(xlim=(-420, 410), ylim=(-510, 505), aspect="equal", xlabel="X (mm), 0 = milieu du bâti", ylabel="Y (mm), avant en bas")
 a.set_title("Vue de dessus", weight="bold"); a.set_xticks(range(-400, 401, 100)); a.grid(alpha=.2)
-for c, m, t in ((BLEU, "o", "34 inserts M6 libres (brides)"), (ROUGE, "o", "8 inserts M6 avec vis nylon M6×30 du martyr"), (VERT, "X", "18 vis M5×14 + rondelle dans écrous en T")):
+for c, m, t in ((BLEU, "o", "34 inserts M6 libres (brides)"), (ROUGE, "o", "8 inserts M6 avec vis nylon M6×30 du martyr"), (VERT, "X", "18 vis M5×14 + rondelle dans écrous en T"), ("#ffd23f", "o", "20 trous de pions Ø8, prof. 20 ; A à D = coins de référence")):
     b.plot([], [], m, color=c, mec="k", ms=10, label=t)
 b.legend(loc="upper center", bbox_to_anchor=(.5, -.12), ncol=1, frameon=False, fontsize=11)
 # coupe schématique, z = 0 dessus des traverses
