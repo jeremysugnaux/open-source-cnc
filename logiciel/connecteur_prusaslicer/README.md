@@ -4,7 +4,9 @@ Claude pose lui-même une pièce sur le plateau de PrusaSlicer, dans la fenêtre
 
 ## Installer (une fois)
 
-Double-cliquer sur `prusaslicer.mcpb`, puis « Installer » dans l'app Claude. Si rien ne s'ouvre : app Claude, Réglages, Extensions, Réglages avancés, « Installer l'extension… ».
+Dans l'app Claude : Réglages > Application de bureau > Extensions > Réglages avancés > « Installer l'extension », puis choisir `prusaslicer.mcpb`. (Le double-clic sur le fichier n'a pas marché sur le PC de l'atelier.)
+
+Essayé le 2 janvier 2027 avec PrusaSlicer 2.9.3 sous Windows : un STL ajouté à la fenêtre ouverte, à côté d'une pièce déjà présente.
 
 ## Ce qu'il fait
 
