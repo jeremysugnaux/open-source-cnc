@@ -46,3 +46,5 @@ Régénérer : `python3 sources/support_tuyau.py .` et `python3 sources/sabot_br
 ## Dans Fusion
 
 `fusion/` contient les mêmes pièces en STEP, dans le repère des groupes de `CNC_machine_complete` : `aspiration_chariot_X` et `aspiration_tuyau` vont dans `3_chariot_X`, `aspiration_chariot_Z` dans `4_chariot_Z`. Le tuyau est un exemple Ø 36, dessiné pour une seule hauteur Z : il ne se plie pas quand on bouge l'axe.
+
+![Dans Fusion](images/dans_fusion.png)
