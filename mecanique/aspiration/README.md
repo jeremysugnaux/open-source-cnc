@@ -45,6 +45,7 @@ Le sabot est fixé à la broche : il descend avec elle. Les poils doivent plier,
 
 ### Finition du sabot définitif
 
+- D'après le modèle du plateau martyr (PR #84 ; martyr 550 × 650, décalé vers l'avant), le sabot provisoire **touche la bande LED quand on surface les bords du martyr**. Le rétrécir, ou l'enlever pour cette opération.
 - Les coins des pieds du collier dépassent l'arrondi de la jupe d'environ 3 mm : les arrondir comme elle.
 - Les ouvertures sur les côtés des pieds reçoivent les écrous M4. À garder seulement si la chambre reste vissée au collier.
 
