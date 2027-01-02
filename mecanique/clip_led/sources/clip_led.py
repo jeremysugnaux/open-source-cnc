@@ -7,13 +7,16 @@ machine, z = 0 axe de la rainure. Extrusion le long de la rainure (= hauteur d'i
 import json, math, os, sys
 import cadquery as cq
 
-ANGLE = 20.0      # inclinaison vers le bas (degrés)
-BANDE = 10.0      # largeur de la bande
-EPAISSEUR = 5.0   # épaisseur de la bande avec sa gaine
-JEU_L, JEU_E = 0.3, 0.6
+ANGLE = 15.0      # inclinaison vers le bas (degrés)
+BANDE = 10.0      # largeur de la base plate de la bande
+BORD = 0.3        # petit bord droit de la base, avant le demi-rond
+EPAISSEUR = 5.0   # hauteur au sommet du demi-rond
+JEU = 0.15        # jeu autour de la bande
 LONGUEUR = 10.0   # longueur du clip le long du profilé
-FOND = 1.6        # fond du logement, au plus mince
-LANGUETTE, CRAN = 1.0, 0.6     # les 2 languettes souples et leur cran
+FOND = 0.8        # fond du logement, au plus mince (en bas)
+BAS, V_BAS = 1.2, 2.9         # lèvre fixe du bas : épaisseur, hauteur de prise sur le rond
+HAUT, V_HAUT = 0.9, 2.6       # languette souple du haut
+FENTE, RACINE = 0.8, 0.9      # fente derrière la languette : largeur, matière laissée au fond
 # pied quart de tour : cotes du clip de câble déjà essayé dans la machine
 PIED_X = 5.6
 COL = 2.975
@@ -23,10 +26,9 @@ R_COL = 3.0
 a = math.radians(ANGLE)
 n = (math.cos(a), -math.sin(a))      # sortie de la lumière
 t = (math.sin(a), math.cos(a))       # vers le haut, le long de la largeur
-W, E = BANDE + JEU_L, EPAISSEUR + JEU_E
-Z0 = 0.35                            # recentre la tête sur la rainure
+W = BANDE + 2 * JEU
 # milieu du fond : le bord bas du fond est à FOND de la face
-O = (FOND + W / 2 * t[0], Z0 - 0.5)
+O = (FOND + W / 2 * t[0], 0.0)
 
 
 def P(u, v):
@@ -34,15 +36,24 @@ def P(u, v):
     return (round(O[0] + u * t[0] + v * n[0], 4), round(O[1] + u * t[1] + v * n[1], 4))
 
 
+def rond(v_max, n=10):
+    """Contour du demi-rond de la bande + JEU, de la base jusqu'à la hauteur v_max : [(demi-largeur, v)]."""
+    f = EPAISSEUR - BORD
+    r = ((BANDE / 2) ** 2 + f ** 2) / (2 * f)
+    c = EPAISSEUR - r
+    v0 = BORD
+    return [(math.sqrt((r + JEU) ** 2 - (v - c) ** 2), v) for v in (v0 + (v_max - v0) * i / n for i in range(n + 1))]
+
+
 def coupe_tete():
-    h, b, g, c = W / 2, -W / 2, LANGUETTE, CRAN
-    return [
-        (0, P(h + g, 0)[1]), P(h + g, 0), P(h + g, E + 2.0), P(h + 0.3, E + 2.0),      # languette du haut
-        P(h - c, E + 0.9), P(h - c, E + 0.6), P(h, E), P(h, 0),                        # cran
-        P(b, 0), P(b, E), P(b + c, E + 0.6), P(b + c, E + 0.9),                        # cran du bas
-        P(b - 0.3, E + 2.0), P(b - g, E + 2.0), P(b - g, -0.3),                        # languette du bas
-        (0, P(b - g, 0)[1] - 0.2),
-    ]
+    h, b = W / 2, -W / 2
+    creux = -(P(h, 0)[0] - RACINE) / math.cos(a)      # profondeur de la fente
+    up, lo = rond(V_HAUT), rond(V_BAS)
+    return ([(0, P(h + HAUT, creux)[1]), P(h + HAUT, creux), P(h + HAUT, V_HAUT + 0.7), P(h + 0.2, V_HAUT + 0.9)]   # languette
+            + [P(u, v) for u, v in reversed(up)]
+            + [P(h, creux), P(h - FENTE, creux), P(h - FENTE, 0), P(b, 0)]                                        # fente, fond
+            + [P(-u, v) for u, v in lo]                                                                          # lèvre fixe
+            + [P(b + 0.1, V_BAS + 0.6), P(b - BAS + 0.5, V_BAS + 0.4), P(b - BAS, V_BAS - 0.3), P(b - BAS, 0), (0, P(b - BAS, 0)[1])])
 
 
 def coupe_pied():
@@ -71,9 +82,12 @@ def clip():
     return tete.union(col).union(bas)
 
 
-def bande():
+def bande(L=60, x0=-25):
+    """Bande bombée : base plate, bord droit de BORD, arc jusqu'à EPAISSEUR."""
     b = -W / 2
-    return extr([P(b, 0.02), P(b + BANDE, 0.02), P(b + BANDE, EPAISSEUR), P(b, EPAISSEUR)], 60).translate((-25, 0, 0))
+    g, d, m = b + JEU, b + JEU + BANDE, 0
+    return (cq.Workplane("YZ").moveTo(*P(g, 0.02)).lineTo(*P(d, 0.02)).lineTo(*P(d, BORD))
+            .threePointArc(P(m, EPAISSEUR), P(g, BORD)).close().extrude(L).translate((x0, 0, 0)))
 
 
 if __name__ == "__main__":

@@ -13,9 +13,9 @@ PAS = 1000 / 60                             # supposé : 60 LED par mètre
 
 c = k.clip()
 b = -k.W / 2
-gaine = k.extr([k.P(b, 0.02), k.P(b + k.BANDE, 0.02), k.P(b + k.BANDE, k.EPAISSEUR), k.P(b, k.EPAISSEUR)], L).translate((X0, 0, 0))
-m = b + k.BANDE / 2
-puce = k.extr([k.P(m - 2.5, k.EPAISSEUR - 0.2), k.P(m + 2.5, k.EPAISSEUR - 0.2), k.P(m + 2.5, k.EPAISSEUR + 0.1), k.P(m - 2.5, k.EPAISSEUR + 0.1)], 5)
+gaine = k.bande(L, X0)
+m = 0
+puce = k.extr([k.P(m - 1.5, k.EPAISSEUR - 0.5), k.P(m + 1.5, k.EPAISSEUR - 0.5), k.P(m + 1.5, k.EPAISSEUR + 0.05), k.P(m - 1.5, k.EPAISSEUR + 0.05)], 5)
 puces = cq.Compound.makeCompound([puce.val().translate(cq.Vector(X0 + PAS * (i + 0.5) - 2.5, 0, 0)) for i in range(int(L / PAS))])
 
 
