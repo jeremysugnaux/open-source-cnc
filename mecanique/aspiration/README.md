@@ -39,6 +39,7 @@ Dans `sabot_provisoire/`. La broche n'est pas encore là. À mesurer, puis à re
 - Collisions calculées sur le modèle 3D de la machine (PR #47), à 4 hauteurs Z et 4 positions X : aucun contact du support, du sabot ou du tuyau Ø 36 avec le portique et les chariots. La broche n'est pas comprise dans ce calcul.
 - Rayon de courbure du tuyau Ø 36 : ≈ 71 mm au plus serré, Z tout en haut. Un tuyau raide peut demander plus de longueur.
 - Sabot très bas et chariot tout à gauche : il touche le profilé du bâti, environ 1 cm de course X perdu, plus l'épaisseur de la brosse.
+- **À reprendre sur le sabot définitif** : les clips de la bande LED dépassent de 12,6 mm de la face intérieure des profilés debout. Rétrécir le sabot d'environ 5 mm de chaque côté (`DEMI_L`), sinon il les frôle en bout de course X.
 - Rien n'est encore imprimé ni essayé.
 
 Régénérer : `python3 sources/support_tuyau.py .` et `python3 sources/sabot_brosse.py sabot_provisoire` (CadQuery).
