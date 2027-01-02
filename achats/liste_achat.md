@@ -116,12 +116,12 @@ Export de la page interactive `liste_achat.html`. Prix indicatifs relevés en d�
 | Article | Où | Qté | Prix | Statut | Notes |
 |---|---|---|---|---|---|
 | MDF brut 18 mm, 2800 × 2070 (base 615 × 895) | [Hornbach CH](https://www.hornbach.ch/shop/Construction-de-meubles/Panneaux-MDF/S20211/categorie.html) | 1 | 112 CHF | à acheter | Art. 5962314, en magasin. Demande des chutes au comptoir découpe : il te faut 0,55 m². |
-| MDF brut 12 mm, 2800 × 2070 (martyr 600 × 545) | [Hornbach CH](https://www.hornbach.ch/de/conf/mdf-roh-2800x2070x12-mm/5962312/) | 1 | 85 CHF | à acheter | Art. 5962312, découpe en ligne, retrait Bienne. 4 à 6 martyrs d’avance. |
+| MDF brut 12 mm, 2800 × 2070 (martyr 550 × 650) | [Hornbach CH](https://www.hornbach.ch/de/conf/mdf-roh-2800x2070x12-mm/5962312/) | 1 | 85 CHF | à acheter | Art. 5962312, découpe en ligne, retrait Bienne. 4 à 6 martyrs d’avance. |
 | Découpe en magasin (≈ 6 coupes) | Hornbach | 1 | quelques CHF | à acheter | Tarif non affiché. |
-| Écrous à frapper M6, fût Ø8 × 15 (Werkstarck), 100 pcs | [Galaxus](https://www.galaxus.ch/en/s4/product/werkstarck-einschlagmuttern-m6-nuts-washers-15867613) | 1 | 16.9 CHF | à acheter | Grille de 30 inserts au pas de 100 mm, enfoncés par-dessous. |
+| Écrous à frapper M6, fût Ø8 × 15 (Werkstarck), 100 pcs | [Galaxus](https://www.galaxus.ch/en/s4/product/werkstarck-einschlagmuttern-m6-nuts-washers-15867613) | 1 | 16.9 CHF | à acheter | Grille de 42 inserts au pas de 90 × 100 mm, enfoncés par-dessous. |
 | Vis CHC M5 × 14 + rondelles (base sur écrous en T) | Surplus JLCMC | 20 | 0 à ≈ 10 | à acheter | Surplus JLCMC, sinon DIN 912 M5 × 16 sur Galaxus. |
 | Écrous en T M5 série 20 | [AliExpress (recherche)](https://www.aliexpress.com/w/wholesale-cnc-clamping-kit-m6.html) | 20 | 0 à ≈ 3.55 | à acheter | Réserve JLCMC (TPAE). Secours : lot AliExpress. |
-| Vis fraisées nylon PA66 M6 × 20 | [AliExpress](https://de.aliexpress.com/item/1005012660060030.html) | 20 | 3 CHF | à acheter | La fraise peut les couper sans casse. |
+| Vis fraisées nylon PA66 M6 × 30 | [AliExpress](https://de.aliexpress.com/item/1005006710750583.html) | 20 | 3 CHF | à acheter | La fraise peut les couper sans casse. |
 | Brides de serrage M6 zamak, lot de 4 | [AliExpress](https://de.aliexpress.com/item/1005013681950057.html) | 1 | 9.99 CHF | à acheter |  |
 | Brides latérales « OK » M6 (alu) | [AliExpress](https://de.aliexpress.com/item/1005008487389018.html) | 4 | 17.8 CHF | à acheter | ≈ 4.45 CHF pièce. |
 | Tige filetée M6 1 m + 10 écrous à embase + rondelles | Hornbach / Galaxus | 1 | 10 CHF | à acheter |  |
